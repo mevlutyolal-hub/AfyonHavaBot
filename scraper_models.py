@@ -1,4 +1,6 @@
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 import pandas as pd
 from datetime import datetime
@@ -30,13 +32,28 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 }
 
+def get_retry_session():
+    """Geçici sunucu gecikmelerine karşı 3 kez otomatik yeniden deneyen oturum."""
+    session = requests.Session()
+    retry = Retry(
+        total=3,
+        backoff_factor=2,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET"]
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
 def check_web_sources(location_name):
     """Meteologix ve Wetterzentrale sayfalarından anlık başlık/meta kontrolü yapar."""
     info = LOCATIONS[location_name]
     source_status = {"meteologix": False, "wetterzentrale": False}
+    session = get_retry_session()
     
     try:
-        r_mlx = requests.get(info["meteologix_url"], headers=HEADERS, timeout=10)
+        r_mlx = session.get(info["meteologix_url"], headers=HEADERS, timeout=20)
         if r_mlx.status_code == 200:
             soup = BeautifulSoup(r_mlx.text, "html.parser")
             if soup.title:
@@ -45,7 +62,7 @@ def check_web_sources(location_name):
         pass
 
     try:
-        r_wz = requests.get(info["wetterzentrale_url"], headers=HEADERS, timeout=10)
+        r_wz = session.get(info["wetterzentrale_url"], headers=HEADERS, timeout=20)
         if r_wz.status_code == 200:
             source_status["wetterzentrale"] = True
     except Exception:
@@ -60,8 +77,8 @@ def fetch_multimodel_data(location_name):
     """
     info = LOCATIONS[location_name]
     lat, lon = info["lat"], info["lon"]
+    session = get_retry_session()
     
-    # ECMWF IFS, DWD ICON ve NOAA GFS modellerini eşzamanlı sorgula
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
         f"latitude={lat}&longitude={lon}"
@@ -71,7 +88,8 @@ def fetch_multimodel_data(location_name):
         f"&forecast_days=4"
     )
     
-    response = requests.get(url, timeout=15)
+    # Zaman aşımı 45 saniyeye çıkarıldı ve otomatik tekrar eklendi
+    response = session.get(url, timeout=45)
     response.raise_for_status()
     data = response.json()
     
@@ -79,7 +97,6 @@ def fetch_multimodel_data(location_name):
     df = pd.DataFrame(hourly)
     df["time"] = pd.to_datetime(df["time"])
     
-    # Türkiye yerel saatine göre filtrele
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz).replace(tzinfo=None, minute=0, second=0, microsecond=0)
     
