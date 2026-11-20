@@ -33,7 +33,6 @@ HEADERS = {
 }
 
 def get_retry_session():
-    """Geçici sunucu gecikmelerine karşı 3 kez otomatik yeniden deneyen oturum."""
     session = requests.Session()
     retry = Retry(
         total=3,
@@ -47,7 +46,6 @@ def get_retry_session():
     return session
 
 def check_web_sources(location_name):
-    """Meteologix ve Wetterzentrale sayfalarından anlık başlık/meta kontrolü yapar."""
     info = LOCATIONS[location_name]
     source_status = {"meteologix": False, "wetterzentrale": False}
     session = get_retry_session()
@@ -72,23 +70,24 @@ def check_web_sources(location_name):
 
 def fetch_multimodel_data(location_name):
     """
-    Meteologix & Wetterzentrale temel modelleri olan ECMWF, ICON ve GFS
-    saatlik verilerini 3 günlük (72 saat) periyot için çeker.
+    5 yüksek tutarlıklı modeli (ECMWF IFS, ECMWF AIFS, ICON-EU, ARPEGE 10km, GFS)
+    72 saatlik periyot için çeker.
     """
     info = LOCATIONS[location_name]
     lat, lon = info["lat"], info["lon"]
     session = get_retry_session()
     
+    models = "ecmwf_ifs025,ecmwf_aifs025,icon_seamless,meteofrance_arpege_europe,gfs_seamless"
+    
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
         f"latitude={lat}&longitude={lon}"
         f"&hourly=temperature_2m,precipitation,rain,snowfall,weather_code,wind_speed_10m"
-        f"&models=ecmwf_ifs025,icon_seamless,gfs_seamless"
+        f"&models={models}"
         f"&timezone=Europe%2FIstanbul"
         f"&forecast_days=4"
     )
     
-    # Zaman aşımı 45 saniyeye çıkarıldı ve otomatik tekrar eklendi
     response = session.get(url, timeout=45)
     response.raise_for_status()
     data = response.json()
