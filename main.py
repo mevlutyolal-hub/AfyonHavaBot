@@ -3,7 +3,7 @@ import json
 import requests
 from datetime import datetime, timedelta
 import pytz
-from scraper_models import LOCATIONS, fetch_multimodel_data
+from scraper_models import LOCATIONS, fetch_multimodel_data, fetch_climate_normals
 from analyzer import analyze_location, generate_comparison_chart
 from daily_rain_logger import get_daily_precipitation_report
 
@@ -80,6 +80,18 @@ def run():
         
         for loc, res in all_results.items():
             lines.append(f"📍 <b>{loc.upper()}</b> <i>(Uzlaşı: %{res['consensus_pct']})</i>")
+            
+            # Uzun yıllar (1991-2020) iklim normalleri satırı
+            normals = fetch_climate_normals(loc, now.date())
+            if normals and res["daily"]:
+                today_forecast = res["daily"][0]
+                # Gündüz maksimum sıcaklık anomalisi (beklenen - normal)
+                diff_max = round(today_forecast["t_max"] - normals["norm_tmax"], 1)
+                sign = "+" if diff_max > 0 else ""
+                lines.append(
+                    f"📚 <i>Uzun Yıllar Ort:</i> {normals['norm_tmin']}° / {normals['norm_tmax']}°C "
+                    f"<b>({sign}{diff_max}°C)</b>  •  Ort. Yağış: {normals['norm_precip']} mm"
+                )
             
             if res["rainy_hours"]:
                 rain_str = ", ".join(res["rainy_hours"])
