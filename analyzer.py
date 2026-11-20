@@ -3,10 +3,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-WEIGHTS = {
-    "ecmwf": 0.45,
-    "icon": 0.35,
-    "gfs": 0.20
+# 5 Model Ağırlıkları (Toplam = 1.00)
+MODEL_WEIGHTS = {
+    "ecmwf_ifs025": 0.30,
+    "ecmwf_aifs025": 0.25,
+    "icon_seamless": 0.20,
+    "meteofrance_arpege_europe": 0.15,
+    "gfs_seamless": 0.10
 }
 
 def get_weather_icon(precip, snow, temp):
@@ -21,36 +24,42 @@ def get_weather_icon(precip, snow, temp):
     else:
         return "⛅"
 
+def weighted_combine(df, prefix, fill_zero=False):
+    """Mevcut modeller arasında eksik (NaN) değerleri dengeleyerek ağırlıklı ortalama alır."""
+    total_val = pd.Series(0.0, index=df.index)
+    total_weight = pd.Series(0.0, index=df.index)
+    
+    for model, w in MODEL_WEIGHTS.items():
+        col = f"{prefix}_{model}"
+        if col in df.columns:
+            series = df[col].fillna(0.0) if fill_zero else df[col]
+            valid_mask = series.notna()
+            total_val[valid_mask] += series[valid_mask] * w
+            total_weight[valid_mask] += w
+            
+    return (total_val / total_weight.replace(0, np.nan)).fillna(0.0)
+
 def analyze_location(df):
     res = pd.DataFrame()
     res["time"] = df["time"]
     
-    res["temp"] = (
-        df["temperature_2m_ecmwf_ifs025"] * WEIGHTS["ecmwf"] +
-        df["temperature_2m_icon_seamless"] * WEIGHTS["icon"] +
-        df["temperature_2m_gfs_seamless"] * WEIGHTS["gfs"]
-    )
-    res["precip"] = (
-        df["precipitation_ecmwf_ifs025"].fillna(0) * WEIGHTS["ecmwf"] +
-        df["precipitation_icon_seamless"].fillna(0) * WEIGHTS["icon"] +
-        df["precipitation_gfs_seamless"].fillna(0) * WEIGHTS["gfs"]
-    )
-    res["snow"] = (
-        df["snowfall_ecmwf_ifs025"].fillna(0) * WEIGHTS["ecmwf"] +
-        df["snowfall_icon_seamless"].fillna(0) * WEIGHTS["icon"] +
-        df["snowfall_gfs_seamless"].fillna(0) * WEIGHTS["gfs"]
-    )
-    res["wind"] = (
-        df["wind_speed_10m_ecmwf_ifs025"].fillna(0) * WEIGHTS["ecmwf"] +
-        df["wind_speed_10m_icon_seamless"].fillna(0) * WEIGHTS["icon"] +
-        df["wind_speed_10m_gfs_seamless"].fillna(0) * WEIGHTS["gfs"]
-    )
+    res["temp"] = weighted_combine(df, "temperature_2m", fill_zero=False)
+    res["precip"] = weighted_combine(df, "precipitation", fill_zero=True)
+    res["snow"] = weighted_combine(df, "snowfall", fill_zero=True)
+    res["wind"] = weighted_combine(df, "wind_speed_10m", fill_zero=True)
 
-    # Model Uzlaşı Hesabı
-    p_ecmwf = df["precipitation_ecmwf_ifs025"].fillna(0) > 0.1
-    p_icon = df["precipitation_icon_seamless"].fillna(0) > 0.1
-    p_gfs = df["precipitation_gfs_seamless"].fillna(0) > 0.1
-    agreement_hours = ((p_ecmwf == p_icon) & (p_icon == p_gfs)).mean() * 100
+    # 5 Model Arası Uzlaşı Hesabı
+    rain_votes = pd.DataFrame()
+    for model in MODEL_WEIGHTS.keys():
+        col = f"precipitation_{model}"
+        if col in df.columns:
+            rain_votes[model] = df[col].fillna(0) > 0.1
+            
+    # Her saat için çoğunluk (en az 4/5 veya 0/5) uzlaşı oranı
+    vote_sum = rain_votes.sum(axis=1)
+    n_models = rain_votes.shape[1]
+    strong_agreement = (vote_sum == 0) | (vote_sum >= (n_models - 1))
+    agreement_hours = strong_agreement.mean() * 100
 
     # Bugünün Saatlik Analizi
     today_date = res["time"].iloc[0].date()
@@ -73,16 +82,16 @@ def analyze_location(df):
         else:
             hourly_blocks.append(f"{h_str} {icon} {t_str}")
 
-    # 1-2 Saat İçinde Yağış Alarmı Kontrolü
+    # 1-2 Saat İçinde Yağış Alarmı Kontrolü (5 modelden en az 3'ü mutabıksa)
     next_2h_precip = res["precip"].iloc[0:2].max()
-    models_agree_rain_now = (
-        int(df["precipitation_ecmwf_ifs025"].iloc[0:2].max() >= 0.15) +
-        int(df["precipitation_icon_seamless"].iloc[0:2].max() >= 0.15) +
-        int(df["precipitation_gfs_seamless"].iloc[0:2].max() >= 0.15)
+    models_agree_rain_now = sum(
+        int(df[f"precipitation_{m}"].iloc[0:2].max() >= 0.15)
+        for m in MODEL_WEIGHTS.keys()
+        if f"precipitation_{m}" in df.columns
     )
-    rain_alert = (next_2h_precip >= 0.2) or (models_agree_rain_now >= 2)
+    rain_alert = (next_2h_precip >= 0.2) or (models_agree_rain_now >= 3)
 
-    # 3 Günlük Özet Tablosu (Yağış başlangıç saati dahil)
+    # 3 Günlük Özet Tablosu (Yağış başlangıç-bitiş saati dahil)
     res["date_str"] = res["time"].dt.strftime("%d.%m (%a)")
     daily_summary = []
     for day, group in res.groupby("date_str", sort=False):
@@ -92,7 +101,6 @@ def analyze_location(df):
         tot_s = round(group["snow"].sum(), 1)
         icon = get_weather_icon(tot_p, tot_s, group["temp"].min())
         
-        # O gün içinde yağış varsa başlangıç saatini bul
         rain_hours_in_day = group[group["precip"] >= 0.1]
         if not rain_hours_in_day.empty and (tot_p > 0 or tot_s > 0):
             start_h = rain_hours_in_day["time"].iloc[0].strftime("%H:%M")
@@ -123,7 +131,6 @@ def analyze_location(df):
     }
 
 def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
-    """İlk versiyondaki çizgili ve yarı saydam dolgulu 72 saatlik karşılaştırma grafiği."""
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
     plt.style.use("seaborn-v0_8-whitegrid")
     
@@ -135,7 +142,7 @@ def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
         ax2.plot(df["time"], df["precip"], label=f"{loc} Yağış (mm/sa)", color=colors[loc], linewidth=1.8)
         ax2.fill_between(df["time"], df["precip"], color=colors[loc], alpha=0.15)
 
-    ax1.set_title("Emirdağ - Bolvadin - Bayat | 3 Günlük Çoklu Model Konsensüsü (ECMWF + ICON + GFS)", fontsize=12, fontweight="bold")
+    ax1.set_title("Emirdağ - Bolvadin - Bayat | 5 Model Konsensüsü (IFS + AIFS + ICON-EU + ARPEGE + GFS)", fontsize=11.5, fontweight="bold")
     ax1.set_ylabel("Sıcaklık (°C)")
     ax1.legend(loc="upper right")
     ax1.grid(True, linestyle="--", alpha=0.6)
