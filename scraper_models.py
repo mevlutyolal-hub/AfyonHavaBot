@@ -3,7 +3,8 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 import pandas as pd
-from datetime import datetime
+import numpy as np
+from datetime import datetime, timedelta
 import pytz
 
 # İlçe ve Yerel Nokta Koordinatları
@@ -79,6 +80,55 @@ def check_web_sources(location_name):
         pass
 
     return source_status
+
+def fetch_climate_normals(location_name, target_date):
+    """
+    1991-2020 (30 yıllık WMO periyodu) ERA5-Land arşivinden o güne (±2 gün) ait
+    uzun yıllar en düşük/en yüksek sıcaklık ve ortalama günlük yağış değerlerini hesaplar.
+    """
+    info = LOCATIONS[location_name]
+    lat, lon = info["lat"], info["lon"]
+    session = get_retry_session()
+
+    url = (
+        f"https://archive-api.open-meteo.com/v1/archive?"
+        f"latitude={lat}&longitude={lon}"
+        f"&start_date=1991-01-01&end_date=2020-12-31"
+        f"&daily=temperature_2m_min,temperature_2m_max,precipitation_sum"
+        f"&timezone=Europe%2FIstanbul"
+    )
+    try:
+        r = session.get(url, timeout=30)
+        r.raise_for_status()
+        daily = r.json()["daily"]
+        
+        df = pd.DataFrame({
+            "date": pd.to_datetime(daily["time"]),
+            "t_min": daily["temperature_2m_min"],
+            "t_max": daily["temperature_2m_max"],
+            "precip": daily["precipitation_sum"]
+        })
+        
+        # Hedef günün yıl içindeki sırası (day of year) ±2 günlük klimatolojik pencere
+        target_doy = target_date.timetuple().tm_yday
+        doy = df["date"].dt.dayofyear
+        diff = np.abs(doy - target_doy)
+        diff = np.minimum(diff, 365 - diff)
+        
+        window_df = df[diff <= 2]
+        
+        norm_tmin = round(float(window_df["t_min"].mean()), 1)
+        norm_tmax = round(float(window_df["t_max"].mean()), 1)
+        # Uzun yıllar günlük ortalama yağış miktarı (mm/gün)
+        norm_precip = round(float(window_df["precip"].mean()), 1)
+        
+        return {
+            "norm_tmin": norm_tmin,
+            "norm_tmax": norm_tmax,
+            "norm_precip": norm_precip
+        }
+    except Exception:
+        return None
 
 def fetch_multimodel_data(location_name):
     """
