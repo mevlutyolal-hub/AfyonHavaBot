@@ -3,7 +3,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
-# 5 Model Ağırlıkları (Toplam = 1.00)
 MODEL_WEIGHTS = {
     "ecmwf_ifs025": 0.30,
     "ecmwf_aifs025": 0.25,
@@ -52,7 +51,6 @@ def analyze_location(df):
     res["snow"] = weighted_combine(df, "snowfall", fill_zero=True)
     res["wind"] = weighted_combine(df, "wind_speed_10m", fill_zero=True)
 
-    # 5 Model Arası Uzlaşı Hesabı
     rain_votes = pd.DataFrame()
     for model in MODEL_WEIGHTS.keys():
         col = f"precipitation_{model}"
@@ -64,7 +62,6 @@ def analyze_location(df):
     strong_agreement = (vote_sum == 0) | (vote_sum >= (n_models - 1))
     agreement_hours = strong_agreement.mean() * 100
 
-    # Bugünün Saatlik Analizi
     today_date = res["time"].iloc[0].date()
     today_df = res[res["time"].dt.date == today_date].copy()
     
@@ -85,7 +82,6 @@ def analyze_location(df):
         else:
             hourly_blocks.append(f"{h_str} {icon} {t_str}")
 
-    # 1-2 Saat İçinde Yağış Alarmı Kontrolü
     next_2h_precip = res["precip"].iloc[0:2].max()
     models_agree_rain_now = sum(
         int(pd.to_numeric(df[f"precipitation_{m}"].iloc[0:2], errors="coerce").fillna(0).max() >= 0.15)
@@ -94,7 +90,6 @@ def analyze_location(df):
     )
     rain_alert = (next_2h_precip >= 0.2) or (models_agree_rain_now >= 3)
 
-    # 3 Günlük Özet Tablosu
     res["date_str"] = res["time"].dt.strftime("%d.%m (%a)")
     daily_summary = []
     for day, group in res.groupby("date_str", sort=False):
@@ -145,21 +140,36 @@ def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
         "Avdan (Kemerkaya)": "#9467bd"
     }
     
+    snow_plotted = False
     for loc, data in all_results.items():
         df = data["hourly"]
         c = colors.get(loc, "#333333")
         ax1.plot(df["time"], df["temp"], label=f"{loc}", color=c, linewidth=2)
         ax2.plot(df["time"], df["precip"], label=f"{loc}", color=c, linewidth=1.8)
         ax2.fill_between(df["time"], df["precip"], color=c, alpha=0.12)
+        
+        # Kar yağışı olan saatleri grafikte işaretle
+        snow_mask = df["snow"] >= 0.1
+        if snow_mask.any():
+            lbl = "Kar Yağışı Beklentisi (*)" if not snow_plotted else None
+            ax2.scatter(
+                df.loc[snow_mask, "time"],
+                df.loc[snow_mask, "precip"] + 0.03,
+                marker="*", s=95, color="#003366", zorder=5, label=lbl
+            )
+            snow_plotted = True
+
+    # 0°C Donma Sınırı Referans Çizgisi
+    ax1.axhline(0, color="#d9534f", linestyle="--", linewidth=1.3, alpha=0.85, label="0°C Donma Sınırı")
 
     ax1.set_title("Emirdağ • Bolvadin • Bayat • Kemerkaya • Avdan | 5 Model Konsensüsü", fontsize=11.5, fontweight="bold")
     ax1.set_ylabel("Sıcaklık (°C)")
-    ax1.legend(loc="upper right", ncol=2, fontsize=9)
+    ax1.legend(loc="upper right", ncol=2, fontsize=8.5)
     ax1.grid(True, linestyle="--", alpha=0.6)
 
-    ax2.set_ylabel("Yağış (mm/saat)")
+    ax2.set_ylabel("Yağış (mm/saat)  [ * = Kar ]")
     ax2.set_xlabel("Tarih / Saat (TSİ)")
-    ax2.legend(loc="upper right", ncol=2, fontsize=9)
+    ax2.legend(loc="upper right", ncol=2, fontsize=8.5)
     ax2.grid(True, linestyle="--", alpha=0.6)
     
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%d.%m %H:%M"))
