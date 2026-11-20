@@ -53,45 +53,54 @@ def run():
     now = datetime.now(tz)
     current_hour = now.hour
     
-    # Manuel test veya zorunlu sabah raporu kontrolü
     force_morning = os.environ.get("FORCE_MORNING", "false").lower() == "true"
     is_morning_report = (current_hour == 7) or force_morning
 
     all_results = {}
-    web_checks = {}
-
     for loc in LOCATIONS.keys():
-        df, status = fetch_multimodel_data(loc)
+        df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
-        web_checks[loc] = status
 
-    # 1. SABAH 07:00 GÜNLÜK RAPORU
+    # 1. SABAH 07:00 RAPORU (Sadeleştirilmiş İki Bölümlü Format)
     if is_morning_report:
         lines = [
-            f"🌤 <b>3 GÜNLÜK HAVA TAHMİN RAPORU</b>",
-            f"📅 <i>{now.strftime('%d.%m.%Y %H:%M')} TSİ</i>",
-            f"📡 <i>Kaynaklar: Meteologix & Wetterzentrale (ECMWF/ICON/GFS)</i>\n"
+            f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
+            f"<i>ECMWF • ICON • GFS Ortak Analizi</i>",
+            "━━━━━━━━━━━━━━━━━━━━\n"
         ]
         
         for loc, res in all_results.items():
-            lines.append(f"📍 <b>{loc.upper()}</b> (Model Uzlaşısı: %{res['consensus_pct']})")
+            lines.append(f"📍 <b>{loc.upper()}</b> <i>(Uzlaşı: %{res['consensus_pct']})</i>")
+            
+            # Yağış olan saatleri özellikle vurgula
+            if res["rainy_hours"]:
+                rain_str = ", ".join(res["rainy_hours"])
+                lines.append(f"🚨 <b>Yağışlı Saatler:</b> {rain_str}")
+            else:
+                lines.append("☀️ <b>Bugün yağış beklenmiyor.</b>")
+            
+            # Bugünün saatlik seyri
+            hourly_line = "  |  ".join(res["today_blocks"])
+            lines.append(f"🕒 <i>Saatlik:</i> {hourly_line}\n")
+            
+            # 3 Günlük Hızlı Özet
             for d in res["daily"]:
                 d_tr = translate_date(d["date"])
-                precip_info = f"💧 {d['total_precip']} mm"
-                if d["total_snow"] > 0.5:
-                    precip_info += f" (❄️ {d['total_snow']} cm kar)"
+                p_text = f"💧{d['total_precip']}mm" if d["total_precip"] > 0 else "Yağışsız"
+                if d["total_snow"] > 0.2:
+                    p_text = f"❄️{d['total_snow']}cm"
                 lines.append(
-                    f"  • <b>{d_tr}:</b> {d['t_min']}° / {d['t_max']}°C | {precip_info} | 💨 {int(d['max_wind'])} km/s"
+                    f"  ▸ <b>{d_tr}:</b> {d['icon']} {d['t_min']}° / {d['t_max']}°C  •  {p_text}  •  💨{d['max_wind']}km/s"
                 )
-            lines.append("")
+            lines.append("\n━━━━━━━━━━━━━━━━━━━━\n")
 
-        report_text = "\n".join(lines)
+        report_text = "\n".join(lines).strip()
         chart_path = generate_comparison_chart(all_results)
         
         send_telegram_message(report_text)
-        send_telegram_photo(chart_path, caption="📊 Emirdağ, Bolvadin ve Bayat 72 Saatlik Sıcaklık & Yağış Grafiği")
+        send_telegram_photo(chart_path, caption="📊 3 Günlük Sıcaklık Eğrisi ve Saatlik Yağış Dağılımı")
 
-    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI (Her saat kontrol edilir)
+    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     state = load_state()
     alert_messages = []
 
@@ -100,7 +109,6 @@ def run():
             last_alert_str = state.get(loc)
             should_alert = True
             
-            # Aynı yağış sistemi için son 4 saat içinde uyarı atıldıysa tekrar etme
             if last_alert_str:
                 last_alert_time = datetime.fromisoformat(last_alert_str)
                 if (now - last_alert_time) < timedelta(hours=4):
@@ -108,8 +116,7 @@ def run():
             
             if should_alert:
                 alert_messages.append(
-                    f"⚠️ <b>{loc}</b> için önümüzdeki 1 saat içinde yağış başlıyor! "
-                    f"(Beklenen şiddet: ~{res['next_2h_precip']} mm/sa)"
+                    f"⚠️ <b>{loc}:</b> 1 saat içinde yağış başlıyor (~{res['next_2h_precip']} mm/sa)"
                 )
                 state[loc] = now.isoformat()
 
