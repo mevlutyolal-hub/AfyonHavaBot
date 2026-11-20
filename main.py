@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import pytz
 from scraper_models import LOCATIONS, fetch_multimodel_data, fetch_climate_normals
 from analyzer import analyze_location, generate_comparison_chart
-from daily_rain_logger import get_daily_precipitation_report
+from daily_rain_logger import get_daily_precipitation_report, save_morning_forecast_log
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -60,7 +60,6 @@ def run():
     is_morning_report = (current_hour == 7) or force_morning
     is_midnight_report = (current_hour == 0) or force_midnight
 
-    # 0. GECE 00:00 GÜN SONU TOPLAM YAĞIŞ RAPORU
     if is_midnight_report:
         midnight_text = get_daily_precipitation_report()
         send_telegram_message(midnight_text)
@@ -70,8 +69,10 @@ def run():
         df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
 
-    # 1. SABAH 07:00 TAHMİN RAPORU
     if is_morning_report:
+        # Gece 00:00 doğrulama karnesi için sabah tahminlerini kaydet
+        save_morning_forecast_log(now.strftime("%Y-%m-%d"), all_results)
+        
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
             f"<i>ECMWF IFS • AIFS • ICON-EU • ARPEGE • GFS</i>",
@@ -81,11 +82,9 @@ def run():
         for loc, res in all_results.items():
             lines.append(f"📍 <b>{loc.upper()}</b> <i>(Uzlaşı: %{res['consensus_pct']})</i>")
             
-            # Uzun yıllar (1991-2020) iklim normalleri satırı
             normals = fetch_climate_normals(loc, now.date())
             if normals and res["daily"]:
                 today_forecast = res["daily"][0]
-                # Gündüz maksimum sıcaklık anomalisi (beklenen - normal)
                 diff_max = round(today_forecast["t_max"] - normals["norm_tmax"], 1)
                 sign = "+" if diff_max > 0 else ""
                 lines.append(
@@ -125,7 +124,6 @@ def run():
         send_telegram_message(report_text)
         send_telegram_photo(chart_path, caption="📊 5 Nokta İçin 72 Saatlik Sıcaklık & Yağış Grafiği")
 
-    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     state = load_state()
     alert_messages = []
 
