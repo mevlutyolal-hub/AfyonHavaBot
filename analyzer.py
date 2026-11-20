@@ -25,7 +25,6 @@ def get_weather_icon(precip, snow, temp):
         return "⛅"
 
 def weighted_combine(df, prefix, fill_zero=False):
-    """NumPy dizileri kullanarak eksik değerleri (NaN) güvenli şekilde ağırlıklandırır."""
     n = len(df)
     total_val = np.zeros(n, dtype=np.float64)
     total_weight = np.zeros(n, dtype=np.float64)
@@ -95,7 +94,7 @@ def analyze_location(df):
     )
     rain_alert = (next_2h_precip >= 0.2) or (models_agree_rain_now >= 3)
 
-    # 3 Günlük Özet Tablosu (Yağış başlangıç-bitiş saati dahil)
+    # 3 Günlük Özet Tablosu
     res["date_str"] = res["time"].dt.strftime("%d.%m (%a)")
     daily_summary = []
     for day, group in res.groupby("date_str", sort=False):
@@ -135,25 +134,32 @@ def analyze_location(df):
     }
 
 def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7.5), sharex=True)
     plt.style.use("seaborn-v0_8-whitegrid")
     
-    colors = {"Emirdağ": "#1f77b4", "Bolvadin": "#d62728", "Bayat": "#2ca02c"}
+    colors = {
+        "Emirdağ": "#1f77b4",
+        "Bolvadin": "#d62728",
+        "Bayat": "#2ca02c",
+        "Kemerkaya": "#ff7f0e",
+        "Avdan (Kemerkaya)": "#9467bd"
+    }
     
     for loc, data in all_results.items():
         df = data["hourly"]
-        ax1.plot(df["time"], df["temp"], label=f"{loc} Sıcaklık (°C)", color=colors[loc], linewidth=2)
-        ax2.plot(df["time"], df["precip"], label=f"{loc} Yağış (mm/sa)", color=colors[loc], linewidth=1.8)
-        ax2.fill_between(df["time"], df["precip"], color=colors[loc], alpha=0.15)
+        c = colors.get(loc, "#333333")
+        ax1.plot(df["time"], df["temp"], label=f"{loc}", color=c, linewidth=2)
+        ax2.plot(df["time"], df["precip"], label=f"{loc}", color=c, linewidth=1.8)
+        ax2.fill_between(df["time"], df["precip"], color=c, alpha=0.12)
 
-    ax1.set_title("Emirdağ - Bolvadin - Bayat | 5 Model Konsensüsü (IFS + AIFS + ICON-EU + ARPEGE + GFS)", fontsize=11.5, fontweight="bold")
+    ax1.set_title("Emirdağ • Bolvadin • Bayat • Kemerkaya • Avdan | 5 Model Konsensüsü", fontsize=11.5, fontweight="bold")
     ax1.set_ylabel("Sıcaklık (°C)")
-    ax1.legend(loc="upper right")
+    ax1.legend(loc="upper right", ncol=2, fontsize=9)
     ax1.grid(True, linestyle="--", alpha=0.6)
 
     ax2.set_ylabel("Yağış (mm/saat)")
     ax2.set_xlabel("Tarih / Saat (TSİ)")
-    ax2.legend(loc="upper right")
+    ax2.legend(loc="upper right", ncol=2, fontsize=9)
     ax2.grid(True, linestyle="--", alpha=0.6)
     
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%d.%m %H:%M"))
