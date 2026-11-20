@@ -7,49 +7,49 @@ from scraper_models import LOCATIONS, get_retry_session
 
 ARCHIVE_FILE = "yagis_arsivi.csv"
 
-# MGM Resmi İstasyon İsim Eşleştirmeleri (Varsa doğrudan MGM API'den çeker)
-MGM_STATION_NAMES = {
-    "Emirdağ": ["EMİRDAĞ", "EMIRDAG"],
-    "Bolvadin": ["BOLVADİN", "BOLVADIN"],
-    "Bayat": ["BAYAT", "AFYONKARAHİSAR/BAYAT"],
-    "Kemerkaya": ["KEMERKAYA", "BOLVADİN/KEMERKAYA"]
+# MGM Resmi İlçe Merkez ve İstasyon ID'leri
+MGM_STATION_IDS = {
+    "Emirdağ": [90306, 17752],      # Emirdağ Merkez / OMGİ
+    "Bolvadin": [90302, 17754],     # Bolvadin Merkez / OMGİ
+    "Bayat": [90301, 17750],        # Bayat Merkez / OMGİ
+    "Kemerkaya": [18132, 90302]     # Bolvadin / Kemerkaya Köyü OMGİ
 }
 
 def fetch_mgm_observed_precip():
-    """MGM Son Durumlar servisinden Afyonkarahisar istasyonlarının günlük yağış verisini dener."""
+    """MGM Son Durumlar servisinden resmi istasyon ID'leri ile yağış verisini çeker."""
     mgm_results = {}
     session = get_retry_session()
     headers = {
-        "User-Agent": "Mozilla/5.0",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
         "Origin": "https://www.mgm.gov.tr",
         "Referer": "https://www.mgm.gov.tr/"
     }
-    try:
-        # Afyonkarahisar il merkez ve ilçe istasyonları son durum uç noktası
-        url = "https://servis.mgm.gov.tr/web/sondurumlar/il?il=Afyonkarahisar"
-        r = session.get(url, headers=headers, timeout=15)
-        if r.status_code == 200:
-            data = r.json()
-            for item in data:
-                istasyon_adi = str(item.get("istasyonAdi", "")).upper()
-                # MGM servisinde günlük toplam yağış genellikle yagis24Saat veya yagis00Now alanında tutulur
-                yagis = item.get("yagis00Now")
-                if yagis is None or yagis == -9999:
-                    yagis = item.get("yagis24Saat")
-                
-                if yagis is not None and yagis != -9999:
-                    for loc_key, aliases in MGM_STATION_NAMES.items():
-                        if any(alias in istasyon_adi for alias in aliases):
-                            mgm_results[loc_key] = round(float(yagis), 1)
-    except Exception:
-        pass
+
+    for loc_name, id_list in MGM_STATION_IDS.items():
+        for st_id in id_list:
+            try:
+                url = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={st_id}"
+                r = session.get(url, headers=headers, timeout=10)
+                if r.status_code == 200 and r.text.strip().startswith("["):
+                    data = r.json()
+                    if data:
+                        item = data[0]
+                        # Günlük toplam yağış alanları (yagis00Now: 00:00'dan itibaren, yagis24Saat: son 24 saat)
+                        yagis = item.get("yagis00Now")
+                        if yagis is None or yagis == -9999:
+                            yagis = item.get("yagis24Saat")
+                        
+                        if yagis is not None and yagis != -9999:
+                            mgm_results[loc_name] = round(float(yagis), 1)
+                            break
+            except Exception:
+                continue
+
     return mgm_results
 
 def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
-    """
-    MGM istasyonu olmayan noktalar (örn. Avdan) veya MGM erişim kesintisi için
-    yüksek çözünürlüklü saatlik gözlem/analiz birikimini hesaplar.
-    """
+    """MGM erişilemezse veya istasyon yoksa (örn. Avdan) yüksek çözünürlüklü grid birikimini hesaplar."""
     session = get_retry_session()
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
@@ -79,16 +79,12 @@ def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
             
     if count == 0:
         return 0.0
-    # ICON-EU (7 km) %60 + ECMWF %40 ağırlıklı gün sonu gerçekleşen birikim
     return round((total_icon * 0.60) + (total_ecmwf * 0.40), 1)
 
 def get_daily_precipitation_report():
-    """Saat 00:00'da çalıştığında tamamlanan günün (dünün) toplam yağışını raporlar."""
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     
-    # Saat 00:00 - 02:00 arası çalışıyorsa az önce biten günü (dünü),
-    # gündüz manuel test ediliyorsa bugünü baz al
     if now.hour < 3:
         target_day = now - timedelta(days=1)
     else:
@@ -115,7 +111,6 @@ def get_daily_precipitation_report():
             "source": source_tag
         })
         
-    # CSV Arşivine Kaydet
     file_exists = os.path.exists(ARCHIVE_FILE)
     with open(ARCHIVE_FILE, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -124,7 +119,6 @@ def get_daily_precipitation_report():
         for row in results:
             writer.writerow([row["date"], row["location"], row["precip_mm"], row["source"]])
             
-    # Telegram Mesaj Metnini Oluştur
     lines = [
         f"🌧 <b>GÜN SONU TOPLAM YAĞIŞ RAPORU</b>",
         f"📅 <b>Tarih:</b> {display_date} <i>(00:00 – 24:00)</i>",
