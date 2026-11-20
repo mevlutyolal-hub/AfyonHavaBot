@@ -52,18 +52,16 @@ def analyze_location(df):
     p_gfs = df["precipitation_gfs_seamless"].fillna(0) > 0.1
     agreement_hours = ((p_ecmwf == p_icon) & (p_icon == p_gfs)).mean() * 100
 
-    # Bugünün Saatlik Analizi (İlk 18 saatlik gündüz/akşam dilimi: 07:00 - 24:00)
+    # Bugünün Saatlik Analizi
     today_date = res["time"].iloc[0].date()
     today_df = res[res["time"].dt.date == today_date].copy()
     
-    # Yağış olan saatleri tespit et (precip >= 0.1 mm)
     rainy_rows = today_df[today_df["precip"] >= 0.1]
     rainy_hours_list = [
         f"{row['time'].strftime('%H:%M')} ({round(row['precip'], 1)} mm)"
         for _, row in rainy_rows.iterrows()
     ]
     
-    # 3 saatlik periyotlarla temiz gün içi akış
     hourly_blocks = []
     for _, row in today_df.iloc[::3].iterrows():
         icon = get_weather_icon(row["precip"], row["snow"], row["temp"])
@@ -84,7 +82,7 @@ def analyze_location(df):
     )
     rain_alert = (next_2h_precip >= 0.2) or (models_agree_rain_now >= 2)
 
-    # 3 Günlük Özet Tablosu
+    # 3 Günlük Özet Tablosu (Yağış başlangıç saati dahil)
     res["date_str"] = res["time"].dt.strftime("%d.%m (%a)")
     daily_summary = []
     for day, group in res.groupby("date_str", sort=False):
@@ -93,6 +91,16 @@ def analyze_location(df):
         tot_p = round(group["precip"].sum(), 1)
         tot_s = round(group["snow"].sum(), 1)
         icon = get_weather_icon(tot_p, tot_s, group["temp"].min())
+        
+        # O gün içinde yağış varsa başlangıç saatini bul
+        rain_hours_in_day = group[group["precip"] >= 0.1]
+        if not rain_hours_in_day.empty and (tot_p > 0 or tot_s > 0):
+            start_h = rain_hours_in_day["time"].iloc[0].strftime("%H:%M")
+            end_h = rain_hours_in_day["time"].iloc[-1].strftime("%H:%M")
+            rain_window = f"{start_h} başlangıç" if start_h == end_h else f"{start_h}–{end_h}"
+        else:
+            rain_window = None
+
         daily_summary.append({
             "date": day,
             "icon": icon,
@@ -100,6 +108,7 @@ def analyze_location(df):
             "t_max": round(group["temp"].max()),
             "total_precip": tot_p,
             "total_snow": tot_s,
+            "rain_window": rain_window,
             "max_wind": round(group["wind"].max())
         })
 
@@ -114,55 +123,32 @@ def analyze_location(df):
     }
 
 def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
-    """Görsel karmaşadan arındırılmış, yüksek okunaklı 3 günlük sıcaklık ve yağış grafiği."""
-    plt.rcParams["font.sans-serif"] = "DejaVu Sans"
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 7.5), sharex=True, gridspec_kw={"height_ratios": [1.1, 1]})
-    fig.patch.set_facecolor("#ffffff")
+    """İlk versiyondaki çizgili ve yarı saydam dolgulu 72 saatlik karşılaştırma grafiği."""
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
+    plt.style.use("seaborn-v0_8-whitegrid")
     
-    colors = {"Emirdağ": "#005b96", "Bolvadin": "#d9534f", "Bayat": "#2e8b57"}
-    offsets = {"Emirdağ": -0.03, "Bolvadin": 0.0, "Bayat": 0.03}
+    colors = {"Emirdağ": "#1f77b4", "Bolvadin": "#d62728", "Bayat": "#2ca02c"}
     
     for loc, data in all_results.items():
         df = data["hourly"]
-        # Sıcaklık eğrisi
-        ax1.plot(df["time"], df["temp"], label=loc, color=colors[loc], linewidth=2.4)
-        
-        # Yağış çubukları (üst üste binmemesi için hafif kaydırılmış çubuk grafik)
-        shifted_time = df["time"] + pd.to_timedelta(offsets[loc] * 24, unit="h")
-        bars = ax2.bar(shifted_time, df["precip"], width=0.035, label=loc, color=colors[loc], alpha=0.85)
-        
-        # Sadece belirgin yağış (>= 0.2 mm) olan çubukların üzerine değer yaz
-        for bar, val in zip(bars, df["precip"]):
-            if val >= 0.2:
-                ax2.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    bar.get_height() + 0.03,
-                    f"{val:.1f}",
-                    ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=colors[loc]
-                )
+        ax1.plot(df["time"], df["temp"], label=f"{loc} Sıcaklık (°C)", color=colors[loc], linewidth=2)
+        ax2.plot(df["time"], df["precip"], label=f"{loc} Yağış (mm/sa)", color=colors[loc], linewidth=1.8)
+        ax2.fill_between(df["time"], df["precip"], color=colors[loc], alpha=0.15)
 
-    # Üst Panel Ayarları (Sıcaklık)
-    ax1.set_title("Emirdağ • Bolvadin • Bayat | 3 Günlük Sıcaklık ve Yağış Analizi", fontsize=13, fontweight="bold", pad=12, color="#222222")
-    ax1.set_ylabel("Sıcaklık (°C)", fontsize=10, fontweight="bold", color="#333333")
-    ax1.legend(loc="upper right", frameon=True, facecolor="#f8f9fa", fontsize=10)
-    ax1.grid(True, linestyle=":", alpha=0.6, color="#bbbbbb")
-    ax1.spines["top"].set_visible(False)
-    ax1.spines["right"].set_visible(False)
+    ax1.set_title("Emirdağ - Bolvadin - Bayat | 3 Günlük Çoklu Model Konsensüsü (ECMWF + ICON + GFS)", fontsize=12, fontweight="bold")
+    ax1.set_ylabel("Sıcaklık (°C)")
+    ax1.legend(loc="upper right")
+    ax1.grid(True, linestyle="--", alpha=0.6)
 
-    # Alt Panel Ayarları (Yağış)
-    ax2.set_ylabel("Yağış (mm/sa)", fontsize=10, fontweight="bold", color="#333333")
-    ax2.set_xlabel("Gün ve Saat (TSİ)", fontsize=10, fontweight="bold", color="#333333")
-    ax2.set_ylim(0, max(1.0, ax2.get_ylim()[1] * 1.25))
-    ax2.grid(True, linestyle=":", alpha=0.6, color="#bbbbbb")
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(False)
+    ax2.set_ylabel("Yağış (mm/saat)")
+    ax2.set_xlabel("Tarih / Saat (TSİ)")
+    ax2.legend(loc="upper right")
+    ax2.grid(True, linestyle="--", alpha=0.6)
     
-    # X Ekseni Tarih Formatı (Her 6 saatte bir temiz etiket)
-    ax2.xaxis.set_major_locator(mdates.HourLocator(byhour=[0, 6, 12, 18]))
-    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%d.%m\n%H:%M"))
-    ax2.tick_params(axis="x", labelsize=9)
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%d.%m %H:%M"))
+    fig.autofmt_xdate()
     
     plt.tight_layout()
-    plt.savefig(output_path, dpi=180)
+    plt.savefig(output_path, dpi=150)
     plt.close()
     return output_path
