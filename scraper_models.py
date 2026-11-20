@@ -6,7 +6,7 @@ import pandas as pd
 from datetime import datetime
 import pytz
 
-# İlçe Koordinatları ve Kaynak Referansları
+# İlçe ve Yerel Nokta Koordinatları
 LOCATIONS = {
     "Emirdağ": {
         "lat": 39.0197,
@@ -25,6 +25,18 @@ LOCATIONS = {
         "lon": 30.9247,
         "meteologix_url": "https://meteologix.com/tr/forecast/321772-bayat",
         "wetterzentrale_url": "https://www.wetterzentrale.de/en/show_diagrams.php?model=gfs&var=201&geoid=118668"
+    },
+    "Kemerkaya": {
+        "lat": 38.9036,
+        "lon": 31.1064,
+        "meteologix_url": "https://meteologix.com/tr/forecast/307512-kemerkaya",
+        "wetterzentrale_url": "https://www.wetterzentrale.de/en/show_diagrams.php?model=gfs&var=201&geoid=118669"
+    },
+    "Avdan (Kemerkaya)": {
+        "lat": 38.9265,
+        "lon": 31.1245,
+        "meteologix_url": "https://meteologix.com/tr/forecast/307512-kemerkaya",
+        "wetterzentrale_url": "https://www.wetterzentrale.de/en/show_diagrams.php?model=gfs&var=201&geoid=118669"
     }
 }
 
@@ -71,7 +83,7 @@ def check_web_sources(location_name):
 def fetch_multimodel_data(location_name):
     """
     5 yüksek tutarlıklı modeli (ECMWF IFS, ECMWF AIFS, ICON-EU, ARPEGE 10km, GFS)
-    72 saatlik periyot için çeker.
+    72 saatlik periyot ve yerel kot düzeltmesiyle çeker.
     """
     info = LOCATIONS[location_name]
     lat, lon = info["lat"], info["lon"]
