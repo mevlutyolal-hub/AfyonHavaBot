@@ -45,6 +45,6 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add alert_state.json yagis_arsivi.csv || true
-          git commit -m "Update alert state and daily rain archive" || true
+          git add alert_state.json yagis_arsivi.csv forecast_log.json || true
+          git commit -m "Update alert state, forecast log and rain archive" || true
           git push || true
