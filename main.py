@@ -61,7 +61,7 @@ def run():
         df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
 
-    # 1. SABAH 07:00 RAPORU (Sadeleştirilmiş İki Bölümlü Format)
+    # 1. SABAH 07:00 RAPORU
     if is_morning_report:
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
@@ -72,10 +72,10 @@ def run():
         for loc, res in all_results.items():
             lines.append(f"📍 <b>{loc.upper()}</b> <i>(Uzlaşı: %{res['consensus_pct']})</i>")
             
-            # Yağış olan saatleri özellikle vurgula
+            # Bugün yağış varsa saatlerini vurgula
             if res["rainy_hours"]:
                 rain_str = ", ".join(res["rainy_hours"])
-                lines.append(f"🚨 <b>Yağışlı Saatler:</b> {rain_str}")
+                lines.append(f"🚨 <b>Bugün Yağışlı Saatler:</b> {rain_str}")
             else:
                 lines.append("☀️ <b>Bugün yağış beklenmiyor.</b>")
             
@@ -83,12 +83,19 @@ def run():
             hourly_line = "  |  ".join(res["today_blocks"])
             lines.append(f"🕒 <i>Saatlik:</i> {hourly_line}\n")
             
-            # 3 Günlük Hızlı Özet
+            # 3 Günlük Hızlı Özet (Yağış başlangıç saati dahil)
             for d in res["daily"]:
                 d_tr = translate_date(d["date"])
-                p_text = f"💧{d['total_precip']}mm" if d["total_precip"] > 0 else "Yağışsız"
                 if d["total_snow"] > 0.2:
                     p_text = f"❄️{d['total_snow']}cm"
+                elif d["total_precip"] > 0:
+                    p_text = f"💧{d['total_precip']}mm"
+                else:
+                    p_text = "Yağışsız"
+                
+                if d["rain_window"]:
+                    p_text += f" <b>({d['rain_window']})</b>"
+
                 lines.append(
                     f"  ▸ <b>{d_tr}:</b> {d['icon']} {d['t_min']}° / {d['t_max']}°C  •  {p_text}  •  💨{d['max_wind']}km/s"
                 )
@@ -98,7 +105,7 @@ def run():
         chart_path = generate_comparison_chart(all_results)
         
         send_telegram_message(report_text)
-        send_telegram_photo(chart_path, caption="📊 3 Günlük Sıcaklık Eğrisi ve Saatlik Yağış Dağılımı")
+        send_telegram_photo(chart_path, caption="📊 Emirdağ, Bolvadin ve Bayat 72 Saatlik Sıcaklık & Yağış Grafiği")
 
     # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     state = load_state()
