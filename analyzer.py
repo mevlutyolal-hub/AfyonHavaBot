@@ -25,19 +25,24 @@ def get_weather_icon(precip, snow, temp):
         return "⛅"
 
 def weighted_combine(df, prefix, fill_zero=False):
-    """Mevcut modeller arasında eksik (NaN) değerleri dengeleyerek ağırlıklı ortalama alır."""
-    total_val = pd.Series(0.0, index=df.index)
-    total_weight = pd.Series(0.0, index=df.index)
+    """NumPy dizileri kullanarak eksik değerleri (NaN) güvenli şekilde ağırlıklandırır."""
+    n = len(df)
+    total_val = np.zeros(n, dtype=np.float64)
+    total_weight = np.zeros(n, dtype=np.float64)
     
     for model, w in MODEL_WEIGHTS.items():
         col = f"{prefix}_{model}"
         if col in df.columns:
-            series = df[col].fillna(0.0) if fill_zero else df[col]
-            valid_mask = series.notna()
-            total_val[valid_mask] += series[valid_mask] * w
-            total_weight[valid_mask] += w
+            arr = pd.to_numeric(df[col], errors="coerce").to_numpy(dtype=np.float64)
+            if fill_zero:
+                arr = np.nan_to_num(arr, nan=0.0)
+            valid = ~np.isnan(arr)
+            total_val[valid] += arr[valid] * w
+            total_weight[valid] += w
             
-    return (total_val / total_weight.replace(0, np.nan)).fillna(0.0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        result = np.where(total_weight > 0, total_val / total_weight, 0.0)
+    return pd.Series(result, index=df.index)
 
 def analyze_location(df):
     res = pd.DataFrame()
@@ -53,9 +58,8 @@ def analyze_location(df):
     for model in MODEL_WEIGHTS.keys():
         col = f"precipitation_{model}"
         if col in df.columns:
-            rain_votes[model] = df[col].fillna(0) > 0.1
+            rain_votes[model] = pd.to_numeric(df[col], errors="coerce").fillna(0) > 0.1
             
-    # Her saat için çoğunluk (en az 4/5 veya 0/5) uzlaşı oranı
     vote_sum = rain_votes.sum(axis=1)
     n_models = rain_votes.shape[1]
     strong_agreement = (vote_sum == 0) | (vote_sum >= (n_models - 1))
@@ -82,10 +86,10 @@ def analyze_location(df):
         else:
             hourly_blocks.append(f"{h_str} {icon} {t_str}")
 
-    # 1-2 Saat İçinde Yağış Alarmı Kontrolü (5 modelden en az 3'ü mutabıksa)
+    # 1-2 Saat İçinde Yağış Alarmı Kontrolü
     next_2h_precip = res["precip"].iloc[0:2].max()
     models_agree_rain_now = sum(
-        int(df[f"precipitation_{m}"].iloc[0:2].max() >= 0.15)
+        int(pd.to_numeric(df[f"precipitation_{m}"].iloc[0:2], errors="coerce").fillna(0).max() >= 0.15)
         for m in MODEL_WEIGHTS.keys()
         if f"precipitation_{m}" in df.columns
     )
