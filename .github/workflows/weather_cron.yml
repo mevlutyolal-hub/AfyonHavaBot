@@ -2,12 +2,16 @@ name: Afyon 3 Gunluk Hava Tahmin Botu
 
 on:
   schedule:
-    # Her saat başı çalışır (UTC 04:00 = Türkiye saati 07:00)
+    # Her saat başı çalışır (UTC 21:00 = TSİ 00:00 | UTC 04:00 = TSİ 07:00)
     - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       force_morning:
-        description: 'Sabah raporunu simdi gonder (true/false)'
+        description: 'Sabah tahmin raporunu simdi gonder (true/false)'
+        required: false
+        default: 'true'
+      force_midnight:
+        description: 'Gece 00:00 toplam yagis raporunu simdi gonder (true/false)'
         required: false
         default: 'true'
 
@@ -33,13 +37,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE_MORNING: ${{ github.event.inputs.force_morning || 'false' }}
+          FORCE_MIDNIGHT: ${{ github.event.inputs.force_midnight || 'false' }}
         run: |
           python main.py
 
-      - name: Alarm durumunu kaydet
+      - name: Alarm durumu ve yagis arsivini kaydet
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add alert_state.json || true
-          git commit -m "Update alert state" || true
+          git add alert_state.json yagis_arsivi.csv || true
+          git commit -m "Update alert state and daily rain archive" || true
           git push || true
