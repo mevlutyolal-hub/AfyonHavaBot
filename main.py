@@ -61,29 +61,25 @@ def run():
         df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
 
-    # 1. SABAH 07:00 RAPORU
     if is_morning_report:
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
-            f"<i>ECMWF • ICON • GFS Ortak Analizi</i>",
+            f"<i>ECMWF IFS • AIFS • ICON-EU • ARPEGE • GFS</i>",
             "━━━━━━━━━━━━━━━━━━━━\n"
         ]
         
         for loc, res in all_results.items():
             lines.append(f"📍 <b>{loc.upper()}</b> <i>(Uzlaşı: %{res['consensus_pct']})</i>")
             
-            # Bugün yağış varsa saatlerini vurgula
             if res["rainy_hours"]:
                 rain_str = ", ".join(res["rainy_hours"])
                 lines.append(f"🚨 <b>Bugün Yağışlı Saatler:</b> {rain_str}")
             else:
                 lines.append("☀️ <b>Bugün yağış beklenmiyor.</b>")
             
-            # Bugünün saatlik seyri
             hourly_line = "  |  ".join(res["today_blocks"])
             lines.append(f"🕒 <i>Saatlik:</i> {hourly_line}\n")
             
-            # 3 Günlük Hızlı Özet (Yağış başlangıç saati dahil)
             for d in res["daily"]:
                 d_tr = translate_date(d["date"])
                 if d["total_snow"] > 0.2:
@@ -107,7 +103,6 @@ def run():
         send_telegram_message(report_text)
         send_telegram_photo(chart_path, caption="📊 Emirdağ, Bolvadin ve Bayat 72 Saatlik Sıcaklık & Yağış Grafiği")
 
-    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     state = load_state()
     alert_messages = []
 
