@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 import pytz
 from scraper_models import LOCATIONS, fetch_multimodel_data
 from analyzer import analyze_location, generate_comparison_chart
+from daily_rain_logger import get_daily_precipitation_report
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -54,13 +55,22 @@ def run():
     current_hour = now.hour
     
     force_morning = os.environ.get("FORCE_MORNING", "false").lower() == "true"
+    force_midnight = os.environ.get("FORCE_MIDNIGHT", "false").lower() == "true"
+    
     is_morning_report = (current_hour == 7) or force_morning
+    is_midnight_report = (current_hour == 0) or force_midnight
+
+    # 0. GECE 00:00 GÜN SONU TOPLAM YAĞIŞ RAPORU
+    if is_midnight_report:
+        midnight_text = get_daily_precipitation_report()
+        send_telegram_message(midnight_text)
 
     all_results = {}
     for loc in LOCATIONS.keys():
         df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
 
+    # 1. SABAH 07:00 TAHMİN RAPORU
     if is_morning_report:
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
@@ -101,8 +111,9 @@ def run():
         chart_path = generate_comparison_chart(all_results)
         
         send_telegram_message(report_text)
-        send_telegram_photo(chart_path, caption="📊 Emirdağ, Bolvadin ve Bayat 72 Saatlik Sıcaklık & Yağış Grafiği")
+        send_telegram_photo(chart_path, caption="📊 5 Nokta İçin 72 Saatlik Sıcaklık & Yağış Grafiği")
 
+    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     state = load_state()
     alert_messages = []
 
