@@ -60,6 +60,7 @@ def run():
     is_morning_report = (current_hour == 7) or force_morning
     is_midnight_report = (current_hour == 0) or force_midnight
 
+    # 0. GECE 00:00 GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ
     if is_midnight_report:
         midnight_text = get_daily_precipitation_report()
         send_telegram_message(midnight_text)
@@ -69,10 +70,11 @@ def run():
         df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
 
+    # Günün ilk tahminini gece doğrulama karnesi için her durumda kaydet
+    save_morning_forecast_log(now.strftime("%Y-%m-%d"), all_results)
+
+    # 1. SABAH 07:00 TAHMİN RAPORU
     if is_morning_report:
-        # Gece 00:00 doğrulama karnesi için sabah tahminlerini kaydet
-        save_morning_forecast_log(now.strftime("%Y-%m-%d"), all_results)
-        
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
             f"<i>ECMWF IFS • AIFS • ICON-EU • ARPEGE • GFS</i>",
@@ -124,6 +126,7 @@ def run():
         send_telegram_message(report_text)
         send_telegram_photo(chart_path, caption="📊 5 Nokta İçin 72 Saatlik Sıcaklık & Yağış Grafiği")
 
+    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     state = load_state()
     alert_messages = []
 
