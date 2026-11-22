@@ -15,6 +15,9 @@ on:
         required: false
         default: 'true'
 
+permissions:
+  contents: write
+
 jobs:
   run-weather-bot:
     runs-on: ubuntu-latest
