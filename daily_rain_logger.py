@@ -10,15 +10,16 @@ from scraper_models import LOCATIONS, get_retry_session
 ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 
+# MGM Resmi İstasyon ve Merkez ID'leri (Önce spesifik istasyon, sonra ilçe merkezi)
 MGM_STATION_IDS = {
-    "Emirdağ": [90306, 17752],
-    "Bolvadin": [90302, 17754],
-    "Bayat": [90301, 17750],
-    "Kemerkaya": [18132, 90302]
+    "Emirdağ": [17752, 90306],
+    "Bolvadin": [17754, 90302],
+    "Bayat": [17750, 90301],
+    "Kemerkaya": [18132, 17754]
 }
 
 def save_morning_forecast_log(date_str, all_results):
-    """Sabah 07:00 tahminlerini gece doğrulaması için kaydeder."""
+    """Sabah tahminlerini gece doğrulaması için kaydeder (gün içinde üzerine ezmez)."""
     logs = {}
     if os.path.exists(FORECAST_LOG_FILE):
         try:
@@ -27,12 +28,13 @@ def save_morning_forecast_log(date_str, all_results):
         except Exception:
             logs = {}
             
-    logs[date_str] = {}
-    for loc, res in all_results.items():
-        if res["daily"]:
-            logs[date_str][loc] = res["daily"][0]["total_precip"]
+    # Eğer o günün sabah kaydı zaten varsa koru, yoksa oluştur
+    if date_str not in logs or not logs[date_str]:
+        logs[date_str] = {}
+        for loc, res in all_results.items():
+            if res["daily"]:
+                logs[date_str][loc] = res["daily"][0]["total_precip"]
             
-    # Sadece son 15 günün tahmin günlüğünü tut
     recent_keys = sorted(logs.keys())[-15:]
     logs = {k: logs[k] for k in recent_keys}
     
@@ -40,6 +42,10 @@ def save_morning_forecast_log(date_str, all_results):
         json.dump(logs, f, ensure_ascii=False, indent=2)
 
 def fetch_mgm_observed_precip():
+    """
+    Gece 00:00 sonrasında yagis00Now sıfırlandığı için öncelikle son 24 saatlik
+    toplam yağışı (yagis24Saat) okur.
+    """
     mgm_results = {}
     session = get_retry_session()
     headers = {
@@ -53,17 +59,23 @@ def fetch_mgm_observed_precip():
         for st_id in id_list:
             try:
                 url = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={st_id}"
-                r = session.get(url, headers=headers, timeout=10)
+                r = session.get(url, headers=headers, timeout=12)
                 if r.status_code == 200 and r.text.strip().startswith("["):
                     data = r.json()
                     if data:
                         item = data[0]
-                        yagis = item.get("yagis00Now")
-                        if yagis is None or yagis == -9999:
-                            yagis = item.get("yagis24Saat")
+                        # 00:00'dan sonra sıfırlanmayan son 24 saatlik toplam yağışı önceliklendir
+                        yagis_24 = item.get("yagis24Saat")
+                        yagis_00 = item.get("yagis00Now")
                         
-                        if yagis is not None and yagis != -9999:
-                            mgm_results[loc_name] = round(float(yagis), 1)
+                        val = None
+                        if yagis_24 is not None and float(yagis_24) >= 0:
+                            val = float(yagis_24)
+                        elif yagis_00 is not None and float(yagis_00) >= 0:
+                            val = float(yagis_00)
+                            
+                        if val is not None:
+                            mgm_results[loc_name] = round(val, 1)
                             break
             except Exception:
                 continue
@@ -102,8 +114,15 @@ def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
         return 0.0
     return round((total_icon * 0.60) + (total_ecmwf * 0.40), 1)
 
+def calculate_accuracy_pct(pred, actual):
+    """Tahmin ile gerçekleşen yağış arasındaki isabet yüzdesini hesaplar."""
+    if pred == 0 and actual == 0:
+        return 100
+    max_val = max(pred, actual, 1.0)
+    error_ratio = abs(actual - pred) / max_val
+    return max(0, round((1.0 - error_ratio) * 100))
+
 def get_monthly_cumulative_summary(target_day):
-    """Ayın son günü arşiv dosyasından o aya ait kümülatif toplam yağışı hesaplar."""
     if not os.path.exists(ARCHIVE_FILE):
         return None
     try:
@@ -113,7 +132,6 @@ def get_monthly_cumulative_summary(target_day):
         if month_df.empty:
             return None
             
-        # Aynı gün birden fazla test çalıştırıldıysa son kaydı baz al
         month_df = month_df.drop_duplicates(subset=["Tarih", "Istasyon"], keep="last")
         
         lines = [
@@ -142,7 +160,6 @@ def get_daily_precipitation_report():
     target_date_str = target_day.strftime("%Y-%m-%d")
     display_date = target_day.strftime("%d.%m.%Y")
     
-    # Sabahki tahmin kaydını oku
     morning_forecasts = {}
     if os.path.exists(FORECAST_LOG_FILE):
         try:
@@ -158,7 +175,7 @@ def get_daily_precipitation_report():
     for loc, coords in LOCATIONS.items():
         if loc in mgm_data:
             precip_mm = mgm_data[loc]
-            source_tag = "MGM"
+            source_tag = "MGM 24s"
         else:
             precip_mm = fetch_reanalysis_daily_precip(coords["lat"], coords["lon"], target_date_str)
             source_tag = "Radar/Grid"
@@ -176,39 +193,45 @@ def get_daily_precipitation_report():
     with open(ARCHIVE_FILE, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         if not file_exists:
-            writer.writerow(["Tarih", "Istasyon", "Toplam_Yagis_mm", "Tahmin_Edilen_mm", "Veri_Kaynagi"])
+            writer.writerow(["Tarih", "Istasyon", "Gerceklesen_mm", "Tahmin_mm", "Fark_mm", "Basari_Yuzdesi", "Kaynak"])
         for row in results:
+            if row["pred_mm"] is not None:
+                diff_val = round(row["precip_mm"] - row["pred_mm"], 1)
+                acc_val = calculate_accuracy_pct(row["pred_mm"], row["precip_mm"])
+            else:
+                diff_val = ""
+                acc_val = ""
             writer.writerow([
                 row["date"],
                 row["location"],
                 row["precip_mm"],
                 row["pred_mm"] if row["pred_mm"] is not None else "",
+                diff_val,
+                acc_val,
                 row["source"]
             ])
             
     lines = [
         f"🌧 <b>GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ</b>",
-        f"📅 <b>Tarih:</b> {display_date} <i>(00:00 – 24:00)</i>",
+        f"📅 <b>Tarih:</b> {display_date}",
         "━━━━━━━━━━━━━━━━━━━━\n"
     ]
     
     for row in results:
         mm = row["precip_mm"]
         icon = "💧" if mm > 0 else "🏜"
+        lines.append(f"{icon} <b>{row['location']}:</b> <b>{mm:.1f} mm</b> <i>({row['source']})</i>")
         
-        # Tahmin vs Gerçekleşen kıyaslama metni
         if row["pred_mm"] is not None:
             diff = round(mm - row["pred_mm"], 1)
             sign = "+" if diff > 0 else ""
-            comp_str = f" | Tahmin: {row['pred_mm']:.1f} mm ({sign}{diff} mm)"
+            acc = calculate_accuracy_pct(row["pred_mm"], mm)
+            lines.append(
+                f"   └ 🎯 Tahmin: {row['pred_mm']:.1f} mm  •  Fark: <b>{sign}{diff} mm</b>  •  Başarı: <b>%{acc}</b>"
+            )
         else:
-            comp_str = ""
-            
-        lines.append(
-            f"{icon} <b>{row['location']}:</b> <b>{mm:.1f} mm</b> <i>[{row['source']}{comp_str}]</i>"
-        )
+            lines.append("   └ <i>(Sabah tahmin kaydı bulunamadı)</i>")
         
-    # Ayın son günü mü kontrol et
     last_day_of_month = calendar.monthrange(target_day.year, target_day.month)[1]
     if target_day.day == last_day_of_month:
         monthly_block = get_monthly_cumulative_summary(target_day)
@@ -216,6 +239,6 @@ def get_daily_precipitation_report():
             lines.append(monthly_block)
 
     lines.append("\n━━━━━━━━━━━━━━━━━━━━")
-    lines.append("💾 <i>Arşiv ve model karnesi yagis_arsivi.csv dosyasına işlendi.</i>")
+    lines.append("💾 <i>Veriler yagis_arsivi.csv dosyasına kaydedildi.</i>")
     
     return "\n".join(lines)
