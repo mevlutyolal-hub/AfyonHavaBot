@@ -10,7 +10,6 @@ from scraper_models import LOCATIONS, get_retry_session
 ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 
-# MGM Resmi İstasyon ve Merkez ID'leri (Önce spesifik istasyon, sonra ilçe merkezi)
 MGM_STATION_IDS = {
     "Emirdağ": [17752, 90306],
     "Bolvadin": [17754, 90302],
@@ -19,7 +18,6 @@ MGM_STATION_IDS = {
 }
 
 def save_morning_forecast_log(date_str, all_results):
-    """Sabah tahminlerini gece doğrulaması için kaydeder (gün içinde üzerine ezmez)."""
     logs = {}
     if os.path.exists(FORECAST_LOG_FILE):
         try:
@@ -28,7 +26,6 @@ def save_morning_forecast_log(date_str, all_results):
         except Exception:
             logs = {}
             
-    # Eğer o günün sabah kaydı zaten varsa koru, yoksa oluştur
     if date_str not in logs or not logs[date_str]:
         logs[date_str] = {}
         for loc, res in all_results.items():
@@ -43,8 +40,8 @@ def save_morning_forecast_log(date_str, all_results):
 
 def fetch_mgm_observed_precip():
     """
-    Gece 00:00 sonrasında yagis00Now sıfırlandığı için öncelikle son 24 saatlik
-    toplam yağışı (yagis24Saat) okur.
+    23:30'da yagis00Now henüz sıfırlanmamış olur; yine de yagis24Saat ile karşılaştırıp
+    hangisi geçerli ve büyükse onu alarak veri kaybını önler.
     """
     mgm_results = {}
     session = get_retry_session()
@@ -64,18 +61,14 @@ def fetch_mgm_observed_precip():
                     data = r.json()
                     if data:
                         item = data[0]
-                        # 00:00'dan sonra sıfırlanmayan son 24 saatlik toplam yağışı önceliklendir
-                        yagis_24 = item.get("yagis24Saat")
-                        yagis_00 = item.get("yagis00Now")
+                        candidates = []
+                        for field in ["yagis00Now", "yagis24Saat"]:
+                            raw_val = item.get(field)
+                            if raw_val is not None and float(raw_val) >= 0:
+                                candidates.append(float(raw_val))
                         
-                        val = None
-                        if yagis_24 is not None and float(yagis_24) >= 0:
-                            val = float(yagis_24)
-                        elif yagis_00 is not None and float(yagis_00) >= 0:
-                            val = float(yagis_00)
-                            
-                        if val is not None:
-                            mgm_results[loc_name] = round(val, 1)
+                        if candidates:
+                            mgm_results[loc_name] = round(max(candidates), 1)
                             break
             except Exception:
                 continue
@@ -115,7 +108,6 @@ def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
     return round((total_icon * 0.60) + (total_ecmwf * 0.40), 1)
 
 def calculate_accuracy_pct(pred, actual):
-    """Tahmin ile gerçekleşen yağış arasındaki isabet yüzdesini hesaplar."""
     if pred == 0 and actual == 0:
         return 100
     max_val = max(pred, actual, 1.0)
@@ -152,6 +144,7 @@ def get_daily_precipitation_report():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     
+    # 00:00 - 02:59 arası çalışıyorsa az önce biten dünü, 23:00 ve sonrasında ise bugünü raporla
     if now.hour < 3:
         target_day = now - timedelta(days=1)
     else:
@@ -175,7 +168,7 @@ def get_daily_precipitation_report():
     for loc, coords in LOCATIONS.items():
         if loc in mgm_data:
             precip_mm = mgm_data[loc]
-            source_tag = "MGM 24s"
+            source_tag = "MGM"
         else:
             precip_mm = fetch_reanalysis_daily_precip(coords["lat"], coords["lon"], target_date_str)
             source_tag = "Radar/Grid"
