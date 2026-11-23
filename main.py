@@ -23,8 +23,11 @@ def translate_date(date_str):
 
 def load_state():
     if os.path.exists(STATE_FILE):
-        with open(STATE_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
     return {}
 
 def save_state(state):
@@ -53,17 +56,26 @@ def run():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     current_hour = now.hour
+    today_key = now.strftime("%Y-%m-%d")
+    
+    state = load_state()
     
     force_morning = os.environ.get("FORCE_MORNING", "false").lower() == "true"
     force_midnight = os.environ.get("FORCE_MIDNIGHT", "false").lower() == "true"
     
-    is_morning_report = (current_hour == 7) or force_morning
-    is_midnight_report = (current_hour == 0) or force_midnight
+    # GitHub gecikmelerine karşı 3 saatlik güvenli pencere + aynı gün tekrarını önleme
+    morning_already_sent = (state.get("last_morning_date") == today_key)
+    midnight_already_sent = (state.get("last_midnight_date") == today_key)
+    
+    is_morning_report = force_morning or ((7 <= current_hour <= 9) and not morning_already_sent)
+    is_midnight_report = force_midnight or ((0 <= current_hour <= 2) and not midnight_already_sent)
 
-    # 0. GECE 00:00 GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ
+    # 0. GECE 00:00 - 02:59 GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ
     if is_midnight_report:
         midnight_text = get_daily_precipitation_report()
         send_telegram_message(midnight_text)
+        state["last_midnight_date"] = today_key
+        save_state(state)
 
     all_results = {}
     for loc in LOCATIONS.keys():
@@ -71,9 +83,9 @@ def run():
         all_results[loc] = analyze_location(df)
 
     # Günün ilk tahminini gece doğrulama karnesi için her durumda kaydet
-    save_morning_forecast_log(now.strftime("%Y-%m-%d"), all_results)
+    save_morning_forecast_log(today_key, all_results)
 
-    # 1. SABAH 07:00 TAHMİN RAPORU
+    # 1. SABAH 07:00 - 09:59 TAHMİN RAPORU
     if is_morning_report:
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
@@ -125,20 +137,24 @@ def run():
         
         send_telegram_message(report_text)
         send_telegram_photo(chart_path, caption="📊 5 Nokta İçin 72 Saatlik Sıcaklık & Yağış Grafiği")
+        
+        state["last_morning_date"] = today_key
+        save_state(state)
 
     # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
-    state = load_state()
     alert_messages = []
-
     for loc, res in all_results.items():
         if res["rain_alert"]:
             last_alert_str = state.get(loc)
             should_alert = True
             
             if last_alert_str:
-                last_alert_time = datetime.fromisoformat(last_alert_str)
-                if (now - last_alert_time) < timedelta(hours=4):
-                    should_alert = False
+                try:
+                    last_alert_time = datetime.fromisoformat(last_alert_str)
+                    if (now - last_alert_time) < timedelta(hours=4):
+                        should_alert = False
+                except Exception:
+                    pass
             
             if should_alert:
                 alert_messages.append(
