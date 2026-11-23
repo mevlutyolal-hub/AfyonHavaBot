@@ -2,8 +2,10 @@ name: Afyon 3 Gunluk Hava Tahmin Botu
 
 on:
   schedule:
-    # Her saat başı çalışır (UTC 21:00 = TSİ 00:00 | UTC 04:00 = TSİ 07:00)
+    # Her saat başı çalışır
     - cron: '0 * * * *'
+    # Sabah 07:00 ve Gece 00:00 için buçuklarda yedek tetikleyici (UTC 21:30 = TSİ 00:30, UTC 04:30 = TSİ 07:30)
+    - cron: '30 4,21 * * *'
   workflow_dispatch:
     inputs:
       force_morning:
@@ -50,4 +52,5 @@ jobs:
           git config --local user.name "GitHub Action"
           git add alert_state.json yagis_arsivi.csv forecast_log.json || true
           git commit -m "Update alert state, forecast log and rain archive" || true
+          git pull --rebase || true
           git push || true
