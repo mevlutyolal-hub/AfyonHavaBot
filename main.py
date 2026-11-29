@@ -56,6 +56,23 @@ def send_telegram_photo(photo_path, caption=""):
         r = requests.post(url, files=files, data=data, timeout=20)
         r.raise_for_status()
 
+def get_active_forecast_slot(now):
+    """
+    07:00, 12:00, 18:00 ve 23:00 rapor dilimleri için GitHub gecikme toleranslı
+    zaman pencerelerini kontrol eder.
+    """
+    h = now.hour
+    m = now.minute
+    if (h == 6 and m >= 30) or (7 <= h <= 9):
+        return "07:00", "SABAH HAVA TAHMİNİ"
+    elif (h == 11 and m >= 30) or (12 <= h <= 14):
+        return "12:00", "ÖĞLE HAVA TAHMİNİ"
+    elif (h == 17 and m >= 30) or (18 <= h <= 20):
+        return "18:00", "AKŞAM HAVA TAHMİNİ"
+    elif (h == 22 and m >= 30) or (h == 23) or (0 <= h <= 1):
+        return "23:00", "GECE HAVA TAHMİNİ"
+    return None, None
+
 def run():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
@@ -63,7 +80,7 @@ def run():
     current_minute = now.minute
     today_key = now.strftime("%Y-%m-%d")
     
-    # Her çalışmada gün içi MGM yağış birikimini kaydet (gece yarısı sıfırlanmasına karşı koruma)
+    # Gün içi MGM yağış birikimini kaydet
     update_daily_mgm_checkpoint()
     
     report_day_key = (now - timedelta(days=1)).strftime("%Y-%m-%d") if current_hour < 4 else today_key
@@ -72,16 +89,26 @@ def run():
     force_morning = os.environ.get("FORCE_MORNING", "false").lower() == "true"
     force_midnight = os.environ.get("FORCE_MIDNIGHT", "false").lower() == "true"
     
-    morning_already_sent = (state.get("last_morning_date") == today_key)
+    # Gün sonu yağış & doğrulama karnesi (22:35 sonrası veya 00:00-03:59 arası)
     midnight_already_sent = (state.get("last_midnight_date") == report_day_key)
-    
-    # 22:40 sonrası veya 00:00 - 03:59 arası gün sonu raporu penceresi
-    in_night_window = (current_hour == 22 and current_minute >= 40) or (current_hour == 23) or (0 <= current_hour <= 3)
-    
-    is_morning_report = force_morning or ((6 <= current_hour <= 9) and not morning_already_sent)
+    in_night_window = (current_hour == 22 and current_minute >= 35) or (current_hour == 23) or (0 <= current_hour <= 3)
     is_midnight_report = force_midnight or (in_night_window and not midnight_already_sent)
 
-    # 0. GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ
+    # 4 zamanlı tahmin raporu kontrolü (07:00, 12:00, 18:00, 23:00)
+    slot_code, slot_title = get_active_forecast_slot(now)
+    slot_key = f"{today_key}_{slot_code}" if slot_code else None
+    
+    if force_morning:
+        is_forecast_report = True
+        header_title = f"GÜNLÜK HAVA DURUMU ({now.strftime('%H:%M')})"
+    elif slot_code and state.get("last_forecast_slot") != slot_key:
+        is_forecast_report = True
+        header_title = f"{slot_code} {slot_title}"
+    else:
+        is_forecast_report = False
+        header_title = ""
+
+    # 0. GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ (23:00'da)
     if is_midnight_report:
         midnight_text = get_daily_precipitation_report()
         send_telegram_message(midnight_text)
@@ -95,10 +122,10 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
-    # 1. SABAH TAHMİN RAPORU
-    if is_morning_report:
+    # 1. GÜNCEL 3 GÜNLÜK HAVA TAHMİN RAPORU (07:00, 12:00, 18:00, 23:00)
+    if is_forecast_report:
         lines = [
-            f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
+            f"📅 <b>{now.strftime('%d.%m.%Y')} | {header_title}</b>",
             f"<i>ECMWF IFS • AIFS • ICON-EU • ARPEGE • GFS</i>",
             "━━━━━━━━━━━━━━━━━━━━\n"
         ]
@@ -118,9 +145,9 @@ def run():
             
             if res["rainy_hours"]:
                 rain_str = ", ".join(res["rainy_hours"])
-                lines.append(f"🚨 <b>Bugün Yağışlı Saatler:</b> {rain_str}")
+                lines.append(f"🚨 <b>Kalan Saatlerde Yağış:</b> {rain_str}")
             else:
-                lines.append("☀️ <b>Bugün yağış beklenmiyor.</b>")
+                lines.append("☀️ <b>Kalan saatlerde yağış beklenmiyor.</b>")
             
             hourly_line = "  |  ".join(res["today_blocks"])
             lines.append(f"🕒 <i>Saatlik:</i> {hourly_line}\n")
@@ -146,10 +173,11 @@ def run():
         chart_path = generate_comparison_chart(all_results)
         
         send_telegram_message(report_text)
-        send_telegram_photo(chart_path, caption="📊 5 Nokta İçin 72 Saatlik Sıcaklık & Yağış Grafiği")
+        send_telegram_photo(chart_path, caption=f"📊 {header_title} | 72 Saatlik Sıcaklık & Yağış Grafiği")
         
-        state["last_morning_date"] = today_key
-        save_state(state)
+        if slot_key:
+            state["last_forecast_slot"] = slot_key
+            save_state(state)
 
     # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     alert_messages = []
