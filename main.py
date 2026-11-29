@@ -5,7 +5,11 @@ from datetime import datetime, timedelta
 import pytz
 from scraper_models import LOCATIONS, fetch_multimodel_data, fetch_climate_normals
 from analyzer import analyze_location, generate_comparison_chart
-from daily_rain_logger import get_daily_precipitation_report, save_morning_forecast_log
+from daily_rain_logger import (
+    get_daily_precipitation_report,
+    save_morning_forecast_log,
+    update_daily_mgm_checkpoint
+)
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -56,25 +60,32 @@ def run():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     current_hour = now.hour
+    current_minute = now.minute
     today_key = now.strftime("%Y-%m-%d")
     
+    # Her çalışmada gün içi MGM yağış birikimini kaydet (gece yarısı sıfırlanmasına karşı koruma)
+    update_daily_mgm_checkpoint()
+    
+    report_day_key = (now - timedelta(days=1)).strftime("%Y-%m-%d") if current_hour < 4 else today_key
     state = load_state()
     
     force_morning = os.environ.get("FORCE_MORNING", "false").lower() == "true"
     force_midnight = os.environ.get("FORCE_MIDNIGHT", "false").lower() == "true"
     
-    # GitHub gecikmelerine karşı 3 saatlik güvenli pencere + aynı gün tekrarını önleme
     morning_already_sent = (state.get("last_morning_date") == today_key)
-    midnight_already_sent = (state.get("last_midnight_date") == today_key)
+    midnight_already_sent = (state.get("last_midnight_date") == report_day_key)
     
-    is_morning_report = force_morning or ((7 <= current_hour <= 9) and not morning_already_sent)
-    is_midnight_report = force_midnight or ((0 <= current_hour <= 2) and not midnight_already_sent)
+    # 22:40 sonrası veya 00:00 - 03:59 arası gün sonu raporu penceresi
+    in_night_window = (current_hour == 22 and current_minute >= 40) or (current_hour == 23) or (0 <= current_hour <= 3)
+    
+    is_morning_report = force_morning or ((6 <= current_hour <= 9) and not morning_already_sent)
+    is_midnight_report = force_midnight or (in_night_window and not midnight_already_sent)
 
-    # 0. GECE 00:00 - 02:59 GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ
+    # 0. GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ
     if is_midnight_report:
         midnight_text = get_daily_precipitation_report()
         send_telegram_message(midnight_text)
-        state["last_midnight_date"] = today_key
+        state["last_midnight_date"] = report_day_key
         save_state(state)
 
     all_results = {}
@@ -82,10 +93,9 @@ def run():
         df, _ = fetch_multimodel_data(loc)
         all_results[loc] = analyze_location(df)
 
-    # Günün ilk tahminini gece doğrulama karnesi için her durumda kaydet
     save_morning_forecast_log(today_key, all_results)
 
-    # 1. SABAH 07:00 - 09:59 TAHMİN RAPORU
+    # 1. SABAH TAHMİN RAPORU
     if is_morning_report:
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | GÜNLÜK HAVA DURUMU</b>",
