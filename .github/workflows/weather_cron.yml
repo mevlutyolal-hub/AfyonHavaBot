@@ -50,7 +50,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add alert_state.json yagis_arsivi.csv forecast_log.json daily_mgm_peak.json || true
-          git commit -m "Update alert state, forecast log, MGM peak and rain archive" || true
+          git add alert_state.json yagis_arsivi.csv forecast_log.json daily_mgm_peak.json previous_forecast.json || true
+          git commit -m "Update state, forecast logs, MGM peak and rain archive" || true
           git pull --rebase || true
           git push || true
