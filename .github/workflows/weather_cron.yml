@@ -2,18 +2,18 @@ name: Afyon 3 Gunluk Hava Tahmin Botu
 
 on:
   schedule:
-    # Her saat 17. dakikada çalışır (tam saat başı yoğunluğuna takılmamak için)
+    # Her saat 17. dakikada yağış alarmı ve MGM birikim kontrolü
     - cron: '17 * * * *'
-    # Sabah raporu için TSİ 06:42 (UTC 03:42) ve Gün sonu raporu için TSİ 22:42 (UTC 19:42)
-    - cron: '42 3,19 * * *'
+    # 07:00, 12:00, 18:00 ve 23:00 (TSİ) raporlarının tam vaktinde gelmesi için 23 dk erken tetikleme
+    - cron: '37 3,8,14,19 * * *'
   workflow_dispatch:
     inputs:
       force_morning:
-        description: 'Sabah tahmin raporunu simdi gonder (true/false)'
+        description: 'Hava tahmin raporunu simdi gonder (true/false)'
         required: false
         default: 'true'
       force_midnight:
-        description: 'Gece toplam yagis raporunu simdi gonder (true/false)'
+        description: 'Gun sonu toplam yagis raporunu simdi gonder (true/false)'
         required: false
         default: 'true'
 
