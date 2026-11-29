@@ -9,6 +9,7 @@ from scraper_models import LOCATIONS, get_retry_session
 
 ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
+MGM_PEAK_FILE = "daily_mgm_peak.json"
 
 MGM_STATION_IDS = {
     "Emirdağ": [17752, 90306],
@@ -38,11 +39,8 @@ def save_morning_forecast_log(date_str, all_results):
     with open(FORECAST_LOG_FILE, "w", encoding="utf-8") as f:
         json.dump(logs, f, ensure_ascii=False, indent=2)
 
-def fetch_mgm_observed_precip():
-    """
-    23:30'da yagis00Now henüz sıfırlanmamış olur; yine de yagis24Saat ile karşılaştırıp
-    hangisi geçerli ve büyükse onu alarak veri kaybını önler.
-    """
+def fetch_mgm_live():
+    """MGM Son Durumlar servisinden anlık günlük birikimli yağışı (yagis00Now / yagis24Saat) çeker."""
     mgm_results = {}
     session = get_retry_session()
     headers = {
@@ -74,6 +72,65 @@ def fetch_mgm_observed_precip():
                 continue
 
     return mgm_results
+
+def update_daily_mgm_checkpoint():
+    """
+    Saat başı çalışmalarda MGM'den gelen günlük toplam yağışı kaydeder.
+    Böylece gece yarısı 00:00'da MGM sayacı sıfırlansa bile gün içinde ulaşılan gerçek toplam korunur.
+    """
+    tz = pytz.timezone("Europe/Istanbul")
+    now = datetime.now(tz)
+    # 00:00 - 00:59 arası yeni günün sayacı henüz taze olduğu için önceki günün zirvesini ezme
+    if now.hour == 0:
+        return
+
+    today_key = now.strftime("%Y-%m-%d")
+    live_data = fetch_mgm_live()
+    if not live_data:
+        return
+
+    peaks = {}
+    if os.path.exists(MGM_PEAK_FILE):
+        try:
+            with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
+                peaks = json.load(f)
+        except Exception:
+            peaks = {}
+
+    if today_key not in peaks:
+        peaks[today_key] = {}
+
+    for loc, val in live_data.items():
+        prev_val = peaks[today_key].get(loc, 0.0)
+        peaks[today_key][loc] = max(prev_val, val)
+
+    recent_keys = sorted(peaks.keys())[-10:]
+    peaks = {k: peaks[k] for k in recent_keys}
+
+    with open(MGM_PEAK_FILE, "w", encoding="utf-8") as f:
+        json.dump(peaks, f, ensure_ascii=False, indent=2)
+
+def get_mgm_for_target_date(target_date_str, is_past_midnight):
+    """Hedef gün için hem canlı MGM verisini hem de gün içi kaydedilen MGM zirvesini birleştirir."""
+    saved_peaks = {}
+    if os.path.exists(MGM_PEAK_FILE):
+        try:
+            with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
+                saved_peaks = json.load(f).get(target_date_str, {})
+        except Exception:
+            saved_peaks = {}
+
+    live_data = fetch_mgm_live()
+    combined = dict(saved_peaks)
+
+    for loc, val in live_data.items():
+        if is_past_midnight:
+            # Gece yarısı geçtiyse canlı yagis00Now sıfırlanmış olabilir; kayıtlı zirve büyükse onu koru
+            combined[loc] = max(combined.get(loc, 0.0), val)
+        else:
+            combined[loc] = max(combined.get(loc, 0.0), val)
+
+    return combined
 
 def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
     session = get_retry_session()
@@ -144,8 +201,8 @@ def get_daily_precipitation_report():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     
-    # 00:00 - 02:59 arası çalışıyorsa az önce biten dünü, 23:00 ve sonrasında ise bugünü raporla
-    if now.hour < 3:
+    is_past_midnight = (now.hour < 4)
+    if is_past_midnight:
         target_day = now - timedelta(days=1)
     else:
         target_day = now
@@ -162,7 +219,7 @@ def get_daily_precipitation_report():
         except Exception:
             pass
 
-    mgm_data = fetch_mgm_observed_precip()
+    mgm_data = get_mgm_for_target_date(target_date_str, is_past_midnight)
     results = []
     
     for loc, coords in LOCATIONS.items():
