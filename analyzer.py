@@ -191,8 +191,8 @@ def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
 
 def generate_trend_diff_chart(all_results, prev_data, current_slot_label, output_path="trend_diff_chart.png"):
     """
-    Önceki tahmin çalıştırması ile mevcut tahmin arasındaki farkları
-    5 istasyon x 3 gün renkli matris kartı olarak görselleştirir.
+    Telefondan tek bakışta okunabilen, büyük puntolu 3 Günlük Özet Değişim Kartları.
+    5 istasyonun ortalamasını alarak karmaşayı yok eder; 'Eski -> Yeni' ve büyük oklarla değişimi gösterir.
     """
     if not prev_data or "locations" not in prev_data:
         return None
@@ -203,138 +203,149 @@ def generate_trend_diff_chart(all_results, prev_data, current_slot_label, output
         return None
 
     prev_slot_label = prev_data.get("slot_label", "Önceki")
-    n_rows = len(locations)
     n_cols = len(sample_days)
 
-    fig, ax = plt.subplots(figsize=(10.5, 5.6))
-    ax.set_xlim(0, n_cols + 1.35)
-    ax.set_ylim(0, n_rows + 1.1)
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    ax.set_xlim(0, n_cols)
+    ax.set_ylim(0, 4.2)
     ax.axis("off")
 
-    # Başlık
+    # Üst Başlık
     ax.text(
-        (n_cols + 1.35) / 2, n_rows + 0.72,
-        f"MODEL TRENDİ: {prev_slot_label} Raporuna Göre {current_slot_label} Değişimi",
-        ha="center", va="center", fontsize=13, fontweight="bold", color="#1a252f"
+        n_cols / 2, 3.85,
+        f"TAHMİN DEĞİŞİM ÖZETİ  ({prev_slot_label}  ➔  {current_slot_label})",
+        ha="center", va="center", fontsize=15, fontweight="bold", color="#1a252f"
     )
     ax.text(
-        (n_cols + 1.35) / 2, n_rows + 0.42,
-        "Sıcaklık (°C) ve Yağış/Kar Değişim Özeti  |  Yeşil: İstikrarlı  •  Mavi: Yağış/Kar Artışı  •  Kırmızı: Isınma",
-        ha="center", va="center", fontsize=9.2, color="#555555"
+        n_cols / 2, 3.48,
+        "Bölge Geneli (Emirdağ • Bolvadin • Bayat • Kemerkaya • Avdan Ortalaması)",
+        ha="center", va="center", fontsize=10, color="#666666"
     )
 
-    # Sütun Başlıkları (Günler)
     for c_idx, day_key in enumerate(sample_days):
-        x_center = 1.35 + c_idx + 0.5
-        header_rect = patches.FancyBboxPatch(
-            (1.35 + c_idx + 0.05, n_rows + 0.02), 0.90, 0.28,
-            boxstyle="round,pad=0.02", facecolor="#2c3e50", edgecolor="none"
-        )
-        ax.add_patch(header_rect)
-        ax.text(
-            x_center, n_rows + 0.16, translate_date_short(day_key),
-            ha="center", va="center", fontsize=10.5, fontweight="bold", color="white"
-        )
+        old_tmax_list, new_tmax_list = [], []
+        old_tmin_list, new_tmin_list = [], []
+        old_p_list, new_p_list = [], []
+        old_s_list, new_s_list = [], []
 
-    # Satırlar (İstasyonlar) ve Hücreler
-    for r_idx, loc in enumerate(locations):
-        y_bottom = (n_rows - 1 - r_idx) + 0.06
-        y_center = y_bottom + 0.44
+        for loc in locations:
+            curr_map = {d["date"]: d for d in all_results[loc]["daily"]}
+            prev_map = prev_data["locations"].get(loc, {})
+            if day_key in curr_map and day_key in prev_map:
+                c_d = curr_map[day_key]
+                p_d = prev_map[day_key]
+                old_tmax_list.append(p_d.get("t_max", c_d["t_max"]))
+                new_tmax_list.append(c_d["t_max"])
+                old_tmin_list.append(p_d.get("t_min", c_d["t_min"]))
+                new_tmin_list.append(c_d["t_min"])
+                old_p_list.append(p_d.get("total_precip", c_d["total_precip"]))
+                new_p_list.append(c_d["total_precip"])
+                old_s_list.append(p_d.get("total_snow", c_d["total_snow"]))
+                new_s_list.append(c_d["total_snow"])
 
-        # İstasyon Etiketi
-        loc_display = loc.replace(" (Kemerkaya)", "\n(Kemerkaya)")
-        loc_rect = patches.FancyBboxPatch(
-            (0.05, y_bottom), 1.22, 0.88,
-            boxstyle="round,pad=0.02", facecolor="#eef2f6", edgecolor="#cfd8dc", linewidth=1
-        )
-        ax.add_patch(loc_rect)
-        ax.text(
-            0.66, y_center, loc_display,
-            ha="center", va="center", fontsize=9.8, fontweight="bold", color="#1f2d3d"
-        )
+        x_left = c_idx + 0.06
+        x_center = c_idx + 0.50
+        card_w = 0.88
 
-        prev_loc_days = prev_data["locations"].get(loc, {})
-        curr_days_map = {d["date"]: d for d in all_results[loc]["daily"]}
+        if not new_tmax_list:
+            rect = patches.FancyBboxPatch(
+                (x_left, 0.2), card_w, 2.95,
+                boxstyle="round,pad=0.03", facecolor="#f4f6f8", edgecolor="#cfd8dc", linewidth=1.5
+            )
+            ax.add_patch(rect)
+            ax.text(x_center, 2.85, translate_date_short(day_key), ha="center", va="center", fontsize=13, fontweight="bold", color="#2c3e50")
+            ax.text(x_center, 1.6, "Yeni Gün\nVerisi", ha="center", va="center", fontsize=12, fontweight="bold", color="#7f8c8d")
+            continue
 
-        for c_idx, day_key in enumerate(sample_days):
-            x_left = 1.35 + c_idx + 0.05
-            x_center = x_left + 0.45
+        o_tmax = round(np.mean(old_tmax_list))
+        n_tmax = round(np.mean(new_tmax_list))
+        dt_max = n_tmax - o_tmax
 
-            d = curr_days_map.get(day_key)
-            old = prev_loc_days.get(day_key)
+        o_tmin = round(np.mean(old_tmin_list))
+        n_tmin = round(np.mean(new_tmin_list))
+        dt_min = n_tmin - o_tmin
 
-            if not d or not old:
-                bg_color = "#f8f9fa"
-                border_color = "#dee2e6"
-                cell_text = "Yeni Gün\nVerisi"
-                txt_color = "#6c757d"
+        o_p = round(float(np.mean(old_p_list)), 1)
+        n_p = round(float(np.mean(new_p_list)), 1)
+        dp = round(n_p - o_p, 1)
+
+        o_s = round(float(np.mean(old_s_list)), 1)
+        n_s = round(float(np.mean(new_s_list)), 1)
+        ds = round(n_s - o_s, 1)
+
+        # Ana durum rozeti ve kart rengi belirleme
+        has_snow = (n_s >= 0.2 or o_s >= 0.2)
+        if abs(ds) >= 0.3 and has_snow:
+            if ds > 0:
+                badge = "KAR ARTTI ▲"
+                bg_col, bd_col, badge_bg = "#e8f4fd", "#64b5f6", "#1565c0"
             else:
-                dt_max = d["t_max"] - old.get("t_max", d["t_max"])
-                dt_min = d["t_min"] - old.get("t_min", d["t_min"])
-                dp = round(d["total_precip"] - old.get("total_precip", d["total_precip"]), 1)
-                ds = round(d["total_snow"] - old.get("total_snow", d["total_snow"]), 1)
+                badge = "KAR AZALDI ▼"
+                bg_col, bd_col, badge_bg = "#fff8e1", "#ffd54f", "#ef6c00"
+        elif abs(dp) >= 0.3:
+            if dp > 0:
+                badge = "YAĞIŞ ARTTI ▲"
+                bg_col, bd_col, badge_bg = "#e8f4fd", "#64b5f6", "#1565c0"
+            else:
+                badge = "YAĞIŞ AZALDI ▼"
+                bg_col, bd_col, badge_bg = "#fff8e1", "#ffd54f", "#ef6c00"
+        elif dt_max >= 1 or dt_min >= 1:
+            badge = "HAVA ISINDI ▲"
+            bg_col, bd_col, badge_bg = "#ffebee", "#ef9a9a", "#c62828"
+        elif dt_max <= -1 or dt_min <= -1:
+            badge = "HAVA SOĞUDU ▼"
+            bg_col, bd_col, badge_bg = "#e3f2fd", "#90caf9", "#0277bd"
+        else:
+            badge = "DEĞİŞMEDİ ✔"
+            bg_col, bd_col, badge_bg = "#e8f5e9", "#a5d6a7", "#2e7d32"
 
-                lines = []
-                # Sıcaklık satırı
-                t_parts = []
-                if abs(dt_max) >= 1:
-                    t_parts.append(f"Gündüz {'+' if dt_max > 0 else ''}{dt_max}°")
-                if abs(dt_min) >= 1:
-                    t_parts.append(f"Gece {'+' if dt_min > 0 else ''}{dt_min}°")
-                if t_parts:
-                    lines.append(" / ".join(t_parts))
+        # Ana Kart Çerçevesi
+        card = patches.FancyBboxPatch(
+            (x_left, 0.18), card_w, 3.0,
+            boxstyle="round,pad=0.03", facecolor=bg_col, edgecolor=bd_col, linewidth=1.8
+        )
+        ax.add_patch(card)
 
-                # Yağış / Kar satırı
-                if abs(ds) >= 0.3:
-                    lines.append(f"Kar: {'+' if ds > 0 else ''}{ds} cm")
-                elif abs(dp) >= 0.3:
-                    lines.append(f"Yağış: {'+' if dp > 0 else ''}{dp} mm")
+        # Gün Başlığı
+        ax.text(x_center, 2.92, translate_date_short(day_key), ha="center", va="center", fontsize=13.5, fontweight="bold", color="#1a252f")
 
-                # Saat kayması
-                old_win = old.get("rain_window")
-                new_win = d["rain_window"]
-                if old_win != new_win and (old_win or new_win):
-                    if new_win and not old_win:
-                        lines.append(f"Yeni: {new_win}")
-                    elif old_win and not new_win:
-                        lines.append("Yağış kalktı")
-                    else:
-                        lines.append(f"Saat: {new_win}")
+        # Durum Rozeti (Hap şeklinde renkli etiket)
+        pill = patches.FancyBboxPatch(
+            (x_left + 0.08, 2.38), card_w - 0.16, 0.34,
+            boxstyle="round,pad=0.02", facecolor=badge_bg, edgecolor="none"
+        )
+        ax.add_patch(pill)
+        ax.text(x_center, 2.55, badge, ha="center", va="center", fontsize=10.5, fontweight="bold", color="white")
 
-                # Renk seçimi
-                if not lines:
-                    bg_color = "#eaf7ed"      # Açık yeşil (istikrarlı)
-                    border_color = "#a3d9b1"
-                    txt_color = "#1e6b34"
-                    cell_text = "Değişmedi\n(İstikrarlı)"
-                else:
-                    cell_text = "\n".join(lines)
-                    if ds >= 0.3 or dp >= 0.3:
-                        bg_color = "#e6f2ff"  # Açık mavi (yağış/kar artışı)
-                        border_color = "#99c8ff"
-                        txt_color = "#0b4f9c"
-                    elif dt_max >= 1 or dt_min >= 1:
-                        bg_color = "#fff0eb"  # Açık mercan (ısınma)
-                        border_color = "#ffbfa8"
-                        txt_color = "#9e2a0b"
-                    elif dt_max <= -1 or dt_min <= -1:
-                        bg_color = "#eef6fc"  # Açık buz mavisi (soğuma)
-                        border_color = "#b3d7f2"
-                        txt_color = "#155785"
-                    else:
-                        bg_color = "#fff9e6"  # Açık sarı (yağış azalması / saat kayması)
-                        border_color = "#ffe082"
-                        txt_color = "#7a5800"
+        # 1. Blok: Sıcaklık (Eski -> Yeni)
+        ax.text(x_center, 2.02, "SICAKLIK (Gece / Gündüz)", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#555555")
+        temp_str = f"{o_tmin}°/{o_tmax}°  ➔  {n_tmin}°/{n_tmax}°"
+        ax.text(x_center, 1.72, temp_str, ha="center", va="center", fontsize=12, fontweight="bold", color="#111111")
 
-            cell_rect = patches.FancyBboxPatch(
-                (x_left, y_bottom), 0.90, 0.88,
-                boxstyle="round,pad=0.02", facecolor=bg_color, edgecolor=border_color, linewidth=1.2
-            )
-            ax.add_patch(cell_rect)
-            ax.text(
-                x_center, y_center, cell_text,
-                ha="center", va="center", fontsize=8.8, fontweight="bold", color=txt_color
-            )
+        # Sıcaklık fark özeti
+        t_diff_parts = []
+        if abs(dt_max) >= 1:
+            t_diff_parts.append(f"Gündüz {'▲ +' if dt_max > 0 else '▼ '}{dt_max}°")
+        if abs(dt_min) >= 1:
+            t_diff_parts.append(f"Gece {'▲ +' if dt_min > 0 else '▼ '}{dt_min}°")
+        t_sub = "  |  ".join(t_diff_parts) if t_diff_parts else "Sıcaklık aynı"
+        ax.text(x_center, 1.44, t_sub, ha="center", va="center", fontsize=9.5, fontweight="bold", color="#333333")
+
+        # Ayırıcı çizgi
+        ax.plot([x_left + 0.1, x_left + card_w - 0.1], [1.22, 1.22], color=bd_col, linewidth=1, alpha=0.8)
+
+        # 2. Blok: Yağış / Kar (Eski -> Yeni)
+        if has_snow:
+            ax.text(x_center, 0.98, "KAR BEKLENTİSİ", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#555555")
+            p_str = f"{o_s} cm  ➔  {n_s} cm"
+            diff_sub = f"{'▲ +' if ds > 0 else '▼ '}{ds} cm" if abs(ds) >= 0.2 else "Miktar aynı"
+        else:
+            ax.text(x_center, 0.98, "YAĞIŞ BEKLENTİSİ", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#555555")
+            p_str = f"{o_p} mm  ➔  {n_p} mm"
+            diff_sub = f"{'▲ +' if dp > 0 else '▼ '}{dp} mm" if abs(dp) >= 0.2 else "Miktar aynı"
+
+        ax.text(x_center, 0.68, p_str, ha="center", va="center", fontsize=12, fontweight="bold", color="#111111")
+        ax.text(x_center, 0.40, diff_sub, ha="center", va="center", fontsize=9.5, fontweight="bold", color=badge_bg)
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=150, bbox_inches="tight")
