@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-30T22:07:16.862588+03:00",
-  "slot_label": "22:07",
+  "timestamp": "2026-11-30T23:20:32.561520+03:00",
+  "slot_label": "23:00",
   "locations": {
     "Emirdağ": {
       "30.11 (Mon)": {
         "t_min": 2,
-        "t_max": 3,
+        "t_max": 2,
         "total_precip": 0.1,
         "total_snow": 0.0,
         "rain_window": null
@@ -28,7 +28,7 @@
     "Bolvadin": {
       "30.11 (Mon)": {
         "t_min": 3,
-        "t_max": 4,
+        "t_max": 3,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
@@ -52,7 +52,7 @@
       "30.11 (Mon)": {
         "t_min": 2,
         "t_max": 2,
-        "total_precip": 0.1,
+        "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
       },
@@ -74,7 +74,7 @@
     "Kemerkaya": {
       "30.11 (Mon)": {
         "t_min": -1,
-        "t_max": 0,
+        "t_max": -1,
         "total_precip": 0.1,
         "total_snow": 0.0,
         "rain_window": null
@@ -98,8 +98,8 @@
       "30.11 (Mon)": {
         "t_min": -1,
         "t_max": -1,
-        "total_precip": 0.2,
-        "total_snow": 0.1,
+        "total_precip": 0.1,
+        "total_snow": 0.0,
         "rain_window": null
       },
       "01.12 (Tue)": {
