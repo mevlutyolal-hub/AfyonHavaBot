@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-11-30T21:59:05.214954+03:00",
-  "slot_label": "21:59",
+  "timestamp": "2026-11-30T22:07:16.862588+03:00",
+  "slot_label": "22:07",
   "locations": {
     "Emirdağ": {
       "30.11 (Mon)": {
         "t_min": 2,
         "t_max": 3,
-        "total_precip": 0.2,
+        "total_precip": 0.1,
         "total_snow": 0.0,
         "rain_window": null
       },
@@ -76,7 +76,7 @@
         "t_min": -1,
         "t_max": 0,
         "total_precip": 0.1,
-        "total_snow": 0.1,
+        "total_snow": 0.0,
         "rain_window": null
       },
       "01.12 (Tue)": {
