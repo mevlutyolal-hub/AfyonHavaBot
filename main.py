@@ -4,7 +4,7 @@ import requests
 from datetime import datetime, timedelta
 import pytz
 from scraper_models import LOCATIONS, fetch_multimodel_data, fetch_climate_normals
-from analyzer import analyze_location, generate_comparison_chart
+from analyzer import analyze_location, generate_comparison_chart, generate_trend_diff_chart
 from daily_rain_logger import (
     get_daily_precipitation_report,
     save_morning_forecast_log,
@@ -70,69 +70,6 @@ def get_active_forecast_slot(now):
         return "23:00", "GECE HAVA TAHMİNİ"
     return None, None
 
-def build_forecast_diff_line(loc, current_daily, prev_data):
-    """
-    Bir önceki rapor dilimindeki (prev_data) tahminle mevcut tahmini aynı günler üzerinden kıyaslar.
-    """
-    if not prev_data or "locations" not in prev_data:
-        return None
-    prev_loc_days = prev_data["locations"].get(loc)
-    if not prev_loc_days:
-        return None
-
-    prev_slot_label = prev_data.get("slot_label", "Önceki")
-    changes = []
-
-    for d in current_daily:
-        day_key = d["date"]
-        if day_key not in prev_loc_days:
-            continue
-        old = prev_loc_days[day_key]
-        d_short = translate_date(day_key).split(" ")[0]  # örn: "30.11"
-        day_notes = []
-
-        # Maksimum sıcaklık değişimi (>= 1°C)
-        dt_max = d["t_max"] - old.get("t_max", d["t_max"])
-        if abs(dt_max) >= 1:
-            sign = "+" if dt_max > 0 else ""
-            day_notes.append(f"Gündüz {sign}{dt_max}°C")
-
-        # Minimum sıcaklık değişimi (>= 1°C)
-        dt_min = d["t_min"] - old.get("t_min", d["t_min"])
-        if abs(dt_min) >= 1:
-            sign = "+" if dt_min > 0 else ""
-            day_notes.append(f"Gece {sign}{dt_min}°C")
-
-        # Yağış miktarı değişimi (>= 0.3 mm)
-        dp = round(d["total_precip"] - old.get("total_precip", d["total_precip"]), 1)
-        if abs(dp) >= 0.3:
-            sign = "+" if dp > 0 else ""
-            day_notes.append(f"Yağış {sign}{dp}mm")
-
-        # Kar miktarı değişimi (>= 0.3 cm)
-        ds = round(d["total_snow"] - old.get("total_snow", d["total_snow"]), 1)
-        if abs(ds) >= 0.3:
-            sign = "+" if ds > 0 else ""
-            day_notes.append(f"Kar {sign}{ds}cm")
-
-        # Yağış saat penceresi değişimi (miktar değişmese bile saat kaydıysa)
-        old_win = old.get("rain_window")
-        new_win = d["rain_window"]
-        if old_win != new_win and (old_win or new_win):
-            if new_win and not old_win:
-                day_notes.append(f"Yeni yağış ({new_win})")
-            elif old_win and not new_win:
-                day_notes.append("Yağış kalktı")
-            else:
-                day_notes.append(f"Saat: {new_win}")
-
-        if day_notes:
-            changes.append(f"<b>{d_short}:</b> {', '.join(day_notes)}")
-
-    if not changes:
-        return f"🔄 <i>{prev_slot_label} raporuna göre:</i> Değişiklik yok (istikrarlı)"
-    return f"🔄 <i>{prev_slot_label} raporuna göre:</i> " + " | ".join(changes)
-
 def run():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
@@ -182,7 +119,7 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
-    # 1. GÜNCEL 3 GÜNLÜK HAVA TAHMİN RAPORU + ÖNCEKİ TAHMİN KIYASLAMASI
+    # 1. GÜNCEL 3 GÜNLÜK HAVA TAHMİN RAPORU + GÖRSEL TREND KARTI
     if is_forecast_report:
         prev_forecast_data = load_json(PREV_FORECAST_FILE)
         new_snapshot = {
@@ -209,11 +146,6 @@ def run():
                     f"📚 <i>Uzun Yıllar Ort:</i> {normals['norm_tmin']}° / {normals['norm_tmax']}°C "
                     f"<b>({sign}{diff_max}°C)</b>  •  Ort. Yağış: {normals['norm_precip']} mm"
                 )
-            
-            # Bir önceki rapora göre model değişim satırı
-            diff_line = build_forecast_diff_line(loc, res["daily"], prev_forecast_data)
-            if diff_line:
-                lines.append(diff_line)
 
             if res["rainy_hours"]:
                 rain_str = ", ".join(res["rainy_hours"])
@@ -224,7 +156,6 @@ def run():
             hourly_line = "  |  ".join(res["today_blocks"])
             lines.append(f"🕒 <i>Saatlik:</i> {hourly_line}\n")
             
-            # Yeni tahmini bir sonraki kıyaslama için kaydet
             new_snapshot["locations"][loc] = {}
             for d in res["daily"]:
                 new_snapshot["locations"][loc][d["date"]] = {
@@ -253,9 +184,17 @@ def run():
 
         report_text = "\n".join(lines).strip()
         chart_path = generate_comparison_chart(all_results)
+        trend_chart_path = generate_trend_diff_chart(all_results, prev_forecast_data, current_slot_label)
         
         send_telegram_message(report_text)
         send_telegram_photo(chart_path, caption=f"📊 {header_title} | 72 Saatlik Sıcaklık & Yağış Grafiği")
+        
+        if trend_chart_path:
+            prev_lbl = prev_forecast_data.get("slot_label", "Önceki")
+            send_telegram_photo(
+                trend_chart_path,
+                caption=f"🔄 <b>Model Trend Kartı:</b> {prev_lbl} raporuna göre değişimler"
+            )
         
         save_json(PREV_FORECAST_FILE, new_snapshot)
         if slot_key:
