@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-05T12:27:14.062586+03:00",
-  "slot_label": "12:00",
+  "timestamp": "2026-12-05T17:55:49.866642+03:00",
+  "slot_label": "18:00",
   "locations": {
     "Emirdağ": {
       "05.12 (Sat)": {
         "t_min": 0,
         "t_max": 3,
-        "total_precip": 0.6,
-        "total_snow": 0.3,
+        "total_precip": 0.5,
+        "total_snow": 0.2,
         "rain_window": "22:00–23:00"
       },
       "06.12 (Sun)": {
         "t_min": -3,
         "t_max": 0,
-        "total_precip": 6.6,
-        "total_snow": 4.6,
+        "total_precip": 7.3,
+        "total_snow": 5.0,
         "rain_window": "00:00–19:00"
       },
       "07.12 (Mon)": {
@@ -22,23 +22,23 @@
         "t_max": -1,
         "total_precip": 1.1,
         "total_snow": 0.7,
-        "rain_window": "13:00–15:00"
+        "rain_window": "10:00–15:00"
       }
     },
     "Bolvadin": {
       "05.12 (Sat)": {
         "t_min": 0,
-        "t_max": 4,
-        "total_precip": 0.0,
+        "t_max": 3,
+        "total_precip": -0.0,
         "total_snow": 0.0,
         "rain_window": null
       },
       "06.12 (Sun)": {
         "t_min": -2,
-        "t_max": 0,
+        "t_max": 1,
         "total_precip": 3.0,
         "total_snow": 2.1,
-        "rain_window": "04:00–17:00"
+        "rain_window": "06:00–16:00"
       },
       "07.12 (Mon)": {
         "t_min": -5,
@@ -50,24 +50,24 @@
     },
     "Bayat": {
       "05.12 (Sat)": {
-        "t_min": -1,
+        "t_min": 0,
         "t_max": 2,
-        "total_precip": 0.3,
-        "total_snow": 0.2,
+        "total_precip": 0.6,
+        "total_snow": 0.3,
         "rain_window": "22:00–23:00"
       },
       "06.12 (Sun)": {
         "t_min": -4,
         "t_max": -1,
-        "total_precip": 4.2,
-        "total_snow": 3.0,
-        "rain_window": "00:00–17:00"
+        "total_precip": 4.6,
+        "total_snow": 3.2,
+        "rain_window": "00:00–18:00"
       },
       "07.12 (Mon)": {
         "t_min": -6,
         "t_max": -2,
         "total_precip": 0.3,
-        "total_snow": 0.2,
+        "total_snow": 0.1,
         "rain_window": null
       }
     },
@@ -80,24 +80,24 @@
         "rain_window": "22:00–23:00"
       },
       "06.12 (Sun)": {
-        "t_min": -6,
+        "t_min": -7,
         "t_max": -3,
         "total_precip": 6.5,
         "total_snow": 4.5,
-        "rain_window": "00:00–19:00"
+        "rain_window": "00:00–20:00"
       },
       "07.12 (Mon)": {
-        "t_min": -8,
+        "t_min": -9,
         "t_max": -5,
-        "total_precip": 0.9,
-        "total_snow": 0.7,
+        "total_precip": 0.8,
+        "total_snow": 0.5,
         "rain_window": null
       }
     },
     "Avdan (Kemerkaya)": {
       "05.12 (Sat)": {
-        "t_min": -4,
-        "t_max": -1,
+        "t_min": -3,
+        "t_max": -2,
         "total_precip": 0.5,
         "total_snow": 0.3,
         "rain_window": "22:00–23:00"
@@ -106,15 +106,15 @@
         "t_min": -7,
         "t_max": -4,
         "total_precip": 8.1,
-        "total_snow": 5.6,
-        "rain_window": "00:00–23:00"
+        "total_snow": 5.7,
+        "rain_window": "00:00–22:00"
       },
       "07.12 (Mon)": {
-        "t_min": -9,
+        "t_min": -10,
         "t_max": -6,
-        "total_precip": 2.0,
-        "total_snow": 1.4,
-        "rain_window": "06:00–17:00"
+        "total_precip": 1.7,
+        "total_snow": 1.2,
+        "rain_window": "05:00–16:00"
       }
     }
   }
