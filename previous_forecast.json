@@ -1,15 +1,8 @@
 {
-  "timestamp": "2026-12-06T23:05:22.575213+03:00",
+  "timestamp": "2026-12-07T00:00:32.790848+03:00",
   "slot_label": "23:00",
   "locations": {
     "Emirdağ": {
-      "06.12 (Sun)": {
-        "t_min": -3,
-        "t_max": -3,
-        "total_precip": 0.1,
-        "total_snow": 0.0,
-        "rain_window": null
-      },
       "07.12 (Mon)": {
         "t_min": -5,
         "t_max": -2,
@@ -23,16 +16,16 @@
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
-      }
-    },
-    "Bolvadin": {
-      "06.12 (Sun)": {
-        "t_min": -2,
-        "t_max": -2,
+      },
+      "09.12 (Wed)": {
+        "t_min": -8,
+        "t_max": 2,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
-      },
+      }
+    },
+    "Bolvadin": {
       "07.12 (Mon)": {
         "t_min": -5,
         "t_max": -1,
@@ -46,16 +39,16 @@
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
-      }
-    },
-    "Bayat": {
-      "06.12 (Sun)": {
-        "t_min": -4,
-        "t_max": -4,
+      },
+      "09.12 (Wed)": {
+        "t_min": -7,
+        "t_max": 2,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
-      },
+      }
+    },
+    "Bayat": {
       "07.12 (Mon)": {
         "t_min": -6,
         "t_max": -2,
@@ -69,16 +62,16 @@
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
+      },
+      "09.12 (Wed)": {
+        "t_min": -7,
+        "t_max": 1,
+        "total_precip": 0.0,
+        "total_snow": 0.0,
+        "rain_window": null
       }
     },
     "Kemerkaya": {
-      "06.12 (Sun)": {
-        "t_min": -6,
-        "t_max": -6,
-        "total_precip": 0.1,
-        "total_snow": 0.1,
-        "rain_window": "23:00 başlangıç"
-      },
       "07.12 (Mon)": {
         "t_min": -9,
         "t_max": -5,
@@ -92,16 +85,16 @@
         "total_precip": 0.3,
         "total_snow": 0.2,
         "rain_window": null
+      },
+      "09.12 (Wed)": {
+        "t_min": -11,
+        "t_max": -2,
+        "total_precip": 0.0,
+        "total_snow": 0.0,
+        "rain_window": null
       }
     },
     "Avdan (Kemerkaya)": {
-      "06.12 (Sun)": {
-        "t_min": -7,
-        "t_max": -7,
-        "total_precip": 0.2,
-        "total_snow": 0.1,
-        "rain_window": "23:00 başlangıç"
-      },
       "07.12 (Mon)": {
         "t_min": -9,
         "t_max": -6,
@@ -114,6 +107,13 @@
         "t_max": -6,
         "total_precip": 0.4,
         "total_snow": 0.3,
+        "rain_window": null
+      },
+      "09.12 (Wed)": {
+        "t_min": -11,
+        "t_max": -2,
+        "total_precip": 0.0,
+        "total_snow": 0.0,
         "rain_window": null
       }
     }
