@@ -11,12 +11,13 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-MGM_TARGET_DISTRICTS = {
-    "Emirdağ": ["EMİRDAĞ", "EMIRDAG"],
-    "Bolvadin": ["BOLVADİN", "BOLVADIN"],
-    "Bayat": ["BAYAT"],
-    "Kemerkaya": ["KEMERKAYA", "BOLVADİN/KEMERKAYA KÖYÜ"],
-    "Avdan (Kemerkaya)": ["KEMERKAYA", "BOLVADİN/KEMERKAYA KÖYÜ"]
+# afyon.mgm.gov.tr resmi OMGİ İstasyon Numaraları (istNo) ve İlçe Merkez ID'leri
+MGM_STATIONS = {
+    "Emirdağ": {"istno": [17752], "merkezid": [90306]},
+    "Bolvadin": {"istno": [17796], "merkezid": [90302]},
+    "Bayat": {"istno": [17753, 18761], "merkezid": [90301]},
+    "Kemerkaya": {"istno": [18749], "merkezid": []},
+    "Avdan (Kemerkaya)": {"istno": [18749], "merkezid": []}
 }
 
 def save_morning_forecast_log(date_str, all_results):
@@ -53,10 +54,8 @@ def _extract_00now(item):
 
 def fetch_mgm_live():
     """
-    1. MGM merkezler servisinden Afyonkarahisar ilçelerinin gerçek merkezId ve sondurumIstNo kodlarını alır.
-    2. Yanlış istasyon eşleşmesini önlemek için yalnızca resmi ilçe merkezleri (Emirdağ, Bolvadin, Bayat)
-       ve MGM merkezler listesinde bulunan noktalar için MGM verisi çeker; Kemerkaya ve Avdan için
-       yüksek çözünürlüklü Radar/Grid analizini kullanır.
+    afyon.mgm.gov.tr resmi OMGİ istasyon numaraları (istno) üzerinden
+    doğrudan o günün (00:00'dan itibaren) gerçek yağış toplamını (yagis00Now) çeker.
     """
     mgm_results = {}
     session = get_retry_session()
@@ -65,67 +64,42 @@ def fetch_mgm_live():
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
         "Origin": "https://www.mgm.gov.tr",
-        "Referer": "https://www.mgm.gov.tr/"
+        "Referer": "https://www.mgm.gov.tr/sondurum/toplam-yagis.aspx"
     }
 
-    district_meta = {}
-    try:
-        m_url = "https://servis.mgm.gov.tr/web/merkezler?il=Afyonkarahisar"
-        r_m = session.get(m_url, headers=headers, timeout=12)
-        if r_m.status_code == 200 and r_m.text.strip().startswith("["):
-            for row in r_m.json():
-                ilce = str(row.get("ilce", "")).strip().upper()
-                if ilce:
-                    district_meta[ilce] = {
-                        "merkezId": row.get("merkezId"),
-                        "istNo": row.get("sondurumIstNo")
-                    }
-    except Exception:
-        pass
-
-    # Yalnızca doğrulanmış resmi ilçe merkez ID'leri
-    fallback_ids = {
-        "Emirdağ": {"merkezId": 90306, "istNo": None},
-        "Bolvadin": {"merkezId": 90302, "istNo": None},
-        "Bayat": {"merkezId": 90301, "istNo": None}
-    }
-
-    for loc_name, candidates in MGM_TARGET_DISTRICTS.items():
-        meta = None
-        for cand in candidates:
-            if cand.upper() in district_meta:
-                meta = district_meta[cand.upper()]
-                break
-        if not meta:
-            meta = fallback_ids.get(loc_name)
-        if not meta:
-            continue
-
+    for loc_name, cfg in MGM_STATIONS.items():
         found_val = None
-        ist_no = meta.get("istNo")
-        merkez_id = meta.get("merkezId")
 
-        if ist_no:
+        # 1. Öncelik: Resmi OMGİ İstasyon Numarası (istno)
+        for ist_id in cfg.get("istno", []):
             try:
-                u1 = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_no}"
+                u1 = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_id}"
                 r1 = session.get(u1, headers=headers, timeout=10)
                 if r1.status_code == 200 and r1.text.strip().startswith("["):
                     data = r1.json()
                     if data:
-                        found_val = _extract_00now(data[0])
+                        val = _extract_00now(data[0])
+                        if val is not None:
+                            found_val = val
+                            break
             except Exception:
-                pass
+                continue
 
-        if found_val is None and merkez_id:
-            try:
-                u2 = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={merkez_id}"
-                r2 = session.get(u2, headers=headers, timeout=10)
-                if r2.status_code == 200 and r2.text.strip().startswith("["):
-                    data = r2.json()
-                    if data:
-                        found_val = _extract_00now(data[0])
-            except Exception:
-                pass
+        # 2. Yedek: İlçe Merkez ID (merkezid)
+        if found_val is None:
+            for m_id in cfg.get("merkezid", []):
+                try:
+                    u2 = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={m_id}"
+                    r2 = session.get(u2, headers=headers, timeout=10)
+                    if r2.status_code == 200 and r2.text.strip().startswith("["):
+                        data = r2.json()
+                        if data:
+                            val = _extract_00now(data[0])
+                            if val is not None:
+                                found_val = val
+                                break
+                except Exception:
+                    continue
 
         if found_val is not None:
             mgm_results[loc_name] = found_val
