@@ -11,11 +11,13 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-MGM_STATION_IDS = {
-    "Emirdağ": [17752, 90306],
-    "Bolvadin": [17754, 90302],
-    "Bayat": [17750, 90301],
-    "Kemerkaya": [18132, 17754]
+# MGM Resmi Otomatik Meteoroloji Gözlem İstasyonu (OMGİ) Numaraları (istno) ve İlçe Merkez ID'leri
+MGM_STATIONS = {
+    "Emirdağ": {"istno": [17752], "merkezid": [90306]},
+    "Bolvadin": {"istno": [17754], "merkezid": [90302]},
+    "Bayat": {"istno": [17750, 18131], "merkezid": [90301]},
+    "Kemerkaya": {"istno": [18132], "merkezid": []},
+    "Avdan (Kemerkaya)": {"istno": [18132], "merkezid": []}
 }
 
 def save_morning_forecast_log(date_str, all_results):
@@ -39,49 +41,80 @@ def save_morning_forecast_log(date_str, all_results):
     with open(FORECAST_LOG_FILE, "w", encoding="utf-8") as f:
         json.dump(logs, f, ensure_ascii=False, indent=2)
 
+def _parse_mgm_item_00now(item):
+    """
+    Sadece o takvim gününün (00:00'dan itibaren) gerçek yağışını veren yagis00Now alanını okur.
+    MGM'de yağış yoksa -9999 döner; bunu 0.0 olarak normalize eder.
+    """
+    raw = item.get("yagis00Now")
+    if raw is None:
+        return None
+    val = float(raw)
+    if val < -100:  # MGM'nin -9999 (yağış yok / ölçüm sıfır) kodu
+        return 0.0
+    if val >= 0:
+        return round(val, 1)
+    return None
+
 def fetch_mgm_live():
-    """MGM Son Durumlar servisinden anlık günlük birikimli yağışı (yagis00Now / yagis24Saat) çeker."""
+    """MGM Son Durumlar servisinden doğrudan istno parametresiyle o günün yağışını çeker."""
     mgm_results = {}
     session = get_retry_session()
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
         "Origin": "https://www.mgm.gov.tr",
-        "Referer": "https://www.mgm.gov.tr/"
+        "Referer": "https://www.mgm.gov.tr/sondurum/toplam-yagis.aspx"
     }
 
-    for loc_name, id_list in MGM_STATION_IDS.items():
-        for st_id in id_list:
+    for loc_name, cfg in MGM_STATIONS.items():
+        found_val = None
+
+        # 1. Öncelik: Doğrudan OMGİ İstasyon Numarası (istno)
+        for ist_id in cfg.get("istno", []):
             try:
-                url = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={st_id}"
+                url = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_id}"
                 r = session.get(url, headers=headers, timeout=12)
                 if r.status_code == 200 and r.text.strip().startswith("["):
                     data = r.json()
                     if data:
-                        item = data[0]
-                        candidates = []
-                        for field in ["yagis00Now", "yagis24Saat"]:
-                            raw_val = item.get(field)
-                            if raw_val is not None and float(raw_val) >= 0:
-                                candidates.append(float(raw_val))
-                        
-                        if candidates:
-                            mgm_results[loc_name] = round(max(candidates), 1)
+                        val = _parse_mgm_item_00now(data[0])
+                        if val is not None:
+                            found_val = val
                             break
             except Exception:
                 continue
+
+        # 2. Yedek: İlçe Merkez ID (merkezid)
+        if found_val is None:
+            for m_id in cfg.get("merkezid", []):
+                try:
+                    url = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={m_id}"
+                    r = session.get(url, headers=headers, timeout=12)
+                    if r.status_code == 200 and r.text.strip().startswith("["):
+                        data = r.json()
+                        if data:
+                            val = _parse_mgm_item_00now(data[0])
+                            if val is not None:
+                                found_val = val
+                                break
+                except Exception:
+                    continue
+
+        if found_val is not None:
+            mgm_results[loc_name] = found_val
 
     return mgm_results
 
 def update_daily_mgm_checkpoint():
     """
-    Saat başı çalışmalarda MGM'den gelen günlük toplam yağışı kaydeder.
-    Böylece gece yarısı 00:00'da MGM sayacı sıfırlansa bile gün içinde ulaşılan gerçek toplam korunur.
+    Saat başı çalışmalarda MGM'nin yagis00Now değerini kaydeder.
+    Gece yarısı 00:00'da MGM sayacı sıfırlansa bile gün içinde ulaşılan gerçek toplam korunur.
     """
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
-    # 00:00 - 00:59 arası yeni günün sayacı henüz taze olduğu için önceki günün zirvesini ezme
-    if now.hour == 0:
+    if now.hour == 0 and now.minute < 45:
         return
 
     today_key = now.strftime("%Y-%m-%d")
@@ -111,7 +144,6 @@ def update_daily_mgm_checkpoint():
         json.dump(peaks, f, ensure_ascii=False, indent=2)
 
 def get_mgm_for_target_date(target_date_str, is_past_midnight):
-    """Hedef gün için hem canlı MGM verisini hem de gün içi kaydedilen MGM zirvesini birleştirir."""
     saved_peaks = {}
     if os.path.exists(MGM_PEAK_FILE):
         try:
@@ -123,11 +155,8 @@ def get_mgm_for_target_date(target_date_str, is_past_midnight):
     live_data = fetch_mgm_live()
     combined = dict(saved_peaks)
 
-    for loc, val in live_data.items():
-        if is_past_midnight:
-            # Gece yarısı geçtiyse canlı yagis00Now sıfırlanmış olabilir; kayıtlı zirve büyükse onu koru
-            combined[loc] = max(combined.get(loc, 0.0), val)
-        else:
+    if not is_past_midnight:
+        for loc, val in live_data.items():
             combined[loc] = max(combined.get(loc, 0.0), val)
 
     return combined
@@ -182,6 +211,7 @@ def get_monthly_cumulative_summary(target_day):
             return None
             
         month_df = month_df.drop_duplicates(subset=["Tarih", "Istasyon"], keep="last")
+        val_col = "Gerceklesen_mm" if "Gerceklesen_mm" in month_df.columns else "Toplam_Yagis_mm"
         
         lines = [
             f"\n📊 <b>AY SONU KÜMÜLATİF YAĞIŞ ÖZETİ ({target_day.strftime('%m/%Y')})</b>",
@@ -190,8 +220,8 @@ def get_monthly_cumulative_summary(target_day):
         for loc in LOCATIONS.keys():
             loc_df = month_df[month_df["Istasyon"] == loc]
             if not loc_df.empty:
-                tot_mm = round(loc_df["Toplam_Yagis_mm"].sum(), 1)
-                rainy_days = int((loc_df["Toplam_Yagis_mm"] >= 0.2).sum())
+                tot_mm = round(loc_df[val_col].sum(), 1)
+                rainy_days = int((loc_df[val_col] >= 0.2).sum())
                 lines.append(f"  • <b>{loc}:</b> <b>{tot_mm:.1f} mm</b> ({rainy_days} yağışlı gün)")
         return "\n".join(lines)
     except Exception:
