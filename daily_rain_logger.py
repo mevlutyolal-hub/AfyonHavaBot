@@ -11,13 +11,13 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-# MGM Resmi Otomatik Meteoroloji Gözlem İstasyonu (OMGİ) Numaraları (istno) ve İlçe Merkez ID'leri
-MGM_STATIONS = {
-    "Emirdağ": {"istno": [17752], "merkezid": [90306]},
-    "Bolvadin": {"istno": [17754], "merkezid": [90302]},
-    "Bayat": {"istno": [17750, 18131], "merkezid": [90301]},
-    "Kemerkaya": {"istno": [18132], "merkezid": []},
-    "Avdan (Kemerkaya)": {"istno": [18132], "merkezid": []}
+# MGM'nin Afyonkarahisar il listesinde (istAd) geçen resmi istasyon isimleri
+MGM_STATION_NAMES = {
+    "Emirdağ": ["EMİRDAĞ", "EMIRDAG"],
+    "Bolvadin": ["BOLVADİN", "BOLVADIN"],
+    "Bayat": ["BAYAT", "BAYAT/KÖROĞLU BELİ", "BAYAT/KOROGLU BELI"],
+    "Kemerkaya": ["BOLVADİN/KEMERKAYA KÖYÜ", "BOLVADIN/KEMERKAYA KOYU", "KEMERKAYA"],
+    "Avdan (Kemerkaya)": ["BOLVADİN/KEMERKAYA KÖYÜ", "BOLVADIN/KEMERKAYA KOYU", "KEMERKAYA"]
 }
 
 def save_morning_forecast_log(date_str, all_results):
@@ -41,23 +41,22 @@ def save_morning_forecast_log(date_str, all_results):
     with open(FORECAST_LOG_FILE, "w", encoding="utf-8") as f:
         json.dump(logs, f, ensure_ascii=False, indent=2)
 
-def _parse_mgm_item_00now(item):
-    """
-    Sadece o takvim gününün (00:00'dan itibaren) gerçek yağışını veren yagis00Now alanını okur.
-    MGM'de yağış yoksa -9999 döner; bunu 0.0 olarak normalize eder.
-    """
+def _extract_00now(item):
     raw = item.get("yagis00Now")
     if raw is None:
         return None
     val = float(raw)
-    if val < -100:  # MGM'nin -9999 (yağış yok / ölçüm sıfır) kodu
+    if val < -100:  # MGM'nin -9999 (yağış yok) kodu
         return 0.0
     if val >= 0:
         return round(val, 1)
     return None
 
 def fetch_mgm_live():
-    """MGM Son Durumlar servisinden doğrudan istno parametresiyle o günün yağışını çeker."""
+    """
+    MGM'nin il bazlı son gözlemler servisinden (sondurumlar/il?il=Afyonkarahisar)
+    doğrudan resmi istasyon adına (istAd) göre eşleştirme yaparak yagis00Now değerini çeker.
+    """
     mgm_results = {}
     session = get_retry_session()
     headers = {
@@ -68,50 +67,32 @@ def fetch_mgm_live():
         "Referer": "https://www.mgm.gov.tr/sondurum/toplam-yagis.aspx"
     }
 
-    for loc_name, cfg in MGM_STATIONS.items():
-        found_val = None
+    try:
+        url = "https://servis.mgm.gov.tr/web/sondurumlar/il?il=Afyonkarahisar"
+        r = session.get(url, headers=headers, timeout=15)
+        if r.status_code == 200 and r.text.strip().startswith("["):
+            items = r.json()
+            # İstasyon adını büyük harfe çevirip sözlük oluştur
+            station_map = {}
+            for item in items:
+                st_name = str(item.get("istAd", "")).strip().upper()
+                if st_name:
+                    station_map[st_name] = item
 
-        # 1. Öncelik: Doğrudan OMGİ İstasyon Numarası (istno)
-        for ist_id in cfg.get("istno", []):
-            try:
-                url = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_id}"
-                r = session.get(url, headers=headers, timeout=12)
-                if r.status_code == 200 and r.text.strip().startswith("["):
-                    data = r.json()
-                    if data:
-                        val = _parse_mgm_item_00now(data[0])
+            for loc_name, candidate_names in MGM_STATION_NAMES.items():
+                for cand in candidate_names:
+                    cand_upper = cand.upper()
+                    if cand_upper in station_map:
+                        val = _extract_00now(station_map[cand_upper])
                         if val is not None:
-                            found_val = val
+                            mgm_results[loc_name] = val
                             break
-            except Exception:
-                continue
-
-        # 2. Yedek: İlçe Merkez ID (merkezid)
-        if found_val is None:
-            for m_id in cfg.get("merkezid", []):
-                try:
-                    url = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={m_id}"
-                    r = session.get(url, headers=headers, timeout=12)
-                    if r.status_code == 200 and r.text.strip().startswith("["):
-                        data = r.json()
-                        if data:
-                            val = _parse_mgm_item_00now(data[0])
-                            if val is not None:
-                                found_val = val
-                                break
-                except Exception:
-                    continue
-
-        if found_val is not None:
-            mgm_results[loc_name] = found_val
+    except Exception:
+        pass
 
     return mgm_results
 
 def update_daily_mgm_checkpoint():
-    """
-    Saat başı çalışmalarda MGM'nin yagis00Now değerini kaydeder.
-    Gece yarısı 00:00'da MGM sayacı sıfırlansa bile gün içinde ulaşılan gerçek toplam korunur.
-    """
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     if now.hour == 0 and now.minute < 45:
