@@ -78,7 +78,7 @@ def fetch_multimodel_data(location_name):
         f"&hourly=temperature_2m,precipitation,rain,snowfall,wind_speed_10m,wind_direction_10m,surface_pressure,freezing_level_height"
         f"&models={models}"
         f"&timezone=Europe%2FIstanbul"
-        f"&forecast_days=4"
+        f"&forecast_days=6"
     )
     
     response = session.get(url, timeout=30)
@@ -92,5 +92,5 @@ def fetch_multimodel_data(location_name):
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz).replace(tzinfo=None, minute=0, second=0, microsecond=0)
     
-    df = df[df["time"] >= now].head(72).reset_index(drop=True)
+    df = df[df["time"] >= now].head(120).reset_index(drop=True)
     return df, {}
