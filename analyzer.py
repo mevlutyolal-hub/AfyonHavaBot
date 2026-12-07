@@ -41,6 +41,18 @@ def deg_to_turkish_wind(deg):
     else:
         return "Kuzeybatı (Karayel)", "KB"
 
+def get_wind_sector(deg):
+    """Rüzgar açısını sinoptik sektöre ayırır: NORTH, SOUTH, EAST, WEST."""
+    d = deg % 360
+    if d >= 305 or d <= 55:
+        return "NORTH"
+    elif 125 <= d <= 235:
+        return "SOUTH"
+    elif 55 < d < 125:
+        return "EAST"
+    else:
+        return "WEST"
+
 def get_weather_icon(precip, snow, temp):
     if snow >= 0.2:
         return "❄️"
@@ -189,71 +201,112 @@ def analyze_location(df):
     }
 
 def generate_synoptic_commentary(all_results):
+    """
+    5 günlük (120 saatlik) periyodun tamamını tarayarak kritik atmosferik kırılmaları özetler:
+    - Rüzgarın kuzeyden güneye veya güneyden kuzeye döndüğü günleri (cephe geçişleri)
+    - Belirgin sıcaklık sıçramalarını / düşüşlerini
+    - Yağışlı sistem günlerini ve Avdan/Kemerkaya için 0°C kar sınırı kırılmalarını
+    """
     ref_df = all_results["Emirdağ"]["hourly"].copy()
     avdan_df = all_results["Avdan (Kemerkaya)"]["hourly"].copy()
 
-    h24 = ref_df.iloc[:24]
-    h24_48 = ref_df.iloc[24:48]
+    ref_df["day_label"] = ref_df["time"].dt.strftime("%d.%m (%a)").apply(translate_date_short)
+    avdan_df["day_label"] = avdan_df["time"].dt.strftime("%d.%m (%a)").apply(translate_date_short)
 
-    w_start_deg = h24.iloc[:6]["wind_dir"].mean()
-    w_end_deg = h24.iloc[16:24]["wind_dir"].mean()
-    w_start_name, w_start_short = deg_to_turkish_wind(w_start_deg)
-    w_end_name, w_end_short = deg_to_turkish_wind(w_end_deg)
+    days_stats = []
+    for day_lbl, grp in ref_df.groupby("day_label", sort=False):
+        if len(days_stats) >= 5:
+            break
+        u = np.sin(np.deg2rad(grp["wind_dir"])).mean()
+        v = np.cos(np.deg2rad(grp["wind_dir"])).mean()
+        dom_deg = (np.rad2deg(np.arctan2(u, v)) + 360.0) % 360.0
+        w_name, w_short = deg_to_turkish_wind(dom_deg)
+        sector = get_wind_sector(dom_deg)
 
-    p_diff = round(float(h24["pressure"].iloc[-1] - h24["pressure"].iloc[0]), 1)
+        avdan_grp = avdan_df[avdan_df["day_label"] == day_lbl]
+        rain_mask = avdan_grp["precip"] >= 0.1
+        min_freeze_rain = float(avdan_grp.loc[rain_mask, "freezing_level"].min()) if rain_mask.any() else 9999.0
 
-    tot_precip_24 = h24["precip"].sum()
-    rain_hours = h24[h24["precip"] >= 0.1]
-    min_freeze_rain = avdan_df.loc[avdan_df["precip"] >= 0.1, "freezing_level"].min() if (avdan_df["precip"] >= 0.1).any() else 9999
+        days_stats.append({
+            "label": day_lbl,
+            "short_day": day_lbl.split(" ")[0],  # örn: "09.12"
+            "deg": dom_deg,
+            "w_name": w_name,
+            "w_short": w_short,
+            "sector": sector,
+            "t_mean": float(grp["temp"].mean()),
+            "t_max": float(grp["temp"].max()),
+            "t_min": float(grp["temp"].min()),
+            "precip": float(grp["precip"].sum()),
+            "snow": float(grp["snow"].sum()),
+            "max_wind": float(grp["wind"].max()),
+            "pressure": float(grp["pressure"].mean()),
+            "min_freeze_rain": min_freeze_rain
+        })
+
+    if not days_stats:
+        return "5 günlük sinoptik veri hazırlanamadı."
 
     notes = []
 
-    is_south_start = 135 <= (w_start_deg % 360) <= 245
-    is_north_start = (w_start_deg % 360) >= 290 or (w_start_deg % 360) <= 70
-    is_south_end = 135 <= (w_end_deg % 360) <= 245
-    is_north_end = (w_end_deg % 360) >= 290 or (w_end_deg % 360) <= 70
+    # 1. Rüzgar Yönü ve Kritik Sektör Dönüşleri (5 Günlük Tarama)
+    first = days_stats[0]
+    wind_shifts = []
+    for i in range(1, len(days_stats)):
+        prev_d = days_stats[i - 1]
+        curr_d = days_stats[i]
+        if prev_d["sector"] != curr_d["sector"]:
+            if prev_d["sector"] in ("NORTH", "EAST") and curr_d["sector"] == "SOUTH":
+                wind_shifts.append(
+                    f"<b>{curr_d['label']}</b> günü rüzgar kuzeyli/doğulu akıştan <b>{curr_d['w_name']}</b> yönüne dönerek sıcak ve nemli hava taşıyacak"
+                )
+            elif prev_d["sector"] == "SOUTH" and curr_d["sector"] in ("NORTH", "WEST"):
+                wind_shifts.append(
+                    f"<b>{curr_d['label']}</b> günü cephe geçişiyle rüzgar güneyden <b>{curr_d['w_name']}</b> yönüne dönecek, nem kesilip hava soğuyacak"
+                )
+            elif prev_d["sector"] != curr_d["sector"]:
+                wind_shifts.append(
+                    f"<b>{curr_d['label']}</b> günü rüzgar <b>{curr_d['w_short']}</b> yönüne kırılıyor"
+                )
 
-    if is_south_start and is_north_end:
-        notes.append(
-            f"Rüzgar güneyli ({w_start_short}) yönlerden <b>{w_end_name}</b> yönüne dönüyor; "
-            f"cephe geçişiyle birlikte nem taşınımı kesilip hava soğuyacak."
-        )
-    elif is_north_start and is_south_end:
-        notes.append(
-            f"Kuzeyli ({w_start_short}) akış yerini <b>{w_end_name}</b> rüzgarına bırakıyor; "
-            f"güney sektörlü akışla sıcaklık kademeli artışa geçiyor."
-        )
-    elif is_south_start and is_south_end:
-        notes.append(
-            f"Bölge genelinde <b>{w_start_name}</b> akışı hakim; Akdeniz/Ege kaynaklı sıcak ve nemli hava taşınıyor."
-        )
-    elif is_north_start and is_north_end:
-        notes.append(
-            f"<b>{w_start_name}</b> yönlü serin ve kuru hava akışı sürüyor; gece saatlerinde ayaz ve kırağı/don riski yüksek."
-        )
+    if wind_shifts:
+        notes.append(f"Başlangıçta <b>{first['w_name']}</b> esen rüzgar; " + "; ".join(wind_shifts) + ".")
     else:
         notes.append(
-            f"Rüzgar gün içinde <b>{w_start_short}</b> yönünden <b>{w_end_short}</b> yönüne değişkenlik gösteriyor."
+            f"5 günlük periyot boyunca bölge genelinde <b>{first['w_name']}</b> akışı kararlı şekilde hakim."
         )
 
-    if tot_precip_24 >= 0.3 and not rain_hours.empty:
-        end_rain_hour = rain_hours["time"].iloc[-1].hour
-        if end_rain_hour <= 18 and is_north_end:
-            notes.append(f"Yağış geçişi saat <b>{end_rain_hour:02d}:00</b> civarında rüzgarın kuzeye dönmesiyle bölgeyi terk ediyor.")
-        if min_freeze_rain <= 1450:
-            notes.append(
-                f"0°C donma seviyesi <b>{int(min_freeze_rain)} m</b>'ye kadar iniyor; "
-                f"ovada yağmur görülürken <b>Kemerkaya ve Avdan</b> yükseklerinde kar/sulu kar beklenir."
-            )
-    elif tot_precip_24 < 0.3 and p_diff >= 2.0:
-        notes.append(f"Basınç yükseliyor (+{p_diff} hPa); yüksek basınç sırtı nedeniyle yağış oluşumu baskılanıyor.")
+    # 2. Kritik Sıcaklık Sıçramaları veya Düşüşleri (Günler Arası >= 3°C)
+    temp_jumps = []
+    for i in range(1, len(days_stats)):
+        dt = round(days_stats[i]["t_mean"] - days_stats[i - 1]["t_mean"], 1)
+        if dt >= 3.0:
+            temp_jumps.append(f"<b>{days_stats[i]['label']}</b> (+{dt}°C ısınma)")
+        elif dt <= -3.0:
+            temp_jumps.append(f"<b>{days_stats[i]['label']}</b> ({dt}°C ani soğuma)")
 
-    if not h24_48.empty:
-        t_change_next = round(float(h24_48["temp"].mean() - h24["temp"].mean()), 1)
-        if t_change_next >= 2.5:
-            notes.append(f"Yarın güneyli rüzgarlarla belirgin ısınma (+{t_change_next}°C) var.")
-        elif t_change_next <= -2.5:
-            notes.append(f"Yarın kuzeyli soğuk hava dalgasıyla belirgin soğuma ({t_change_next}°C) bekleniyor.")
+    overall_dt = round(days_stats[-1]["t_max"] - days_stats[0]["t_max"], 1)
+    if temp_jumps:
+        notes.append(f"🌡 <b>Kritik Sıcaklık Kırılması:</b> {', '.join(temp_jumps)}.")
+    elif abs(overall_dt) >= 3.0:
+        trend_word = "kademeli ısınma" if overall_dt > 0 else "kademeli soğuma"
+        sign = "+" if overall_dt > 0 else ""
+        notes.append(f"🌡 5 gün sonunda gündüz sıcaklıklarında <b>{sign}{overall_dt}°C</b> {trend_word} bekleniyor.")
+
+    # 3. Yağış Sistemleri ve Yüksek Kesimler (Avdan / Kemerkaya) Kar Sınırı
+    rainy_days = [d for d in days_stats if d["precip"] >= 0.4 or d["snow"] >= 0.3]
+    snow_high_days = [d for d in rainy_days if d["min_freeze_rain"] <= 1450 or d["snow"] >= 0.3]
+
+    if rainy_days:
+        r_list = ", ".join([f"<b>{d['label']}</b> (~{round(d['precip'], 1)} mm)" for d in rainy_days])
+        rain_sentence = f"🌧 <b>Yağışlı Sistem:</b> {r_list} günlerinde etkili."
+        if snow_high_days:
+            s_days = ", ".join([d["short_day"] for d in snow_high_days])
+            rain_sentence += f" Donma seviyesi düştüğü için <b>{s_days}</b> tarihlerinde <b>Kemerkaya ve Avdan</b> yükseklerinde kar/sulu kar görülür."
+        notes.append(rain_sentence)
+    else:
+        avg_p = round(np.mean([d["pressure"] for d in days_stats]), 1)
+        notes.append(f"☀️ 5 günlük süreçte yüksek basınç ({avg_p} hPa) hakim; belirgin yağış sistemi yok, gece ayaz/don riskine dikkat.")
 
     return " ".join(notes)
 
