@@ -11,13 +11,13 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-# MGM'nin Afyonkarahisar il listesinde (istAd) geçen resmi istasyon isimleri
-MGM_STATION_NAMES = {
+# MGM merkezler servisindeki ilçe / belde adları
+MGM_TARGET_DISTRICTS = {
     "Emirdağ": ["EMİRDAĞ", "EMIRDAG"],
     "Bolvadin": ["BOLVADİN", "BOLVADIN"],
-    "Bayat": ["BAYAT", "BAYAT/KÖROĞLU BELİ", "BAYAT/KOROGLU BELI"],
-    "Kemerkaya": ["BOLVADİN/KEMERKAYA KÖYÜ", "BOLVADIN/KEMERKAYA KOYU", "KEMERKAYA"],
-    "Avdan (Kemerkaya)": ["BOLVADİN/KEMERKAYA KÖYÜ", "BOLVADIN/KEMERKAYA KOYU", "KEMERKAYA"]
+    "Bayat": ["BAYAT"],
+    "Kemerkaya": ["KEMERKAYA", "BOLVADİN/KEMERKAYA KÖYÜ"],
+    "Avdan (Kemerkaya)": ["KEMERKAYA", "BOLVADİN/KEMERKAYA KÖYÜ"]
 }
 
 def save_morning_forecast_log(date_str, all_results):
@@ -54,8 +54,8 @@ def _extract_00now(item):
 
 def fetch_mgm_live():
     """
-    MGM'nin il bazlı son gözlemler servisinden (sondurumlar/il?il=Afyonkarahisar)
-    doğrudan resmi istasyon adına (istAd) göre eşleştirme yaparak yagis00Now değerini çeker.
+    1. Önce MGM merkezler servisinden Afyonkarahisar'ın güncel merkezId ve sondurumIstNo kodlarını dinamik alır.
+    2. Her istasyonun gerçek ID'si ile sondurumlar servisinden sadece yagis00Now değerini çeker.
     """
     mgm_results = {}
     session = get_retry_session()
@@ -64,30 +64,73 @@ def fetch_mgm_live():
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
         "Origin": "https://www.mgm.gov.tr",
-        "Referer": "https://www.mgm.gov.tr/sondurum/toplam-yagis.aspx"
+        "Referer": "https://www.mgm.gov.tr/"
     }
 
+    # Afyonkarahisar merkez ve ilçelerinin güncel ID listesini çek
+    district_meta = {}
     try:
-        url = "https://servis.mgm.gov.tr/web/sondurumlar/il?il=Afyonkarahisar"
-        r = session.get(url, headers=headers, timeout=15)
-        if r.status_code == 200 and r.text.strip().startswith("["):
-            items = r.json()
-            station_map = {}
-            for item in items:
-                st_name = str(item.get("istAd", "")).strip().upper()
-                if st_name:
-                    station_map[st_name] = item
-
-            for loc_name, candidate_names in MGM_STATION_NAMES.items():
-                for cand in candidate_names:
-                    cand_upper = cand.upper()
-                    if cand_upper in station_map:
-                        val = _extract_00now(station_map[cand_upper])
-                        if val is not None:
-                            mgm_results[loc_name] = val
-                            break
+        m_url = "https://servis.mgm.gov.tr/web/merkezler?il=Afyonkarahisar"
+        r_m = session.get(m_url, headers=headers, timeout=12)
+        if r_m.status_code == 200 and r_m.text.strip().startswith("["):
+            for row in r_m.json():
+                ilce = str(row.get("ilce", "")).strip().upper()
+                if ilce:
+                    district_meta[ilce] = {
+                        "merkezId": row.get("merkezId"),
+                        "istNo": row.get("sondurumIstNo")
+                    }
     except Exception:
         pass
+
+    # Yedek sabit ID'ler (merkezler servisi yanıt vermezse)
+    fallback_ids = {
+        "Emirdağ": {"merkezId": 90306, "istNo": 17752},
+        "Bolvadin": {"merkezId": 90302, "istNo": 17754},
+        "Bayat": {"merkezId": 90301, "istNo": 17750},
+        "Kemerkaya": {"merkezId": None, "istNo": 18132},
+        "Avdan (Kemerkaya)": {"merkezId": None, "istNo": 18132}
+    }
+
+    for loc_name, candidates in MGM_TARGET_DISTRICTS.items():
+        meta = None
+        for cand in candidates:
+            if cand.upper() in district_meta:
+                meta = district_meta[cand.upper()]
+                break
+        if not meta:
+            meta = fallback_ids.get(loc_name, {})
+
+        found_val = None
+        ist_no = meta.get("istNo")
+        merkez_id = meta.get("merkezId")
+
+        # Önce doğrudan istno dene
+        if ist_no:
+            try:
+                u1 = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_no}"
+                r1 = session.get(u1, headers=headers, timeout=10)
+                if r1.status_code == 200 and r1.text.strip().startswith("["):
+                    data = r1.json()
+                    if data:
+                        found_val = _extract_00now(data[0])
+            except Exception:
+                pass
+
+        # Yanıt yoksa merkezid dene
+        if found_val is None and merkez_id:
+            try:
+                u2 = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={merkez_id}"
+                r2 = session.get(u2, headers=headers, timeout=10)
+                if r2.status_code == 200 and r2.text.strip().startswith("["):
+                    data = r2.json()
+                    if data:
+                        found_val = _extract_00now(data[0])
+            except Exception:
+                pass
+
+        if found_val is not None:
+            mgm_results[loc_name] = found_val
 
     return mgm_results
 
@@ -143,6 +186,13 @@ def get_mgm_for_target_date(target_date_str, is_past_midnight):
     return combined
 
 def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
+    """
+    MGM yanıt vermezse yedek olarak ICON + ECMWF verisini çeker.
+    Sadece şu ana kadar tamamlanmış olan saatleri (time <= now) toplar.
+    """
+    tz = pytz.timezone("Europe/Istanbul")
+    now_naive = datetime.now(tz).replace(tzinfo=None)
+
     session = get_retry_session()
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
@@ -166,9 +216,11 @@ def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
         hourly["precipitation_ecmwf_ifs025"]
     ):
         if t_str.startswith(target_date_str):
-            total_icon += (p_icon or 0.0)
-            total_ecmwf += (p_ecmwf or 0.0)
-            count += 1
+            t_dt = datetime.fromisoformat(t_str)
+            if t_dt <= now_naive:
+                total_icon += (p_icon or 0.0)
+                total_ecmwf += (p_ecmwf or 0.0)
+                count += 1
             
     if count == 0:
         return 0.0
