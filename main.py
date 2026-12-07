@@ -99,7 +99,7 @@ def run():
     
     if force_morning:
         is_forecast_report = True
-        header_title = f"GÜNLÜK HAVA DURUMU ({now.strftime('%H:%M')})"
+        header_title = f"5 GÜNLÜK HAVA DURUMU ({now.strftime('%H:%M')})"
         current_slot_label = now.strftime("%H:%M")
     elif slot_code and state.get("last_forecast_slot") != slot_key:
         is_forecast_report = True
@@ -124,7 +124,7 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
-    # 1. GÜNCEL 3 GÜNLÜK HAVA TAHMİN RAPORU + SİNOPTİK YORUM + TREND KARTI
+    # 1. GÜNCEL 5 GÜNLÜK HAVA TAHMİN RAPORU + SİNOPTİK YORUM + TREND KARTI
     if is_forecast_report:
         prev_forecast_data = load_json(PREV_FORECAST_FILE)
         new_snapshot = {
@@ -196,13 +196,13 @@ def run():
         trend_chart_path = generate_trend_diff_chart(all_results, prev_forecast_data, current_slot_label)
         
         send_telegram_message(report_text)
-        send_telegram_photo(chart_path, caption=f"📊 {header_title} | 72 Saatlik Sıcaklık & Yağış Grafiği")
+        send_telegram_photo(chart_path, caption=f"📊 {header_title} | 5 Günlük (120 Saat) Sıcaklık & Yağış Grafiği")
         
         if trend_chart_path:
             prev_lbl = prev_forecast_data.get("slot_label", "Önceki")
             send_telegram_photo(
                 trend_chart_path,
-                caption=f"🔄 <b>Tahmin Değişim Özeti:</b> {prev_lbl} ➔ {current_slot_label}"
+                caption=f"🔄 <b>5 Günlük Tahmin Değişim Özeti:</b> {prev_lbl} ➔ {current_slot_label}"
             )
         
         save_json(PREV_FORECAST_FILE, new_snapshot)
