@@ -11,7 +11,6 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-# MGM merkezler servisindeki ilçe / belde adları
 MGM_TARGET_DISTRICTS = {
     "Emirdağ": ["EMİRDAĞ", "EMIRDAG"],
     "Bolvadin": ["BOLVADİN", "BOLVADIN"],
@@ -54,8 +53,10 @@ def _extract_00now(item):
 
 def fetch_mgm_live():
     """
-    1. Önce MGM merkezler servisinden Afyonkarahisar'ın güncel merkezId ve sondurumIstNo kodlarını dinamik alır.
-    2. Her istasyonun gerçek ID'si ile sondurumlar servisinden sadece yagis00Now değerini çeker.
+    1. MGM merkezler servisinden Afyonkarahisar ilçelerinin gerçek merkezId ve sondurumIstNo kodlarını alır.
+    2. Yanlış istasyon eşleşmesini önlemek için yalnızca resmi ilçe merkezleri (Emirdağ, Bolvadin, Bayat)
+       ve MGM merkezler listesinde bulunan noktalar için MGM verisi çeker; Kemerkaya ve Avdan için
+       yüksek çözünürlüklü Radar/Grid analizini kullanır.
     """
     mgm_results = {}
     session = get_retry_session()
@@ -67,7 +68,6 @@ def fetch_mgm_live():
         "Referer": "https://www.mgm.gov.tr/"
     }
 
-    # Afyonkarahisar merkez ve ilçelerinin güncel ID listesini çek
     district_meta = {}
     try:
         m_url = "https://servis.mgm.gov.tr/web/merkezler?il=Afyonkarahisar"
@@ -83,13 +83,11 @@ def fetch_mgm_live():
     except Exception:
         pass
 
-    # Yedek sabit ID'ler (merkezler servisi yanıt vermezse)
+    # Yalnızca doğrulanmış resmi ilçe merkez ID'leri
     fallback_ids = {
-        "Emirdağ": {"merkezId": 90306, "istNo": 17752},
-        "Bolvadin": {"merkezId": 90302, "istNo": 17754},
-        "Bayat": {"merkezId": 90301, "istNo": 17750},
-        "Kemerkaya": {"merkezId": None, "istNo": 18132},
-        "Avdan (Kemerkaya)": {"merkezId": None, "istNo": 18132}
+        "Emirdağ": {"merkezId": 90306, "istNo": None},
+        "Bolvadin": {"merkezId": 90302, "istNo": None},
+        "Bayat": {"merkezId": 90301, "istNo": None}
     }
 
     for loc_name, candidates in MGM_TARGET_DISTRICTS.items():
@@ -99,13 +97,14 @@ def fetch_mgm_live():
                 meta = district_meta[cand.upper()]
                 break
         if not meta:
-            meta = fallback_ids.get(loc_name, {})
+            meta = fallback_ids.get(loc_name)
+        if not meta:
+            continue
 
         found_val = None
         ist_no = meta.get("istNo")
         merkez_id = meta.get("merkezId")
 
-        # Önce doğrudan istno dene
         if ist_no:
             try:
                 u1 = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_no}"
@@ -117,7 +116,6 @@ def fetch_mgm_live():
             except Exception:
                 pass
 
-        # Yanıt yoksa merkezid dene
         if found_val is None and merkez_id:
             try:
                 u2 = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={merkez_id}"
@@ -186,10 +184,6 @@ def get_mgm_for_target_date(target_date_str, is_past_midnight):
     return combined
 
 def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
-    """
-    MGM yanıt vermezse yedek olarak ICON + ECMWF verisini çeker.
-    Sadece şu ana kadar tamamlanmış olan saatleri (time <= now) toplar.
-    """
     tz = pytz.timezone("Europe/Istanbul")
     now_naive = datetime.now(tz).replace(tzinfo=None)
 
