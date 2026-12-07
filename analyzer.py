@@ -22,6 +22,26 @@ def translate_date_short(date_str):
         date_str = date_str.replace(en, tr)
     return date_str
 
+def deg_to_turkish_wind(deg):
+    """Rüzgar açısını (0-360°) yerel meteorolojik yöne ve isme çevirir."""
+    deg = deg % 360
+    if 337.5 <= deg or deg < 22.5:
+        return "Kuzey (Yıldız)", "K"
+    elif 22.5 <= deg < 67.5:
+        return "Kuzeydoğu (Poyraz)", "KD"
+    elif 67.5 <= deg < 112.5:
+        return "Doğu (Gündoğusu)", "D"
+    elif 112.5 <= deg < 157.5:
+        return "Güneydoğu (Keşişleme)", "GD"
+    elif 157.5 <= deg < 202.5:
+        return "Güney (Kıble)", "G"
+    elif 202.5 <= deg < 247.5:
+        return "Güneybatı (Lodos)", "GB"
+    elif 247.5 <= deg < 292.5:
+        return "Batı (Günbatısı)", "B"
+    else:
+        return "Kuzeybatı (Karayel)", "KB"
+
 def get_weather_icon(precip, snow, temp):
     if snow >= 0.2:
         return "❄️"
@@ -53,6 +73,26 @@ def weighted_combine(df, prefix, fill_zero=False):
         result = np.where(total_weight > 0, total_val / total_weight, 0.0)
     return pd.Series(result, index=df.index)
 
+def weighted_combine_wind_dir(df):
+    """Rüzgar açısını (0-360°) sinüs/kosinüs bileşenleriyle vektörel olarak birleştirir."""
+    n = len(df)
+    u_sum = np.zeros(n, dtype=np.float64)
+    v_sum = np.zeros(n, dtype=np.float64)
+    w_sum = np.zeros(n, dtype=np.float64)
+
+    for model, w in MODEL_WEIGHTS.items():
+        col = f"wind_direction_10m_{model}"
+        if col in df.columns:
+            deg = pd.to_numeric(df[col], errors="coerce").to_numpy(dtype=np.float64)
+            valid = ~np.isnan(deg)
+            rad = np.deg2rad(deg[valid])
+            u_sum[valid] += np.sin(rad) * w
+            v_sum[valid] += np.cos(rad) * w
+            w_sum[valid] += w
+
+    mean_deg = (np.rad2deg(np.arctan2(u_sum, v_sum)) + 360.0) % 360.0
+    return pd.Series(mean_deg, index=df.index)
+
 def analyze_location(df):
     res = pd.DataFrame()
     res["time"] = df["time"]
@@ -61,6 +101,9 @@ def analyze_location(df):
     res["precip"] = weighted_combine(df, "precipitation", fill_zero=True)
     res["snow"] = weighted_combine(df, "snowfall", fill_zero=True)
     res["wind"] = weighted_combine(df, "wind_speed_10m", fill_zero=True)
+    res["wind_dir"] = weighted_combine_wind_dir(df)
+    res["pressure"] = weighted_combine(df, "surface_pressure", fill_zero=False)
+    res["freezing_level"] = weighted_combine(df, "freezing_level_height", fill_zero=False)
 
     rain_votes = pd.DataFrame()
     for model in MODEL_WEIGHTS.keys():
@@ -87,11 +130,12 @@ def analyze_location(df):
         icon = get_weather_icon(row["precip"], row["snow"], row["temp"])
         h_str = row["time"].strftime("%H:%M")
         t_str = f"{round(row['temp'])}°C"
+        _, w_short = deg_to_turkish_wind(row["wind_dir"])
         p_val = round(row["precip"], 1)
         if p_val >= 0.1:
-            hourly_blocks.append(f"<b>{h_str}</b> {icon} {t_str} <b>[💧{p_val}mm]</b>")
+            hourly_blocks.append(f"<b>{h_str}</b> {icon} {t_str} ({w_short}) <b>[💧{p_val}mm]</b>")
         else:
-            hourly_blocks.append(f"{h_str} {icon} {t_str}")
+            hourly_blocks.append(f"{h_str} {icon} {t_str} <i>({w_short})</i>")
 
     next_2h_precip = res["precip"].iloc[0:2].max()
     models_agree_rain_now = sum(
@@ -110,6 +154,12 @@ def analyze_location(df):
         tot_s = round(group["snow"].sum(), 1)
         icon = get_weather_icon(tot_p, tot_s, group["temp"].min())
         
+        # Günün hakim rüzgar yönü (vektörel ortalama)
+        u_g = np.sin(np.deg2rad(group["wind_dir"])).mean()
+        v_g = np.cos(np.deg2rad(group["wind_dir"])).mean()
+        dom_deg = (np.rad2deg(np.arctan2(u_g, v_g)) + 360.0) % 360.0
+        _, dom_w_short = deg_to_turkish_wind(dom_deg)
+
         rain_hours_in_day = group[group["precip"] >= 0.1]
         if not rain_hours_in_day.empty and (tot_p > 0 or tot_s > 0):
             start_h = rain_hours_in_day["time"].iloc[0].strftime("%H:%M")
@@ -126,7 +176,9 @@ def analyze_location(df):
             "total_precip": tot_p,
             "total_snow": tot_s,
             "rain_window": rain_window,
-            "max_wind": round(group["wind"].max())
+            "max_wind": round(group["wind"].max()),
+            "wind_dir_short": dom_w_short,
+            "min_freezing_m": round(group["freezing_level"].min())
         })
 
     return {
@@ -138,6 +190,87 @@ def analyze_location(df):
         "rain_alert": rain_alert,
         "next_2h_precip": round(next_2h_precip, 2)
     }
+
+def generate_synoptic_commentary(all_results):
+    """
+    Mikdat Hoca yaklaşımıyla ham sayıları değil; rüzgar yönü dönüşlerini, cephe geçişlerini,
+    nem taşınımını, basınç eğilimini ve yüksek kesimler (Avdan/Kemerkaya) için kar sınırını yorumlar.
+    """
+    # Emirdağ ve Avdan verilerini bölge sinoptik referansı olarak birleştir
+    ref_df = all_results["Emirdağ"]["hourly"].copy()
+    avdan_df = all_results["Avdan (Kemerkaya)"]["hourly"].copy()
+
+    # İlk 24 saat ve 24-48 saat dilimleri
+    h24 = ref_df.iloc[:24]
+    h24_48 = ref_df.iloc[24:48]
+
+    # Rüzgar yönü başlangıç (ilk 6 saat) vs bitiş (18-24. saat)
+    w_start_deg = h24.iloc[:6]["wind_dir"].mean()
+    w_end_deg = h24.iloc[16:24]["wind_dir"].mean()
+    w_start_name, w_start_short = deg_to_turkish_wind(w_start_deg)
+    w_end_name, w_end_short = deg_to_turkish_wind(w_end_deg)
+
+    # Basınç değişimi (ilk 24 saatte)
+    p_diff = round(float(h24["pressure"].iloc[-1] - h24["pressure"].iloc[0]), 1)
+
+    # Yağış ve donma seviyesi analizi
+    tot_precip_24 = h24["precip"].sum()
+    rain_hours = h24[h24["precip"] >= 0.1]
+    min_freeze_rain = avdan_df.loc[avdan_df["precip"] >= 0.1, "freezing_level"].min() if (avdan_df["precip"] >= 0.1).any() else 9999
+
+    notes = []
+
+    # 1. Rüzgar Yönü ve Cephe Dinamiği
+    is_south_start = 135 <= (w_start_deg % 360) <= 245
+    is_north_start = (w_start_deg % 360) >= 290 or (w_start_deg % 360) <= 70
+    is_south_end = 135 <= (w_end_deg % 360) <= 245
+    is_north_end = (w_end_deg % 360) >= 290 or (w_end_deg % 360) <= 70
+
+    if is_south_start and is_north_end:
+        notes.append(
+            f"Rüzgar güneyli ({w_start_short}) yönlerden <b>{w_end_name}</b> yönüne dönüyor; "
+            f"cephe geçişiyle birlikte nem taşınımı kesilip hava soğuyacak."
+        )
+    elif is_north_start and is_south_end:
+        notes.append(
+            f"Kuzeyli ({w_start_short}) akış yerini <b>{w_end_name}</b> rüzgarına bırakıyor; "
+            f"güney sektörlü akışla sıcaklık kademeli artışa geçiyor."
+        )
+    elif is_south_start and is_south_end:
+        notes.append(
+            f"Bölge genelinde <b>{w_start_name}</b> akışı hakim; Akdeniz/Ege kaynaklı sıcak ve nemli hava taşınıyor."
+        )
+    elif is_north_start and is_north_end:
+        notes.append(
+            f"<b>{w_start_name}</b> yönlü serin ve kuru hava akışı sürüyor; gece saatlerinde ayaz ve kırağı/don riski yüksek."
+        )
+    else:
+        notes.append(
+            f"Rüzgar gün içinde <b>{w_start_short}</b> yönünden <b>{w_end_short}</b> yönüne değişkenlik gösteriyor."
+        )
+
+    # 2. Yağış Kesilme / Başlama ve Yükselti (Kar Sınırı) Yorumu
+    if tot_precip_24 >= 0.3 and not rain_hours.empty:
+        end_rain_hour = rain_hours["time"].iloc[-1].hour
+        if end_rain_hour <= 18 and is_north_end:
+            notes.append(f"Yağış geçişi saat <b>{end_rain_hour:02d}:00</b> civarında rüzgarın kuzeye dönmesiyle bölgeyi terk ediyor.")
+        if min_freeze_rain <= 1450:
+            notes.append(
+                f"0°C donma seviyesi <b>{int(min_freeze_rain)} m</b>'ye kadar iniyor; "
+                f"ovada yağmur görülürken <b>Kemerkaya ve Avdan</b> yükseklerinde kar/sulu kar beklenir."
+            )
+    elif tot_precip_24 < 0.3 and p_diff >= 2.0:
+        notes.append(f"Basınç yükseliyor (+{p_diff} hPa); yüksek basınç sırtı nedeniyle yağış oluşumu baskılanıyor.")
+
+    # 3. Önümüzdeki 24-48 Saat Trendi
+    if not h24_48.empty:
+        t_change_next = round(float(h24_48["temp"].mean() - h24["temp"].mean()), 1)
+        if t_change_next >= 2.5:
+            notes.append(f"Yarın güneyli rüzgarlarla belirgin ısınma (+{t_change_next}°C) var.")
+        elif t_change_next <= -2.5:
+            notes.append(f"Yarın kuzeyli soğuk hava dalgasıyla belirgin soğuma ({t_change_next}°C) bekleniyor.")
+
+    return " ".join(notes)
 
 def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7.5), sharex=True)
@@ -190,10 +323,6 @@ def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
     return output_path
 
 def generate_trend_diff_chart(all_results, prev_data, current_slot_label, output_path="trend_diff_chart.png"):
-    """
-    Telefondan tek bakışta okunabilen, büyük puntolu 3 Günlük Özet Değişim Kartları.
-    5 istasyonun ortalamasını alarak karmaşayı yok eder; 'Eski -> Yeni' ve büyük oklarla değişimi gösterir.
-    """
     if not prev_data or "locations" not in prev_data:
         return None
 
@@ -210,7 +339,6 @@ def generate_trend_diff_chart(all_results, prev_data, current_slot_label, output
     ax.set_ylim(0, 4.2)
     ax.axis("off")
 
-    # Üst Başlık
     ax.text(
         n_cols / 2, 3.85,
         f"TAHMİN DEĞİŞİM ÖZETİ  ({prev_slot_label}  ➔  {current_slot_label})",
@@ -273,7 +401,6 @@ def generate_trend_diff_chart(all_results, prev_data, current_slot_label, output
         n_s = round(float(np.mean(new_s_list)), 1)
         ds = round(n_s - o_s, 1)
 
-        # Ana durum rozeti ve kart rengi belirleme
         has_snow = (n_s >= 0.2 or o_s >= 0.2)
         if abs(ds) >= 0.3 and has_snow:
             if ds > 0:
@@ -299,55 +426,15 @@ def generate_trend_diff_chart(all_results, prev_data, current_slot_label, output
             badge = "DEĞİŞMEDİ ✔"
             bg_col, bd_col, badge_bg = "#e8f5e9", "#a5d6a7", "#2e7d32"
 
-        # Ana Kart Çerçevesi
         card = patches.FancyBboxPatch(
             (x_left, 0.18), card_w, 3.0,
             boxstyle="round,pad=0.03", facecolor=bg_col, edgecolor=bd_col, linewidth=1.8
         )
         ax.add_patch(card)
 
-        # Gün Başlığı
         ax.text(x_center, 2.92, translate_date_short(day_key), ha="center", va="center", fontsize=13.5, fontweight="bold", color="#1a252f")
 
-        # Durum Rozeti (Hap şeklinde renkli etiket)
         pill = patches.FancyBboxPatch(
             (x_left + 0.08, 2.38), card_w - 0.16, 0.34,
             boxstyle="round,pad=0.02", facecolor=badge_bg, edgecolor="none"
         )
-        ax.add_patch(pill)
-        ax.text(x_center, 2.55, badge, ha="center", va="center", fontsize=10.5, fontweight="bold", color="white")
-
-        # 1. Blok: Sıcaklık (Eski -> Yeni)
-        ax.text(x_center, 2.02, "SICAKLIK (Gece / Gündüz)", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#555555")
-        temp_str = f"{o_tmin}°/{o_tmax}°  ➔  {n_tmin}°/{n_tmax}°"
-        ax.text(x_center, 1.72, temp_str, ha="center", va="center", fontsize=12, fontweight="bold", color="#111111")
-
-        # Sıcaklık fark özeti
-        t_diff_parts = []
-        if abs(dt_max) >= 1:
-            t_diff_parts.append(f"Gündüz {'▲ +' if dt_max > 0 else '▼ '}{dt_max}°")
-        if abs(dt_min) >= 1:
-            t_diff_parts.append(f"Gece {'▲ +' if dt_min > 0 else '▼ '}{dt_min}°")
-        t_sub = "  |  ".join(t_diff_parts) if t_diff_parts else "Sıcaklık aynı"
-        ax.text(x_center, 1.44, t_sub, ha="center", va="center", fontsize=9.5, fontweight="bold", color="#333333")
-
-        # Ayırıcı çizgi
-        ax.plot([x_left + 0.1, x_left + card_w - 0.1], [1.22, 1.22], color=bd_col, linewidth=1, alpha=0.8)
-
-        # 2. Blok: Yağış / Kar (Eski -> Yeni)
-        if has_snow:
-            ax.text(x_center, 0.98, "KAR BEKLENTİSİ", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#555555")
-            p_str = f"{o_s} cm  ➔  {n_s} cm"
-            diff_sub = f"{'▲ +' if ds > 0 else '▼ '}{ds} cm" if abs(ds) >= 0.2 else "Miktar aynı"
-        else:
-            ax.text(x_center, 0.98, "YAĞIŞ BEKLENTİSİ", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#555555")
-            p_str = f"{o_p} mm  ➔  {n_p} mm"
-            diff_sub = f"{'▲ +' if dp > 0 else '▼ '}{dp} mm" if abs(dp) >= 0.2 else "Miktar aynı"
-
-        ax.text(x_center, 0.68, p_str, ha="center", va="center", fontsize=12, fontweight="bold", color="#111111")
-        ax.text(x_center, 0.40, diff_sub, ha="center", va="center", fontsize=9.5, fontweight="bold", color=badge_bg)
-
-    plt.tight_layout()
-    plt.savefig(output_path, dpi=150, bbox_inches="tight")
-    plt.close()
-    return output_path
