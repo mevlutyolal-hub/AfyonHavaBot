@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-07T10:59:12.167176+03:00",
-  "slot_label": "10:59",
+  "timestamp": "2026-12-07T11:17:25.087054+03:00",
+  "slot_label": "11:17",
   "locations": {
     "Emirdağ": {
       "07.12 (Mon)": {
         "t_min": -5,
         "t_max": -1,
-        "total_precip": 0.9,
-        "total_snow": 0.6,
+        "total_precip": 0.8,
+        "total_snow": 0.5,
         "rain_window": "12:00–15:00"
       },
       "08.12 (Tue)": {
@@ -80,7 +80,7 @@
       "07.12 (Mon)": {
         "t_min": -6,
         "t_max": -2,
-        "total_precip": 0.4,
+        "total_precip": 0.3,
         "total_snow": 0.2,
         "rain_window": null
       },
@@ -117,9 +117,9 @@
       "07.12 (Mon)": {
         "t_min": -8,
         "t_max": -5,
-        "total_precip": 1.0,
-        "total_snow": 0.7,
-        "rain_window": "10:00–15:00"
+        "total_precip": 0.8,
+        "total_snow": 0.6,
+        "rain_window": "11:00–15:00"
       },
       "08.12 (Tue)": {
         "t_min": -10,
@@ -154,9 +154,9 @@
       "07.12 (Mon)": {
         "t_min": -9,
         "t_max": -6,
-        "total_precip": 1.4,
-        "total_snow": 1.0,
-        "rain_window": "10:00–16:00"
+        "total_precip": 1.3,
+        "total_snow": 0.9,
+        "rain_window": "11:00–16:00"
       },
       "08.12 (Tue)": {
         "t_min": -10,
