@@ -72,7 +72,6 @@ def fetch_mgm_live():
         r = session.get(url, headers=headers, timeout=15)
         if r.status_code == 200 and r.text.strip().startswith("["):
             items = r.json()
-            # İstasyon adını büyük harfe çevirip sözlük oluştur
             station_map = {}
             for item in items:
                 st_name = str(item.get("istAd", "")).strip().upper()
@@ -138,7 +137,8 @@ def get_mgm_for_target_date(target_date_str, is_past_midnight):
 
     if not is_past_midnight:
         for loc, val in live_data.items():
-            combined[loc] = max(combined.get(loc, 0.0), val)
+            if val > 0 or loc not in combined:
+                combined[loc] = max(combined.get(loc, 0.0), val)
 
     return combined
 
