@@ -11,13 +11,12 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-# afyon.mgm.gov.tr resmi OMGİ İstasyon Numaraları (istNo) ve İlçe Merkez ID'leri
+# Resmi OMGİ İstasyon Numaraları (Avdan'da MGM istasyonu olmadığı için Radar/Grid kullanılır)
 MGM_STATIONS = {
     "Emirdağ": {"istno": [17752], "merkezid": [90306]},
     "Bolvadin": {"istno": [17796], "merkezid": [90302]},
     "Bayat": {"istno": [17753, 18761], "merkezid": [90301]},
-    "Kemerkaya": {"istno": [18749], "merkezid": []},
-    "Avdan (Kemerkaya)": {"istno": [18749], "merkezid": []}
+    "Kemerkaya": {"istno": [18749], "merkezid": []}
 }
 
 def save_morning_forecast_log(date_str, all_results):
@@ -54,8 +53,8 @@ def _extract_00now(item):
 
 def fetch_mgm_live():
     """
-    afyon.mgm.gov.tr resmi OMGİ istasyon numaraları (istno) üzerinden
-    doğrudan o günün (00:00'dan itibaren) gerçek yağış toplamını (yagis00Now) çeker.
+    Resmi OMGİ istasyon numaraları (istno) üzerinden doğrudan o günün
+    (00:00'dan itibaren) gerçek yağış toplamını (yagis00Now) çeker.
     """
     mgm_results = {}
     session = get_retry_session()
@@ -155,6 +154,8 @@ def get_mgm_for_target_date(target_date_str, is_past_midnight):
             if val > 0 or loc not in combined:
                 combined[loc] = max(combined.get(loc, 0.0), val)
 
+    # MGM istasyonu olmayan noktaları (Avdan) MGM sözlüğünden çıkar ki Radar/Grid kullanılsın
+    combined = {k: v for k, v in combined.items() if k in MGM_STATIONS}
     return combined
 
 def fetch_reanalysis_daily_precip(lat, lon, target_date_str):
