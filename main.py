@@ -4,7 +4,12 @@ import requests
 from datetime import datetime, timedelta
 import pytz
 from scraper_models import LOCATIONS, fetch_multimodel_data, fetch_climate_normals
-from analyzer import analyze_location, generate_comparison_chart, generate_trend_diff_chart
+from analyzer import (
+    analyze_location,
+    generate_comparison_chart,
+    generate_trend_diff_chart,
+    generate_synoptic_commentary
+)
 from daily_rain_logger import (
     get_daily_precipitation_report,
     save_morning_forecast_log,
@@ -119,7 +124,7 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
-    # 1. GÜNCEL 3 GÜNLÜK HAVA TAHMİN RAPORU + GÖRSEL TREND KARTI
+    # 1. GÜNCEL 3 GÜNLÜK HAVA TAHMİN RAPORU + SİNOPTİK YORUM + TREND KARTI
     if is_forecast_report:
         prev_forecast_data = load_json(PREV_FORECAST_FILE)
         new_snapshot = {
@@ -128,9 +133,13 @@ def run():
             "locations": {}
         }
 
+        synoptic_note = generate_synoptic_commentary(all_results)
+
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | {header_title}</b>",
             f"<i>ECMWF IFS • AIFS • ICON-EU • ARPEGE • GFS</i>",
+            "━━━━━━━━━━━━━━━━━━━━",
+            f"🧭 <b>SİNOPTİK YORUM:</b> {synoptic_note}",
             "━━━━━━━━━━━━━━━━━━━━\n"
         ]
         
@@ -178,7 +187,7 @@ def run():
                     p_text += f" <b>({d['rain_window']})</b>"
 
                 lines.append(
-                    f"  ▸ <b>{d_tr}:</b> {d['icon']} {d['t_min']}° / {d['t_max']}°C  •  {p_text}  •  💨{d['max_wind']}km/s"
+                    f"  ▸ <b>{d_tr}:</b> {d['icon']} {d['t_min']}° / {d['t_max']}°C  •  {p_text}  •  💨{d['wind_dir_short']} {d['max_wind']}km/s"
                 )
             lines.append("\n━━━━━━━━━━━━━━━━━━━━\n")
 
@@ -193,7 +202,7 @@ def run():
             prev_lbl = prev_forecast_data.get("slot_label", "Önceki")
             send_telegram_photo(
                 trend_chart_path,
-                caption=f"🔄 <b>Model Trend Kartı:</b> {prev_lbl} raporuna göre değişimler"
+                caption=f"🔄 <b>Tahmin Değişim Özeti:</b> {prev_lbl} ➔ {current_slot_label}"
             )
         
         save_json(PREV_FORECAST_FILE, new_snapshot)
