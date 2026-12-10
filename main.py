@@ -15,7 +15,7 @@ from daily_rain_logger import (
     get_daily_precipitation_report,
     save_morning_forecast_log,
     update_daily_mgm_checkpoint,
-    fetch_emirdag_instant_obs,
+    fetch_station_instant_obs,
     fetch_reanalysis_daily_precip
 )
 
@@ -112,67 +112,68 @@ def get_active_forecast_slot(now):
         return "23:00", "GECE HAVA TAHMİNİ"
     return None, None
 
-def build_emirdag_reality_check_block(all_results, today_key):
+def build_reality_check_blocks(all_results, today_key, station_names=("Emirdağ", "Bayat")):
     """
-    Emirdağ MGM istasyonundan anlık sıcaklık, yağış ve rüzgar bilgisini çekip
-    model tahminiyle yan yana kıyaslayan özet bloğu oluşturur.
+    Emirdağ ve Bayat MGM istasyonlarından anlık sıcaklık, yağış ve rüzgar bilgisini
+    çekip model tahminiyle yan yana kıyaslayan özet bloklarını oluşturur.
     """
-    obs = fetch_emirdag_instant_obs()
-    if not obs:
-        return None
+    sections = []
+    for loc_name in station_names:
+        obs = fetch_station_instant_obs(loc_name)
+        if not obs or loc_name not in all_results:
+            continue
 
-    emirdag_hourly = all_results["Emirdağ"]["hourly"]
-    curr_row = emirdag_hourly.iloc[0]
+        loc_hourly = all_results[loc_name]["hourly"]
+        curr_row = loc_hourly.iloc[0]
 
-    pred_temp = round(float(curr_row["temp"]), 1)
-    pred_wind = round(float(curr_row["wind"]))
-    _, pred_w_short = deg_to_turkish_wind(curr_row["wind_dir"])
+        pred_temp = round(float(curr_row["temp"]), 1)
+        pred_wind = round(float(curr_row["wind"]))
+        _, pred_w_short = deg_to_turkish_wind(curr_row["wind_dir"])
 
-    # Bugünün 00:00'dan şu ana kadar modelin öngördüğü toplam yağış
-    coords = LOCATIONS["Emirdağ"]
-    try:
-        pred_cum_precip = fetch_reanalysis_daily_precip(coords["lat"], coords["lon"], today_key)
-    except Exception:
-        pred_cum_precip = round(float(curr_row["precip"]), 1)
+        coords = LOCATIONS[loc_name]
+        try:
+            pred_cum_precip = fetch_reanalysis_daily_precip(coords["lat"], coords["lon"], today_key)
+        except Exception:
+            pred_cum_precip = round(float(curr_row["precip"]), 1)
 
-    clock_tag = f" ({obs['obs_clock']} MGM)" if obs.get("obs_clock") else " (MGM Anlık)"
-    
-    # Sıcaklık sapması
-    if obs["temp"] is not None:
-        dt = round(obs["temp"] - pred_temp, 1)
-        dt_sign = "+" if dt > 0 else ""
-        temp_line = (
-            f"  • <b>Sıcaklık:</b> Tahmin <b>{pred_temp}°C</b> ➔ Gerçekleşen <b>{obs['temp']}°C</b> "
-            f"<i>(Fark: {dt_sign}{dt}°C)</i>"
+        clock_tag = f" ({obs['obs_clock']} MGM)" if obs.get("obs_clock") else " (MGM Anlık)"
+
+        if obs["temp"] is not None:
+            dt = round(obs["temp"] - pred_temp, 1)
+            dt_sign = "+" if dt > 0 else ""
+            temp_line = (
+                f"  • <b>Sıcaklık:</b> Tahmin <b>{pred_temp}°C</b> ➔ Gerçekleşen <b>{obs['temp']}°C</b> "
+                f"<i>(Fark: {dt_sign}{dt}°C)</i>"
+            )
+        else:
+            temp_line = f"  • <b>Sıcaklık:</b> Tahmin <b>{pred_temp}°C</b> ➔ Gerçekleşen <i>Veri yok</i>"
+
+        act_p = obs["precip"]
+        dp = round(act_p - pred_cum_precip, 1)
+        dp_sign = "+" if dp > 0 else ""
+        precip_line = (
+            f"  • <b>Bugünkü Yağış:</b> Tahmin <b>{pred_cum_precip} mm</b> ➔ Gerçekleşen <b>{act_p} mm</b> "
+            f"<i>(Fark: {dp_sign}{dp} mm)</i>"
         )
-    else:
-        temp_line = f"  • <b>Sıcaklık:</b> Tahmin <b>{pred_temp}°C</b> ➔ Gerçekleşen <i>Veri yok</i>"
 
-    # Yağış kıyaslaması (00:00'dan şu ana kadar)
-    act_p = obs["precip"]
-    dp = round(act_p - pred_cum_precip, 1)
-    dp_sign = "+" if dp > 0 else ""
-    precip_line = (
-        f"  • <b>Bugünkü Yağış:</b> Tahmin <b>{pred_cum_precip} mm</b> ➔ Gerçekleşen <b>{act_p} mm</b> "
-        f"<i>(Fark: {dp_sign}{dp} mm)</i>"
-    )
+        if obs["wind_kmh"] is not None:
+            wind_line = (
+                f"  • <b>Rüzgar:</b> Tahmin <b>{pred_w_short} {pred_wind} km/s</b> ➔ "
+                f"Gerçekleşen <b>{obs['wind_dir']} {obs['wind_kmh']} km/s</b>"
+            )
+        else:
+            wind_line = f"  • <b>Rüzgar:</b> Tahmin <b>{pred_w_short} {pred_wind} km/s</b> ➔ Gerçekleşen <i>Veri yok</i>"
 
-    # Rüzgar kıyaslaması
-    if obs["wind_kmh"] is not None:
-        wind_line = (
-            f"  • <b>Rüzgar:</b> Tahmin <b>{pred_w_short} {pred_wind} km/s</b> ➔ "
-            f"Gerçekleşen <b>{obs['wind_dir']} {obs['wind_kmh']} km/s</b>"
+        sections.append(
+            "\n".join([
+                f"📡 <b>{loc_name.upper()} ANLIK TAHMİN vs. GERÇEKLEŞME</b><i>{clock_tag}</i>",
+                temp_line,
+                precip_line,
+                wind_line
+            ])
         )
-    else:
-        wind_line = f"  • <b>Rüzgar:</b> Tahmin <b>{pred_w_short} {pred_wind} km/s</b> ➔ Gerçekleşen <i>Veri yok</i>"
 
-    lines = [
-        f"📡 <b>EMİRDAĞ ANLIK TAHMİN vs. GERÇEKLEŞME</b><i>{clock_tag}</i>",
-        temp_line,
-        precip_line,
-        wind_line
-    ]
-    return "\n".join(lines)
+    return "\n\n".join(sections) if sections else None
 
 def run():
     tz = pytz.timezone("Europe/Istanbul")
@@ -231,7 +232,7 @@ def run():
         }
 
         synoptic_note = generate_synoptic_commentary(all_results)
-        reality_block = build_emirdag_reality_check_block(all_results, today_key)
+        reality_block = build_reality_check_blocks(all_results, today_key, ("Emirdağ", "Bayat"))
 
         lines = [
             f"📅 <b>{now.strftime('%d.%m.%Y')} | {header_title}</b>",
