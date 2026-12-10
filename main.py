@@ -44,15 +44,54 @@ def save_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-def send_telegram_message(text):
+def _post_telegram_chunk(chunk_text):
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
-        "text": text,
+        "text": chunk_text,
         "parse_mode": "HTML"
     }
     r = requests.post(url, json=payload, timeout=15)
     r.raise_for_status()
+
+def send_telegram_message(text):
+    """
+    Telegram'ın 4096 karakter sınırını aşan uzun raporları istasyon bloklarından
+    temizce bölerek parçalar halinde gönderir.
+    """
+    max_len = 3800
+    if len(text) <= max_len:
+        _post_telegram_chunk(text)
+        return
+
+    separator = "\n━━━━━━━━━━━━━━━━━━━━\n"
+    blocks = text.split(separator)
+    current_chunk = ""
+
+    for block in blocks:
+        candidate = (current_chunk + separator + block) if current_chunk else block
+        if len(candidate) <= max_len:
+            current_chunk = candidate
+        else:
+            if current_chunk:
+                _post_telegram_chunk(current_chunk.strip())
+            # Tek bir blok bile 3800 karakterden uzunsa satır bazlı böl
+            if len(block) > max_len:
+                sub_lines = block.split("\n")
+                sub_chunk = ""
+                for line in sub_lines:
+                    if len(sub_chunk) + len(line) + 1 <= max_len:
+                        sub_chunk = (sub_chunk + "\n" + line) if sub_chunk else line
+                    else:
+                        if sub_chunk:
+                            _post_telegram_chunk(sub_chunk.strip())
+                        sub_chunk = line
+                current_chunk = sub_chunk
+            else:
+                current_chunk = block
+
+    if current_chunk.strip():
+        _post_telegram_chunk(current_chunk.strip())
 
 def send_telegram_photo(photo_path, caption=""):
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto"
