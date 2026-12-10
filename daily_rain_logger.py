@@ -11,6 +11,7 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
+# Resmi OMGİ İstasyon Numaraları (Avdan'da MGM istasyonu olmadığı için Radar/Grid kullanılır)
 MGM_STATIONS = {
     "Emirdağ": {"istno": [17752], "merkezid": [90306]},
     "Bolvadin": {"istno": [17796], "merkezid": [90302]},
@@ -18,7 +19,6 @@ MGM_STATIONS = {
     "Kemerkaya": {"istno": [18749], "merkezid": []}
 }
 
-# MGM'de yağış bildiren resmi hadise kodları
 PRECIP_EVENT_CODES = {
     "Y", "HY", "KY", "K", "HK", "YK", "KKY", "GSY", "HGSY", "KGSY", "DY", "KR", "MSY"
 }
@@ -42,21 +42,25 @@ def _load_peaks():
 
 def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, yesterday_key):
     """
-    MGM'nin gece yarısı sıfırlamayı unuttuğu eski gün yağış artıklarını (ör. 7.0 mm) filtreler:
-    - Eğer bugünkü sayaç dünkü kapanış değeriyle birebir aynıysa ve o an yağış hadisesi yoksa 0.0 döner.
-    - Eğer dünkü artığın üzerine yeni yağış eklendiyse sadece yeni eklenen farkı (raw_val - yesterday_val) alır.
+    1. MGM'nin gece yarısı sıfırlamadığı eski gün yağış artıklarını filtreler.
+    2. Yağış hadisesi yokken tek seferde >= 3.0 mm oluşan sensör sıçramalarını reddeder.
     """
     if raw_val <= 0:
         return 0.0
 
-    y_val = peaks_dict.get(yesterday_key, {}).get(loc_name)
     ev = str(event_code or "").strip().upper()
+    y_val = peaks_dict.get(yesterday_key, {}).get(loc_name)
+    curr_peak = peaks_dict.get(today_key, {}).get(loc_name, 0.0)
 
     if y_val is not None and y_val > 0:
         if abs(raw_val - y_val) < 0.05 and ev not in PRECIP_EVENT_CODES:
             return 0.0
         if raw_val > y_val:
-            return round(raw_val - y_val, 1)
+            raw_val = round(raw_val - y_val, 1)
+
+    jump = raw_val - curr_peak
+    if jump >= 3.0 and ev not in PRECIP_EVENT_CODES:
+        return curr_peak
 
     return round(raw_val, 1)
 
@@ -71,7 +75,15 @@ def _extract_00now(item):
         return round(val, 1)
     return None
 
-def fetch_emirdag_instant_obs():
+def fetch_station_instant_obs(loc_name):
+    """
+    Bot çalıştığı anda belirtilen istasyondan (Emirdağ, Bayat vb.) MGM'nin anlık
+    sıcaklık, günlük toplam yağış, rüzgar hızı/yönü ve nem bilgisini çeker.
+    """
+    cfg = MGM_STATIONS.get(loc_name)
+    if not cfg:
+        return None
+
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
     today_key = now.strftime("%Y-%m-%d")
@@ -87,10 +99,8 @@ def fetch_emirdag_instant_obs():
         "Referer": "https://www.mgm.gov.tr/"
     }
 
-    urls = [
-        "https://servis.mgm.gov.tr/web/sondurumlar?istno=17752",
-        "https://servis.mgm.gov.tr/web/sondurumlar?merkezid=90306"
-    ]
+    urls = [f"https://servis.mgm.gov.tr/web/sondurumlar?istno={i}" for i in cfg.get("istno", [])]
+    urls += [f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={m}" for m in cfg.get("merkezid", [])]
 
     for url in urls:
         try:
@@ -107,7 +117,7 @@ def fetch_emirdag_instant_obs():
                 raw_precip = _extract_00now(item)
                 event_code = item.get("hadiseKodu", "")
                 clean_precip = _normalize_mgm_precip(
-                    "Emirdağ", raw_precip or 0.0, event_code, peaks, today_key, yesterday_key
+                    loc_name, raw_precip or 0.0, event_code, peaks, today_key, yesterday_key
                 )
 
                 wind_ms_raw = item.get("ruzgarHiz")
