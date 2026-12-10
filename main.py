@@ -110,7 +110,6 @@ def run():
         header_title = ""
         current_slot_label = ""
 
-    # 0. GÜN SONU YAĞIŞ & DOĞRULAMA KARNESİ (23:00'da)
     if is_midnight_report:
         midnight_text = get_daily_precipitation_report()
         send_telegram_message(midnight_text)
@@ -124,7 +123,6 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
-    # 1. GÜNCEL 5 GÜNLÜK HAVA TAHMİN RAPORU + SİNOPTİK YORUM + TREND KARTI
     if is_forecast_report:
         prev_forecast_data = load_json(PREV_FORECAST_FILE)
         new_snapshot = {
@@ -176,15 +174,7 @@ def run():
                 }
 
                 d_tr = translate_date(d["date"])
-                if d["total_snow"] > 0.2:
-                    p_text = f"❄️{d['total_snow']}cm"
-                elif d["total_precip"] > 0:
-                    p_text = f"💧{d['total_precip']}mm"
-                else:
-                    p_text = "Yağışsız"
-                
-                if d["rain_window"]:
-                    p_text += f" <b>({d['rain_window']})</b>"
+                p_text = d.get("phase_text", "Yağışsız")
 
                 lines.append(
                     f"  ▸ <b>{d_tr}:</b> {d['icon']} {d['t_min']}° / {d['t_max']}°C  •  {p_text}  •  💨{d['wind_dir_short']} {d['max_wind']}km/s"
@@ -210,7 +200,6 @@ def run():
             state["last_forecast_slot"] = slot_key
             save_json(STATE_FILE, state)
 
-    # 2. YAĞIŞ GELMEDEN 1 SAAT ÖNCESİ ALARMI
     alert_messages = []
     for loc, res in all_results.items():
         if res["rain_alert"]:
