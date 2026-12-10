@@ -11,12 +11,16 @@ ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
 MGM_PEAK_FILE = "daily_mgm_peak.json"
 
-# Resmi OMGİ İstasyon Numaraları (Avdan'da MGM istasyonu olmadığı için Radar/Grid kullanılır)
 MGM_STATIONS = {
     "Emirdağ": {"istno": [17752], "merkezid": [90306]},
     "Bolvadin": {"istno": [17796], "merkezid": [90302]},
     "Bayat": {"istno": [17753, 18761], "merkezid": [90301]},
     "Kemerkaya": {"istno": [18749], "merkezid": []}
+}
+
+# MGM'de yağış bildiren resmi hadise kodları
+PRECIP_EVENT_CODES = {
+    "Y", "HY", "KY", "K", "HK", "YK", "KKY", "GSY", "HGSY", "KGSY", "DY", "KR", "MSY"
 }
 
 def _deg_to_short_dir(deg):
@@ -27,11 +31,53 @@ def _deg_to_short_dir(deg):
     idx = int((d + 22.5) // 45) % 8
     return dirs[idx]
 
+def _load_peaks():
+    if os.path.exists(MGM_PEAK_FILE):
+        try:
+            with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, yesterday_key):
+    """
+    MGM'nin gece yarısı sıfırlamayı unuttuğu eski gün yağış artıklarını (ör. 7.0 mm) filtreler:
+    - Eğer bugünkü sayaç dünkü kapanış değeriyle birebir aynıysa ve o an yağış hadisesi yoksa 0.0 döner.
+    - Eğer dünkü artığın üzerine yeni yağış eklendiyse sadece yeni eklenen farkı (raw_val - yesterday_val) alır.
+    """
+    if raw_val <= 0:
+        return 0.0
+
+    y_val = peaks_dict.get(yesterday_key, {}).get(loc_name)
+    ev = str(event_code or "").strip().upper()
+
+    if y_val is not None and y_val > 0:
+        if abs(raw_val - y_val) < 0.05 and ev not in PRECIP_EVENT_CODES:
+            return 0.0
+        if raw_val > y_val:
+            return round(raw_val - y_val, 1)
+
+    return round(raw_val, 1)
+
+def _extract_00now(item):
+    raw = item.get("yagis00Now")
+    if raw is None:
+        return None
+    val = float(raw)
+    if val < -100:
+        return 0.0
+    if val >= 0:
+        return round(val, 1)
+    return None
+
 def fetch_emirdag_instant_obs():
-    """
-    Bot çalıştığı anda Emirdağ MGM istasyonundan (17752) anlık sıcaklık,
-    günlük toplam yağış, rüzgar hızı/yönü ve nem bilgisini çeker.
-    """
+    tz = pytz.timezone("Europe/Istanbul")
+    now = datetime.now(tz)
+    today_key = now.strftime("%Y-%m-%d")
+    yesterday_key = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    peaks = _load_peaks()
+
     session = get_retry_session()
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -58,14 +104,14 @@ def fetch_emirdag_instant_obs():
                 temp_raw = item.get("sicaklik")
                 temp = round(float(temp_raw), 1) if temp_raw is not None and float(temp_raw) > -100 else None
 
-                precip = _extract_00now(item)
+                raw_precip = _extract_00now(item)
+                event_code = item.get("hadiseKodu", "")
+                clean_precip = _normalize_mgm_precip(
+                    "Emirdağ", raw_precip or 0.0, event_code, peaks, today_key, yesterday_key
+                )
 
-                # MGM'de ruzgarHiz m/s cinsindendir; km/s'ye çevir (1 m/s = 3.6 km/s)
                 wind_ms_raw = item.get("ruzgarHiz")
-                if wind_ms_raw is not None and float(wind_ms_raw) >= 0:
-                    wind_kmh = round(float(wind_ms_raw) * 3.6)
-                else:
-                    wind_kmh = None
+                wind_kmh = round(float(wind_ms_raw) * 3.6) if wind_ms_raw is not None and float(wind_ms_raw) >= 0 else None
 
                 wind_deg_raw = item.get("ruzgarYon")
                 wind_dir = _deg_to_short_dir(wind_deg_raw) if wind_deg_raw is not None and float(wind_deg_raw) >= 0 else "-"
@@ -77,17 +123,16 @@ def fetch_emirdag_instant_obs():
                 obs_clock = ""
                 if "T" in obs_time_raw:
                     try:
-                        # UTC'den TSİ (+3) saatine çevir
                         dt_utc = datetime.fromisoformat(obs_time_raw.replace("Z", "+00:00"))
-                        dt_tr = dt_utc.astimezone(pytz.timezone("Europe/Istanbul"))
+                        dt_tr = dt_utc.astimezone(tz)
                         obs_clock = dt_tr.strftime("%H:%M")
                     except Exception:
                         obs_clock = ""
 
-                if temp is not None or precip is not None:
+                if temp is not None or raw_precip is not None:
                     return {
                         "temp": temp,
-                        "precip": precip if precip is not None else 0.0,
+                        "precip": clean_precip,
                         "wind_kmh": wind_kmh,
                         "wind_dir": wind_dir,
                         "humidity": humidity,
@@ -119,18 +164,13 @@ def save_morning_forecast_log(date_str, all_results):
     with open(FORECAST_LOG_FILE, "w", encoding="utf-8") as f:
         json.dump(logs, f, ensure_ascii=False, indent=2)
 
-def _extract_00now(item):
-    raw = item.get("yagis00Now")
-    if raw is None:
-        return None
-    val = float(raw)
-    if val < -100:
-        return 0.0
-    if val >= 0:
-        return round(val, 1)
-    return None
-
 def fetch_mgm_live():
+    tz = pytz.timezone("Europe/Istanbul")
+    now = datetime.now(tz)
+    today_key = now.strftime("%Y-%m-%d")
+    yesterday_key = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+    peaks = _load_peaks()
+
     mgm_results = {}
     session = get_retry_session()
     headers = {
@@ -151,9 +191,11 @@ def fetch_mgm_live():
                 if r1.status_code == 200 and r1.text.strip().startswith("["):
                     data = r1.json()
                     if data:
-                        val = _extract_00now(data[0])
-                        if val is not None:
-                            found_val = val
+                        raw_v = _extract_00now(data[0])
+                        if raw_v is not None:
+                            found_val = _normalize_mgm_precip(
+                                loc_name, raw_v, data[0].get("hadiseKodu", ""), peaks, today_key, yesterday_key
+                            )
                             break
             except Exception:
                 continue
@@ -166,9 +208,11 @@ def fetch_mgm_live():
                     if r2.status_code == 200 and r2.text.strip().startswith("["):
                         data = r2.json()
                         if data:
-                            val = _extract_00now(data[0])
-                            if val is not None:
-                                found_val = val
+                            raw_v = _extract_00now(data[0])
+                            if raw_v is not None:
+                                found_val = _normalize_mgm_precip(
+                                    loc_name, raw_v, data[0].get("hadiseKodu", ""), peaks, today_key, yesterday_key
+                                )
                                 break
                 except Exception:
                     continue
@@ -189,14 +233,7 @@ def update_daily_mgm_checkpoint():
     if not live_data:
         return
 
-    peaks = {}
-    if os.path.exists(MGM_PEAK_FILE):
-        try:
-            with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
-                peaks = json.load(f)
-        except Exception:
-            peaks = {}
-
+    peaks = _load_peaks()
     if today_key not in peaks:
         peaks[today_key] = {}
 
@@ -211,14 +248,7 @@ def update_daily_mgm_checkpoint():
         json.dump(peaks, f, ensure_ascii=False, indent=2)
 
 def get_mgm_for_target_date(target_date_str, is_past_midnight):
-    saved_peaks = {}
-    if os.path.exists(MGM_PEAK_FILE):
-        try:
-            with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
-                saved_peaks = json.load(f).get(target_date_str, {})
-        except Exception:
-            saved_peaks = {}
-
+    saved_peaks = _load_peaks().get(target_date_str, {})
     live_data = fetch_mgm_live()
     combined = dict(saved_peaks)
 
