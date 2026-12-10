@@ -104,13 +104,6 @@ def weighted_combine_wind_dir(df):
     return pd.Series(mean_deg, index=df.index)
 
 def classify_hourly_phase(row):
-    """
-    Bir saatlik dilimdeki yağışın fazını belirler:
-    - 'NONE': Yağış yok
-    - 'SNOW': Saf kar
-    - 'MIX': Karla karışık yağmur / sulu kar (KKY)
-    - 'RAIN': Yağmur
-    """
     p = float(row["precip"])
     s = float(row["snow"])
     r = float(row["rain"])
@@ -118,8 +111,6 @@ def classify_hourly_phase(row):
 
     if p < 0.1 and s < 0.05:
         return "NONE"
-
-    # Hem kar hem yağmur bileşeni varsa veya sıcaklık 0.5°C - 2.8°C sınırındaysa KKY
     if s >= 0.05 and r >= 0.15:
         return "MIX"
     if s >= 0.05 and 0.8 <= t <= 2.8:
@@ -128,10 +119,10 @@ def classify_hourly_phase(row):
         return "SNOW"
     return "RAIN"
 
-def build_phase_timeline_text(group):
+def build_card_phase_lines(group):
     """
-    Gün içindeki saatlik yağışları fazlarına (Kar -> KKY -> Yağmur) ayırarak
-    hangi saatler arasında ne yağacağını okunaklı özetler.
+    Görsel özet kartının kutucuğu içine sığacak şekilde faz zaman çizelgesini
+    kısa satırlar ve renk kodu olarak döndürür.
     """
     phases = []
     for _, row in group.iterrows():
@@ -141,51 +132,41 @@ def build_phase_timeline_text(group):
         h_str = row["time"].strftime("%H:%M")
         p_val = float(row["precip"])
         s_val = float(row["snow"])
-        r_val = float(row["rain"])
 
         if phases and phases[-1]["phase"] == ph:
             phases[-1]["end_h"] = h_str
             phases[-1]["precip"] += p_val
             phases[-1]["snow"] += s_val
-            phases[-1]["rain"] += r_val
         else:
             phases.append({
                 "phase": ph,
                 "start_h": h_str,
                 "end_h": h_str,
                 "precip": p_val,
-                "snow": s_val,
-                "rain": r_val
+                "snow": s_val
             })
 
     if not phases:
-        return "Yağışsız", False
+        return ["Yağışsız"], "DRY"
 
-    # Tek faz varsa klasik sade görünüm
     unique_phases = {p["phase"] for p in phases}
-    if len(phases) == 1 and len(unique_phases) == 1:
-        ph_item = phases[0]
-        win = ph_item["start_h"] if ph_item["start_h"] == ph_item["end_h"] else f"{ph_item['start_h']}–{ph_item['end_h']}"
-        if ph_item["phase"] == "SNOW":
-            return f"❄️{round(ph_item['snow'], 1)}cm <b>({win})</b>", False
-        elif ph_item["phase"] == "MIX":
-            return f"🌨KKY {round(ph_item['precip'], 1)}mm <b>({win})</b>", True
-        else:
-            return f"💧{round(ph_item['precip'], 1)}mm <b>({win})</b>", False
+    if len(unique_phases) > 1 or len(phases) > 1:
+        card_type = "MIX"
+    else:
+        card_type = phases[0]["phase"]
 
-    # Çoklu faz dönüşümü (Örn: Kar -> KKY -> Yağmur)
-    segments = []
-    for item in phases:
-        win = item["start_h"] if item["start_h"] == item["end_h"] else f"{item['start_h']}–{item['end_h']}"
+    lines = []
+    for item in phases[:3]:
+        win = item["start_h"] if item["start_h"] == item["end_h"] else f"{item['start_h']}-{item['end_h']}"
         if item["phase"] == "SNOW":
             amt = f"{round(item['snow'], 1)}cm" if item["snow"] >= 0.1 else f"{round(item['precip'], 1)}mm"
-            segments.append(f"❄️Kar {amt} ({win})")
+            lines.append(f"Kar {amt} ({win})")
         elif item["phase"] == "MIX":
-            segments.append(f"🌨KKY {round(item['precip'], 1)}mm ({win})")
+            lines.append(f"KKY {round(item['precip'], 1)}mm ({win})")
         else:
-            segments.append(f"🌧Yağmur {round(item['precip'], 1)}mm ({win})")
+            lines.append(f"Yağmur {round(item['precip'], 1)}mm ({win})")
 
-    return " ➔ ".join(segments), True
+    return lines, card_type
 
 def analyze_location(df):
     res = pd.DataFrame()
@@ -220,20 +201,6 @@ def analyze_location(df):
         ph = classify_hourly_phase(row)
         tag = "❄️" if ph == "SNOW" else ("🌨KKY" if ph == "MIX" else "💧")
         rainy_hours_list.append(f"{row['time'].strftime('%H:%M')} ({tag} {round(row['precip'], 1)} mm)")
-    
-    hourly_blocks = []
-    for _, row in today_df.iloc[::3].iterrows():
-        ph = classify_hourly_phase(row)
-        icon = get_weather_icon(row["precip"], row["snow"], row["temp"], is_mixed=(ph == "MIX"))
-        h_str = row["time"].strftime("%H:%M")
-        t_str = f"{round(row['temp'])}°C"
-        _, w_short = deg_to_turkish_wind(row["wind_dir"])
-        p_val = round(row["precip"], 1)
-        if p_val >= 0.1:
-            p_icon = "❄️" if ph == "SNOW" else ("🌨" if ph == "MIX" else "💧")
-            hourly_blocks.append(f"<b>{h_str}</b> {icon} {t_str} ({w_short}) <b>[{p_icon}{p_val}mm]</b>")
-        else:
-            hourly_blocks.append(f"{h_str} {icon} {t_str} <i>({w_short})</i>")
 
     next_2h_precip = res["precip"].iloc[0:2].max()
     models_agree_rain_now = sum(
@@ -251,8 +218,8 @@ def analyze_location(df):
         tot_p = round(group["precip"].sum(), 1)
         tot_s = round(group["snow"].sum(), 1)
         
-        phase_text, has_mixed_shift = build_phase_timeline_text(group)
-        icon = get_weather_icon(tot_p, tot_s, group["temp"].min(), is_mixed=has_mixed_shift)
+        card_lines, card_type = build_card_phase_lines(group)
+        icon = get_weather_icon(tot_p, tot_s, group["temp"].min(), is_mixed=(card_type == "MIX"))
         
         u_g = np.sin(np.deg2rad(group["wind_dir"])).mean()
         v_g = np.cos(np.deg2rad(group["wind_dir"])).mean()
@@ -275,7 +242,8 @@ def analyze_location(df):
             "total_precip": tot_p,
             "total_snow": tot_s,
             "rain_window": rain_window,
-            "phase_text": phase_text,
+            "card_lines": card_lines,
+            "card_type": card_type,
             "max_wind": round(group["wind"].max()),
             "wind_dir_short": dom_w_short,
             "min_freezing_m": round(group["freezing_level"].min())
@@ -283,7 +251,6 @@ def analyze_location(df):
 
     return {
         "hourly": res,
-        "today_blocks": hourly_blocks,
         "rainy_hours": rainy_hours_list,
         "daily": daily_summary,
         "consensus_pct": round(agreement_hours),
@@ -291,54 +258,33 @@ def analyze_location(df):
         "next_2h_precip": round(next_2h_precip, 2)
     }
 
-def _classify_front_type(ref_df, day_indices):
+def _classify_front_short(ref_df, day_indices):
     if len(day_indices) == 0:
         return "yağış geçişi"
 
     start_idx = max(0, day_indices[0] - 6)
     end_idx = min(len(ref_df) - 1, day_indices[-1] + 9)
     win = ref_df.iloc[start_idx:end_idx + 1]
-
     if len(win) < 4:
         return "yağış geçişi"
 
     mid = len(win) // 2
     before_w = win.iloc[:mid]["wind_dir"].mean()
     after_w = win.iloc[mid:]["wind_dir"].mean()
-
-    before_t = win.iloc[:mid]["temp"].mean()
-    after_t = win.iloc[mid:]["temp"].mean()
-    dt = after_t - before_t
+    dt = win.iloc[mid:]["temp"].mean() - win.iloc[:mid]["temp"].mean()
 
     p_min_idx = win["pressure"].idxmin()
-    p_before = win.loc[:p_min_idx, "pressure"]
     p_after = win.loc[p_min_idx:, "pressure"]
-    p_drop = (p_before.iloc[0] - p_before.min()) if len(p_before) > 1 else 0.0
     p_rise = (p_after.iloc[-1] - p_after.min()) if len(p_after) > 1 else 0.0
 
     if (is_southerly(before_w) and is_northerly(after_w)) or (dt <= -2.0 and p_rise >= 1.5):
         _, w_after_short = deg_to_turkish_wind(after_w)
-        return (
-            f"<b>soğuk cephe geçişi</b> (yağışla birlikte rüzgar {w_after_short} yönüne dönüp "
-            f"basınç yükselirken sıcaklığı düşürüyor)"
-        )
-
+        return f"<b>soğuk cephe</b> (rüzgar {w_after_short}'ye dönüp soğutuyor)"
     if (dt >= 2.0 and is_southerly(after_w)) or (is_northerly(before_w) and is_southerly(after_w) and dt >= 1.0):
-        return (
-            f"<b>sıcak cephe geçişi</b> (güneyli ılık ve nemli hava kütlesinin soğuk hava üzerine "
-            f"tırmanmasıyla oluşuyor, yağış sonrası hava ılımanlaşıyor)"
-        )
+        return "<b>sıcak cephe</b> (güneyli ılık hava bindiriyor)"
+    return "<b>siklonik cephe</b> (güneyli nem taşınımı)"
 
-    if p_drop >= 2.0 or is_southerly(before_w):
-        return (
-            f"<b>alçak basınç (siklonik) cephe sistemi</b> (güneyli nem taşınımı ve basınç düşüşüyle "
-            f"beslenen ılıman yağış geçişi)"
-        )
-
-    return "<b>yerel/konvektif yağış geçişi</b>"
-
-def _detect_day_phase_shift_note(grp):
-    """Gün içinde kar -> yağmur veya yağmur -> kar dönüşümü varsa saatini sinoptik yoruma ekler."""
+def _detect_day_phase_shift_short(grp):
     seq = []
     for _, row in grp.iterrows():
         ph = classify_hourly_phase(row)
@@ -354,14 +300,15 @@ def _detect_day_phase_shift_note(grp):
         rain_idx = next((i for i, p in enumerate(phases_only) if p in ("RAIN", "MIX")), None)
         if rain_idx is not None:
             if snow_idx < rain_idx:
-                turn_h = seq[rain_idx][1]
-                return f" Sabah/gece <b>kar</b> olarak başlayan yağış, ısınmayla birlikte saat <b>{turn_h}</b> itibarıyla sulu kar/yağmura dönüyor."
+                return f" → <b>{seq[rain_idx][1]}</b>'de sulu kar/yağmura döner"
             else:
-                turn_h = seq[snow_idx][1]
-                return f" Yağmur olarak başlayan yağış, soğumayla birlikte saat <b>{turn_h}</b> itibarıyla kara çeviriyor."
+                return f" → <b>{seq[snow_idx][1]}</b>'de kara çevirir"
     return ""
 
 def generate_synoptic_commentary(all_results):
+    """
+    Okunması kolay, 3 maddelik kısa ve net sinoptik özet üretir.
+    """
     ref_df = all_results["Emirdağ"]["hourly"].copy()
     avdan_df = all_results["Avdan (Kemerkaya)"]["hourly"].copy()
 
@@ -383,17 +330,14 @@ def generate_synoptic_commentary(all_results):
 
         days_stats.append({
             "label": day_lbl,
-            "short_day": day_lbl.split(" ")[0],
             "indices": grp.index.tolist(),
             "grp": grp,
-            "deg": dom_deg,
             "w_name": w_name,
             "w_short": w_short,
             "is_north": is_northerly(dom_deg),
             "is_south": is_southerly(dom_deg),
             "t_mean": float(grp["temp"].mean()),
             "t_max": float(grp["temp"].max()),
-            "t_min": float(grp["temp"].min()),
             "precip": float(grp["precip"].sum()),
             "snow": float(grp["snow"].sum()),
             "pressure": float(grp["pressure"].mean()),
@@ -401,75 +345,209 @@ def generate_synoptic_commentary(all_results):
         })
 
     if not days_stats:
-        return "5 günlük sinoptik veri hazırlanamadı."
+        return "• Sinoptik veri hazırlanamadı."
 
-    notes = []
+    bullets = []
 
+    # Madde 1: Rüzgar ve Sıcaklık Rejimi
     first = days_stats[0]
-    south_turn_day = next((d for d in days_stats[1:] if d["is_south"]), None)
-    north_turn_day = next((d for d in days_stats[1:] if d["is_north"]), None)
-
-    if first["is_north"] and south_turn_day:
-        idx_s = days_stats.index(south_turn_day)
-        after_temps = [d["t_max"] for d in days_stats[idx_s:]]
-        temp_gain = round(max(after_temps) - first["t_max"], 1)
-        gain_txt = f"gündüz sıcaklıklarını <b>+{temp_gain}°C</b> yükselterek ılımanlaştıracak" if temp_gain >= 2.0 else "soğuk havayı kırarak sıcaklıkları artıracak"
-
-        future_rain_after_south = [d for d in days_stats[idx_s:] if d["precip"] >= 0.5]
-        moisture_txt = (
-            f" ve Akdeniz/Ege üzerinden nem koridoru açarak <b>{future_rain_after_south[0]['label']}</b> günkü yağış sistemine nem taşıyacak"
-            if future_rain_after_south else ""
-        )
-
-        notes.append(
-            f"Başlangıçta <b>{first['w_name']}</b> ile soğuk ve kuru hava hakimken; "
-            f"<b>{south_turn_day['label']}</b> günü rüzgarın <b>{south_turn_day['w_name']}</b> yönüne dönmesi "
-            f"{gain_txt}{moisture_txt}."
-        )
-    elif first["is_south"] and north_turn_day:
-        idx_n = days_stats.index(north_turn_day)
-        temp_drop = round(days_stats[idx_n]["t_max"] - first["t_max"], 1)
-        notes.append(
-            f"Başlangıçta <b>{first['w_name']}</b> ile ılıman ve nemli hava etkiliyken; "
-            f"<b>{north_turn_day['label']}</b> günü rüzgarın <b>{north_turn_day['w_name']}</b> yönüne kırılmasıyla "
-            f"nem taşınımı kesilip sıcaklıklar ({temp_drop}°C) düşüşe geçiyor."
-        )
-    else:
-        notes.append(
-            f"5 günlük süreçte bölge genelinde ağırlıklı olarak <b>{first['w_name']}</b> akışı etkili."
-        )
+    south_turn = next((d for d in days_stats[1:] if d["is_south"]), None)
+    north_turn = next((d for d in days_stats[1:] if d["is_north"]), None)
 
     temp_jumps = []
     for i in range(1, len(days_stats)):
         dt = round(days_stats[i]["t_mean"] - days_stats[i - 1]["t_mean"], 1)
         if dt >= 3.0:
-            temp_jumps.append(f"<b>{days_stats[i]['label']}</b> (+{dt}°C belirgin ısınma)")
+            temp_jumps.append(f"{days_stats[i]['label']} +{dt}°C ısınma")
         elif dt <= -3.0:
-            temp_jumps.append(f"<b>{days_stats[i]['label']}</b> ({dt}°C ani soğuma)")
+            temp_jumps.append(f"{days_stats[i]['label']} {dt}°C ani soğuma")
 
-    if temp_jumps:
-        notes.append(f"🌡 <b>Sıcaklık Kırılması:</b> {', '.join(temp_jumps)}.")
+    jump_suffix = f" ({', '.join(temp_jumps)})" if temp_jumps else ""
 
+    if first["is_north"] and south_turn:
+        bullets.append(
+            f"• <b>Rüzgar & Isı:</b> {first['w_short']} akışı <b>{south_turn['label']}</b> günü <b>{south_turn['w_name']}</b> yönüne dönüp havayı ılımanlaştırıyor{jump_suffix}."
+        )
+    elif first["is_south"] and north_turn:
+        bullets.append(
+            f"• <b>Rüzgar & Isı:</b> {first['w_short']} akışı <b>{north_turn['label']}</b> günü <b>{north_turn['w_name']}</b> yönüne kırılıyor{jump_suffix}."
+        )
+    else:
+        bullets.append(
+            f"• <b>Rüzgar & Isı:</b> Bölgede <b>{first['w_name']}</b> hakim{jump_suffix}."
+        )
+
+    # Madde 2: Yağış ve Cephe Türü
     rainy_days = [d for d in days_stats if d["precip"] >= 0.4 or d["snow"] >= 0.3]
     if rainy_days:
-        front_descriptions = []
+        parts = []
         for d in rainy_days:
-            front_type = _classify_front_type(ref_df, d["indices"])
-            phase_shift_txt = _detect_day_phase_shift_note(d["grp"])
-            if d["min_freeze_rain"] <= 1450 or d["snow"] >= 0.3:
-                elev_note = f" (0°C sınırı {int(d['min_freeze_rain'])} m'ye indiği için <b>Kemerkaya ve Avdan</b> yükseklerinde kar/sulu kar)"
-            else:
-                elev_note = f" (0°C sınırı {int(d['min_freeze_rain'])} m üzerinde olduğundan ovada ağırlıklı <b>yağmur</b>)"
-
-            front_descriptions.append(
-                f"<b>{d['label']}</b> (~{round(d['precip'], 1)} mm): {front_type}{elev_note}{phase_shift_txt}"
-            )
-        notes.append("🌧 <b>Yağış & Cephe Analizi:</b> " + " | ".join(front_descriptions) + ".")
+            f_type = _classify_front_short(ref_df, d["indices"])
+            ph_shift = _detect_day_phase_shift_short(d["grp"])
+            high_snow = " <i>(Kemerkaya/Avdan kar)</i>" if (d["min_freeze_rain"] <= 1450 or d["snow"] >= 0.3) else ""
+            parts.append(f"<b>{d['label']}</b> (~{round(d['precip'], 1)}mm): {f_type}{ph_shift}{high_snow}")
+        bullets.append("• <b>Yağış & Cephe:</b> " + " | ".join(parts))
     else:
         avg_p = round(np.mean([d["pressure"] for d in days_stats]), 1)
-        notes.append(f"☀️ 5 gün boyunca yüksek basınç ({avg_p} hPa) hakim; cephesel yağış yok, gece ayaz/don riskine dikkat.")
+        bullets.append(f"• <b>Basınç & Hava:</b> Yüksek basınç ({avg_p} hPa) hakim; yağış yok, gece ayaz/don riski yüksek.")
 
-    return " ".join(notes)
+    return "\n".join(bullets)
+
+def generate_daily_summary_card(all_results, header_title, output_path="daily_summary_card.png"):
+    """
+    5 istasyon x 5 gün özet tablosunu yüksek okunaklı, renk kodlu infografik kart olarak üretir.
+    """
+    locations = list(all_results.keys())
+    sample_days = [d["date"] for d in all_results[locations[0]]["daily"]]
+    n_rows = len(locations)
+    n_cols = len(sample_days)
+
+    fig_w = 14.5
+    fig_h = 8.4
+    fig, ax = plt.subplots(figsize=(fig_w, fig_h))
+
+    left_col_w = 1.65
+    total_w = left_col_w + n_cols
+    total_h = n_rows + 1.15
+
+    ax.set_xlim(0, total_w)
+    ax.set_ylim(0, total_h)
+    ax.axis("off")
+
+    # Üst Başlık
+    ax.text(
+        total_w / 2, total_h - 0.25,
+        f"5 GÜNLÜK BÖLGE HAVA TAHMİN TABLOSU  |  {header_title}",
+        ha="center", va="center", fontsize=14.5, fontweight="bold", color="#1a252f"
+    )
+    ax.text(
+        total_w / 2, total_h - 0.53,
+        "Mavi: Yağmur   •   Lacivert: Kar   •   Mor: Kar ➔ Yağmur / KKY Dönüşümü   •   Yeşil: Yağışsız",
+        ha="center", va="center", fontsize=9.5, color="#555555"
+    )
+
+    header_y = n_rows + 0.05
+    header_h = 0.42
+
+    # Sol üst köşe etiketi
+    corner_box = patches.FancyBboxPatch(
+        (0.05, header_y), left_col_w - 0.12, header_h,
+        boxstyle="round,pad=0.02", facecolor="#263238", edgecolor="none"
+    )
+    ax.add_patch(corner_box)
+    ax.text(
+        0.05 + (left_col_w - 0.12) / 2, header_y + header_h / 2,
+        "İSTASYON", ha="center", va="center", fontsize=10.5, fontweight="bold", color="white"
+    )
+
+    # Gün Sütun Başlıkları
+    for c_idx, day_str in enumerate(sample_days):
+        x0 = left_col_w + c_idx + 0.04
+        w0 = 0.92
+        d_box = patches.FancyBboxPatch(
+            (x0, header_y), w0, header_h,
+            boxstyle="round,pad=0.02", facecolor="#37474f", edgecolor="none"
+        )
+        ax.add_patch(d_box)
+        ax.text(
+            x0 + w0 / 2, header_y + header_h / 2,
+            translate_date_short(day_str), ha="center", va="center", fontsize=11, fontweight="bold", color="white"
+        )
+
+    # Renk Paletleri
+    palette = {
+        "DRY":  {"bg": "#f1f8e9", "bd": "#aed581", "tag_bg": "#558b2f", "tag": "YAĞIŞSIZ"},
+        "RAIN": {"bg": "#e3f2fd", "bd": "#64b5f6", "tag_bg": "#1565c0", "tag": "YAĞMUR"},
+        "SNOW": {"bg": "#e8eaf6", "bd": "#7986cb", "tag_bg": "#283593", "tag": "KAR"},
+        "MIX":  {"bg": "#f3e5f5", "bd": "#ba68c8", "tag_bg": "#6a1b9a", "tag": "FAZ DÖNÜŞÜMÜ"}
+    }
+
+    short_loc_names = {
+        "Emirdağ": "EMİRDAĞ\n(980 m)",
+        "Bolvadin": "BOLVADİN\n(1015 m)",
+        "Bayat": "BAYAT\n(1060 m)",
+        "Kemerkaya": "KEMERKAYA\n(1150 m)",
+        "Avdan (Kemerkaya)": "AVDAN\n(1350 m)"
+    }
+
+    for r_idx, loc in enumerate(locations):
+        y0 = (n_rows - 1 - r_idx) + 0.06
+        cell_h = 0.88
+        res = all_results[loc]
+
+        # İstasyon Kartı (Sol Sütun)
+        loc_box = patches.FancyBboxPatch(
+            (0.05, y0), left_col_w - 0.12, cell_h,
+            boxstyle="round,pad=0.02", facecolor="#eceff1", edgecolor="#b0bec5", linewidth=1.3
+        )
+        ax.add_patch(loc_box)
+        cx_loc = 0.05 + (left_col_w - 0.12) / 2
+        ax.text(
+            cx_loc, y0 + cell_h * 0.62,
+            short_loc_names.get(loc, loc.upper()),
+            ha="center", va="center", fontsize=10, fontweight="bold", color="#1a252f"
+        )
+        ax.text(
+            cx_loc, y0 + cell_h * 0.20,
+            f"Model Uzlaşısı: %{res['consensus_pct']}",
+            ha="center", va="center", fontsize=8.2, fontweight="bold", color="#546e7a"
+        )
+
+        # Günlük Hücreler
+        for c_idx, d in enumerate(res["daily"]):
+            x0 = left_col_w + c_idx + 0.04
+            w0 = 0.92
+            cx = x0 + w0 / 2
+
+            c_type = d.get("card_type", "DRY")
+            st = palette.get(c_type, palette["DRY"])
+
+            cell = patches.FancyBboxPatch(
+                (x0, y0), w0, cell_h,
+                boxstyle="round,pad=0.02", facecolor=st["bg"], edgecolor=st["bd"], linewidth=1.4
+            )
+            ax.add_patch(cell)
+
+            # Üst rozet (YAĞMUR / KAR / FAZ DÖNÜŞÜMÜ / YAĞIŞSIZ)
+            pill = patches.FancyBboxPatch(
+                (x0 + 0.05, y0 + cell_h - 0.21), w0 - 0.10, 0.16,
+                boxstyle="round,pad=0.01", facecolor=st["tag_bg"], edgecolor="none"
+            )
+            ax.add_patch(pill)
+            ax.text(
+                cx, y0 + cell_h - 0.13,
+                st["tag"], ha="center", va="center", fontsize=7.3, fontweight="bold", color="white"
+            )
+
+            # Gece / Gündüz Sıcaklık + Rüzgar
+            temp_wind_str = f"{d['t_min']}° / {d['t_max']}°C   •   {d['wind_dir_short']} {d['max_wind']}km/s"
+            ax.text(
+                cx, y0 + cell_h - 0.34,
+                temp_wind_str, ha="center", va="center", fontsize=8.8, fontweight="bold", color="#111111"
+            )
+
+            # Yağış / Faz Detay Satırları
+            c_lines = d.get("card_lines", ["Yağışsız"])
+            if len(c_lines) == 1:
+                ax.text(
+                    cx, y0 + 0.23,
+                    c_lines[0], ha="center", va="center",
+                    fontsize=8.6 if c_type != "DRY" else 8.4,
+                    fontweight="bold" if c_type != "DRY" else "normal",
+                    color="#1a237e" if c_type != "DRY" else "#4e5d52"
+                )
+            elif len(c_lines) == 2:
+                ax.text(cx, y0 + 0.31, c_lines[0], ha="center", va="center", fontsize=8.0, fontweight="bold", color="#1a237e")
+                ax.text(cx, y0 + 0.14, c_lines[1], ha="center", va="center", fontsize=8.0, fontweight="bold", color="#4a148c")
+            else:
+                ax.text(cx, y0 + 0.35, c_lines[0], ha="center", va="center", fontsize=7.4, fontweight="bold", color="#1a237e")
+                ax.text(cx, y0 + 0.21, c_lines[1], ha="center", va="center", fontsize=7.4, fontweight="bold", color="#4a148c")
+                ax.text(cx, y0 + 0.08, c_lines[2], ha="center", va="center", fontsize=7.4, fontweight="bold", color="#0d47a1")
+
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=160, bbox_inches="tight")
+    plt.close()
+    return output_path
 
 def generate_comparison_chart(all_results, output_path="forecast_chart.png"):
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 7.5), sharex=True)
