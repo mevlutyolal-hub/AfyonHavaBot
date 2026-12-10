@@ -49,9 +49,13 @@ def is_southerly(deg):
     d = deg % 360
     return 135 <= d <= 245
 
-def get_weather_icon(precip, snow, temp):
-    if snow >= 0.2:
+def get_weather_icon(precip, snow, temp, is_mixed=False):
+    if is_mixed:
+        return "🌨"
+    if snow >= 0.2 and precip <= snow * 1.5:
         return "❄️"
+    elif snow >= 0.2 and precip > snow * 1.5:
+        return "🌨"
     elif precip >= 0.5:
         return "🌧"
     elif precip >= 0.1:
@@ -99,12 +103,97 @@ def weighted_combine_wind_dir(df):
     mean_deg = (np.rad2deg(np.arctan2(u_sum, v_sum)) + 360.0) % 360.0
     return pd.Series(mean_deg, index=df.index)
 
+def classify_hourly_phase(row):
+    """
+    Bir saatlik dilimdeki yağışın fazını belirler:
+    - 'NONE': Yağış yok
+    - 'SNOW': Saf kar
+    - 'MIX': Karla karışık yağmur / sulu kar (KKY)
+    - 'RAIN': Yağmur
+    """
+    p = float(row["precip"])
+    s = float(row["snow"])
+    r = float(row["rain"])
+    t = float(row["temp"])
+
+    if p < 0.1 and s < 0.05:
+        return "NONE"
+
+    # Hem kar hem yağmur bileşeni varsa veya sıcaklık 0.5°C - 2.8°C sınırındaysa KKY
+    if s >= 0.05 and r >= 0.15:
+        return "MIX"
+    if s >= 0.05 and 0.8 <= t <= 2.8:
+        return "MIX"
+    if s >= 0.05 and t < 0.8:
+        return "SNOW"
+    return "RAIN"
+
+def build_phase_timeline_text(group):
+    """
+    Gün içindeki saatlik yağışları fazlarına (Kar -> KKY -> Yağmur) ayırarak
+    hangi saatler arasında ne yağacağını okunaklı özetler.
+    """
+    phases = []
+    for _, row in group.iterrows():
+        ph = classify_hourly_phase(row)
+        if ph == "NONE":
+            continue
+        h_str = row["time"].strftime("%H:%M")
+        p_val = float(row["precip"])
+        s_val = float(row["snow"])
+        r_val = float(row["rain"])
+
+        if phases and phases[-1]["phase"] == ph:
+            phases[-1]["end_h"] = h_str
+            phases[-1]["precip"] += p_val
+            phases[-1]["snow"] += s_val
+            phases[-1]["rain"] += r_val
+        else:
+            phases.append({
+                "phase": ph,
+                "start_h": h_str,
+                "end_h": h_str,
+                "precip": p_val,
+                "snow": s_val,
+                "rain": r_val
+            })
+
+    if not phases:
+        return "Yağışsız", False
+
+    # Tek faz varsa klasik sade görünüm
+    unique_phases = {p["phase"] for p in phases}
+    if len(phases) == 1 and len(unique_phases) == 1:
+        ph_item = phases[0]
+        win = ph_item["start_h"] if ph_item["start_h"] == ph_item["end_h"] else f"{ph_item['start_h']}–{ph_item['end_h']}"
+        if ph_item["phase"] == "SNOW":
+            return f"❄️{round(ph_item['snow'], 1)}cm <b>({win})</b>", False
+        elif ph_item["phase"] == "MIX":
+            return f"🌨KKY {round(ph_item['precip'], 1)}mm <b>({win})</b>", True
+        else:
+            return f"💧{round(ph_item['precip'], 1)}mm <b>({win})</b>", False
+
+    # Çoklu faz dönüşümü (Örn: Kar -> KKY -> Yağmur)
+    segments = []
+    for item in phases:
+        win = item["start_h"] if item["start_h"] == item["end_h"] else f"{item['start_h']}–{item['end_h']}"
+        if item["phase"] == "SNOW":
+            amt = f"{round(item['snow'], 1)}cm" if item["snow"] >= 0.1 else f"{round(item['precip'], 1)}mm"
+            segments.append(f"❄️Kar {amt} ({win})")
+        elif item["phase"] == "MIX":
+            segments.append(f"🌨KKY {round(item['precip'], 1)}mm ({win})")
+        else:
+            segments.append(f"🌧Yağmur {round(item['precip'], 1)}mm ({win})")
+
+    return " ➔ ".join(segments), True
+
 def analyze_location(df):
     res = pd.DataFrame()
     res["time"] = df["time"]
     
     res["temp"] = weighted_combine(df, "temperature_2m", fill_zero=False)
     res["precip"] = weighted_combine(df, "precipitation", fill_zero=True)
+    res["rain"] = weighted_combine(df, "rain", fill_zero=True)
     res["snow"] = weighted_combine(df, "snowfall", fill_zero=True)
     res["wind"] = weighted_combine(df, "wind_speed_10m", fill_zero=True)
     res["wind_dir"] = weighted_combine_wind_dir(df)
@@ -126,20 +215,23 @@ def analyze_location(df):
     today_df = res[res["time"].dt.date == today_date].copy()
     
     rainy_rows = today_df[today_df["precip"] >= 0.1]
-    rainy_hours_list = [
-        f"{row['time'].strftime('%H:%M')} ({round(row['precip'], 1)} mm)"
-        for _, row in rainy_rows.iterrows()
-    ]
+    rainy_hours_list = []
+    for _, row in rainy_rows.iterrows():
+        ph = classify_hourly_phase(row)
+        tag = "❄️" if ph == "SNOW" else ("🌨KKY" if ph == "MIX" else "💧")
+        rainy_hours_list.append(f"{row['time'].strftime('%H:%M')} ({tag} {round(row['precip'], 1)} mm)")
     
     hourly_blocks = []
     for _, row in today_df.iloc[::3].iterrows():
-        icon = get_weather_icon(row["precip"], row["snow"], row["temp"])
+        ph = classify_hourly_phase(row)
+        icon = get_weather_icon(row["precip"], row["snow"], row["temp"], is_mixed=(ph == "MIX"))
         h_str = row["time"].strftime("%H:%M")
         t_str = f"{round(row['temp'])}°C"
         _, w_short = deg_to_turkish_wind(row["wind_dir"])
         p_val = round(row["precip"], 1)
         if p_val >= 0.1:
-            hourly_blocks.append(f"<b>{h_str}</b> {icon} {t_str} ({w_short}) <b>[💧{p_val}mm]</b>")
+            p_icon = "❄️" if ph == "SNOW" else ("🌨" if ph == "MIX" else "💧")
+            hourly_blocks.append(f"<b>{h_str}</b> {icon} {t_str} ({w_short}) <b>[{p_icon}{p_val}mm]</b>")
         else:
             hourly_blocks.append(f"{h_str} {icon} {t_str} <i>({w_short})</i>")
 
@@ -158,7 +250,9 @@ def analyze_location(df):
             break
         tot_p = round(group["precip"].sum(), 1)
         tot_s = round(group["snow"].sum(), 1)
-        icon = get_weather_icon(tot_p, tot_s, group["temp"].min())
+        
+        phase_text, has_mixed_shift = build_phase_timeline_text(group)
+        icon = get_weather_icon(tot_p, tot_s, group["temp"].min(), is_mixed=has_mixed_shift)
         
         u_g = np.sin(np.deg2rad(group["wind_dir"])).mean()
         v_g = np.cos(np.deg2rad(group["wind_dir"])).mean()
@@ -181,6 +275,7 @@ def analyze_location(df):
             "total_precip": tot_p,
             "total_snow": tot_s,
             "rain_window": rain_window,
+            "phase_text": phase_text,
             "max_wind": round(group["wind"].max()),
             "wind_dir_short": dom_w_short,
             "min_freezing_m": round(group["freezing_level"].min())
@@ -197,10 +292,6 @@ def analyze_location(df):
     }
 
 def _classify_front_type(ref_df, day_indices):
-    """
-    Yağışlı günün saatlik basınç, rüzgar yönü ve sıcaklık değişimini inceleyerek
-    cephesel karakterini (Soğuk Cephe, Sıcak Cephe veya Alçak Basınç/Siklonik Geçiş) belirler.
-    """
     if len(day_indices) == 0:
         return "yağış geçişi"
 
@@ -225,7 +316,6 @@ def _classify_front_type(ref_df, day_indices):
     p_drop = (p_before.iloc[0] - p_before.min()) if len(p_before) > 1 else 0.0
     p_rise = (p_after.iloc[-1] - p_after.min()) if len(p_after) > 1 else 0.0
 
-    # 1. Soğuk Cephe: Güneyli rüzgarın kuzey/kuzeybatıya dönmesi + sıcaklık düşüşü + basınç yükselişi
     if (is_southerly(before_w) and is_northerly(after_w)) or (dt <= -2.0 and p_rise >= 1.5):
         _, w_after_short = deg_to_turkish_wind(after_w)
         return (
@@ -233,14 +323,12 @@ def _classify_front_type(ref_df, day_indices):
             f"basınç yükselirken sıcaklığı düşürüyor)"
         )
 
-    # 2. Sıcak Cephe: Soğuk/serin hava üzerine güneyli sıcak-nemli hava bindirmesiyle sıcaklık artışı
     if (dt >= 2.0 and is_southerly(after_w)) or (is_northerly(before_w) and is_southerly(after_w) and dt >= 1.0):
         return (
             f"<b>sıcak cephe geçişi</b> (güneyli ılık ve nemli hava kütlesinin soğuk hava üzerine "
             f"tırmanmasıyla oluşuyor, yağış sonrası hava ılımanlaşıyor)"
         )
 
-    # 3. Siklonik / Oklüzyon Geçişi: Belirgin basınç düşüşü altında ılıman/nemli cephe sistemi
     if p_drop >= 2.0 or is_southerly(before_w):
         return (
             f"<b>alçak basınç (siklonik) cephe sistemi</b> (güneyli nem taşınımı ve basınç düşüşüyle "
@@ -249,11 +337,31 @@ def _classify_front_type(ref_df, day_indices):
 
     return "<b>yerel/konvektif yağış geçişi</b>"
 
+def _detect_day_phase_shift_note(grp):
+    """Gün içinde kar -> yağmur veya yağmur -> kar dönüşümü varsa saatini sinoptik yoruma ekler."""
+    seq = []
+    for _, row in grp.iterrows():
+        ph = classify_hourly_phase(row)
+        if ph == "NONE":
+            continue
+        h_str = row["time"].strftime("%H:%M")
+        if not seq or seq[-1][0] != ph:
+            seq.append((ph, h_str))
+
+    phases_only = [s[0] for s in seq]
+    if "SNOW" in phases_only and ("RAIN" in phases_only or "MIX" in phases_only):
+        snow_idx = phases_only.index("SNOW")
+        rain_idx = next((i for i, p in enumerate(phases_only) if p in ("RAIN", "MIX")), None)
+        if rain_idx is not None:
+            if snow_idx < rain_idx:
+                turn_h = seq[rain_idx][1]
+                return f" Sabah/gece <b>kar</b> olarak başlayan yağış, ısınmayla birlikte saat <b>{turn_h}</b> itibarıyla sulu kar/yağmura dönüyor."
+            else:
+                turn_h = seq[snow_idx][1]
+                return f" Yağmur olarak başlayan yağış, soğumayla birlikte saat <b>{turn_h}</b> itibarıyla kara çeviriyor."
+    return ""
+
 def generate_synoptic_commentary(all_results):
-    """
-    5 günlük (120 saatlik) atmosferik süreci nedensellik zinciriyle yorumlar:
-    Rüzgar rejimi değişimi -> Sıcaklık ve nem taşınımı etkisi -> Cephe türü (Sıcak/Soğuk Cephe) -> Kar sınırı.
-    """
     ref_df = all_results["Emirdağ"]["hourly"].copy()
     avdan_df = all_results["Avdan (Kemerkaya)"]["hourly"].copy()
 
@@ -277,6 +385,7 @@ def generate_synoptic_commentary(all_results):
             "label": day_lbl,
             "short_day": day_lbl.split(" ")[0],
             "indices": grp.index.tolist(),
+            "grp": grp,
             "deg": dom_deg,
             "w_name": w_name,
             "w_short": w_short,
@@ -296,13 +405,11 @@ def generate_synoptic_commentary(all_results):
 
     notes = []
 
-    # 1. Rüzgar Rejimi Dönüşü ve Sıcaklık / Nem Üzerindeki Nedensel Etkisi
     first = days_stats[0]
     south_turn_day = next((d for d in days_stats[1:] if d["is_south"]), None)
     north_turn_day = next((d for d in days_stats[1:] if d["is_north"]), None)
 
     if first["is_north"] and south_turn_day:
-        # Kuzeyden güneye dönüş (ör. Karayel -> Lodos) ve bunun sonraki günlere sıcaklık/nem etkisi
         idx_s = days_stats.index(south_turn_day)
         after_temps = [d["t_max"] for d in days_stats[idx_s:]]
         temp_gain = round(max(after_temps) - first["t_max"], 1)
@@ -332,7 +439,6 @@ def generate_synoptic_commentary(all_results):
             f"5 günlük süreçte bölge genelinde ağırlıklı olarak <b>{first['w_name']}</b> akışı etkili."
         )
 
-    # 2. Kritik Sıcaklık Sıçramaları (Günler arası >= 3°C)
     temp_jumps = []
     for i in range(1, len(days_stats)):
         dt = round(days_stats[i]["t_mean"] - days_stats[i - 1]["t_mean"], 1)
@@ -344,20 +450,19 @@ def generate_synoptic_commentary(all_results):
     if temp_jumps:
         notes.append(f"🌡 <b>Sıcaklık Kırılması:</b> {', '.join(temp_jumps)}.")
 
-    # 3. Yağışlı Sistemler + Cephe Türü Analizi (Sıcak / Soğuk Cephe) + Kar Sınırı
     rainy_days = [d for d in days_stats if d["precip"] >= 0.4 or d["snow"] >= 0.3]
     if rainy_days:
         front_descriptions = []
         for d in rainy_days:
             front_type = _classify_front_type(ref_df, d["indices"])
-            elev_note = ""
+            phase_shift_txt = _detect_day_phase_shift_note(d["grp"])
             if d["min_freeze_rain"] <= 1450 or d["snow"] >= 0.3:
                 elev_note = f" (0°C sınırı {int(d['min_freeze_rain'])} m'ye indiği için <b>Kemerkaya ve Avdan</b> yükseklerinde kar/sulu kar)"
             else:
-                elev_note = f" (0°C sınırı {int(d['min_freeze_rain'])} m üzerinde olduğundan bölge genelinde <b>yağmur</b>)"
+                elev_note = f" (0°C sınırı {int(d['min_freeze_rain'])} m üzerinde olduğundan ovada ağırlıklı <b>yağmur</b>)"
 
             front_descriptions.append(
-                f"<b>{d['label']}</b> (~{round(d['precip'], 1)} mm): {front_type}{elev_note}"
+                f"<b>{d['label']}</b> (~{round(d['precip'], 1)} mm): {front_type}{elev_note}{phase_shift_txt}"
             )
         notes.append("🌧 <b>Yağış & Cephe Analizi:</b> " + " | ".join(front_descriptions) + ".")
     else:
