@@ -19,6 +19,85 @@ MGM_STATIONS = {
     "Kemerkaya": {"istno": [18749], "merkezid": []}
 }
 
+def _deg_to_short_dir(deg):
+    if deg is None:
+        return "-"
+    d = float(deg) % 360
+    dirs = ["K", "KD", "D", "GD", "G", "GB", "B", "KB"]
+    idx = int((d + 22.5) // 45) % 8
+    return dirs[idx]
+
+def fetch_emirdag_instant_obs():
+    """
+    Bot çalıştığı anda Emirdağ MGM istasyonundan (17752) anlık sıcaklık,
+    günlük toplam yağış, rüzgar hızı/yönü ve nem bilgisini çeker.
+    """
+    session = get_retry_session()
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Origin": "https://www.mgm.gov.tr",
+        "Referer": "https://www.mgm.gov.tr/"
+    }
+
+    urls = [
+        "https://servis.mgm.gov.tr/web/sondurumlar?istno=17752",
+        "https://servis.mgm.gov.tr/web/sondurumlar?merkezid=90306"
+    ]
+
+    for url in urls:
+        try:
+            r = session.get(url, headers=headers, timeout=10)
+            if r.status_code == 200 and r.text.strip().startswith("["):
+                data = r.json()
+                if not data:
+                    continue
+                item = data[0]
+
+                temp_raw = item.get("sicaklik")
+                temp = round(float(temp_raw), 1) if temp_raw is not None and float(temp_raw) > -100 else None
+
+                precip = _extract_00now(item)
+
+                # MGM'de ruzgarHiz m/s cinsindendir; km/s'ye çevir (1 m/s = 3.6 km/s)
+                wind_ms_raw = item.get("ruzgarHiz")
+                if wind_ms_raw is not None and float(wind_ms_raw) >= 0:
+                    wind_kmh = round(float(wind_ms_raw) * 3.6)
+                else:
+                    wind_kmh = None
+
+                wind_deg_raw = item.get("ruzgarYon")
+                wind_dir = _deg_to_short_dir(wind_deg_raw) if wind_deg_raw is not None and float(wind_deg_raw) >= 0 else "-"
+
+                nem_raw = item.get("nem")
+                humidity = int(round(float(nem_raw))) if nem_raw is not None and float(nem_raw) >= 0 else None
+
+                obs_time_raw = str(item.get("veriZamani", ""))
+                obs_clock = ""
+                if "T" in obs_time_raw:
+                    try:
+                        # UTC'den TSİ (+3) saatine çevir
+                        dt_utc = datetime.fromisoformat(obs_time_raw.replace("Z", "+00:00"))
+                        dt_tr = dt_utc.astimezone(pytz.timezone("Europe/Istanbul"))
+                        obs_clock = dt_tr.strftime("%H:%M")
+                    except Exception:
+                        obs_clock = ""
+
+                if temp is not None or precip is not None:
+                    return {
+                        "temp": temp,
+                        "precip": precip if precip is not None else 0.0,
+                        "wind_kmh": wind_kmh,
+                        "wind_dir": wind_dir,
+                        "humidity": humidity,
+                        "obs_clock": obs_clock
+                    }
+        except Exception:
+            continue
+
+    return None
+
 def save_morning_forecast_log(date_str, all_results):
     logs = {}
     if os.path.exists(FORECAST_LOG_FILE):
@@ -45,17 +124,13 @@ def _extract_00now(item):
     if raw is None:
         return None
     val = float(raw)
-    if val < -100:  # MGM'nin -9999 (yağış yok) kodu
+    if val < -100:
         return 0.0
     if val >= 0:
         return round(val, 1)
     return None
 
 def fetch_mgm_live():
-    """
-    Resmi OMGİ istasyon numaraları (istno) üzerinden doğrudan o günün
-    (00:00'dan itibaren) gerçek yağış toplamını (yagis00Now) çeker.
-    """
     mgm_results = {}
     session = get_retry_session()
     headers = {
@@ -69,7 +144,6 @@ def fetch_mgm_live():
     for loc_name, cfg in MGM_STATIONS.items():
         found_val = None
 
-        # 1. Öncelik: Resmi OMGİ İstasyon Numarası (istno)
         for ist_id in cfg.get("istno", []):
             try:
                 u1 = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_id}"
@@ -84,7 +158,6 @@ def fetch_mgm_live():
             except Exception:
                 continue
 
-        # 2. Yedek: İlçe Merkez ID (merkezid)
         if found_val is None:
             for m_id in cfg.get("merkezid", []):
                 try:
@@ -154,7 +227,6 @@ def get_mgm_for_target_date(target_date_str, is_past_midnight):
             if val > 0 or loc not in combined:
                 combined[loc] = max(combined.get(loc, 0.0), val)
 
-    # MGM istasyonu olmayan noktaları (Avdan) MGM sözlüğünden çıkar ki Radar/Grid kullanılsın
     combined = {k: v for k, v in combined.items() if k in MGM_STATIONS}
     return combined
 
