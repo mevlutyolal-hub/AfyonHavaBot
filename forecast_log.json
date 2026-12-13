@@ -1,11 +1,4 @@
 {
-  "2026-11-29": {
-    "Emirdağ": 0.0,
-    "Bolvadin": 0.0,
-    "Bayat": 0.0,
-    "Kemerkaya": 0.0,
-    "Avdan (Kemerkaya)": 0.0
-  },
   "2026-11-30": {
     "Emirdağ": 0.6,
     "Bolvadin": 0.0,
@@ -103,5 +96,12 @@
     "Bayat": 9.5,
     "Kemerkaya": 9.3,
     "Avdan (Kemerkaya)": 10.0
+  },
+  "2026-12-14": {
+    "Emirdağ": -0.0,
+    "Bolvadin": -0.0,
+    "Bayat": -0.0,
+    "Kemerkaya": -0.0,
+    "Avdan (Kemerkaya)": -0.0
   }
 }
