@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-15T13:20:52.242535+03:00",
-  "slot_label": "12:00",
+  "timestamp": "2026-12-15T17:59:48.926046+03:00",
+  "slot_label": "18:00",
   "locations": {
     "Emirdağ": {
       "15.12 (Tue)": {
         "t_min": 0,
-        "t_max": 1,
-        "total_precip": 2.9,
-        "total_snow": 1.6,
-        "rain_window": "13:00–20:00"
+        "t_max": 0,
+        "total_precip": 0.8,
+        "total_snow": 0.4,
+        "rain_window": "17:00–19:00"
       },
       "16.12 (Wed)": {
-        "t_min": -3,
+        "t_min": -4,
         "t_max": 2,
-        "total_precip": 0.0,
+        "total_precip": 0.1,
         "total_snow": 0.0,
         "rain_window": null
       },
@@ -32,8 +32,8 @@
         "rain_window": null
       },
       "19.12 (Sat)": {
-        "t_min": -2,
-        "t_max": 6,
+        "t_min": -3,
+        "t_max": 5,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
@@ -42,21 +42,21 @@
     "Bolvadin": {
       "15.12 (Tue)": {
         "t_min": 1,
-        "t_max": 2,
-        "total_precip": 3.2,
-        "total_snow": 1.6,
-        "rain_window": "13:00–19:00"
+        "t_max": 1,
+        "total_precip": 0.7,
+        "total_snow": 0.3,
+        "rain_window": "17:00–18:00"
       },
       "16.12 (Wed)": {
         "t_min": -3,
         "t_max": 2,
-        "total_precip": -0.0,
+        "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
       },
       "17.12 (Thu)": {
-        "t_min": -4,
-        "t_max": 2,
+        "t_min": -5,
+        "t_max": 3,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
@@ -69,7 +69,7 @@
         "rain_window": null
       },
       "19.12 (Sat)": {
-        "t_min": 0,
+        "t_min": -1,
         "t_max": 7,
         "total_precip": 0.0,
         "total_snow": 0.0,
@@ -79,10 +79,10 @@
     "Bayat": {
       "15.12 (Tue)": {
         "t_min": 0,
-        "t_max": 1,
-        "total_precip": 2.8,
-        "total_snow": 1.3,
-        "rain_window": "13:00–19:00"
+        "t_max": 0,
+        "total_precip": 1.2,
+        "total_snow": 0.6,
+        "rain_window": "17:00–19:00"
       },
       "16.12 (Wed)": {
         "t_min": -5,
@@ -99,7 +99,7 @@
         "rain_window": null
       },
       "18.12 (Fri)": {
-        "t_min": -3,
+        "t_min": -4,
         "t_max": 5,
         "total_precip": 0.0,
         "total_snow": 0.0,
@@ -107,7 +107,7 @@
       },
       "19.12 (Sat)": {
         "t_min": -1,
-        "t_max": 9,
+        "t_max": 8,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
@@ -116,10 +116,10 @@
     "Kemerkaya": {
       "15.12 (Tue)": {
         "t_min": -3,
-        "t_max": -1,
-        "total_precip": 2.6,
-        "total_snow": 1.8,
-        "rain_window": "13:00–20:00"
+        "t_max": -2,
+        "total_precip": 0.8,
+        "total_snow": 0.5,
+        "rain_window": "17:00–18:00"
       },
       "16.12 (Wed)": {
         "t_min": -7,
@@ -137,13 +137,13 @@
       },
       "18.12 (Fri)": {
         "t_min": -5,
-        "t_max": 3,
+        "t_max": 2,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
       },
       "19.12 (Sat)": {
-        "t_min": -2,
+        "t_min": -3,
         "t_max": 6,
         "total_precip": 0.0,
         "total_snow": 0.0,
@@ -153,10 +153,10 @@
     "Avdan (Kemerkaya)": {
       "15.12 (Tue)": {
         "t_min": -3,
-        "t_max": -1,
-        "total_precip": 2.7,
-        "total_snow": 1.9,
-        "rain_window": "13:00–20:00"
+        "t_max": -3,
+        "total_precip": 0.9,
+        "total_snow": 0.6,
+        "rain_window": "17:00–20:00"
       },
       "16.12 (Wed)": {
         "t_min": -8,
@@ -173,15 +173,15 @@
         "rain_window": null
       },
       "18.12 (Fri)": {
-        "t_min": -5,
-        "t_max": 3,
+        "t_min": -6,
+        "t_max": 2,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
       },
       "19.12 (Sat)": {
         "t_min": -2,
-        "t_max": 7,
+        "t_max": 6,
         "total_precip": 0.0,
         "total_snow": 0.0,
         "rain_window": null
