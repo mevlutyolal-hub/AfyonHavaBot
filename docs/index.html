@@ -619,14 +619,8 @@
     };
 
     const WIND_FLOW_DEG = {
-      'K': 180,
-      'KD': 225,
-      'D': 270,
-      'GD': 315,
-      'G': 0,
-      'GB': 45,
-      'B': 90,
-      'KB': 135
+      'K': 180, 'KD': 225, 'D': 270, 'GD': 315,
+      'G': 0, 'GB': 45, 'B': 90, 'KB': 135
     };
 
     let weatherData = null;
@@ -648,11 +642,7 @@
     function getWindArrowSvg(dirShort) {
       const dir = (dirShort || '-').toUpperCase();
       const deg = WIND_FLOW_DEG[dir] !== undefined ? WIND_FLOW_DEG[dir] : 0;
-      return `
-        <svg class="wind-arrow-svg" viewBox="0 0 24 24" style="transform: rotate(${deg}deg);">
-          <path d="M12 3L19 19L12 15.5L5 19L12 3Z" fill="currentColor"/>
-        </svg>
-      `;
+      return `<svg class="wind-arrow-svg" viewBox="0 0 24 24" style="transform: rotate(${deg}deg);"><path d="M12 3L19 19L12 15.5L5 19L12 3Z" fill="currentColor"/></svg>`;
     }
 
     function renderWindBadge(dirShort, maxWind) {
@@ -661,12 +651,7 @@
       if (dir.startsWith('K')) toneClass = 'wind-north';
       else if (dir.startsWith('G')) toneClass = 'wind-south';
 
-      return `
-        <span class="wind-chip ${toneClass}" title="Hakim Rüzgar: ${dir}">
-          ${getWindArrowSvg(dir)}
-          <span>${dir} ${maxWind} km/s</span>
-        </span>
-      `;
+      return `<span class="wind-chip ${toneClass}" title="Hakim Rüzgar: ${dir}">${getWindArrowSvg(dir)}<span>${dir} ${maxWind} km/s</span></span>`;
     }
 
     function applyDynamicSky(cardType) {
@@ -777,7 +762,6 @@
         srcEl.textContent = `5 Model Konsensüs Tahmini`;
       }
 
-      // Üst Hero Rüzgar Rozeti (MGM Anlık + Tahmin veya Model Tahmini)
       const windPill = document.getElementById('heroWindPill');
       if (liveEntry && liveEntry.wind_kmh !== null && liveEntry.wind_kmh !== undefined) {
         const wDir = liveEntry.wind_dir || '-';
