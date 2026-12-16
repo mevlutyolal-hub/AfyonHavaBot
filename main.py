@@ -6,12 +6,12 @@ import pytz
 from scraper_models import LOCATIONS, fetch_multimodel_data
 from analyzer import (
     analyze_location,
-    generate_daily_summary_card,
     generate_comparison_chart,
     generate_trend_diff_chart,
     generate_synoptic_commentary,
     deg_to_turkish_wind
 )
+from weather_ui_card import generate_mobile_weather_card
 from daily_rain_logger import (
     get_daily_precipitation_report,
     save_morning_forecast_log,
@@ -75,7 +75,7 @@ def send_telegram_photo(photo_path, caption=""):
     with open(photo_path, "rb") as photo:
         files = {"photo": photo}
         data = {"chat_id": TELEGRAM_CHAT_ID, "caption": caption, "parse_mode": "HTML"}
-        r = requests.post(url, files=files, data=data, timeout=20)
+        r = requests.post(url, files=files, data=data, timeout=25)
         r.raise_for_status()
 
 def get_active_forecast_slot(now):
@@ -91,8 +91,10 @@ def get_active_forecast_slot(now):
         return "23:00", "GECE HAVA TAHMİNİ"
     return None, None
 
-def build_reality_check_blocks(all_results, today_key, station_names=("Emirdağ", "Bayat")):
-    sections = []
+def collect_live_comparison_data(all_results, today_key, station_names=("Emirdağ", "Bayat")):
+    live_map = {}
+    text_lines = []
+
     for loc_name in station_names:
         obs = fetch_station_instant_obs(loc_name)
         if not obs or loc_name not in all_results:
@@ -111,8 +113,13 @@ def build_reality_check_blocks(all_results, today_key, station_names=("Emirdağ"
         except Exception:
             pred_cum_precip = round(float(curr_row["precip"]), 1)
 
-        clock_tag = f" ({obs['obs_clock']})" if obs.get("obs_clock") else ""
+        obs["pred_temp"] = pred_temp
+        obs["pred_precip"] = pred_cum_precip
+        obs["pred_wind"] = pred_wind
+        obs["pred_wind_dir"] = pred_w_short
+        live_map[loc_name] = obs
 
+        clock_tag = f" ({obs['obs_clock']})" if obs.get("obs_clock") else ""
         if obs["temp"] is not None:
             dt = round(obs["temp"] - pred_temp, 1)
             dt_sign = "+" if dt > 0 else ""
@@ -120,19 +127,14 @@ def build_reality_check_blocks(all_results, today_key, station_names=("Emirdağ"
         else:
             temp_str = f"🌡 Tahmin {pred_temp}°C"
 
-        act_p = obs["precip"]
-        precip_str = f"💧 {pred_cum_precip} ➔ <b>{act_p} mm</b>"
-
-        if obs["wind_kmh"] is not None:
-            wind_str = f"💨 {pred_w_short} {pred_wind} ➔ <b>{obs['wind_dir']} {obs['wind_kmh']} km/s</b>"
-        else:
-            wind_str = f"💨 {pred_w_short} {pred_wind} km/s"
-
-        sections.append(
-            f"📡 <b>{loc_name}{clock_tag}:</b> {temp_str}  |  {precip_str}  |  {wind_str}"
+        precip_str = f"💧 {pred_cum_precip} ➔ <b>{obs['precip']} mm</b>"
+        wind_str = (
+            f"💨 {pred_w_short} {pred_wind} ➔ <b>{obs['wind_dir']} {obs['wind_kmh']} km/s</b>"
+            if obs["wind_kmh"] is not None else f"💨 {pred_w_short} {pred_wind} km/s"
         )
+        text_lines.append(f"📡 <b>{loc_name}{clock_tag}:</b> {temp_str}  |  {precip_str}  |  {wind_str}")
 
-    return "\n".join(sections) if sections else None
+    return live_map, ("\n".join(text_lines) if text_lines else None)
 
 def run():
     tz = pytz.timezone("Europe/Istanbul")
@@ -202,9 +204,8 @@ def run():
                 }
 
         synoptic_bullets = generate_synoptic_commentary(all_results)
-        reality_block = build_reality_check_blocks(all_results, today_key, ("Emirdağ", "Bayat"))
+        live_map, reality_block = collect_live_comparison_data(all_results, today_key, ("Emirdağ", "Bayat"))
 
-        # Bugün kalan saatlerde yağış olan istasyonları tek satırda özetle
         today_rain_alerts = []
         for loc, res in all_results.items():
             if res["rainy_hours"]:
@@ -231,14 +232,22 @@ def run():
 
         report_text = "\n".join(lines).strip()
 
-        summary_card_path = generate_daily_summary_card(all_results, header_title)
+        mobile_ui_path = generate_mobile_weather_card(
+            all_results,
+            header_title=header_title,
+            date_display=now.strftime("%d.%m.%Y"),
+            live_obs_map=live_map
+        )
         chart_path = generate_comparison_chart(all_results)
         trend_chart_path = generate_trend_diff_chart(all_results, prev_forecast_data, current_slot_label)
         
+        # 1. Önce mobil uygulama ekran görüntüsü kalitesindeki ana kartı gönder
+        send_telegram_photo(mobile_ui_path, caption=f"📱 <b>{header_title}</b> | Afyonkarahisar 5 Günlük Bölge Kartı")
+        # 2. Kısa sinoptik özet & canlı MGM kıyaslama mesajı
         send_telegram_message(report_text)
-        send_telegram_photo(summary_card_path, caption=f"📋 <b>5 Günlük Bölge Özeti</b> ({header_title})")
-        send_telegram_photo(chart_path, caption=f"📈 <b>120 Saatlik Sıcaklık & Yağış Eğrisi</b>")
-        
+        # 3. 120 saatlik sıcaklık & yağış eğrisi
+        send_telegram_photo(chart_path, caption="📈 <b>120 Saatlik Sıcaklık & Yağış Eğrisi</b>")
+        # 4. Tahmin değişim özeti
         if trend_chart_path:
             prev_lbl = prev_forecast_data.get("slot_label", "Önceki")
             send_telegram_photo(
