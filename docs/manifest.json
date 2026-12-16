@@ -1,18 +1,20 @@
 {
   "name": "AfyonHava • Bölgesel Tahmin",
   "short_name": "AfyonHava",
-  "description": "Emirdağ, Bolvadin, Bayat, Kemerkaya ve Avdan için Çoklu Model & MGM Canlı Hava Durumu",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f2038",
-  "theme_color": "#0f2038",
-  "orientation": "portrait",
+  "theme_color": "#123a70",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
