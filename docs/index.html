@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AfyonHava • Bölgesel Tahmin</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AfyonHava" />
+  <meta name="theme-color" content="#0f2038" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <style>
+    :root {
+      --bg-top: #102442;
+      --bg-mid: #1c3d6e;
+      --bg-bot: #0c1a30;
+      --glass: rgba(255, 255, 255, 0.11);
+      --glass-strong: rgba(255, 255, 255, 0.17);
+      --border: rgba(255, 255, 255, 0.22);
+      --text-main: #ffffff;
+      --text-sub: rgba(220, 235, 255, 0.78);
+      --accent: #64b5f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      padding-top: calc(env(safe-area-inset-top) + 14px);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+      padding-left: 16px;
+      padding-right: 16px;
+      transition: background 0.6s ease;
+    }
+
+    .app-container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .app-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-sub);
+    }
+
+    .update-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #69f0ae;
+      box-shadow: 0 0 8px #69f0ae;
+    }
+
+    .loc-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .loc-tabs::-webkit-scrollbar { display: none; }
+
+    .loc-tab {
+      flex: 0 0 auto;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .loc-tab.active {
+      background: #ffffff;
+      color: #0f2442;
+      border-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 10px 0 22px;
+    }
+
+    .hero-city {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-elev {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .hero-temp {
+      font-size: 76px;
+      font-weight: 200;
+      line-height: 1.05;
+      margin: 8px 0 4px;
+      letter-spacing: -2px;
+    }
+
+    .hero-cond {
+      font-size: 18px;
+      font-weight: 500;
+      color: #e3f2fd;
+    }
+
+    .hero-minmax {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mgm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mgm-box {
+      background: rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .mgm-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #81d4fa;
+      margin-bottom: 4px;
+    }
+
+    .mgm-val {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .mgm-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .hourly-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .hourly-strip::-webkit-scrollbar { display: none; }
+
+    .hour-item {
+      flex: 0 0 auto;
+      min-width: 58px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hour-time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .hour-icon {
+      font-size: 22px;
+    }
+
+    .hour-precip {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4fc3f7;
+      min-height: 14px;
+    }
+
+    .hour-temp {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .daily-row {
+      display: grid;
+      grid-template-columns: 82px 34px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .daily-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .day-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .day-icon {
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .day-right {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .temp-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .t-min {
+      font-size: 14px;
+      font-weight: 600;
+      color: #90caf9;
+      width: 32px;
+      text-align: right;
+    }
+
+    .t-max {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffe082;
+      width: 32px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4fc3f7, #ffd54f);
+    }
+
+    .phase-tags {
+      font-size: 12px;
+      color: #e1f5fe;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .phase-badge {
+      background: rgba(255,255,255,0.14);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .synoptic-box {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #eef6ff;
+    }
+    .synoptic-box b { color: #ffd54f; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .meta-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .meta-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="app-title">AFYONHAVA • 5 MODEL KONSENSÜSÜ</div>
+      <div class="update-pill" onclick="loadWeatherData(true)">
+        <span class="live-dot"></span>
+        <span id="updatedAt">Yükleniyor...</span>
+      </div>
+    </div>
+
+    <div class="loc-tabs" id="locTabs"></div>
+
+    <div class="hero">
+      <div class="hero-city" id="heroCity">Emirdağ</div>
+      <div class="hero-elev" id="heroElev">980 m • İlçe Merkezi</div>
+      <div class="hero-temp" id="heroTemp">--°</div>
+      <div class="hero-cond" id="heroCond">Veriler alınıyor...</div>
+      <div class="hero-minmax" id="heroMinMax">Y:--°  D:--°</div>
+    </div>
+
+    <div class="glass-card" id="mgmCard" style="display:none;">
+      <div class="card-header">
+        <span>📡 MGM Canlı Gözlem & Sapma</span>
+        <span>Gerçek Zamanlı</span>
+      </div>
+      <div class="mgm-grid" id="mgmGrid"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span>🕒 Saatlik Tahmin & Faz Geçişi</span>
+        <span id="consensusBadge">Uzlaşı: --%</span>
+      </div>
+      <div class="hourly-strip" id="hourlyStrip"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span>📅 5 Günlük Bölge Tahmini</span>
+        <span>Kar ➔ KKY ➔ Yağmur</span>
+      </div>
+      <div id="dailyList"></div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-header">
+        <span>🧭 Sinoptik Değerlendirme</span>
+        <span>Cephe & Rüzgar Analizi</span>
+      </div>
+      <div class="synoptic-box" id="synopticText">Sinoptik analiz yükleniyor...</div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="glass-card" style="margin-bottom:0;">
+        <div class="card-header" style="margin-bottom:4px;"><span>💨 Rüzgar</span></div>
+        <div class="meta-val" id="metaWind">-- km/s</div>
+        <div class="meta-desc" id="metaWindDir">Hakim yön bekleniyor</div>
+      </div>
+      <div class="glass-card" style="margin-bottom:0;">
+        <div class="card-header" style="margin-bottom:4px;"><span>❄️ 0°C Kar Sınırı</span></div>
+        <div class="meta-val" id="metaFreeze">-- m</div>
+        <div class="meta-desc" id="metaFreezeNote">Donma seviyesi yüksekliği</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const TR_DAYS = { Mon: 'Pzt', Tue: 'Sal', Wed: 'Çar', Thu: 'Per', Fri: 'Cum', Sat: 'Cmt', Sun: 'Paz' };
+    const ELEV_DESC = {
+      'Emirdağ': '980 m • İlçe Merkezi',
+      'Bolvadin': '1015 m • Akarçay Ovası',
+      'Bayat': '1060 m • Kuzey Geçidi',
+      'Kemerkaya': '1150 m • Yamaç Hattı',
+      'Avdan (Kemerkaya)': '1350 m • Yüksek Yayla'
+    };
+
+    let weatherData = null;
+    let selectedLoc = 'Emirdağ';
+
+    function trDate(str) {
+      let out = str;
+      for (const [k, v] of Object.entries(TR_DAYS)) out = out.replace(k, v);
+      return out;
+    }
+
+    function phaseIcon(ph, temp) {
+      if (ph === 'SNOW') return '❄️';
+      if (ph === 'MIX') return '🌨';
+      if (ph === 'RAIN') return '🌧';
+      return temp <= 1 ? '🥶' : '⛅';
+    }
+
+    function applyDynamicSky(cardType) {
+      const root = document.documentElement.style;
+      if (cardType === 'SNOW') {
+        root.setProperty('--bg-top', '#14233c');
+        root.setProperty('--bg-mid', '#25416b');
+        root.setProperty('--bg-bot', '#111e33');
+      } else if (cardType === 'RAIN' || cardType === 'MIX') {
+        root.setProperty('--bg-top', '#162b46');
+        root.setProperty('--bg-mid', '#274873');
+        root.setProperty('--bg-bot', '#122238');
+      } else {
+        root.setProperty('--bg-top', '#123a70');
+        root.setProperty('--bg-mid', '#2364b0');
+        root.setProperty('--bg-bot', '#143563');
+      }
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('locTabs');
+      container.innerHTML = '';
+      Object.keys(weatherData.locations).forEach(loc => {
+        const btn = document.createElement('button');
+        btn.className = 'loc-tab' + (loc === selectedLoc ? ' active' : '');
+        btn.textContent = loc.includes('Avdan') ? 'Avdan (1350m)' : loc;
+        btn.onclick = () => {
+          selectedLoc = loc;
+          renderTabs();
+          renderLocation();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLocation() {
+      if (!weatherData || !weatherData.locations[selectedLoc]) return;
+      const locData = weatherData.locations[selectedLoc];
+      const today = locData.daily[0];
+      const firstHour = locData.hourly_48h[0] || { temp: today.t_max, wind: today.max_wind, wind_dir: today.wind_dir_short, phase: 'NONE' };
+
+      applyDynamicSky(today.card_type);
+
+      const liveEntry = weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null;
+      const displayTemp = (liveEntry && liveEntry.temp !== null) ? liveEntry.temp : firstHour.temp;
+
+      document.getElementById('heroCity').textContent = selectedLoc.includes('Avdan') ? 'Avdan Yaylası' : selectedLoc;
+      document.getElementById('heroElev').textContent = ELEV_DESC[selectedLoc] || `${locData.elevation} m`;
+      document.getElementById('heroTemp').textContent = `${Math.round(displayTemp)}°`;
+      document.getElementById('heroCond').textContent = today.card_lines.join(' ➔ ');
+      document.getElementById('heroMinMax').textContent = `En Yüksek: ${today.t_max}°   En Düşük: ${today.t_min}°`;
+      document.getElementById('consensusBadge').textContent = `Uzlaşı: %${locData.consensus_pct}`;
+
+      const hStrip = document.getElementById('hourlyStrip');
+      hStrip.innerHTML = '';
+      locData.hourly_48h.slice(0, 24).forEach((h, i) => {
+        const div = document.createElement('div');
+        div.className = 'hour-item';
+        const pTxt = h.precip >= 0.1 ? `${h.precip}mm` : '';
+        div.innerHTML = `
+          <div class="hour-time">${i === 0 ? 'Şimdi' : h.time}</div>
+          <div class="hour-icon">${phaseIcon(h.phase, h.temp)}</div>
+          <div class="hour-precip">${pTxt}</div>
+          <div class="hour-temp">${Math.round(h.temp)}°</div>
+        `;
+        hStrip.appendChild(div);
+      });
+
+      const allMins = locData.daily.map(d => d.t_min);
+      const allMaxs = locData.daily.map(d => d.t_max);
+      const gMin = Math.min(...allMins);
+      const gMax = Math.max(...allMaxs);
+      const span = Math.max(1, gMax - gMin);
+
+      const dList = document.getElementById('dailyList');
+      dList.innerHTML = '';
+      locData.daily.forEach((d, idx) => {
+        const leftPct = ((d.t_min - gMin) / span) * 100;
+        const widthPct = Math.max(12, ((d.t_max - d.t_min) / span) * 100);
+        const badges = d.card_lines.map(l => `<span class="phase-badge">${l}</span>`).join(' ➔ ');
+
+        const row = document.createElement('div');
+        row.className = 'daily-row';
+        row.innerHTML = `
+          <div class="day-name">${idx === 0 ? 'Bugün' : trDate(d.date)}</div>
+          <div class="day-icon">${d.icon}</div>
+          <div class="day-right">
+            <div class="temp-bar-wrap">
+              <div class="t-min">${d.t_min}°</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="left:${leftPct}%; width:${widthPct}%;"></div>
+              </div>
+              <div class="t-max">${d.t_max}°</div>
+            </div>
+            <div class="phase-tags">${badges}</div>
+          </div>
+        `;
+        dList.appendChild(row);
+      });
+
+      document.getElementById('metaWind').textContent = `${today.wind_dir_short} ${today.max_wind} km/s`;
+      document.getElementById('metaWindDir').textContent = `Gün içi maksimum rüzgar hızı`;
+      document.getElementById('metaFreeze').textContent = `${today.min_freezing_m} m`;
+      document.getElementById('metaFreezeNote').textContent =
+        today.min_freezing_m <= locData.elevation ? 'İstasyon rakımı kar sınırında' : 'Yağış anında yağmur sınırında';
+    }
+
+    function renderGlobalCards() {
+      document.getElementById('updatedAt').textContent = weatherData.updated_at;
+      document.getElementById('synopticText').innerHTML = weatherData.synoptic_html.replace(/\n/g, '<br/>');
+
+      const mgmCard = document.getElementById('mgmCard');
+      const mgmGrid = document.getElementById('mgmGrid');
+      if (weatherData.live_mgm && Object.keys(weatherData.live_mgm).length > 0) {
+        mgmCard.style.display = 'block';
+        mgmGrid.innerHTML = '';
+        for (const [stName, obs] of Object.entries(weatherData.live_mgm)) {
+          const tVal = obs.temp !== null ? `${obs.temp}°C` : '--';
+          const pTxt = `Yağış: ${obs.precip} mm (Tahmin: ${obs.pred_precip} mm)`;
+          const wTxt = `Rüzgar: ${obs.wind_dir} ${obs.wind_kmh ?? '-'} km/s`;
+          const box = document.createElement('div');
+          box.className = 'mgm-box';
+          box.innerHTML = `
+            <div class="mgm-title">● ${stName.toUpperCase()} (${obs.obs_clock || 'MGM'})</div>
+            <div class="mgm-val">${tVal} <span style="font-size:12px;font-weight:400;color:#b3e5fc;">(Tahmin ${obs.pred_temp}°)</span></div>
+            <div class="mgm-sub">${pTxt}<br/>${wTxt}</div>
+          `;
+          mgmGrid.appendChild(box);
+        }
+      }
+    }
+
+    async function loadWeatherData(forceRefresh = false) {
+      try {
+        const url = './weather_data.json' + (forceRefresh ? '?t=' + Date.now() : '');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('JSON bulunamadı');
+        weatherData = await res.json();
+        renderTabs();
+        renderGlobalCards();
+        renderLocation();
+      } catch (err) {
+        document.getElementById('updatedAt').textContent = 'İlk veri bekleniyor';
+        document.getElementById('heroCond').textContent = 'GitHub Actions çalıştığında veriler otomatik yüklenecek.';
+      }
+    }
+
+    loadWeatherData();
+  </script>
+</body>
+</html>
