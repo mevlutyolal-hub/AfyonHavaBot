@@ -1,51 +1,51 @@
 {
-  "updated_at": "16.12.2026 21:35",
-  "updated_iso": "2026-12-16T21:35:04.775094+03:00",
+  "updated_at": "16.12.2026 21:43",
+  "updated_iso": "2026-12-16T21:43:12.568850+03:00",
   "synoptic_html": "• <b>Rüzgar & Isı:</b> Bölgede <b>Güneybatı (Lodos)</b> hakim (20.12 (Paz) +3.6°C ısınma).\n• <b>Basınç & Hava:</b> Yüksek basınç (913.5 hPa) hakim; yağış yok, gece ayaz/don riski yüksek.",
   "live_mgm": {
     "Emirdağ": {
       "temp": -1.9,
       "precip": 0.3,
-      "wind_kmh": 3,
-      "wind_dir": "KB",
-      "humidity": 83,
-      "obs_clock": "21:29",
+      "wind_kmh": 9,
+      "wind_dir": "B",
+      "humidity": 84,
+      "obs_clock": "21:39",
       "pred_temp": -1.9,
       "pred_precip": 0.0,
       "pred_wind": 4,
       "pred_wind_dir": "B"
     },
     "Bolvadin": {
-      "temp": -1.9,
+      "temp": -2.0,
       "precip": 0.1,
-      "wind_kmh": 23,
+      "wind_kmh": 22,
       "wind_dir": "KB",
-      "humidity": 81,
-      "obs_clock": "21:28",
+      "humidity": 82,
+      "obs_clock": "21:38",
       "pred_temp": -1.2,
       "pred_precip": 0.2,
       "pred_wind": 8,
       "pred_wind_dir": "K"
     },
     "Bayat": {
-      "temp": -2.9,
+      "temp": -3.1,
       "precip": 0.0,
-      "wind_kmh": 6,
+      "wind_kmh": 5,
       "wind_dir": "K",
-      "humidity": 84,
-      "obs_clock": "21:29",
+      "humidity": 85,
+      "obs_clock": "21:39",
       "pred_temp": -3.3,
       "pred_precip": 0.0,
       "pred_wind": 5,
       "pred_wind_dir": "KB"
     },
     "Kemerkaya": {
-      "temp": -4.1,
+      "temp": -4.0,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "21:29",
+      "obs_clock": "21:39",
       "pred_temp": -5.4,
       "pred_precip": 0.0,
       "pred_wind": 5,
@@ -72,7 +72,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "GB",
-          "min_freezing_m": 637
+          "min_freezing_m": 627
         },
         {
           "date": "17.12 (Thu)",
@@ -88,7 +88,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "G",
-          "min_freezing_m": 510
+          "min_freezing_m": 507
         },
         {
           "date": "18.12 (Fri)",
@@ -104,7 +104,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "G",
-          "min_freezing_m": 1647
+          "min_freezing_m": 1643
         },
         {
           "date": "19.12 (Sat)",
@@ -136,7 +136,7 @@
           "card_type": "DRY",
           "max_wind": 6,
           "wind_dir_short": "G",
-          "min_freezing_m": 2290
+          "min_freezing_m": 2350
         }
       ],
       "hourly_48h": [
@@ -641,7 +641,7 @@
           "card_type": "DRY",
           "max_wind": 8,
           "wind_dir_short": "K",
-          "min_freezing_m": 770
+          "min_freezing_m": 757
         },
         {
           "date": "17.12 (Thu)",
@@ -657,7 +657,7 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "KD",
-          "min_freezing_m": 577
+          "min_freezing_m": 573
         },
         {
           "date": "18.12 (Fri)",
@@ -689,7 +689,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "KD",
-          "min_freezing_m": 2917
+          "min_freezing_m": 2953
         },
         {
           "date": "20.12 (Sun)",
@@ -705,7 +705,7 @@
           "card_type": "DRY",
           "max_wind": 3,
           "wind_dir_short": "K",
-          "min_freezing_m": 2183
+          "min_freezing_m": 2230
         }
       ],
       "hourly_48h": [
@@ -1210,7 +1210,7 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "KB",
-          "min_freezing_m": 647
+          "min_freezing_m": 633
         },
         {
           "date": "17.12 (Thu)",
@@ -1226,7 +1226,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "B",
-          "min_freezing_m": 567
+          "min_freezing_m": 560
         },
         {
           "date": "18.12 (Fri)",
@@ -1242,7 +1242,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "GB",
-          "min_freezing_m": 1793
+          "min_freezing_m": 1790
         },
         {
           "date": "19.12 (Sat)",
@@ -1258,7 +1258,7 @@
           "card_type": "DRY",
           "max_wind": 6,
           "wind_dir_short": "GB",
-          "min_freezing_m": 2407
+          "min_freezing_m": 2400
         },
         {
           "date": "20.12 (Sun)",
@@ -1274,7 +1274,7 @@
           "card_type": "DRY",
           "max_wind": 11,
           "wind_dir_short": "GB",
-          "min_freezing_m": 2200
+          "min_freezing_m": 2270
         }
       ],
       "hourly_48h": [
@@ -1779,7 +1779,7 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "K",
-          "min_freezing_m": 827
+          "min_freezing_m": 813
         },
         {
           "date": "17.12 (Thu)",
@@ -1795,7 +1795,7 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "D",
-          "min_freezing_m": 800
+          "min_freezing_m": 790
         },
         {
           "date": "18.12 (Fri)",
@@ -1811,7 +1811,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "GD",
-          "min_freezing_m": 1760
+          "min_freezing_m": 1757
         },
         {
           "date": "19.12 (Sat)",
@@ -1827,7 +1827,7 @@
           "card_type": "DRY",
           "max_wind": 7,
           "wind_dir_short": "G",
-          "min_freezing_m": 2407
+          "min_freezing_m": 2413
         },
         {
           "date": "20.12 (Sun)",
@@ -1843,7 +1843,7 @@
           "card_type": "DRY",
           "max_wind": 10,
           "wind_dir_short": "G",
-          "min_freezing_m": 2177
+          "min_freezing_m": 2237
         }
       ],
       "hourly_48h": [
@@ -2348,7 +2348,7 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "KD",
-          "min_freezing_m": 893
+          "min_freezing_m": 880
         },
         {
           "date": "17.12 (Thu)",
@@ -2364,7 +2364,7 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "D",
-          "min_freezing_m": 890
+          "min_freezing_m": 873
         },
         {
           "date": "18.12 (Fri)",
@@ -2380,7 +2380,7 @@
           "card_type": "DRY",
           "max_wind": 4,
           "wind_dir_short": "GD",
-          "min_freezing_m": 1213
+          "min_freezing_m": 1210
         },
         {
           "date": "19.12 (Sat)",
@@ -2412,7 +2412,7 @@
           "card_type": "DRY",
           "max_wind": 11,
           "wind_dir_short": "GB",
-          "min_freezing_m": 2187
+          "min_freezing_m": 2250
         }
       ],
       "hourly_48h": [
