@@ -2,9 +2,6 @@ import pandas as pd
 import numpy as np
 from datetime import datetime
 import pytz
-import matplotlib.pyplot as plt
-import matplotlib.dates as mdates
-import matplotlib.patches as patches
 
 MODEL_WEIGHTS = {
     "ecmwf_ifs025": 0.30,
@@ -99,7 +96,6 @@ def weighted_combine(df, prefix, fill_zero=False):
     n = len(df)
     total_val = np.zeros(n, dtype=np.float64)
     total_weight = np.zeros(n, dtype=np.float64)
-    
     for model, w in MODEL_WEIGHTS.items():
         col = f"{prefix}_{model}"
         if col in df.columns:
@@ -109,7 +105,6 @@ def weighted_combine(df, prefix, fill_zero=False):
             valid = ~np.isnan(arr)
             total_val[valid] += arr[valid] * w
             total_weight[valid] += w
-            
     with np.errstate(divide="ignore", invalid="ignore"):
         result = np.where(total_weight > 0, total_val / total_weight, 0.0)
     return pd.Series(result, index=df.index)
@@ -118,8 +113,6 @@ def weighted_combine_wind_dir(df):
     n = len(df)
     u_sum = np.zeros(n, dtype=np.float64)
     v_sum = np.zeros(n, dtype=np.float64)
-    w_sum = np.zeros(n, dtype=np.float64)
-
     for model, w in MODEL_WEIGHTS.items():
         col = f"wind_direction_10m_{model}"
         if col in df.columns:
@@ -128,8 +121,6 @@ def weighted_combine_wind_dir(df):
             rad = np.deg2rad(deg[valid])
             u_sum[valid] += np.sin(rad) * w
             v_sum[valid] += np.cos(rad) * w
-            w_sum[valid] += w
-
     mean_deg = (np.rad2deg(np.arctan2(u_sum, v_sum)) + 360.0) % 360.0
     return pd.Series(mean_deg, index=df.index)
 
@@ -138,7 +129,6 @@ def classify_hourly_phase(row):
     s = float(row["snow"])
     r = float(row["rain"])
     t = float(row["temp"])
-
     if p < 0.1 and s < 0.05:
         return "NONE"
     if s >= 0.05 and r >= 0.15:
@@ -158,7 +148,6 @@ def build_card_phase_lines(group):
         h_str = row["time"].strftime("%H:%M")
         p_val = float(row["precip"])
         s_val = float(row["snow"])
-
         if phases and phases[-1]["phase"] == ph:
             phases[-1]["end_h"] = h_str
             phases[-1]["precip"] += p_val
@@ -171,16 +160,10 @@ def build_card_phase_lines(group):
                 "precip": p_val,
                 "snow": s_val
             })
-
     if not phases:
         return ["Yağışsız"], "DRY"
-
     unique_phases = {p["phase"] for p in phases}
-    if len(unique_phases) > 1 or len(phases) > 1:
-        card_type = "MIX"
-    else:
-        card_type = phases[0]["phase"]
-
+    card_type = "MIX" if (len(unique_phases) > 1 or len(phases) > 1) else phases[0]["phase"]
     lines = []
     for item in phases[:3]:
         win = item["start_h"] if item["start_h"] == item["end_h"] else f"{item['start_h']}-{item['end_h']}"
@@ -191,7 +174,6 @@ def build_card_phase_lines(group):
             lines.append(f"KKY {round(item['precip'], 1)}mm ({win})")
         else:
             lines.append(f"Yağmur {round(item['precip'], 1)}mm ({win})")
-
     return lines, card_type
 
 def analyze_location(df):
@@ -200,12 +182,10 @@ def analyze_location(df):
     today_date = now.date()
     now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
 
-    # Dünü (past_days=1) filtrele, bugünün 00:00'ından itibaren tüm günleri koru
     df = df[df["time"].dt.date >= today_date].reset_index(drop=True)
 
     res = pd.DataFrame()
     res["time"] = df["time"]
-    
     res["temp"] = weighted_combine(df, "temperature_2m", fill_zero=False)
     res["precip"] = weighted_combine(df, "precipitation", fill_zero=True)
     res["rain"] = weighted_combine(df, "rain", fill_zero=True)
@@ -216,10 +196,7 @@ def analyze_location(df):
     res["freezing_level"] = weighted_combine(df, "freezing_level_height", fill_zero=False)
 
     has_rh = any(f"relative_humidity_2m_{m}" in df.columns for m in MODEL_WEIGHTS.keys())
-    if has_rh:
-        res["humidity"] = weighted_combine(df, "relative_humidity_2m", fill_zero=False)
-    else:
-        res["humidity"] = np.nan
+    res["humidity"] = weighted_combine(df, "relative_humidity_2m", fill_zero=False) if has_rh else np.nan
 
     future_res = res[res["time"] >= now_naive]
     if future_res.empty:
@@ -233,7 +210,6 @@ def analyze_location(df):
         col = f"precipitation_{model}"
         if col in future_df_raw.columns:
             rain_votes[model] = pd.to_numeric(future_df_raw[col], errors="coerce").fillna(0) > 0.1
-            
     vote_sum = rain_votes.sum(axis=1)
     n_models = rain_votes.shape[1]
     strong_agreement = (vote_sum == 0) | (vote_sum >= (n_models - 1))
@@ -255,7 +231,6 @@ def analyze_location(df):
     )
     rain_alert = (next_2h_precip >= 0.2) or (models_agree_rain_now >= 3)
 
-    # 5 günlük özet (Bugünün 00:00-23:00 tamamı dahil)
     res["date_str"] = res["time"].dt.strftime("%d.%m (%a)")
     daily_summary = []
     for day, group in res.groupby("date_str", sort=False):
@@ -263,10 +238,8 @@ def analyze_location(df):
             break
         tot_p = round(group["precip"].sum(), 1)
         tot_s = round(group["snow"].sum(), 1)
-        
         card_lines, card_type = build_card_phase_lines(group)
         icon = get_weather_icon(tot_p, tot_s, group["temp"].min(), is_mixed=(card_type == "MIX"))
-        
         u_g = np.sin(np.deg2rad(group["wind_dir"])).mean()
         v_g = np.cos(np.deg2rad(group["wind_dir"])).mean()
         dom_deg = (np.rad2deg(np.arctan2(u_g, v_g)) + 360.0) % 360.0
@@ -303,25 +276,22 @@ def analyze_location(df):
         "rain_alert": rain_alert,
         "next_2h_precip": round(next_2h_precip, 2)
     }
-    def _classify_front_short(ref_df, day_indices):
+
+def _classify_front_short(ref_df, day_indices):
     if len(day_indices) == 0:
         return "yağış geçişi"
-
     start_idx = max(0, day_indices[0] - 6)
     end_idx = min(len(ref_df) - 1, day_indices[-1] + 9)
     win = ref_df.iloc[start_idx:end_idx + 1]
     if len(win) < 4:
         return "yağış geçişi"
-
     mid = len(win) // 2
     before_w = win.iloc[:mid]["wind_dir"].mean()
     after_w = win.iloc[mid:]["wind_dir"].mean()
     dt = win.iloc[mid:]["temp"].mean() - win.iloc[:mid]["temp"].mean()
-
     p_min_idx = win["pressure"].idxmin()
     p_after = win.loc[p_min_idx:, "pressure"]
     p_rise = (p_after.iloc[-1] - p_after.min()) if len(p_after) > 1 else 0.0
-
     if (is_southerly(before_w) and is_northerly(after_w)) or (dt <= -2.0 and p_rise >= 1.5):
         _, w_after_short = deg_to_turkish_wind(after_w)
         return f"<b>soğuk cephe</b> (rüzgar {w_after_short}'ye dönüp soğutuyor)"
@@ -338,7 +308,6 @@ def _detect_day_phase_shift_short(grp):
         h_str = row["time"].strftime("%H:%M")
         if not seq or seq[-1][0] != ph:
             seq.append((ph, h_str))
-
     phases_only = [s[0] for s in seq]
     if "SNOW" in phases_only and ("RAIN" in phases_only or "MIX" in phases_only):
         snow_idx = phases_only.index("SNOW")
@@ -359,7 +328,6 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         "fog_note": "yer seviyesinde pus ve kırağı"
     })
     station_elev = profile["elev"]
-
     ref_df["day_label"] = ref_df["time"].dt.strftime("%d.%m (%a)").apply(translate_date_short)
 
     days_stats = []
@@ -370,14 +338,11 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         v = np.cos(np.deg2rad(grp["wind_dir"])).mean()
         dom_deg = (np.rad2deg(np.arctan2(u, v)) + 360.0) % 360.0
         w_name, w_short = deg_to_turkish_wind(dom_deg)
-
         rain_mask = grp["precip"] >= 0.1
         min_freeze_rain = float(grp.loc[rain_mask, "freezing_level"].min()) if rain_mask.any() else 9999.0
         min_freeze_any = float(grp["freezing_level"].min())
-
         rh_mean = float(grp["humidity"].mean()) if "humidity" in grp.columns and not grp["humidity"].isna().all() else None
         rh_max = float(grp["humidity"].max()) if "humidity" in grp.columns and not grp["humidity"].isna().all() else None
-
         days_stats.append({
             "label": day_lbl,
             "indices": grp.index.tolist(),
@@ -386,11 +351,8 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
             "w_short": w_short,
             "max_wind": round(float(grp["wind"].max())),
             "mean_wind": round(float(grp["wind"].mean()), 1),
-            "is_north": is_northerly(dom_deg),
-            "is_south": is_southerly(dom_deg),
             "t_min": round(float(grp["temp"].min()), 1),
             "t_max": round(float(grp["temp"].max()), 1),
-            "t_mean": float(grp["temp"].mean()),
             "precip": round(float(grp["precip"].sum()), 1),
             "snow": round(float(grp["snow"].sum()), 1),
             "pressure": float(grp["pressure"].mean()),
@@ -417,7 +379,6 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         w_text += f" Devamında yön kırılmasıyla {', '.join(wind_changes)} akışına geçiliyor."
     else:
         w_text += " 5 gün boyunca hakim yön korunuyor."
-
     if peak_wind_day["max_wind"] >= 18:
         w_text += f" En sert hamleler <b>{peak_wind_day['label']}</b> günü (<b>{peak_wind_day['max_wind']} km/s</b>) bekleniyor."
     elif peak_wind_day["max_wind"] <= 10:
@@ -499,7 +460,6 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         severe_days = [d["label"] for d in frost_days if d["t_min"] <= -5.0]
         mod_days = [d["label"] for d in frost_days if -5.0 < d["t_min"] <= -2.0]
         light_days = [d["label"] for d in frost_days if -2.0 < d["t_min"] <= 0.0]
-
         frost_parts = []
         if severe_days:
             frost_parts.append(f"<b>Kuvvetli don (≤-5°C):</b> {', '.join(severe_days)}")
@@ -507,7 +467,6 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
             frost_parts.append(f"<b>Orta şiddette don:</b> {', '.join(mod_days)}")
         if light_days:
             frost_parts.append(f"<b>Hafif don:</b> {', '.join(light_days)}")
-
         coldest = min(frost_days, key=lambda d: d["t_min"])
         sections.append(
             f"❄️ <b>Don & Buzlanma:</b> 5 günün <b>{len(frost_days)} gecesinde</b> don riski var ({'; '.join(frost_parts)}). "
