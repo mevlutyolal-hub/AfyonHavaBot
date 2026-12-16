@@ -1,31 +1,55 @@
 {
-  "updated_at": "16.12.2026 21:13",
-  "updated_iso": "2026-12-16T21:13:58.694685+03:00",
+  "updated_at": "16.12.2026 21:29",
+  "updated_iso": "2026-12-16T21:29:48.353789+03:00",
   "synoptic_html": "• <b>Rüzgar & Isı:</b> Bölgede <b>Güneybatı (Lodos)</b> hakim (20.12 (Paz) +3.6°C ısınma).\n• <b>Basınç & Hava:</b> Yüksek basınç (913.5 hPa) hakim; yağış yok, gece ayaz/don riski yüksek.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -1.6,
+      "temp": -1.9,
       "precip": 0.3,
-      "wind_kmh": 9,
-      "wind_dir": "KB",
-      "humidity": 81,
-      "obs_clock": "21:09",
+      "wind_kmh": 25,
+      "wind_dir": "K",
+      "humidity": 82,
+      "obs_clock": "21:24",
       "pred_temp": -1.9,
       "pred_precip": 0.0,
       "pred_wind": 4,
       "pred_wind_dir": "B"
     },
+    "Bolvadin": {
+      "temp": -1.9,
+      "precip": 0.1,
+      "wind_kmh": 21,
+      "wind_dir": "K",
+      "humidity": 81,
+      "obs_clock": "21:23",
+      "pred_temp": -1.2,
+      "pred_precip": 0.2,
+      "pred_wind": 8,
+      "pred_wind_dir": "K"
+    },
     "Bayat": {
-      "temp": -2.6,
+      "temp": -2.9,
       "precip": 0.0,
-      "wind_kmh": 18,
+      "wind_kmh": 10,
       "wind_dir": "K",
       "humidity": 84,
-      "obs_clock": "21:09",
+      "obs_clock": "21:24",
       "pred_temp": -3.3,
       "pred_precip": 0.0,
       "pred_wind": 5,
       "pred_wind_dir": "KB"
+    },
+    "Kemerkaya": {
+      "temp": -4.0,
+      "precip": 0.0,
+      "wind_kmh": null,
+      "wind_dir": "-",
+      "humidity": 100,
+      "obs_clock": "21:24",
+      "pred_temp": -5.4,
+      "pred_precip": 0.0,
+      "pred_wind": 5,
+      "pred_wind_dir": "K"
     }
   },
   "locations": {
