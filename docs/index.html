@@ -254,12 +254,13 @@
       font-weight: 600;
     }
 
+    /* 5 Günlük Liste & Şık Rüzgar Rozeti */
     .daily-row {
       display: grid;
       grid-template-columns: 82px 34px 1fr;
       align-items: center;
       gap: 10px;
-      padding: 11px 0;
+      padding: 12px 0;
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
     .daily-row:last-child { border-bottom: none; padding-bottom: 2px; }
@@ -277,7 +278,7 @@
     .day-right {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .temp-bar-wrap {
@@ -318,20 +319,65 @@
       background: linear-gradient(90deg, #4fc3f7, #ffd54f);
     }
 
+    .day-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .phase-tags {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #e1f5fe;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .phase-badge {
       background: rgba(255,255,255,0.14);
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 8px;
       font-weight: 600;
+    }
+
+    .wind-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-left: auto;
+    }
+
+    .wind-north {
+      background: rgba(129, 212, 250, 0.18);
+      color: #b3e5fc;
+      border: 1px solid rgba(129, 212, 250, 0.35);
+    }
+
+    .wind-south {
+      background: rgba(255, 213, 79, 0.18);
+      color: #ffe082;
+      border: 1px solid rgba(255, 213, 79, 0.38);
+    }
+
+    .wind-neutral {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2f1;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .wind-arrow-svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+      flex-shrink: 0;
     }
 
     .synoptic-box {
@@ -395,7 +441,7 @@
     <div class="glass-card">
       <div class="card-header">
         <span>📅 5 Günlük Bölge Tahmini</span>
-        <span>Kar ➔ KKY ➔ Yağmur</span>
+        <span>Faz & Rüzgar Yönü</span>
       </div>
       <div id="dailyList"></div>
     </div>
@@ -436,6 +482,18 @@
       'Avdan (Kemerkaya)': '1350 m • Yüksek Yayla'
     };
 
+    // Meteorolojik esiş yönüne göre okun akış açısı (Kuzeyden esen rüzgar güneye doğru ok çizer)
+    const WIND_FLOW_DEG = {
+      'K': 180,
+      'KD': 225,
+      'D': 270,
+      'GD': 315,
+      'G': 0,
+      'GB': 45,
+      'B': 90,
+      'KB': 135
+    };
+
     let weatherData = null;
     let selectedLoc = 'Emirdağ';
 
@@ -450,6 +508,24 @@
       if (ph === 'MIX') return '🌨';
       if (ph === 'RAIN') return '🌧';
       return temp <= 1 ? '🥶' : '⛅';
+    }
+
+    function renderWindBadge(dirShort, maxWind) {
+      const dir = (dirShort || '-').toUpperCase();
+      const deg = WIND_FLOW_DEG[dir] !== undefined ? WIND_FLOW_DEG[dir] : 0;
+
+      let toneClass = 'wind-neutral';
+      if (dir.startsWith('K')) toneClass = 'wind-north';
+      else if (dir.startsWith('G')) toneClass = 'wind-south';
+
+      return `
+        <span class="wind-chip ${toneClass}" title="Hakim Rüzgar: ${dir}">
+          <svg class="wind-arrow-svg" viewBox="0 0 24 24" style="transform: rotate(${deg}deg);">
+            <path d="M12 3L19 19L12 15.5L5 19L12 3Z" fill="currentColor"/>
+          </svg>
+          <span>${dir} ${maxWind} km/s</span>
+        </span>
+      `;
     }
 
     function applyDynamicSky(cardType) {
@@ -506,7 +582,6 @@
         srcEl.textContent = `5 Model Konsensüs Tahmini`;
       }
 
-      // Yağış varsa canlı yağış ve tahmini göster, yağış yoksa gizle
       const rainPill = document.getElementById('heroRainPill');
       if (liveEntry && Number(liveEntry.precip) > 0) {
         rainPill.style.display = 'inline-block';
@@ -549,6 +624,7 @@
         const leftPct = ((d.t_min - gMin) / span) * 100;
         const widthPct = Math.max(12, ((d.t_max - d.t_min) / span) * 100);
         const badges = d.card_lines.map(l => `<span class="phase-badge">${l}</span>`).join(' ➔ ');
+        const windBadge = renderWindBadge(d.wind_dir_short, d.max_wind);
 
         const row = document.createElement('div');
         row.className = 'daily-row';
@@ -563,7 +639,10 @@
               </div>
               <div class="t-max">${d.t_max}°</div>
             </div>
-            <div class="phase-tags">${badges}</div>
+            <div class="day-sub-row">
+              <div class="phase-tags">${badges}</div>
+              ${windBadge}
+            </div>
           </div>
         `;
         dList.appendChild(row);
