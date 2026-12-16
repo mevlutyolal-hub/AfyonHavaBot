@@ -8,9 +8,63 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AfyonHava" />
-  <meta name="theme-color" content="#0f2038" />
+  <meta name="theme-color" content="#123a70" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
+
+  <script>
+    (function generateInlineAppleIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 0, size);
+        grad.addColorStop(0, '#102c57');
+        grad.addColorStop(0.55, '#1e5ba8');
+        grad.addColorStop(1, '#2b7de0');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        const sunX = 114, sunY = 64;
+        const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 56);
+        glow.addColorStop(0, 'rgba(255, 224, 102, 0.75)');
+        glow.addColorStop(1, 'rgba(255, 224, 102, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 56, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffd54f';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 29, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(250, 253, 255, 0.96)';
+        ctx.beginPath();
+        ctx.arc(64, 98, 26, 0, Math.PI * 2);
+        ctx.arc(93, 89, 32, 0, Math.PI * 2);
+        ctx.arc(121, 101, 23, 0, Math.PI * 2);
+        ctx.roundRect(40, 95, 102, 31, 15);
+        ctx.fill();
+
+        ctx.fillStyle = '#81d4fa';
+        [63, 90, 117].forEach(dx => {
+          ctx.beginPath();
+          ctx.arc(dx, 141, 4.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const link = document.getElementById('appleTouchIcon');
+        if (link && pngDataUrl.startsWith('data:image/png')) {
+          link.href = pngDataUrl;
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <style>
     :root {
