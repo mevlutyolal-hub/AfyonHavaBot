@@ -7,6 +7,7 @@ from daily_rain_logger import (
     fetch_station_instant_obs,
     MGM_PEAK_FILE
 )
+from notifier import check_and_send_live_rain_alert
 
 WEB_DATA_FILE = "docs/weather_data.json"
 
@@ -16,20 +17,11 @@ def run_fast_mgm():
 
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
-    today_str = now.strftime("%Y-%m-%d")
 
     update_daily_mgm_checkpoint()
 
     with open(WEB_DATA_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
-
-    peaks = {}
-    if os.path.exists(MGM_PEAK_FILE):
-        try:
-            with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
-                peaks = json.load(f)
-        except Exception:
-            peaks = {}
 
     live_map = data.get("live_mgm", {})
     stations = ("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya")
@@ -46,7 +38,6 @@ def run_fast_mgm():
         obs["pred_wind_dir"] = prev_entry.get("pred_wind_dir", "-")
         live_map[loc] = obs
 
-        # İstasyonun bugünkü yağış bilançosunu da anlık güncelle
         loc_block = data.get("locations", {}).get(loc, {})
         stats = loc_block.get("precip_stats")
         if stats and obs.get("precip") is not None:
@@ -67,6 +58,9 @@ def run_fast_mgm():
 
     with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+    # Anlık MGM yağış başlangıcı varsa iPhone'a bildirim gönder
+    check_and_send_live_rain_alert(live_map, now)
 
 if __name__ == "__main__":
     run_fast_mgm()
