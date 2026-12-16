@@ -159,7 +159,7 @@
       font-size: 72px;
       font-weight: 200;
       line-height: 1.05;
-      margin: 8px 0 6px;
+      margin: 8px 0 8px;
       letter-spacing: -2px;
     }
 
@@ -190,6 +190,20 @@
       background: rgba(129, 212, 250, 0.20);
       color: #e1f5fe;
       border: 1px solid rgba(129, 212, 250, 0.40);
+    }
+
+    .hero-wind-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: #eef6ff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      letter-spacing: 0.2px;
     }
 
     .rain-pill {
@@ -511,24 +525,6 @@
     .syn-item i {
       color: #b3e5fc;
     }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .meta-val {
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .meta-desc {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
   </style>
 </head>
 <body>
@@ -549,6 +545,7 @@
       <div class="hero-temp" id="heroTemp">--°</div>
       <div class="pills-stack">
         <span class="source-pill source-live" id="heroSource">Yükleniyor...</span>
+        <span class="hero-wind-pill" id="heroWindPill">💨 -- km/s</span>
         <span class="rain-pill" id="heroRainPill" style="display:none;"></span>
       </div>
       <div class="hero-cond" id="heroCond">Veriler alınıyor...</div>
@@ -596,26 +593,13 @@
       <div class="week-bars" id="weekBars"></div>
     </div>
 
-    <div class="glass-card">
+    <div class="glass-card" style="margin-bottom:0;">
       <div class="card-header">
         <span>🧭 Sinoptik Değerlendirme</span>
         <span id="synopticStationBadge">İstasyon Analizi</span>
       </div>
       <div class="synoptic-list" id="synopticList">
         <div class="syn-item">Sinoptik analiz yükleniyor...</div>
-      </div>
-    </div>
-
-    <div class="meta-grid">
-      <div class="glass-card" style="margin-bottom:0;">
-        <div class="card-header" style="margin-bottom:4px;"><span>💨 Rüzgar</span></div>
-        <div class="meta-val" id="metaWind">-- km/s</div>
-        <div class="meta-desc" id="metaWindDir">Hakim yön bekleniyor</div>
-      </div>
-      <div class="glass-card" style="margin-bottom:0;">
-        <div class="card-header" style="margin-bottom:4px;"><span>❄️ 0°C Kar Sınırı</span></div>
-        <div class="meta-val" id="metaFreeze">-- m</div>
-        <div class="meta-desc" id="metaFreezeNote">Donma seviyesi yüksekliği</div>
       </div>
     </div>
   </div>
@@ -661,19 +645,25 @@
       return temp <= 1 ? '🥶' : '⛅';
     }
 
-    function renderWindBadge(dirShort, maxWind) {
+    function getWindArrowSvg(dirShort) {
       const dir = (dirShort || '-').toUpperCase();
       const deg = WIND_FLOW_DEG[dir] !== undefined ? WIND_FLOW_DEG[dir] : 0;
+      return `
+        <svg class="wind-arrow-svg" viewBox="0 0 24 24" style="transform: rotate(${deg}deg);">
+          <path d="M12 3L19 19L12 15.5L5 19L12 3Z" fill="currentColor"/>
+        </svg>
+      `;
+    }
 
+    function renderWindBadge(dirShort, maxWind) {
+      const dir = (dirShort || '-').toUpperCase();
       let toneClass = 'wind-neutral';
       if (dir.startsWith('K')) toneClass = 'wind-north';
       else if (dir.startsWith('G')) toneClass = 'wind-south';
 
       return `
         <span class="wind-chip ${toneClass}" title="Hakim Rüzgar: ${dir}">
-          <svg class="wind-arrow-svg" viewBox="0 0 24 24" style="transform: rotate(${deg}deg);">
-            <path d="M12 3L19 19L12 15.5L5 19L12 3Z" fill="currentColor"/>
-          </svg>
+          ${getWindArrowSvg(dir)}
           <span>${dir} ${maxWind} km/s</span>
         </span>
       `;
@@ -787,6 +777,17 @@
         srcEl.textContent = `5 Model Konsensüs Tahmini`;
       }
 
+      // Üst Hero Rüzgar Rozeti (MGM Anlık + Tahmin veya Model Tahmini)
+      const windPill = document.getElementById('heroWindPill');
+      if (liveEntry && liveEntry.wind_kmh !== null && liveEntry.wind_kmh !== undefined) {
+        const wDir = liveEntry.wind_dir || '-';
+        windPill.innerHTML = `${getWindArrowSvg(wDir)} <span>Rüzgar: ${wDir} ${liveEntry.wind_kmh} km/s • Tahmin: ${liveEntry.pred_wind_dir} ${liveEntry.pred_wind} km/s</span>`;
+      } else {
+        const mDir = firstHour.wind_dir || today.wind_dir_short || '-';
+        const mSpd = firstHour.wind !== undefined ? firstHour.wind : today.max_wind;
+        windPill.innerHTML = `${getWindArrowSvg(mDir)} <span>Rüzgar: ${mDir} ${mSpd} km/s (Model)</span>`;
+      }
+
       const rainPill = document.getElementById('heroRainPill');
       if (liveEntry && Number(liveEntry.precip) > 0) {
         rainPill.style.display = 'inline-block';
@@ -855,23 +856,6 @@
 
       renderPrecipArchive(locData.precip_stats);
       renderLocationSynoptic(locData);
-
-      const liveWindTxt = (liveEntry && liveEntry.wind_kmh !== null)
-        ? `${liveEntry.wind_dir} ${liveEntry.wind_kmh} km/s`
-        : `${today.wind_dir_short} ${today.max_wind} km/s`;
-      const windSubTxt = (liveEntry && liveEntry.wind_kmh !== null)
-        ? `MGM Anlık (Tahmin: ${liveEntry.pred_wind_dir} ${liveEntry.pred_wind} km/s)`
-        : `Gün içi maksimum rüzgar hızı`;
-
-      document.getElementById('metaWind').textContent = liveWindTxt;
-      document.getElementById('metaWindDir').textContent = windSubTxt;
-      document.getElementById('metaFreeze').textContent = `${today.min_freezing_m} m`;
-      document.getElementById('metaFreezeNote').textContent =
-        today.min_freezing_m <= locData.elevation ? 'İstasyon rakımı kar sınırında' : 'Yağış anında yağmur sınırında';
-    }
-
-    function renderGlobalCards() {
-      document.getElementById('updatedAt').textContent = weatherData.updated_at;
     }
 
     async function loadWeatherData(forceRefresh = false) {
@@ -910,7 +894,6 @@
       }
     }
 
-    // iPhone'da uygulamayı arka plandan tekrar ön plana getirince otomatik yenile
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         loadWeatherData(true);
