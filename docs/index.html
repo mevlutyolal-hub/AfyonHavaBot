@@ -134,17 +134,24 @@
       font-size: 72px;
       font-weight: 200;
       line-height: 1.05;
-      margin: 8px 0 4px;
+      margin: 8px 0 6px;
       letter-spacing: -2px;
+    }
+
+    .pills-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .source-pill {
       display: inline-block;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
       letter-spacing: 0.3px;
     }
 
@@ -158,6 +165,18 @@
       background: rgba(129, 212, 250, 0.20);
       color: #e1f5fe;
       border: 1px solid rgba(129, 212, 250, 0.40);
+    }
+
+    .rain-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(79, 195, 247, 0.24);
+      color: #e1f5fe;
+      border: 1px solid rgba(79, 195, 247, 0.55);
+      letter-spacing: 0.2px;
     }
 
     .hero-cond {
@@ -192,37 +211,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .mgm-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .mgm-box {
-      background: rgba(255,255,255,0.07);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .mgm-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #81d4fa;
-      margin-bottom: 4px;
-    }
-
-    .mgm-val {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .mgm-sub {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 3px;
-      line-height: 1.35;
     }
 
     .hourly-strip {
@@ -388,17 +376,12 @@
       <div class="hero-city" id="heroCity">Emirdağ</div>
       <div class="hero-elev" id="heroElev">980 m • İlçe Merkezi</div>
       <div class="hero-temp" id="heroTemp">--°</div>
-      <div><span class="source-pill source-live" id="heroSource">Yükleniyor...</span></div>
+      <div class="pills-stack">
+        <span class="source-pill source-live" id="heroSource">Yükleniyor...</span>
+        <span class="rain-pill" id="heroRainPill" style="display:none;"></span>
+      </div>
       <div class="hero-cond" id="heroCond">Veriler alınıyor...</div>
       <div class="hero-minmax" id="heroMinMax">En Yüksek: --°   En Düşük: --°</div>
-    </div>
-
-    <div class="glass-card" id="mgmCard" style="display:none;">
-      <div class="card-header">
-        <span>📡 MGM Canlı Gözlem & Sapma</span>
-        <span>Gerçek Zamanlı</span>
-      </div>
-      <div class="mgm-grid" id="mgmGrid"></div>
     </div>
 
     <div class="glass-card">
@@ -523,6 +506,15 @@
         srcEl.textContent = `5 Model Konsensüs Tahmini`;
       }
 
+      // Yağış varsa canlı yağış ve tahmini göster, yağış yoksa gizle
+      const rainPill = document.getElementById('heroRainPill');
+      if (liveEntry && Number(liveEntry.precip) > 0) {
+        rainPill.style.display = 'inline-block';
+        rainPill.textContent = `💧 Bugünkü Yağış: ${liveEntry.precip} mm • Tahmin: ${liveEntry.pred_precip} mm`;
+      } else {
+        rainPill.style.display = 'none';
+      }
+
       document.getElementById('heroCity').textContent = selectedLoc.includes('Avdan') ? 'Avdan Yaylası' : selectedLoc;
       document.getElementById('heroElev').textContent = ELEV_DESC[selectedLoc] || `${locData.elevation} m`;
       document.getElementById('heroTemp').textContent = `${displayTemp}°`;
@@ -577,8 +569,15 @@
         dList.appendChild(row);
       });
 
-      document.getElementById('metaWind').textContent = `${today.wind_dir_short} ${today.max_wind} km/s`;
-      document.getElementById('metaWindDir').textContent = `Gün içi maksimum rüzgar hızı`;
+      const liveWindTxt = (liveEntry && liveEntry.wind_kmh !== null)
+        ? `${liveEntry.wind_dir} ${liveEntry.wind_kmh} km/s`
+        : `${today.wind_dir_short} ${today.max_wind} km/s`;
+      const windSubTxt = (liveEntry && liveEntry.wind_kmh !== null)
+        ? `MGM Anlık (Tahmin: ${liveEntry.pred_wind_dir} ${liveEntry.pred_wind} km/s)`
+        : `Gün içi maksimum rüzgar hızı`;
+
+      document.getElementById('metaWind').textContent = liveWindTxt;
+      document.getElementById('metaWindDir').textContent = windSubTxt;
       document.getElementById('metaFreeze').textContent = `${today.min_freezing_m} m`;
       document.getElementById('metaFreezeNote').textContent =
         today.min_freezing_m <= locData.elevation ? 'İstasyon rakımı kar sınırında' : 'Yağış anında yağmur sınırında';
@@ -587,26 +586,6 @@
     function renderGlobalCards() {
       document.getElementById('updatedAt').textContent = weatherData.updated_at;
       document.getElementById('synopticText').innerHTML = weatherData.synoptic_html.replace(/\n/g, '<br/>');
-
-      const mgmCard = document.getElementById('mgmCard');
-      const mgmGrid = document.getElementById('mgmGrid');
-      if (weatherData.live_mgm && Object.keys(weatherData.live_mgm).length > 0) {
-        mgmCard.style.display = 'block';
-        mgmGrid.innerHTML = '';
-        for (const [stName, obs] of Object.entries(weatherData.live_mgm)) {
-          const tVal = obs.temp !== null ? `${obs.temp}°C` : '--';
-          const pTxt = `Yağış: ${obs.precip} mm (Tahmin: ${obs.pred_precip} mm)`;
-          const wTxt = `Rüzgar: ${obs.wind_dir} ${obs.wind_kmh ?? '-'} km/s`;
-          const box = document.createElement('div');
-          box.className = 'mgm-box';
-          box.innerHTML = `
-            <div class="mgm-title">● ${stName.toUpperCase()} (${obs.obs_clock || 'MGM'})</div>
-            <div class="mgm-val">${tVal} <span style="font-size:12px;font-weight:400;color:#b3e5fc;">(Tahmin ${obs.pred_temp}°)</span></div>
-            <div class="mgm-sub">${pTxt}<br/>${wTxt}</div>
-          `;
-          mgmGrid.appendChild(box);
-        }
-      }
     }
 
     async function loadWeatherData(forceRefresh = false) {
