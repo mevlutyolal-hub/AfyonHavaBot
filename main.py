@@ -212,14 +212,21 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
                 "phase": ph
             })
 
-        # Her istasyon için kendi özel sinoptik değerlendirmesini üret
+        # Anlık MGM sıcaklığı gün içi min/max dışına taşarsa bugünkü sınırı güncelle
+        daily_copy = [dict(d) for d in res["daily"]]
+        live_obs = live_map.get(loc)
+        if daily_copy and live_obs and live_obs.get("temp") is not None:
+            lt_round = round(float(live_obs["temp"]))
+            daily_copy[0]["t_max"] = max(daily_copy[0]["t_max"], lt_round)
+            daily_copy[0]["t_min"] = min(daily_copy[0]["t_min"], lt_round)
+
         loc_synoptic = generate_synoptic_commentary(all_results, loc_name=loc)
 
         payload["locations"][loc] = {
             "elevation": elev_map.get(loc, 1000),
             "consensus_pct": res["consensus_pct"],
             "rainy_hours": res["rainy_hours"],
-            "daily": res["daily"],
+            "daily": daily_copy,
             "hourly_48h": hourly_list,
             "precip_stats": precip_stats.get(loc, {}),
             "synoptic_html": loc_synoptic
