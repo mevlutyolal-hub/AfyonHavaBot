@@ -2,20 +2,17 @@ name: Afyon 3 Gunluk Hava Tahmin Botu
 
 on:
   schedule:
-    # Her saat 17. dakikada yağış alarmı ve MGM birikim kontrolü
-    - cron: '17 * * * *'
-    # 07:00, 12:00, 18:00 ve 23:00 (TSİ) raporlarının tam vaktinde gelmesi için 23 dk erken tetikleme
-    - cron: '37 3,8,14,19 * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       force_morning:
-        description: 'Hava tahmin raporunu simdi gonder (true/false)'
+        description: '5 gunluk tahmin raporunu simdi gonder (true/false)'
         required: false
         default: 'true'
       force_midnight:
-        description: 'Gun sonu toplam yagis raporunu simdi gonder (true/false)'
+        description: 'Gun sonu yagis karnesini simdi gonder (true/false)'
         required: false
-        default: 'true'
+        default: 'false'
 
 permissions:
   contents: write
@@ -35,7 +32,8 @@ jobs:
 
       - name: Kutuphaneleri yukle
         run: |
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          pip install requests pandas numpy matplotlib pytz pillow
 
       - name: Hava Tahmin Botunu Calistir
         env:
@@ -43,14 +41,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE_MORNING: ${{ github.event.inputs.force_morning || 'false' }}
           FORCE_MIDNIGHT: ${{ github.event.inputs.force_midnight || 'false' }}
-        run: |
-          python main.py
+        run: python main.py
 
       - name: Alarm durumu ve yagis arsivini kaydet
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add alert_state.json yagis_arsivi.csv forecast_log.json daily_mgm_peak.json previous_forecast.json || true
-          git commit -m "Update state, forecast logs, MGM peak and rain archive" || true
-          git pull --rebase || true
-          git push || true
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add alert_state.json yagis_arsivi.csv forecast_log.json daily_mgm_peak.json previous_forecast.json docs/weather_data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik veri kaydi" && git push)
