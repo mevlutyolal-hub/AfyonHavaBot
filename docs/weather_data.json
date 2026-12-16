@@ -1,15 +1,15 @@
 {
-  "updated_at": "16.12.2026 22:36",
-  "updated_iso": "2026-12-16T22:36:33.101314+03:00",
-  "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (8 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Güney (Kıble)</b>, 19.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 20.12 (Paz) <b>Güney (Kıble)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.0°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.6°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+5.1°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.3°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Ortalama <b>911.4 hPa</b> ile ortalamanın +10.5 hPa üzerinde yüksek basınç sırtı hakim; <b>910.2–911.5 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.0°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>507 m</b>)",
+  "updated_at": "16.12.2026 22:43",
+  "updated_iso": "2026-12-16T22:43:32.900644+03:00",
+  "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (8 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Güney (Kıble)</b>, 19.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 20.12 (Paz) <b>Güney (Kıble)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.0°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.6°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+5.1°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.3°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>911.4 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.8 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; deniz seviyesi <b>1027.9–1027.1 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.0°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>507 m</b>)",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -2.8,
+      "temp": -2.9,
       "precip": 0.3,
-      "wind_kmh": 16,
+      "wind_kmh": 17,
       "wind_dir": "B",
       "humidity": 87,
-      "obs_clock": "22:34",
+      "obs_clock": "22:39",
       "pred_temp": -2.6,
       "pred_precip": 0.0,
       "pred_wind": 4,
@@ -18,34 +18,34 @@
     "Bolvadin": {
       "temp": -2.4,
       "precip": 0.1,
-      "wind_kmh": 16,
+      "wind_kmh": 18,
       "wind_dir": "KB",
       "humidity": 83,
-      "obs_clock": "22:33",
+      "obs_clock": "22:38",
       "pred_temp": -1.6,
       "pred_precip": 0.2,
       "pred_wind": 7,
       "pred_wind_dir": "K"
     },
     "Bayat": {
-      "temp": -5.0,
+      "temp": -5.1,
       "precip": 0.0,
-      "wind_kmh": 3,
-      "wind_dir": "KB",
+      "wind_kmh": 16,
+      "wind_dir": "GB",
       "humidity": 88,
-      "obs_clock": "22:34",
+      "obs_clock": "22:39",
       "pred_temp": -4.0,
       "pred_precip": 0.0,
       "pred_wind": 3,
       "pred_wind_dir": "KB"
     },
     "Kemerkaya": {
-      "temp": -4.6,
+      "temp": -4.5,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "22:34",
+      "obs_clock": "22:39",
       "pred_temp": -3.6,
       "pred_precip": 0.0,
       "pred_wind": 6,
@@ -667,7 +667,7 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (8 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Güney (Kıble)</b>, 19.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 20.12 (Paz) <b>Güney (Kıble)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.0°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.6°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+5.1°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.3°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Ortalama <b>911.4 hPa</b> ile ortalamanın +10.5 hPa üzerinde yüksek basınç sırtı hakim; <b>910.2–911.5 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.0°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>507 m</b>)"
+      "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (8 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Güney (Kıble)</b>, 19.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 20.12 (Paz) <b>Güney (Kıble)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.0°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.6°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+5.1°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.3°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>911.4 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.8 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; deniz seviyesi <b>1027.9–1027.1 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.0°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>507 m</b>)"
     },
     "Bolvadin": {
       "elevation": 1015,
@@ -1283,7 +1283,7 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Akarçay/Bolvadin kapalı havza tabanı (1015 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (9 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Kuzeydoğu (Poyraz)</b>, 18.12 (Cum) <b>Doğu (Gündoğusu)</b>, 19.12 (Cmt) <b>Kuzeydoğu (Poyraz)</b>, 20.12 (Paz) <b>Kuzey (Yıldız)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-4.4°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.9°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+3.3°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.8°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1015 m):</b> Ortalama <b>907.8 hPa</b> ile ortalamanın +10.7 hPa üzerinde yüksek basınç sırtı hakim; <b>905.9–908.2 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak Akarçay sulak alanı kaynaklı yoğun sis, pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Orta şiddette don:</b> 16.12 (Çar), 17.12 (Per), 18.12 (Cum); <b>Hafif don:</b> 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-4.4°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>573 m</b>)"
+      "synoptic_html": "🌬 <b>Rüzgar (Akarçay/Bolvadin kapalı havza tabanı (1015 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (9 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Kuzeydoğu (Poyraz)</b>, 18.12 (Cum) <b>Doğu (Gündoğusu)</b>, 19.12 (Cmt) <b>Kuzeydoğu (Poyraz)</b>, 20.12 (Paz) <b>Kuzey (Yıldız)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-4.4°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.9°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+3.3°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.8°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1015 m):</b> Yüzey basıncı <b>907.8 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.7 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; deniz seviyesi <b>1027.0–1027.7 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak Akarçay sulak alanı kaynaklı yoğun sis, pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Orta şiddette don:</b> 16.12 (Çar), 17.12 (Per), 18.12 (Cum); <b>Hafif don:</b> 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-4.4°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>573 m</b>)"
     },
     "Bayat": {
       "elevation": 1060,
@@ -1899,7 +1899,7 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Kuzey geçidi ve Köroğlu Beli eteği (1060 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (12 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Batı (Günbatısı)</b>, 18.12 (Cum) <b>Güneybatı (Lodos)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.7°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.5°C)</b>. Belirgin kırılmalar: 18.12 (Cum) gündüz <b>+3.5°C</b> ısınma, 19.12 (Cmt) gündüz <b>+3.1°C</b> ısınma. Açık gökyüzü nedeniyle <b>19.12 (Cmt)</b> günü gece-gündüz farkı <b>9.6°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1060 m):</b> Ortalama <b>902.3 hPa</b> ile ortalamanın +10.1 hPa üzerinde yüksek basınç sırtı hakim; <b>901.1–902.8 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak geçit hattında soğuk hava drenajı, pus ve gizli buzlanma yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum); <b>Hafif don:</b> 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.7°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>560 m</b>)"
+      "synoptic_html": "🌬 <b>Rüzgar (Kuzey geçidi ve Köroğlu Beli eteği (1060 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (12 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Batı (Günbatısı)</b>, 18.12 (Cum) <b>Güneybatı (Lodos)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.7°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.5°C)</b>. Belirgin kırılmalar: 18.12 (Cum) gündüz <b>+3.5°C</b> ısınma, 19.12 (Cmt) gündüz <b>+3.1°C</b> ısınma. Açık gökyüzü nedeniyle <b>19.12 (Cmt)</b> günü gece-gündüz farkı <b>9.6°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1060 m):</b> Yüzey basıncı <b>902.3 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.3 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; deniz seviyesi <b>1028.0–1026.8 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak geçit hattında soğuk hava drenajı, pus ve gizli buzlanma yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum); <b>Hafif don:</b> 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.7°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>560 m</b>)"
     },
     "Kemerkaya": {
       "elevation": 1150,
@@ -1909,7 +1909,7 @@
         {
           "date": "16.12 (Wed)",
           "icon": "🥶",
-          "t_min": -5,
+          "t_min": -4,
           "t_max": 1,
           "total_precip": 0.0,
           "total_snow": 0.0,
@@ -2515,7 +2515,7 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları güneybatı yamaç kuşağı (1150 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (12 km/s) etkili. Devamında yön kırılmasıyla 18.12 (Cum) <b>Güneydoğu (Keşişleme)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.7°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (8.4°C)</b>. Açık gökyüzü nedeniyle <b>19.12 (Cmt)</b> günü gece-gündüz farkı <b>8.6°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1150 m):</b> Ortalama <b>892.4 hPa</b> ile ortalamanın +9.9 hPa üzerinde yüksek basınç sırtı hakim; <b>890.7–893.2 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak yamaç drenajı ve sabah saatlerinde kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum); <b>Hafif don:</b> 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.7°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>710 m</b>)"
+      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları güneybatı yamaç kuşağı (1150 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (12 km/s) etkili. Devamında yön kırılmasıyla 18.12 (Cum) <b>Güneydoğu (Keşişleme)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.7°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (8.4°C)</b>. Açık gökyüzü nedeniyle <b>19.12 (Cmt)</b> günü gece-gündüz farkı <b>8.6°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1150 m):</b> Yüzey basıncı <b>892.4 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.5 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; deniz seviyesi <b>1027.4–1027.5 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>16.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak yamaç drenajı ve sabah saatlerinde kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 16.12 (Çar), 18.12 (Cum); <b>Hafif don:</b> 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.7°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>710 m</b>)"
     },
     "Avdan (Kemerkaya)": {
       "elevation": 1350,
@@ -3131,7 +3131,7 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları yüksek yayla platosu (1350 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (13 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Kuzeybatı (Karayel)</b>, 18.12 (Cum) <b>Güney (Kıble)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-7.5°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (7.3°C)</b>. Belirgin kırılmalar: 18.12 (Cum) gündüz <b>+3.7°C</b> ısınma, 19.12 (Cmt) gündüz <b>+3.0°C</b> ısınma. Açık gökyüzü nedeniyle <b>19.12 (Cmt)</b> günü gece-gündüz farkı <b>8.9°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1350 m):</b> Ortalama <b>870.2 hPa</b> ile ortalamanın +9.0 hPa üzerinde yüksek basınç sırtı hakim; <b>868.7–871.3 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>17.12 (Per)</b> sabahı yer seviyesi nemi yoğunlaşarak yüksek yaylada bulut tabanı teması (orografik sis) ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 16.12 (Çar), 17.12 (Per); <b>Orta şiddette don:</b> 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-7.5°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>680 m</b>)"
+      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları yüksek yayla platosu (1350 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (13 km/s) etkili. Devamında yön kırılmasıyla 17.12 (Per) <b>Kuzeybatı (Karayel)</b>, 18.12 (Cum) <b>Güney (Kıble)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-7.5°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (7.3°C)</b>. Belirgin kırılmalar: 18.12 (Cum) gündüz <b>+3.7°C</b> ısınma, 19.12 (Cmt) gündüz <b>+3.0°C</b> ısınma. Açık gökyüzü nedeniyle <b>19.12 (Cmt)</b> günü gece-gündüz farkı <b>8.9°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1350 m):</b> Yüzey basıncı <b>870.2 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.2 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; deniz seviyesi <b>1028.0–1026.8 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>17.12 (Per)</b> sabahı yer seviyesi nemi yoğunlaşarak yüksek yaylada bulut tabanı teması (orografik sis) ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>4 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 16.12 (Çar), 17.12 (Per); <b>Orta şiddette don:</b> 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-7.5°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>680 m</b>)"
     }
   }
 }
