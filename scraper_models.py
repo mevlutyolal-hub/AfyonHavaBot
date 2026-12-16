@@ -1,4 +1,6 @@
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import pandas as pd
 
 LOCATIONS = {
@@ -17,6 +19,21 @@ MODELS = [
     "gfs_seamless"
 ]
 
+def get_retry_session(retries=3, backoff_factor=0.6):
+    session = requests.Session()
+    retry = Retry(
+        total=retries,
+        read=retries,
+        connect=retries,
+        backoff_factor=backoff_factor,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=("GET", "POST")
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
+
 def fetch_multimodel_data(location_name):
     loc = LOCATIONS[location_name]
     url = "https://api.open-meteo.com/v1/forecast"
@@ -31,7 +48,8 @@ def fetch_multimodel_data(location_name):
         "forecast_days": 5
     }
     
-    response = requests.get(url, params=params, timeout=25)
+    session = get_retry_session()
+    response = session.get(url, params=params, timeout=25)
     response.raise_for_status()
     data = response.json()
     
