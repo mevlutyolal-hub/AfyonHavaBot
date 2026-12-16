@@ -172,6 +172,97 @@ def compute_precip_stats(now, all_results, live_map):
 
     return stats_by_loc
 
+def build_station_alerts(loc, res, live_obs, now):
+    """
+    Seçilen istasyon için önümüzdeki 24 saatlik meteorolojik riskleri
+    (yaklaşan yağış/kar, kuvvetli don/buzlanma, kuvvetli rüzgar, sis/kırağı) üretir.
+    """
+    alerts = []
+    now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
+    df_h = res["hourly"]
+    future_24h = df_h[df_h["time"] >= now_naive].iloc[:24]
+    if future_24h.empty:
+        return alerts
+
+    # 1. Yaklaşan Yağış / Kar (Önümüzdeki 3 saat)
+    next_3h = future_24h.iloc[:3]
+    rain_rows = next_3h[next_3h["precip"] >= 0.15]
+    if not rain_rows.empty:
+        first_r = rain_rows.iloc[0]
+        ph = classify_hourly_phase(first_r)
+        h_str = first_r["time"].strftime("%H:%M")
+        amt = round(float(first_r["precip"]), 1)
+        if ph == "SNOW":
+            alerts.append({
+                "level": "snow",
+                "icon": "❄️",
+                "title": "Kar Yağışı Yaklaşıyor",
+                "detail": f"{h_str} itibarıyla kar bekleniyor (~{amt} mm/sa)."
+            })
+        elif ph == "MIX":
+            alerts.append({
+                "level": "snow",
+                "icon": "🌨",
+                "title": "Karla Karışık Yağmur",
+                "detail": f"{h_str} itibarıyla sulu kar/yağmur geçişi (~{amt} mm/sa)."
+            })
+        else:
+            alerts.append({
+                "level": "rain",
+                "icon": "🌧",
+                "title": "Yağış Başlamak Üzere",
+                "detail": f"{h_str} itibarıyla yağmur bekleniyor (~{amt} mm/sa)."
+            })
+
+    # 2. Kuvvetli Don & Gizli Buzlanma (Önümüzdeki 24 saat)
+    min_24h = round(float(future_24h["temp"].min()), 1)
+    min_row = future_24h.loc[future_24h["temp"].idxmin()]
+    min_time_str = min_row["time"].strftime("%H:%M")
+
+    if live_obs and live_obs.get("temp") is not None:
+        min_24h = min(min_24h, round(float(live_obs["temp"]), 1))
+
+    if min_24h <= -4.0:
+        alerts.append({
+            "level": "frost",
+            "icon": "🥶",
+            "title": f"Kuvvetli Don & Buzlanma ({min_24h}°C)",
+            "detail": f"En düşük {min_time_str} civarında {min_24h}°C; yollarda gizli buzlanmaya dikkat."
+        })
+    elif min_24h <= -1.0:
+        alerts.append({
+            "level": "frost",
+            "icon": "❄️",
+            "title": f"Gece Don & Ayaz Riski ({min_24h}°C)",
+            "detail": f"{min_time_str} civarında sıcaklık {min_24h}°C'ye inerek kırağı/buzlanma yapacak."
+        })
+
+    # 3. Kuvvetli Rüzgar / Fırtına (Önümüzdeki 24 saat)
+    max_w_24h = round(float(future_24h["wind"].max()))
+    if max_w_24h >= 30:
+        w_row = future_24h.loc[future_24h["wind"].idxmax()]
+        w_name, w_short = deg_to_turkish_wind(w_row["wind_dir"])
+        w_time = w_row["time"].strftime("%H:%M")
+        alerts.append({
+            "level": "wind",
+            "icon": "💨",
+            "title": f"Kuvvetli Rüzgar ({w_short} {max_w_24h} km/s)",
+            "detail": f"{w_time} civarında {w_name} yönünden sert hamleler bekleniyor."
+        })
+
+    # 4. Sis & Kırağı (Zayıf rüzgar + sıfır altı sıcaklık + yağışsız)
+    mean_w_12h = float(future_24h.iloc[:12]["wind"].mean())
+    tot_p_12h = float(future_24h.iloc[:12]["precip"].sum())
+    if min_24h <= -1.0 and mean_w_12h <= 8.5 and tot_p_12h < 0.2 and loc in ("Bolvadin", "Emirdağ", "Bayat"):
+        alerts.append({
+            "level": "fog",
+            "icon": "🌫",
+            "title": "Sabah Pus, Sis & Yoğun Kırağı",
+            "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
+        })
+
+    return alerts
+
 def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip_stats):
     elev_map = {
         "Emirdağ": 980,
@@ -212,7 +303,6 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
                 "phase": ph
             })
 
-        # Anlık MGM sıcaklığı gün içi min/max dışına taşarsa bugünkü sınırı güncelle
         daily_copy = [dict(d) for d in res["daily"]]
         live_obs = live_map.get(loc)
         if daily_copy and live_obs and live_obs.get("temp") is not None:
@@ -221,6 +311,7 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
             daily_copy[0]["t_min"] = min(daily_copy[0]["t_min"], lt_round)
 
         loc_synoptic = generate_synoptic_commentary(all_results, loc_name=loc)
+        loc_alerts = build_station_alerts(loc, res, live_obs, now)
 
         payload["locations"][loc] = {
             "elevation": elev_map.get(loc, 1000),
@@ -229,7 +320,8 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
             "daily": daily_copy,
             "hourly_48h": hourly_list,
             "precip_stats": precip_stats.get(loc, {}),
-            "synoptic_html": loc_synoptic
+            "synoptic_html": loc_synoptic,
+            "alerts": loc_alerts
         }
 
     save_json(WEB_DATA_FILE, payload)
