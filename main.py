@@ -96,7 +96,14 @@ def get_active_forecast_slot(now):
         return "23:00", "GECE HAVA TAHMİNİ"
     return None, None
 
-def collect_live_comparison_data(all_results, today_key, station_names=("Emirdağ", "Bayat")):
+def _get_current_hour_row(df_hourly, now):
+    now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
+    future_df = df_hourly[df_hourly["time"] >= now_naive]
+    if not future_df.empty:
+        return future_df.iloc[0]
+    return df_hourly.iloc[-1]
+
+def collect_live_comparison_data(all_results, today_key, now, station_names=("Emirdağ", "Bayat")):
     live_map = {}
     text_lines = []
 
@@ -106,7 +113,7 @@ def collect_live_comparison_data(all_results, today_key, station_names=("Emirda�
             continue
 
         loc_hourly = all_results[loc_name]["hourly"]
-        curr_row = loc_hourly.iloc[0]
+        curr_row = _get_current_hour_row(loc_hourly, now)
 
         pred_temp = round(float(curr_row["temp"]), 1)
         pred_wind = round(float(curr_row["wind"]))
@@ -142,10 +149,6 @@ def collect_live_comparison_data(all_results, today_key, station_names=("Emirda�
     return live_map, ("\n".join(text_lines) if text_lines else None)
 
 def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets):
-    """
-    iOS PWA web uygulaması (docs/index.html) için tüm tahmin ve canlı MGM verilerini
-    hafif ve hızlı okunabilir JSON formatında dışa aktarır.
-    """
     elev_map = {
         "Emirdağ": 980,
         "Bolvadin": 1015,
@@ -153,6 +156,8 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets):
         "Kemerkaya": 1150,
         "Avdan (Kemerkaya)": 1350
     }
+
+    now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
 
     payload = {
         "updated_at": now.strftime("%d.%m.%Y %H:%M"),
@@ -164,8 +169,12 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets):
 
     for loc, res in all_results.items():
         df_h = res["hourly"]
+        future_h = df_h[df_h["time"] >= now_naive]
+        if future_h.empty:
+            future_h = df_h
+
         hourly_list = []
-        for _, row in df_h.iloc[:48].iterrows():
+        for _, row in future_h.iloc[:48].iterrows():
             _, w_short = deg_to_turkish_wind(row["wind_dir"])
             ph = classify_hourly_phase(row)
             hourly_list.append({
@@ -238,9 +247,8 @@ def run():
     save_morning_forecast_log(today_key, all_results)
 
     synoptic_bullets = generate_synoptic_commentary(all_results)
-    live_map, reality_block = collect_live_comparison_data(all_results, today_key, ("Emirdağ", "Bayat"))
+    live_map, reality_block = collect_live_comparison_data(all_results, today_key, now, ("Emirdağ", "Bayat"))
 
-    # Her saatlik çalışmada iOS PWA web uygulamasının JSON verisini güncelle
     export_pwa_weather_json(now, all_results, live_map, synoptic_bullets)
 
     if is_forecast_report:
