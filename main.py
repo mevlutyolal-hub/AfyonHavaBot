@@ -81,18 +81,12 @@ def collect_live_comparison_data(
     return live_map
 
 def compute_precip_stats(now, all_results, live_map):
-    """
-    yagis_arsivi.csv, daily_mgm_peak.json ve canlı MGM gözlemlerini birleştirerek
-    her istasyon için Günlük, Haftalık (Son 7 Gün) ve Aylık kümülatif yağış özetini hesaplar.
-    """
     today_str = now.strftime("%Y-%m-%d")
     month_prefix = now.strftime("%Y-%m")
     peaks = load_json(MGM_PEAK_FILE)
 
-    # Tarih -> İstasyon -> mm haritası oluştur
     history = {loc: {} for loc in LOCATIONS.keys()}
 
-    # 1. Arşiv CSV'den geçmiş günleri oku
     if os.path.exists(ARCHIVE_FILE):
         try:
             df = pd.read_csv(ARCHIVE_FILE)
@@ -113,7 +107,6 @@ def compute_precip_stats(now, all_results, live_map):
         except Exception:
             pass
 
-    # 2. daily_mgm_peak.json dosyasındaki son günlerin zirve değerlerini birleştir
     for iso_d, loc_dict in peaks.items():
         if not isinstance(loc_dict, dict):
             continue
@@ -122,13 +115,11 @@ def compute_precip_stats(now, all_results, live_map):
                 v = round(float(val), 1)
                 history[loc][iso_d] = max(history[loc].get(iso_d, 0.0), v)
 
-    # 3. Bugünün canlı MGM gözlemini (veya Avdan için model birikimini) ekle
     for loc in LOCATIONS.keys():
         if loc in live_map and live_map[loc].get("precip") is not None:
             live_v = round(float(live_map[loc]["precip"]), 1)
             history[loc][today_str] = max(history[loc].get(today_str, 0.0), live_v)
         elif today_str not in history[loc]:
-            # MGM istasyonu yoksa (Avdan) bugünkü model toplamını kullan
             daily_list = all_results.get(loc, {}).get("daily", [])
             today_pred = round(float(daily_list[0]["total_precip"]), 1) if daily_list else 0.0
             history[loc][today_str] = today_pred
@@ -141,10 +132,8 @@ def compute_precip_stats(now, all_results, live_map):
         daily_list = all_results.get(loc, {}).get("daily", [])
         today_forecast_tot = round(float(daily_list[0]["total_precip"]), 1) if daily_list else 0.0
 
-        # Günlük (Bugün)
         today_mm = round(loc_hist.get(today_str, 0.0), 1)
 
-        # Haftalık (Son 7 Gün)
         week_series = []
         week_mm = 0.0
         week_rainy_days = 0
@@ -161,7 +150,6 @@ def compute_precip_stats(now, all_results, live_map):
             })
         week_mm = round(week_mm, 1)
 
-        # Aylık (İçinde bulunulan ayın 1'inden bugüne)
         month_mm = 0.0
         month_rainy_days = 0
         for d_iso, val in loc_hist.items():
@@ -224,13 +212,17 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
                 "phase": ph
             })
 
+        # Her istasyon için kendi özel sinoptik değerlendirmesini üret
+        loc_synoptic = generate_synoptic_commentary(all_results, loc_name=loc)
+
         payload["locations"][loc] = {
             "elevation": elev_map.get(loc, 1000),
             "consensus_pct": res["consensus_pct"],
             "rainy_hours": res["rainy_hours"],
             "daily": res["daily"],
             "hourly_48h": hourly_list,
-            "precip_stats": precip_stats.get(loc, {})
+            "precip_stats": precip_stats.get(loc, {}),
+            "synoptic_html": loc_synoptic
         }
 
     save_json(WEB_DATA_FILE, payload)
@@ -264,7 +256,7 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
-    synoptic_bullets = generate_synoptic_commentary(all_results)
+    synoptic_bullets = generate_synoptic_commentary(all_results, loc_name="Emirdağ")
     live_map = collect_live_comparison_data(
         all_results,
         today_key,
