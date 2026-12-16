@@ -65,14 +65,27 @@
     .update-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: var(--glass);
       border: 1px solid var(--border);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 600;
       color: var(--text-sub);
       cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .update-pill:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .update-pill.loading {
+      border-color: #81d4fa;
+      color: #ffffff;
     }
 
     .live-dot {
@@ -81,6 +94,18 @@
       border-radius: 50%;
       background: #69f0ae;
       box-shadow: 0 0 8px #69f0ae;
+      flex-shrink: 0;
+    }
+
+    .update-pill.loading .live-dot {
+      background: #ffd54f;
+      box-shadow: 0 0 8px #ffd54f;
+      animation: pulseDot 0.7s infinite alternate;
+    }
+
+    @keyframes pulseDot {
+      from { opacity: 0.35; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.25); }
     }
 
     .loc-tabs {
@@ -510,10 +535,10 @@
   <div class="app-container">
     <div class="top-bar">
       <div class="app-title">AFYONHAVA • 5 MODEL KONSENSÜSÜ</div>
-      <div class="update-pill" onclick="loadWeatherData(true)">
+      <button type="button" class="update-pill" id="updateBtn" onclick="loadWeatherData(true)">
         <span class="live-dot"></span>
         <span id="updatedAt">Yükleniyor...</span>
-      </div>
+      </button>
     </div>
 
     <div class="loc-tabs" id="locTabs"></div>
@@ -850,19 +875,47 @@
     }
 
     async function loadWeatherData(forceRefresh = false) {
+      const btn = document.getElementById('updateBtn');
+      const labelEl = document.getElementById('updatedAt');
+
+      if (forceRefresh) {
+        btn.classList.add('loading');
+        labelEl.textContent = 'Yenileniyor...';
+      }
+
       try {
-        const url = './weather_data.json' + (forceRefresh ? '?t=' + Date.now() : '');
-        const res = await fetch(url);
+        const url = './weather_data.json?t=' + Date.now();
+        const res = await fetch(url, {
+          cache: 'no-store',
+          headers: { 'Cache-Control': 'no-cache' }
+        });
         if (!res.ok) throw new Error('JSON bulunamadı');
         weatherData = await res.json();
         renderTabs();
-        renderGlobalCards();
         renderLocation();
+
+        if (forceRefresh) {
+          labelEl.textContent = '✓ Güncellendi';
+          setTimeout(() => {
+            btn.classList.remove('loading');
+            labelEl.textContent = weatherData.updated_at;
+          }, 900);
+        } else {
+          btn.classList.remove('loading');
+          labelEl.textContent = weatherData.updated_at;
+        }
       } catch (err) {
-        document.getElementById('updatedAt').textContent = 'İlk veri bekleniyor';
-        document.getElementById('heroCond').textContent = 'GitHub Actions çalıştığında veriler otomatik yüklenecek.';
+        btn.classList.remove('loading');
+        labelEl.textContent = weatherData ? weatherData.updated_at : 'Bağlantı hatası';
       }
     }
+
+    // iPhone'da uygulamayı arka plandan tekrar ön plana getirince otomatik yenile
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        loadWeatherData(true);
+      }
+    });
 
     loadWeatherData();
   </script>
