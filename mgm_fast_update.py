@@ -1,66 +1,37 @@
-import os
-import json
-from datetime import datetime
-import pytz
-from daily_rain_logger import (
-    update_daily_mgm_checkpoint,
-    fetch_station_instant_obs,
-    MGM_PEAK_FILE
-)
-from notifier import check_and_send_live_rain_alert
+name: Hizli MGM Canli Guncelleme
 
-WEB_DATA_FILE = "docs/weather_data.json"
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
 
-def run_fast_mgm():
-    if not os.path.exists(WEB_DATA_FILE):
-        return
+permissions:
+  contents: write
 
-    tz = pytz.timezone("Europe/Istanbul")
-    now = datetime.now(tz)
+jobs:
+  fast-mgm-sync:
+    runs-on: ubuntu-latest
 
-    update_daily_mgm_checkpoint()
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
 
-    with open(WEB_DATA_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-    live_map = data.get("live_mgm", {})
-    stations = ("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya")
+      - name: Bagimliliklari yukle
+        run: pip install requests pandas pytz
 
-    for loc in stations:
-        obs = fetch_station_instant_obs(loc)
-        if not obs:
-            continue
+      - name: MGM Canli Verisini Cek
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python mgm_fast_update.py
 
-        prev_entry = live_map.get(loc, {})
-        obs["pred_temp"] = prev_entry.get("pred_temp")
-        obs["pred_precip"] = prev_entry.get("pred_precip", 0.0)
-        obs["pred_wind"] = prev_entry.get("pred_wind")
-        obs["pred_wind_dir"] = prev_entry.get("pred_wind_dir", "-")
-        live_map[loc] = obs
-
-        loc_block = data.get("locations", {}).get(loc, {})
-        stats = loc_block.get("precip_stats")
-        if stats and obs.get("precip") is not None:
-            new_today_mm = round(float(obs["precip"]), 1)
-            old_today_mm = round(float(stats.get("today_mm", 0.0)), 1)
-            diff_mm = round(new_today_mm - old_today_mm, 1)
-
-            if diff_mm > 0:
-                stats["today_mm"] = new_today_mm
-                stats["week_mm"] = round(float(stats.get("week_mm", 0.0)) + diff_mm, 1)
-                stats["month_mm"] = round(float(stats.get("month_mm", 0.0)) + diff_mm, 1)
-                if stats.get("last_7_days"):
-                    stats["last_7_days"][-1]["mm"] = new_today_mm
-
-    data["live_mgm"] = live_map
-    data["updated_at"] = now.strftime("%d.%m.%Y %H:%M")
-    data["updated_iso"] = now.isoformat()
-
-    with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    # Anlık MGM yağış başlangıcı varsa iPhone'a bildirim gönder
-    check_and_send_live_rain_alert(live_map, now)
-
-if __name__ == "__main__":
-    run_fast_mgm()
+      - name: JSON ve Zirve Kaydini Guncelle
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/weather_data.json daily_mgm_peak.json alert_state.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "MGM hizli guncelleme" && git push)
