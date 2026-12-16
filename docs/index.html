@@ -114,7 +114,7 @@
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .loc-tabs::-webkit-scrollbar { display: none; }
 
@@ -138,9 +138,75 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
 
+    .alert-banner-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .alert-banner.rain,
+    .alert-banner.snow {
+      background: linear-gradient(135deg, rgba(2, 136, 209, 0.42), rgba(21, 101, 192, 0.34));
+      border-color: rgba(129, 212, 250, 0.65);
+    }
+
+    .alert-banner.frost {
+      background: linear-gradient(135deg, rgba(106, 27, 154, 0.42), rgba(40, 53, 147, 0.38));
+      border-color: rgba(179, 157, 219, 0.65);
+    }
+
+    .alert-banner.wind {
+      background: linear-gradient(135deg, rgba(239, 108, 0, 0.44), rgba(198, 40, 40, 0.32));
+      border-color: rgba(255, 213, 79, 0.68);
+    }
+
+    .alert-banner.fog {
+      background: linear-gradient(135deg, rgba(69, 90, 100, 0.48), rgba(38, 50, 56, 0.42));
+      border-color: rgba(176, 190, 197, 0.55);
+    }
+
+    .alert-icon {
+      font-size: 20px;
+      line-height: 1.2;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .alert-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alert-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .alert-detail {
+      font-size: 12px;
+      color: rgba(238, 246, 255, 0.90);
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+
     .hero {
       text-align: center;
-      padding: 8px 0 22px;
+      padding: 6px 0 22px;
     }
 
     .hero-city {
@@ -539,6 +605,8 @@
 
     <div class="loc-tabs" id="locTabs"></div>
 
+    <div class="alert-banner-stack" id="alertBannerStack" style="display:none;"></div>
+
     <div class="hero">
       <div class="hero-city" id="heroCity">Emirdağ</div>
       <div class="hero-elev" id="heroElev">980 m • İlçe Merkezi</div>
@@ -687,6 +755,66 @@
       });
     }
 
+    function renderAlertsBanner(locData) {
+      const stack = document.getElementById('alertBannerStack');
+      stack.innerHTML = '';
+
+      let alerts = Array.isArray(locData.alerts) ? [...locData.alerts] : [];
+
+      if (alerts.length === 0) {
+        const next3 = (locData.hourly_48h || []).slice(0, 3);
+        const rainH = next3.find(h => Number(h.precip) >= 0.15);
+        if (rainH) {
+          alerts.push({
+            level: rainH.phase === 'SNOW' ? 'snow' : 'rain',
+            icon: rainH.phase === 'SNOW' ? '❄️' : '🌧',
+            title: rainH.phase === 'SNOW' ? 'Kar Yağışı Yaklaşıyor' : 'Yağış Başlamak Üzere',
+            detail: `${rainH.time} itibarıyla yağış bekleniyor (~${rainH.precip} mm/sa).`
+          });
+        }
+
+        const next24 = (locData.hourly_48h || []).slice(0, 24);
+        if (next24.length > 0) {
+          const minObj = next24.reduce((a, b) => Number(b.temp) < Number(a.temp) ? b : a, next24[0]);
+          const minT = Number(minObj.temp);
+          if (minT <= -4.0) {
+            alerts.push({
+              level: 'frost',
+              icon: '🥶',
+              title: `Kuvvetli Don & Buzlanma (${minT.toFixed(1)}°C)`,
+              detail: `En düşük ${minObj.time} civarında ${minT.toFixed(1)}°C; yollarda gizli buzlanmaya dikkat.`
+            });
+          } else if (minT <= -1.0) {
+            alerts.push({
+              level: 'frost',
+              icon: '❄️',
+              title: `Gece Don & Ayaz Riski (${minT.toFixed(1)}°C)`,
+              detail: `${minObj.time} civarında sıcaklık ${minT.toFixed(1)}°C'ye inerek kırağı/buzlanma yapacak.`
+            });
+          }
+        }
+      }
+
+      if (alerts.length === 0) {
+        stack.style.display = 'none';
+        return;
+      }
+
+      stack.style.display = 'flex';
+      alerts.forEach(a => {
+        const div = document.createElement('div');
+        div.className = `alert-banner ${a.level || 'frost'}`;
+        div.innerHTML = `
+          <div class="alert-icon">${a.icon || '⚠️'}</div>
+          <div class="alert-body">
+            <div class="alert-title">${a.title}</div>
+            <div class="alert-detail">${a.detail}</div>
+          </div>
+        `;
+        stack.appendChild(div);
+      });
+    }
+
     function renderPrecipArchive(stats) {
       const card = document.getElementById('precipArchiveCard');
       if (!stats || stats.today_mm === undefined) {
@@ -748,6 +876,7 @@
       const firstHour = locData.hourly_48h[0] || { temp: today.t_max, wind: today.max_wind, wind_dir: today.wind_dir_short, phase: 'NONE' };
 
       applyDynamicSky(today.card_type);
+      renderAlertsBanner(locData);
 
       const liveEntry = weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null;
       const hasLiveTemp = (liveEntry && liveEntry.temp !== null && liveEntry.temp !== undefined);
