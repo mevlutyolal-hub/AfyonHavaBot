@@ -254,7 +254,6 @@
       font-weight: 600;
     }
 
-    /* 5 Günlük Liste & Şık Rüzgar Rozeti */
     .daily-row {
       display: grid;
       grid-template-columns: 82px 34px 1fr;
@@ -380,6 +379,90 @@
       flex-shrink: 0;
     }
 
+    /* Yağış Bilançosu (Günlük / Haftalık / Aylık) */
+    .precip-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .p-stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .p-stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .p-stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #81d4fa;
+      margin: 4px 0 2px;
+    }
+
+    .p-stat-sub {
+      font-size: 10.5px;
+      color: rgba(220, 235, 255, 0.72);
+    }
+
+    .week-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 82px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .w-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .w-bar-mm {
+      font-size: 10px;
+      font-weight: 700;
+      color: #b3e5fc;
+    }
+
+    .w-bar-fill {
+      width: 100%;
+      max-width: 24px;
+      min-height: 4px;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, #4fc3f7 0%, #0288d1 100%);
+      transition: height 0.4s ease;
+    }
+
+    .w-bar-fill.zero {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .w-bar-fill.today {
+      background: linear-gradient(180deg, #69f0ae 0%, #00b0ff 100%);
+    }
+
+    .w-bar-day {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
     .synoptic-box {
       font-size: 13.5px;
       line-height: 1.55;
@@ -446,6 +529,32 @@
       <div id="dailyList"></div>
     </div>
 
+    <!-- Günlük / Haftalık / Aylık Yağış Bilançosu -->
+    <div class="glass-card" id="precipArchiveCard" style="display:none;">
+      <div class="card-header">
+        <span>💧 Yağış Bilançosu & Arşiv</span>
+        <span id="precipMonthBadge">--</span>
+      </div>
+      <div class="precip-summary-grid">
+        <div class="p-stat-box">
+          <div class="p-stat-lbl">Bugün</div>
+          <div class="p-stat-val" id="statTodayMm">0.0 mm</div>
+          <div class="p-stat-sub" id="statTodaySub">Tahmin: 0.0 mm</div>
+        </div>
+        <div class="p-stat-box">
+          <div class="p-stat-lbl">Son 7 Gün</div>
+          <div class="p-stat-val" id="statWeekMm">0.0 mm</div>
+          <div class="p-stat-sub" id="statWeekSub">0 yağışlı gün</div>
+        </div>
+        <div class="p-stat-box">
+          <div class="p-stat-lbl">Bu Ay</div>
+          <div class="p-stat-val" id="statMonthMm">0.0 mm</div>
+          <div class="p-stat-sub" id="statMonthSub">0 yağışlı gün</div>
+        </div>
+      </div>
+      <div class="week-bars" id="weekBars"></div>
+    </div>
+
     <div class="glass-card">
       <div class="card-header">
         <span>🧭 Sinoptik Değerlendirme</span>
@@ -482,7 +591,6 @@
       'Avdan (Kemerkaya)': '1350 m • Yüksek Yayla'
     };
 
-    // Meteorolojik esiş yönüne göre okun akış açısı (Kuzeyden esen rüzgar güneye doğru ok çizer)
     const WIND_FLOW_DEG = {
       'K': 180,
       'KD': 225,
@@ -558,6 +666,44 @@
           renderLocation();
         };
         container.appendChild(btn);
+      });
+    }
+
+    function renderPrecipArchive(stats) {
+      const card = document.getElementById('precipArchiveCard');
+      if (!stats || stats.today_mm === undefined) {
+        card.style.display = 'none';
+        return;
+      }
+
+      card.style.display = 'block';
+      document.getElementById('precipMonthBadge').textContent = `${stats.month_name} Kümülatif`;
+      document.getElementById('statTodayMm').textContent = `${Number(stats.today_mm).toFixed(1)} mm`;
+      document.getElementById('statTodaySub').textContent = `Gün sonu tahmini: ${Number(stats.today_forecast_mm).toFixed(1)} mm`;
+
+      document.getElementById('statWeekMm').textContent = `${Number(stats.week_mm).toFixed(1)} mm`;
+      document.getElementById('statWeekSub').textContent = `${stats.week_rainy_days} yağışlı gün`;
+
+      document.getElementById('statMonthMm').textContent = `${Number(stats.month_mm).toFixed(1)} mm`;
+      document.getElementById('statMonthSub').textContent = `${stats.month_rainy_days} yağışlı gün`;
+
+      const barsContainer = document.getElementById('weekBars');
+      barsContainer.innerHTML = '';
+      const series = stats.last_7_days || [];
+      const maxMm = Math.max(1.0, ...series.map(d => Number(d.mm)));
+
+      series.forEach(d => {
+        const val = Number(d.mm);
+        const hPct = val > 0 ? Math.max(14, Math.round((val / maxMm) * 100)) : 8;
+        const cls = val <= 0 ? 'zero' : (d.is_today ? 'today' : '');
+        const col = document.createElement('div');
+        col.className = 'w-bar-col';
+        col.innerHTML = `
+          <div class="w-bar-mm">${val > 0 ? val.toFixed(1) : '0'}</div>
+          <div class="w-bar-fill ${cls}" style="height:${hPct}%;"></div>
+          <div class="w-bar-day">${d.is_today ? 'Bugün' : d.date}</div>
+        `;
+        barsContainer.appendChild(col);
       });
     }
 
@@ -647,6 +793,8 @@
         `;
         dList.appendChild(row);
       });
+
+      renderPrecipArchive(locData.precip_stats);
 
       const liveWindTxt = (liveEntry && liveEntry.wind_kmh !== null)
         ? `${liveEntry.wind_dir} ${liveEntry.wind_kmh} km/s`
