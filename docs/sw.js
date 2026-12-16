@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afyonhava-v1';
+const CACHE_NAME = 'afyonhava-v2';
 const ASSETS = ['./index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  if (e.request.url.includes('weather_data.json')) {
+  if (e.request.url.includes('weather_data.json') || e.request.mode === 'navigate') {
     e.respondWith(
       fetch(e.request).catch(() => caches.match(e.request))
     );
