@@ -103,11 +103,17 @@ def _get_current_hour_row(df_hourly, now):
         return future_df.iloc[0]
     return df_hourly.iloc[-1]
 
-def collect_live_comparison_data(all_results, today_key, now, station_names=("Emirdağ", "Bayat")):
+def collect_live_comparison_data(
+    all_results,
+    today_key,
+    now,
+    all_stations=("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya"),
+    telegram_stations=("Emirdağ", "Bayat")
+):
     live_map = {}
     text_lines = []
 
-    for loc_name in station_names:
+    for loc_name in all_stations:
         obs = fetch_station_instant_obs(loc_name)
         if not obs or loc_name not in all_results:
             continue
@@ -131,20 +137,21 @@ def collect_live_comparison_data(all_results, today_key, now, station_names=("Em
         obs["pred_wind_dir"] = pred_w_short
         live_map[loc_name] = obs
 
-        clock_tag = f" ({obs['obs_clock']})" if obs.get("obs_clock") else ""
-        if obs["temp"] is not None:
-            dt = round(obs["temp"] - pred_temp, 1)
-            dt_sign = "+" if dt > 0 else ""
-            temp_str = f"🌡 {pred_temp}° ➔ <b>{obs['temp']}°C</b> ({dt_sign}{dt}°)"
-        else:
-            temp_str = f"🌡 Tahmin {pred_temp}°C"
+        if loc_name in telegram_stations:
+            clock_tag = f" ({obs['obs_clock']})" if obs.get("obs_clock") else ""
+            if obs["temp"] is not None:
+                dt = round(obs["temp"] - pred_temp, 1)
+                dt_sign = "+" if dt > 0 else ""
+                temp_str = f"🌡 {pred_temp}° ➔ <b>{obs['temp']}°C</b> ({dt_sign}{dt}°)"
+            else:
+                temp_str = f"🌡 Tahmin {pred_temp}°C"
 
-        precip_str = f"💧 {pred_cum_precip} ➔ <b>{obs['precip']} mm</b>"
-        wind_str = (
-            f"💨 {pred_w_short} {pred_wind} ➔ <b>{obs['wind_dir']} {obs['wind_kmh']} km/s</b>"
-            if obs["wind_kmh"] is not None else f"💨 {pred_w_short} {pred_wind} km/s"
-        )
-        text_lines.append(f"📡 <b>{loc_name}{clock_tag}:</b> {temp_str}  |  {precip_str}  |  {wind_str}")
+            precip_str = f"💧 {pred_cum_precip} ➔ <b>{obs['precip']} mm</b>"
+            wind_str = (
+                f"💨 {pred_w_short} {pred_wind} ➔ <b>{obs['wind_dir']} {obs['wind_kmh']} km/s</b>"
+                if obs["wind_kmh"] is not None else f"💨 {pred_w_short} {pred_wind} km/s"
+            )
+            text_lines.append(f"📡 <b>{loc_name}{clock_tag}:</b> {temp_str}  |  {precip_str}  |  {wind_str}")
 
     return live_map, ("\n".join(text_lines) if text_lines else None)
 
@@ -247,7 +254,13 @@ def run():
     save_morning_forecast_log(today_key, all_results)
 
     synoptic_bullets = generate_synoptic_commentary(all_results)
-    live_map, reality_block = collect_live_comparison_data(all_results, today_key, now, ("Emirdağ", "Bayat"))
+    live_map, reality_block = collect_live_comparison_data(
+        all_results,
+        today_key,
+        now,
+        all_stations=("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya"),
+        telegram_stations=("Emirdağ", "Bayat")
+    )
 
     export_pwa_weather_json(now, all_results, live_map, synoptic_bullets)
 
