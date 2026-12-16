@@ -27,17 +27,19 @@ jobs:
           python-version: '3.11'
 
       - name: Bagimliliklari yukle
-        run: pip install requests pandas numpy pytz
+        run: pip install requests pandas numpy pytz pillow
 
       - name: Hava Tahmin Botunu Calistir
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FORCE_MIDNIGHT: ${{ github.event.inputs.force_midnight || 'false' }}
-        run: python main.py
+        run: |
+          python main.py
+          python generate_icon.py
 
       - name: Verileri ve Arsivi Kaydet
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add docs/weather_data.json alert_state.json daily_mgm_peak.json *.csv
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Hava durumu ve arsiv guncellendi" && git push)
+          git add docs/weather_data.json docs/icon.png docs/icon-512.png alert_state.json daily_mgm_peak.json *.csv
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Hava durumu ve ikon guncellendi" && git push)
