@@ -211,6 +211,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .hourly-strip {
@@ -379,7 +380,6 @@
       flex-shrink: 0;
     }
 
-    /* Yağış Bilançosu (Günlük / Haftalık / Aylık) */
     .precip-summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -463,12 +463,30 @@
       color: var(--text-sub);
     }
 
-    .synoptic-box {
-      font-size: 13.5px;
-      line-height: 1.55;
+    /* Detaylı Sinoptik Değerlendirme Listesi */
+    .synoptic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .syn-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.5;
       color: #eef6ff;
     }
-    .synoptic-box b { color: #ffd54f; }
+
+    .syn-item b {
+      color: #ffd54f;
+    }
+
+    .syn-item i {
+      color: #b3e5fc;
+    }
 
     .meta-grid {
       display: grid;
@@ -529,7 +547,6 @@
       <div id="dailyList"></div>
     </div>
 
-    <!-- Günlük / Haftalık / Aylık Yağış Bilançosu -->
     <div class="glass-card" id="precipArchiveCard" style="display:none;">
       <div class="card-header">
         <span>💧 Yağış Bilançosu & Arşiv</span>
@@ -558,9 +575,11 @@
     <div class="glass-card">
       <div class="card-header">
         <span>🧭 Sinoptik Değerlendirme</span>
-        <span>Cephe & Rüzgar Analizi</span>
+        <span>Atmosferik Bileşenler</span>
       </div>
-      <div class="synoptic-box" id="synopticText">Sinoptik analiz yükleniyor...</div>
+      <div class="synoptic-list" id="synopticList">
+        <div class="syn-item">Sinoptik analiz yükleniyor...</div>
+      </div>
     </div>
 
     <div class="meta-grid">
@@ -812,7 +831,16 @@
 
     function renderGlobalCards() {
       document.getElementById('updatedAt').textContent = weatherData.updated_at;
-      document.getElementById('synopticText').innerHTML = weatherData.synoptic_html.replace(/\n/g, '<br/>');
+
+      const synList = document.getElementById('synopticList');
+      synList.innerHTML = '';
+      const rawLines = (weatherData.synoptic_html || '').split('\n').filter(l => l.trim().length > 0);
+      rawLines.forEach(line => {
+        const div = document.createElement('div');
+        div.className = 'syn-item';
+        div.innerHTML = line.replace(/^•\s*/, '');
+        synList.appendChild(div);
+      });
     }
 
     async function loadWeatherData(forceRefresh = false) {
