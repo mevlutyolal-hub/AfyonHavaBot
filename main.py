@@ -19,6 +19,7 @@ from daily_rain_logger import (
     ARCHIVE_FILE,
     MGM_PEAK_FILE
 )
+from notifier import check_and_send_forecast_alerts, check_and_send_live_rain_alert
 
 STATE_FILE = "alert_state.json"
 WEB_DATA_FILE = "docs/weather_data.json"
@@ -173,10 +174,6 @@ def compute_precip_stats(now, all_results, live_map):
     return stats_by_loc
 
 def build_station_alerts(loc, res, live_obs, now):
-    """
-    Seçilen istasyon için önümüzdeki 24 saatlik meteorolojik riskleri
-    (yaklaşan yağış/kar, kuvvetli don/buzlanma, kuvvetli rüzgar, sis/kırağı) üretir.
-    """
     alerts = []
     now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
     df_h = res["hourly"]
@@ -184,7 +181,6 @@ def build_station_alerts(loc, res, live_obs, now):
     if future_24h.empty:
         return alerts
 
-    # 1. Yaklaşan Yağış / Kar (Önümüzdeki 3 saat)
     next_3h = future_24h.iloc[:3]
     rain_rows = next_3h[next_3h["precip"] >= 0.15]
     if not rain_rows.empty:
@@ -214,7 +210,6 @@ def build_station_alerts(loc, res, live_obs, now):
                 "detail": f"{h_str} itibarıyla yağmur bekleniyor (~{amt} mm/sa)."
             })
 
-    # 2. Kuvvetli Don & Gizli Buzlanma (Önümüzdeki 24 saat)
     min_24h = round(float(future_24h["temp"].min()), 1)
     min_row = future_24h.loc[future_24h["temp"].idxmin()]
     min_time_str = min_row["time"].strftime("%H:%M")
@@ -237,7 +232,6 @@ def build_station_alerts(loc, res, live_obs, now):
             "detail": f"{min_time_str} civarında sıcaklık {min_24h}°C'ye inerek kırağı/buzlanma yapacak."
         })
 
-    # 3. Kuvvetli Rüzgar / Fırtına (Önümüzdeki 24 saat)
     max_w_24h = round(float(future_24h["wind"].max()))
     if max_w_24h >= 30:
         w_row = future_24h.loc[future_24h["wind"].idxmax()]
@@ -250,7 +244,6 @@ def build_station_alerts(loc, res, live_obs, now):
             "detail": f"{w_time} civarında {w_name} yönünden sert hamleler bekleniyor."
         })
 
-    # 4. Sis & Kırağı (Zayıf rüzgar + sıfır altı sıcaklık + yağışsız)
     mean_w_12h = float(future_24h.iloc[:12]["wind"].mean())
     tot_p_12h = float(future_24h.iloc[:12]["precip"].sum())
     if min_24h <= -1.0 and mean_w_12h <= 8.5 and tot_p_12h < 0.2 and loc in ("Bolvadin", "Emirdağ", "Bayat"):
@@ -365,6 +358,8 @@ def run():
     precip_stats = compute_precip_stats(now, all_results, live_map)
 
     export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip_stats)
+    check_and_send_forecast_alerts(all_results, live_map, now)
+    check_and_send_live_rain_alert(live_map, now)
 
 if __name__ == "__main__":
     run()
