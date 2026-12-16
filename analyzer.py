@@ -193,6 +193,7 @@ def analyze_location(df):
     res["wind"] = weighted_combine(df, "wind_speed_10m", fill_zero=True)
     res["wind_dir"] = weighted_combine_wind_dir(df)
     res["pressure"] = weighted_combine(df, "surface_pressure", fill_zero=False)
+    res["pressure_msl"] = weighted_combine(df, "pressure_msl", fill_zero=False)
     res["freezing_level"] = weighted_combine(df, "freezing_level_height", fill_zero=False)
 
     has_rh = any(f"relative_humidity_2m_{m}" in df.columns for m in MODEL_WEIGHTS.keys())
@@ -343,6 +344,15 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         min_freeze_any = float(grp["freezing_level"].min())
         rh_mean = float(grp["humidity"].mean()) if "humidity" in grp.columns and not grp["humidity"].isna().all() else None
         rh_max = float(grp["humidity"].max()) if "humidity" in grp.columns and not grp["humidity"].isna().all() else None
+
+        # Deniz seviyesine indirgenmiş basınç (modelde yoksa barometrik formülle hesapla)
+        p_surf = float(grp["pressure"].mean())
+        if "pressure_msl" in grp.columns and grp["pressure_msl"].mean() > 900:
+            p_msl = float(grp["pressure_msl"].mean())
+        else:
+            t_kelvin = float(grp["temp"].mean()) + 273.15
+            p_msl = p_surf * ((1.0 - (0.0065 * station_elev) / (t_kelvin + 0.0065 * station_elev)) ** -5.257)
+
         days_stats.append({
             "label": day_lbl,
             "indices": grp.index.tolist(),
@@ -355,7 +365,8 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
             "t_max": round(float(grp["temp"].max()), 1),
             "precip": round(float(grp["precip"].sum()), 1),
             "snow": round(float(grp["snow"].sum()), 1),
-            "pressure": float(grp["pressure"].mean()),
+            "pressure": p_surf,
+            "pressure_msl": p_msl,
             "rh_mean": rh_mean,
             "rh_max": rh_max,
             "min_freeze_rain": min_freeze_rain,
@@ -367,6 +378,7 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
 
     sections = []
 
+    # 1. RÜZGAR
     first = days_stats[0]
     peak_wind_day = max(days_stats, key=lambda d: d["max_wind"])
     wind_changes = []
@@ -385,6 +397,7 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         w_text += " Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık."
     sections.append(w_text)
 
+    # 2. SICAKLIK & GENLİK
     t_min_overall = min(days_stats, key=lambda d: d["t_min"])
     t_max_overall = max(days_stats, key=lambda d: d["t_max"])
     max_diurnal = max(days_stats, key=lambda d: (d["t_max"] - d["t_min"]))
@@ -408,29 +421,38 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
         t_text += f" Açık gökyüzü nedeniyle <b>{max_diurnal['label']}</b> günü gece-gündüz farkı <b>{diurnal_diff}°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor."
     sections.append(t_text)
 
+    # 3. BASINÇ (YÜZEY + DENİZ SEVİYESİNE İNDİRGENMİŞ)
     p_start = round(days_stats[0]["pressure"], 1)
     p_end = round(days_stats[-1]["pressure"], 1)
     p_mean = round(np.mean([d["pressure"] for d in days_stats]), 1)
-    dp_5d = round(p_end - p_start, 1)
 
-    expected_p = 1013.25 * ((1 - 2.25577e-5 * station_elev) ** 5.25588)
-    p_anomaly = round(p_mean - expected_p, 1)
+    msl_start = round(days_stats[0]["pressure_msl"], 1)
+    msl_end = round(days_stats[-1]["pressure_msl"], 1)
+    msl_mean = round(np.mean([d["pressure_msl"] for d in days_stats]), 1)
+    dp_msl = round(msl_end - msl_start, 1)
 
-    if p_anomaly >= 4.0:
-        regime_lbl = f"ortalamanın +{p_anomaly} hPa üzerinde yüksek basınç sırtı"
-    elif p_anomaly <= -4.0:
-        regime_lbl = f"ortalamanın {p_anomaly} hPa altında alçak basınç alanı"
+    if msl_mean >= 1020.0:
+        regime_lbl = "kuvvetli yüksek basınç sırtı (antisiklonik kararlılık)"
+    elif msl_mean >= 1015.0:
+        regime_lbl = "ılımlı yüksek basınç etkisi"
+    elif msl_mean <= 1008.0:
+        regime_lbl = "alçak basınç alanı (siklonik hareketlilik)"
     else:
         regime_lbl = "mevsim normallerine yakın geçiş basıncı"
 
-    if dp_5d <= -3.0:
-        p_trend = f"5 günde <b>{p_start} → {p_end} hPa</b> (<b>{dp_5d} hPa</b> düşüş; yeni sistem yaklaşımı sinyali)"
-    elif dp_5d >= 3.0:
-        p_trend = f"5 günde <b>{p_start} → {p_end} hPa</b> (<b>+{dp_5d} hPa</b> yükseliş; atmosferik oturma ve açılma)"
+    if dp_msl <= -3.0:
+        p_trend = f"5 günde deniz seviyesi basıncı <b>{msl_start} → {msl_end} hPa</b> (<b>{dp_msl} hPa</b> düşüş; yeni sistem yaklaşımı sinyali)"
+    elif dp_msl >= 3.0:
+        p_trend = f"5 günde deniz seviyesi basıncı <b>{msl_start} → {msl_end} hPa</b> (<b>+{dp_msl} hPa</b> yükseliş; atmosferik oturma ve açılma)"
     else:
-        p_trend = f"<b>{p_start}–{p_end} hPa</b> bandında yatay/kararlı seyir"
-    sections.append(f"🧭 <b>Basınç ({station_elev} m):</b> Ortalama <b>{p_mean} hPa</b> ile {regime_lbl} hakim; {p_trend}.")
+        p_trend = f"deniz seviyesi <b>{msl_start}–{msl_end} hPa</b> bandında yatay/kararlı seyir"
 
+    sections.append(
+        f"🧭 <b>Basınç ({station_elev} m):</b> Yüzey basıncı <b>{p_mean} hPa</b> (Deniz seviyesine indirgenmiş: <b>{msl_mean} hPa</b>) ile "
+        f"{regime_lbl} hakim; {p_trend}."
+    )
+
+    # 4. NEM & SİS
     valid_rh_days = [d for d in days_stats if d["rh_mean"] is not None]
     if valid_rh_days:
         avg_rh = round(np.mean([d["rh_mean"] for d in valid_rh_days]))
@@ -455,6 +477,7 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
             hum_note = "Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde."
     sections.append(f"💧 <b>Nem & Sis:</b> {hum_note}")
 
+    # 5. DON & BUZLANMA
     frost_days = [d for d in days_stats if d["t_min"] <= 0.0]
     if frost_days:
         severe_days = [d["label"] for d in frost_days if d["t_min"] <= -5.0]
@@ -475,6 +498,7 @@ def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
     else:
         sections.append(f"❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede {target_loc} rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.")
 
+    # 6. CEPHE & YAĞIŞ
     rainy_days = [d for d in days_stats if d["precip"] >= 0.4 or d["snow"] >= 0.3]
     if rainy_days:
         parts = []
