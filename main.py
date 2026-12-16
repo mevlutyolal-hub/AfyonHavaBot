@@ -9,7 +9,8 @@ from analyzer import (
     generate_comparison_chart,
     generate_trend_diff_chart,
     generate_synoptic_commentary,
-    deg_to_turkish_wind
+    deg_to_turkish_wind,
+    classify_hourly_phase
 )
 from weather_ui_card import generate_mobile_weather_card
 from daily_rain_logger import (
@@ -24,6 +25,7 @@ TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 STATE_FILE = "alert_state.json"
 PREV_FORECAST_FILE = "previous_forecast.json"
+WEB_DATA_FILE = "docs/weather_data.json"
 
 def load_json(path):
     if os.path.exists(path):
@@ -35,6 +37,9 @@ def load_json(path):
     return {}
 
 def save_json(path, data):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
@@ -136,6 +141,54 @@ def collect_live_comparison_data(all_results, today_key, station_names=("Emirda�
 
     return live_map, ("\n".join(text_lines) if text_lines else None)
 
+def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets):
+    """
+    iOS PWA web uygulaması (docs/index.html) için tüm tahmin ve canlı MGM verilerini
+    hafif ve hızlı okunabilir JSON formatında dışa aktarır.
+    """
+    elev_map = {
+        "Emirdağ": 980,
+        "Bolvadin": 1015,
+        "Bayat": 1060,
+        "Kemerkaya": 1150,
+        "Avdan (Kemerkaya)": 1350
+    }
+
+    payload = {
+        "updated_at": now.strftime("%d.%m.%Y %H:%M"),
+        "updated_iso": now.isoformat(),
+        "synoptic_html": synoptic_bullets,
+        "live_mgm": live_map,
+        "locations": {}
+    }
+
+    for loc, res in all_results.items():
+        df_h = res["hourly"]
+        hourly_list = []
+        for _, row in df_h.iloc[:48].iterrows():
+            _, w_short = deg_to_turkish_wind(row["wind_dir"])
+            ph = classify_hourly_phase(row)
+            hourly_list.append({
+                "time": row["time"].strftime("%H:%M"),
+                "day": row["time"].strftime("%d.%m"),
+                "temp": round(float(row["temp"]), 1),
+                "precip": round(float(row["precip"]), 1),
+                "snow": round(float(row["snow"]), 1),
+                "wind": round(float(row["wind"])),
+                "wind_dir": w_short,
+                "phase": ph
+            })
+
+        payload["locations"][loc] = {
+            "elevation": elev_map.get(loc, 1000),
+            "consensus_pct": res["consensus_pct"],
+            "rainy_hours": res["rainy_hours"],
+            "daily": res["daily"],
+            "hourly_48h": hourly_list
+        }
+
+    save_json(WEB_DATA_FILE, payload)
+
 def run():
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
@@ -184,6 +237,12 @@ def run():
 
     save_morning_forecast_log(today_key, all_results)
 
+    synoptic_bullets = generate_synoptic_commentary(all_results)
+    live_map, reality_block = collect_live_comparison_data(all_results, today_key, ("Emirdağ", "Bayat"))
+
+    # Her saatlik çalışmada iOS PWA web uygulamasının JSON verisini güncelle
+    export_pwa_weather_json(now, all_results, live_map, synoptic_bullets)
+
     if is_forecast_report:
         prev_forecast_data = load_json(PREV_FORECAST_FILE)
         new_snapshot = {
@@ -202,9 +261,6 @@ def run():
                     "total_snow": d["total_snow"],
                     "rain_window": d["rain_window"]
                 }
-
-        synoptic_bullets = generate_synoptic_commentary(all_results)
-        live_map, reality_block = collect_live_comparison_data(all_results, today_key, ("Emirdağ", "Bayat"))
 
         today_rain_alerts = []
         for loc, res in all_results.items():
@@ -241,13 +297,10 @@ def run():
         chart_path = generate_comparison_chart(all_results)
         trend_chart_path = generate_trend_diff_chart(all_results, prev_forecast_data, current_slot_label)
         
-        # 1. Önce mobil uygulama ekran görüntüsü kalitesindeki ana kartı gönder
         send_telegram_photo(mobile_ui_path, caption=f"📱 <b>{header_title}</b> | Afyonkarahisar 5 Günlük Bölge Kartı")
-        # 2. Kısa sinoptik özet & canlı MGM kıyaslama mesajı
         send_telegram_message(report_text)
-        # 3. 120 saatlik sıcaklık & yağış eğrisi
         send_telegram_photo(chart_path, caption="📈 <b>120 Saatlik Sıcaklık & Yağış Eğrisi</b>")
-        # 4. Tahmin değişim özeti
+        
         if trend_chart_path:
             prev_lbl = prev_forecast_data.get("slot_label", "Önceki")
             send_telegram_photo(
