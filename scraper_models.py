@@ -41,7 +41,7 @@ def fetch_multimodel_data(location_name):
         "latitude": loc["lat"],
         "longitude": loc["lon"],
         "elevation": loc["elev"],
-        "hourly": "temperature_2m,precipitation,rain,snowfall,wind_speed_10m,wind_direction_10m,surface_pressure,freezing_level_height",
+        "hourly": "temperature_2m,precipitation,rain,snowfall,wind_speed_10m,wind_direction_10m,surface_pressure,pressure_msl,freezing_level_height",
         "models": ",".join(MODELS),
         "timezone": "Europe/Istanbul",
         "past_days": 1,
