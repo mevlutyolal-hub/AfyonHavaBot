@@ -1,0 +1,2878 @@
+{
+  "updated_at": "16.12.2026 20:53",
+  "updated_iso": "2026-12-16T20:53:42.902860+03:00",
+  "synoptic_html": "• <b>Rüzgar & Isı:</b> Bölgede <b>Batı (Günbatısı)</b> hakim (20.12 (Paz) +3.6°C ısınma).\n• <b>Basınç & Hava:</b> Yüksek basınç (913.5 hPa) hakim; yağış yok, gece ayaz/don riski yüksek.",
+  "live_mgm": {
+    "Emirdağ": {
+      "temp": -1.3,
+      "precip": 0.3,
+      "wind_kmh": 12,
+      "wind_dir": "G",
+      "humidity": 81,
+      "obs_clock": "20:49",
+      "pred_temp": -1.5,
+      "pred_precip": 0.0,
+      "pred_wind": 5,
+      "pred_wind_dir": "KB"
+    },
+    "Bayat": {
+      "temp": -2.4,
+      "precip": 0.0,
+      "wind_kmh": 17,
+      "wind_dir": "KD",
+      "humidity": 83,
+      "obs_clock": "20:49",
+      "pred_temp": -2.6,
+      "pred_precip": 0.0,
+      "pred_wind": 7,
+      "pred_wind_dir": "K"
+    }
+  },
+  "locations": {
+    "Emirdağ": {
+      "elevation": 980,
+      "consensus_pct": 100,
+      "rainy_hours": [],
+      "daily": [
+        {
+          "date": "16.12 (Wed)",
+          "icon": "🥶",
+          "t_min": -3,
+          "t_max": -1,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 5,
+          "wind_dir_short": "B",
+          "min_freezing_m": 630
+        },
+        {
+          "date": "17.12 (Thu)",
+          "icon": "🥶",
+          "t_min": -5,
+          "t_max": 2,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "G",
+          "min_freezing_m": 523
+        },
+        {
+          "date": "18.12 (Fri)",
+          "icon": "🥶",
+          "t_min": -3,
+          "t_max": 4,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "G",
+          "min_freezing_m": 1740
+        },
+        {
+          "date": "19.12 (Sat)",
+          "icon": "🥶",
+          "t_min": -2,
+          "t_max": 5,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 5,
+          "wind_dir_short": "D",
+          "min_freezing_m": 2357
+        },
+        {
+          "date": "20.12 (Sun)",
+          "icon": "🥶",
+          "t_min": 1,
+          "t_max": 10,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 6,
+          "wind_dir_short": "G",
+          "min_freezing_m": 2290
+        }
+      ],
+      "hourly_48h": [
+        {
+          "time": "20:00",
+          "day": "16.12",
+          "temp": -1.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "16.12",
+          "temp": -2.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "16.12",
+          "temp": -2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "16.12",
+          "temp": -3.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "17.12",
+          "temp": -3.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "17.12",
+          "temp": -4.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "17.12",
+          "temp": -4.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "17.12",
+          "temp": -4.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "17.12",
+          "temp": -4.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "17.12",
+          "temp": -4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "17.12",
+          "temp": -4.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "17.12",
+          "temp": -4.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "17.12",
+          "temp": -4.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "17.12",
+          "temp": -4.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "17.12",
+          "temp": -2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "17.12",
+          "temp": -0.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "17.12",
+          "temp": 0.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "17.12",
+          "temp": 1.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "17.12",
+          "temp": 1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "17.12",
+          "temp": 2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "17.12",
+          "temp": 1.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "17.12",
+          "temp": 0.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "17.12",
+          "temp": -0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "17.12",
+          "temp": -1.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "20:00",
+          "day": "17.12",
+          "temp": -1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "17.12",
+          "temp": -2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "17.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "17.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "18.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "18.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "18.12",
+          "temp": -2.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "18.12",
+          "temp": -2.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "18.12",
+          "temp": -2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "18.12",
+          "temp": -2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "18.12",
+          "temp": -2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "18.12",
+          "temp": -2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "18.12",
+          "temp": -2.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "18.12",
+          "temp": -1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "18.12",
+          "temp": -0.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "18.12",
+          "temp": 0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "18.12",
+          "temp": 2.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "18.12",
+          "temp": 3.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "18.12",
+          "temp": 3.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "18.12",
+          "temp": 4.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "18.12",
+          "temp": 3.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "18.12",
+          "temp": 2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "18.12",
+          "temp": 0.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "18.12",
+          "temp": -0.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        }
+      ]
+    },
+    "Bolvadin": {
+      "elevation": 1015,
+      "consensus_pct": 100,
+      "rainy_hours": [],
+      "daily": [
+        {
+          "date": "16.12 (Wed)",
+          "icon": "🥶",
+          "t_min": -2,
+          "t_max": -1,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 9,
+          "wind_dir_short": "K",
+          "min_freezing_m": 757
+        },
+        {
+          "date": "17.12 (Thu)",
+          "icon": "🥶",
+          "t_min": -4,
+          "t_max": 3,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 5,
+          "wind_dir_short": "KD",
+          "min_freezing_m": 573
+        },
+        {
+          "date": "18.12 (Fri)",
+          "icon": "🥶",
+          "t_min": -3,
+          "t_max": 5,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 6,
+          "wind_dir_short": "D",
+          "min_freezing_m": 1833
+        },
+        {
+          "date": "19.12 (Sat)",
+          "icon": "🥶",
+          "t_min": 0,
+          "t_max": 7,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "KD",
+          "min_freezing_m": 2917
+        },
+        {
+          "date": "20.12 (Sun)",
+          "icon": "🥶",
+          "t_min": 1,
+          "t_max": 10,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 3,
+          "wind_dir_short": "K",
+          "min_freezing_m": 2183
+        }
+      ],
+      "hourly_48h": [
+        {
+          "time": "20:00",
+          "day": "16.12",
+          "temp": -0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 9,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "16.12",
+          "temp": -1.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 8,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "16.12",
+          "temp": -1.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "16.12",
+          "temp": -2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "17.12",
+          "temp": -2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "17.12",
+          "temp": -2.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "17.12",
+          "temp": -3.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "17.12",
+          "temp": -3.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "17.12",
+          "temp": -4.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "17.12",
+          "temp": -4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "17.12",
+          "temp": -4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "17.12",
+          "temp": -4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "17.12",
+          "temp": -4.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "17.12",
+          "temp": -3.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "17.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "17.12",
+          "temp": -0.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "17.12",
+          "temp": 0.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "17.12",
+          "temp": 1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "17.12",
+          "temp": 2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "17.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "17.12",
+          "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "17.12",
+          "temp": 0.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "17.12",
+          "temp": -0.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "17.12",
+          "temp": -1.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "20:00",
+          "day": "17.12",
+          "temp": -1.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "17.12",
+          "temp": -1.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "17.12",
+          "temp": -1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "17.12",
+          "temp": -2.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "18.12",
+          "temp": -2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "18.12",
+          "temp": -2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "18.12",
+          "temp": -2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "18.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "18.12",
+          "temp": -2.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "18.12",
+          "temp": -2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "18.12",
+          "temp": -2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "18.12",
+          "temp": -2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "18.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "18.12",
+          "temp": -1.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "18.12",
+          "temp": -0.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "18.12",
+          "temp": 1.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "18.12",
+          "temp": 2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "18.12",
+          "temp": 3.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "18.12",
+          "temp": 4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "18.12",
+          "temp": 5.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "18.12",
+          "temp": 4.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "18.12",
+          "temp": 2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "18.12",
+          "temp": 0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "18.12",
+          "temp": 0.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "D",
+          "phase": "NONE"
+        }
+      ]
+    },
+    "Bayat": {
+      "elevation": 1060,
+      "consensus_pct": 100,
+      "rainy_hours": [],
+      "daily": [
+        {
+          "date": "16.12 (Wed)",
+          "icon": "🥶",
+          "t_min": -5,
+          "t_max": -3,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 7,
+          "wind_dir_short": "KB",
+          "min_freezing_m": 647
+        },
+        {
+          "date": "17.12 (Thu)",
+          "icon": "🥶",
+          "t_min": -6,
+          "t_max": 2,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "B",
+          "min_freezing_m": 580
+        },
+        {
+          "date": "18.12 (Fri)",
+          "icon": "🥶",
+          "t_min": -3,
+          "t_max": 6,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "GB",
+          "min_freezing_m": 1813
+        },
+        {
+          "date": "19.12 (Sat)",
+          "icon": "🥶",
+          "t_min": -1,
+          "t_max": 9,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 6,
+          "wind_dir_short": "GB",
+          "min_freezing_m": 2407
+        },
+        {
+          "date": "20.12 (Sun)",
+          "icon": "⛅",
+          "t_min": 2,
+          "t_max": 10,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 11,
+          "wind_dir_short": "GB",
+          "min_freezing_m": 2200
+        }
+      ],
+      "hourly_48h": [
+        {
+          "time": "20:00",
+          "day": "16.12",
+          "temp": -2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 7,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "16.12",
+          "temp": -3.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "16.12",
+          "temp": -4.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "16.12",
+          "temp": -4.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "17.12",
+          "temp": -5.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "17.12",
+          "temp": -5.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "17.12",
+          "temp": -5.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "17.12",
+          "temp": -5.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "17.12",
+          "temp": -5.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "17.12",
+          "temp": -5.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "17.12",
+          "temp": -5.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "17.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "17.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "17.12",
+          "temp": -4.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "17.12",
+          "temp": -2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "17.12",
+          "temp": -0.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "17.12",
+          "temp": 0.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "17.12",
+          "temp": 1.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "17.12",
+          "temp": 1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "17.12",
+          "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "17.12",
+          "temp": 1.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "17.12",
+          "temp": 0.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "17.12",
+          "temp": -0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "17.12",
+          "temp": -1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "20:00",
+          "day": "17.12",
+          "temp": -2.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "17.12",
+          "temp": -2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "17.12",
+          "temp": -3.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "17.12",
+          "temp": -3.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "18.12",
+          "temp": -3.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "18.12",
+          "temp": -3.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "18.12",
+          "temp": -3.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "18.12",
+          "temp": -3.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "18.12",
+          "temp": -3.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "18.12",
+          "temp": -3.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "18.12",
+          "temp": -3.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "18.12",
+          "temp": -3.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "18.12",
+          "temp": -2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "18.12",
+          "temp": -2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "18.12",
+          "temp": -0.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "18.12",
+          "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "18.12",
+          "temp": 3.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "18.12",
+          "temp": 4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "18.12",
+          "temp": 5.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "18.12",
+          "temp": 5.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "18.12",
+          "temp": 4.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "18.12",
+          "temp": 2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "18.12",
+          "temp": 0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "18.12",
+          "temp": 0.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        }
+      ]
+    },
+    "Kemerkaya": {
+      "elevation": 1150,
+      "consensus_pct": 100,
+      "rainy_hours": [],
+      "daily": [
+        {
+          "date": "16.12 (Wed)",
+          "icon": "🥶",
+          "t_min": -7,
+          "t_max": -5,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 7,
+          "wind_dir_short": "K",
+          "min_freezing_m": 833
+        },
+        {
+          "date": "17.12 (Thu)",
+          "icon": "🥶",
+          "t_min": -8,
+          "t_max": -1,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 5,
+          "wind_dir_short": "D",
+          "min_freezing_m": 813
+        },
+        {
+          "date": "18.12 (Fri)",
+          "icon": "🥶",
+          "t_min": -5,
+          "t_max": 3,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "GD",
+          "min_freezing_m": 1807
+        },
+        {
+          "date": "19.12 (Sat)",
+          "icon": "🥶",
+          "t_min": -3,
+          "t_max": 6,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 7,
+          "wind_dir_short": "G",
+          "min_freezing_m": 2407
+        },
+        {
+          "date": "20.12 (Sun)",
+          "icon": "🥶",
+          "t_min": 1,
+          "t_max": 7,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 10,
+          "wind_dir_short": "G",
+          "min_freezing_m": 2177
+        }
+      ],
+      "hourly_48h": [
+        {
+          "time": "20:00",
+          "day": "16.12",
+          "temp": -5.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 7,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "16.12",
+          "temp": -5.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "16.12",
+          "temp": -6.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "16.12",
+          "temp": -6.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "17.12",
+          "temp": -7.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "17.12",
+          "temp": -7.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "17.12",
+          "temp": -7.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "17.12",
+          "temp": -7.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "17.12",
+          "temp": -7.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "17.12",
+          "temp": -7.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "17.12",
+          "temp": -7.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "17.12",
+          "temp": -7.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "17.12",
+          "temp": -7.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "17.12",
+          "temp": -6.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "17.12",
+          "temp": -4.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "17.12",
+          "temp": -3.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "17.12",
+          "temp": -1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "17.12",
+          "temp": -1.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "17.12",
+          "temp": -0.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "17.12",
+          "temp": -0.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "17.12",
+          "temp": -1.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "17.12",
+          "temp": -2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "17.12",
+          "temp": -3.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "17.12",
+          "temp": -4.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "20:00",
+          "day": "17.12",
+          "temp": -4.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "17.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "17.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "17.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "18.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "18.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "18.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "18.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "18.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "18.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "18.12",
+          "temp": -4.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "18.12",
+          "temp": -4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "18.12",
+          "temp": -4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "18.12",
+          "temp": -3.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "18.12",
+          "temp": -1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "18.12",
+          "temp": 0.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "18.12",
+          "temp": 1.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "18.12",
+          "temp": 2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "18.12",
+          "temp": 2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "18.12",
+          "temp": 2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "18.12",
+          "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "18.12",
+          "temp": 0.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "18.12",
+          "temp": -1.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "18.12",
+          "temp": -2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        }
+      ]
+    },
+    "Avdan (Kemerkaya)": {
+      "elevation": 1350,
+      "consensus_pct": 100,
+      "rainy_hours": [],
+      "daily": [
+        {
+          "date": "16.12 (Wed)",
+          "icon": "🥶",
+          "t_min": -7,
+          "t_max": -6,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 6,
+          "wind_dir_short": "KD",
+          "min_freezing_m": 893
+        },
+        {
+          "date": "17.12 (Thu)",
+          "icon": "🥶",
+          "t_min": -8,
+          "t_max": -1,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 5,
+          "wind_dir_short": "D",
+          "min_freezing_m": 890
+        },
+        {
+          "date": "18.12 (Fri)",
+          "icon": "🥶",
+          "t_min": -5,
+          "t_max": 3,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 4,
+          "wind_dir_short": "GD",
+          "min_freezing_m": 1427
+        },
+        {
+          "date": "19.12 (Sat)",
+          "icon": "🥶",
+          "t_min": -2,
+          "t_max": 6,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 8,
+          "wind_dir_short": "G",
+          "min_freezing_m": 2400
+        },
+        {
+          "date": "20.12 (Sun)",
+          "icon": "🥶",
+          "t_min": 1,
+          "t_max": 6,
+          "total_precip": 0.0,
+          "total_snow": 0.0,
+          "rain_window": null,
+          "card_lines": [
+            "Yağışsız"
+          ],
+          "card_type": "DRY",
+          "max_wind": 11,
+          "wind_dir_short": "GB",
+          "min_freezing_m": 2187
+        }
+      ],
+      "hourly_48h": [
+        {
+          "time": "20:00",
+          "day": "16.12",
+          "temp": -5.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "16.12",
+          "temp": -6.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "16.12",
+          "temp": -6.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "16.12",
+          "temp": -7.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "17.12",
+          "temp": -7.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "17.12",
+          "temp": -7.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "17.12",
+          "temp": -8.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "17.12",
+          "temp": -8.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "17.12",
+          "temp": -8.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "17.12",
+          "temp": -7.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "17.12",
+          "temp": -7.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "17.12",
+          "temp": -7.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "17.12",
+          "temp": -7.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "17.12",
+          "temp": -6.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "17.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "17.12",
+          "temp": -3.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "17.12",
+          "temp": -2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "17.12",
+          "temp": -1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "17.12",
+          "temp": -1.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "17.12",
+          "temp": -1.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "17.12",
+          "temp": -1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "17.12",
+          "temp": -3.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "17.12",
+          "temp": -4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "17.12",
+          "temp": -5.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "20:00",
+          "day": "17.12",
+          "temp": -5.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "17.12",
+          "temp": -5.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "17.12",
+          "temp": -5.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "17.12",
+          "temp": -5.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "00:00",
+          "day": "18.12",
+          "temp": -5.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "18.12",
+          "temp": -5.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "18.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "18.12",
+          "temp": -5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "18.12",
+          "temp": -5.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "18.12",
+          "temp": -4.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "18.12",
+          "temp": -4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "18.12",
+          "temp": -4.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "18.12",
+          "temp": -4.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "18.12",
+          "temp": -3.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "18.12",
+          "temp": -1.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "18.12",
+          "temp": 0.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "18.12",
+          "temp": 1.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "13:00",
+          "day": "18.12",
+          "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "14:00",
+          "day": "18.12",
+          "temp": 2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "18.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "16:00",
+          "day": "18.12",
+          "temp": 2.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "17:00",
+          "day": "18.12",
+          "temp": 0.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "18:00",
+          "day": "18.12",
+          "temp": -1.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "19:00",
+          "day": "18.12",
+          "temp": -1.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        }
+      ]
+    }
+  }
+}
