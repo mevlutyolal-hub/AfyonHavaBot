@@ -1,54 +1,54 @@
 {
-  "updated_at": "17.12.2026 05:16",
-  "updated_iso": "2026-12-17T05:16:08.775964+03:00",
+  "updated_at": "17.12.2026 05:46",
+  "updated_iso": "2026-12-17T05:46:21.888716+03:00",
   "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Güney (Kıble)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 19.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 20.12 (Paz) <b>Güney (Kıble)</b>, 21.12 (Pzt) <b>Güneydoğu (Keşişleme)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>17.12 (Per) (-5.1°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (9.8°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+5.0°C</b> ısınma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>8.4°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>911.4 hPa</b> (Deniz seviyesine indirgenmiş: <b>1028.3 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; 5 günde deniz seviyesi basıncı <b>1029.1 → 1025.9 hPa</b> (<b>-3.2 hPa</b> düşüş; yeni sistem yaklaşımı sinyali).\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>17.12 (Per)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>3 gecesinde</b> don riski var (<b>Kuvvetli don (≤-5°C):</b> 17.12 (Per); <b>Orta şiddette don:</b> 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>17.12 (Per)</b> gecesi <b>-5.1°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. (5 günlük en düşük 0°C izotermi: <b>480 m</b>)",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -5.9,
+      "temp": -6.1,
       "precip": 0.0,
-      "wind_kmh": 5,
-      "wind_dir": "G",
-      "humidity": 91,
-      "obs_clock": "05:14",
-      "pred_temp": -5.1,
+      "wind_kmh": 6,
+      "wind_dir": "KB",
+      "humidity": 90,
+      "obs_clock": "05:44",
+      "pred_temp": -5.0,
       "pred_precip": 0.0,
       "pred_wind": 4,
       "pred_wind_dir": "GB"
     },
     "Bolvadin": {
-      "temp": -6.6,
+      "temp": -6.7,
       "precip": 0.0,
       "wind_kmh": 0,
-      "wind_dir": "K",
+      "wind_dir": "KB",
       "humidity": 91,
-      "obs_clock": "05:13",
-      "pred_temp": -4.5,
+      "obs_clock": "05:43",
+      "pred_temp": -4.7,
       "pred_precip": 0.0,
       "pred_wind": 3,
       "pred_wind_dir": "B"
     },
     "Bayat": {
-      "temp": -7.6,
+      "temp": -7.7,
       "precip": 0.0,
-      "wind_kmh": 16,
-      "wind_dir": "GB",
+      "wind_kmh": 0,
+      "wind_dir": "G",
       "humidity": 89,
-      "obs_clock": "05:14",
-      "pred_temp": -5.8,
+      "obs_clock": "05:44",
+      "pred_temp": -5.7,
       "pred_precip": 0.0,
       "pred_wind": 3,
-      "pred_wind_dir": "GB"
+      "pred_wind_dir": "B"
     },
     "Kemerkaya": {
-      "temp": -6.8,
+      "temp": -7.4,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "05:14",
-      "pred_temp": -5.8,
+      "obs_clock": "05:44",
+      "pred_temp": -6.0,
       "pred_precip": 0.0,
-      "pred_wind": 4,
+      "pred_wind": 3,
       "pred_wind_dir": "KB"
     }
   },
@@ -140,16 +140,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "04:00",
-          "day": "17.12",
-          "temp": -5.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
         {
           "time": "05:00",
           "day": "17.12",
@@ -619,6 +609,16 @@
           "wind": 1,
           "wind_dir": "D",
           "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "19.12",
+          "temp": -1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "KD",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -673,7 +673,7 @@
           "level": "frost",
           "icon": "🥶",
           "title": "Kuvvetli Don & Buzlanma (-6.1°C)",
-          "detail": "En düşük 04:00 civarında -6.1°C; yollarda gizli buzlanmaya dikkat."
+          "detail": "En düşük 05:00 civarında -6.1°C; yollarda gizli buzlanmaya dikkat."
         },
         {
           "level": "fog",
@@ -770,16 +770,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "04:00",
-          "day": "17.12",
-          "temp": -4.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "B",
-          "phase": "NONE"
-        },
         {
           "time": "05:00",
           "day": "17.12",
@@ -1249,6 +1239,16 @@
           "wind": 3,
           "wind_dir": "D",
           "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "19.12",
+          "temp": -0.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -1400,16 +1400,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "04:00",
-          "day": "17.12",
-          "temp": -5.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
         {
           "time": "05:00",
           "day": "17.12",
@@ -1879,6 +1869,16 @@
           "wind": 4,
           "wind_dir": "GB",
           "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "19.12",
+          "temp": -0.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -1932,8 +1932,8 @@
         {
           "level": "frost",
           "icon": "🥶",
-          "title": "Kuvvetli Don & Buzlanma (-7.6°C)",
-          "detail": "En düşük 04:00 civarında -7.6°C; yollarda gizli buzlanmaya dikkat."
+          "title": "Kuvvetli Don & Buzlanma (-7.7°C)",
+          "detail": "En düşük 05:00 civarında -7.7°C; yollarda gizli buzlanmaya dikkat."
         },
         {
           "level": "fog",
@@ -2030,16 +2030,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "04:00",
-          "day": "17.12",
-          "temp": -5.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "KB",
-          "phase": "NONE"
-        },
         {
           "time": "05:00",
           "day": "17.12",
@@ -2509,6 +2499,16 @@
           "wind": 3,
           "wind_dir": "GD",
           "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "19.12",
+          "temp": -1.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GD",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -2562,8 +2562,8 @@
         {
           "level": "frost",
           "icon": "🥶",
-          "title": "Kuvvetli Don & Buzlanma (-7.3°C)",
-          "detail": "En düşük 06:00 civarında -7.3°C; yollarda gizli buzlanmaya dikkat."
+          "title": "Kuvvetli Don & Buzlanma (-7.4°C)",
+          "detail": "En düşük 06:00 civarında -7.4°C; yollarda gizli buzlanmaya dikkat."
         }
       ]
     },
@@ -2654,16 +2654,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "04:00",
-          "day": "17.12",
-          "temp": -7.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "KB",
-          "phase": "NONE"
-        },
         {
           "time": "05:00",
           "day": "17.12",
@@ -3133,6 +3123,16 @@
           "wind": 5,
           "wind_dir": "G",
           "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "19.12",
+          "temp": -1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -3186,8 +3186,8 @@
         {
           "level": "frost",
           "icon": "🥶",
-          "title": "Kuvvetli Don & Buzlanma (-7.5°C)",
-          "detail": "En düşük 04:00 civarında -7.5°C; yollarda gizli buzlanmaya dikkat."
+          "title": "Kuvvetli Don & Buzlanma (-7.4°C)",
+          "detail": "En düşük 05:00 civarında -7.4°C; yollarda gizli buzlanmaya dikkat."
         }
       ]
     }
