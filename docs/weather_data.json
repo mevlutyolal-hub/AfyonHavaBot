@@ -1,52 +1,52 @@
 {
-  "updated_at": "18.12.2026 22:14",
-  "updated_iso": "2026-12-18T22:14:23.193930+03:00",
+  "updated_at": "18.12.2026 22:44",
+  "updated_iso": "2026-12-18T22:44:31.955946+03:00",
   "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Güney (Kıble)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 19.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 20.12 (Paz) <b>Güney (Kıble)</b>, 21.12 (Pzt) <b>Güneydoğu (Keşişleme)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>18.12 (Cum) (-3.9°C)</b>, en ılıman zirvesi <b>20.12 (Paz) (10.0°C)</b>. Belirgin kırılmalar: 20.12 (Paz) gündüz <b>+5.3°C</b> ısınma, 22.12 (Sal) gündüz <b>-3.1°C</b> soğuma. Açık gökyüzü nedeniyle <b>20.12 (Paz)</b> günü gece-gündüz farkı <b>9.0°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>910.7 hPa</b> (Deniz seviyesine indirgenmiş: <b>1027.2 hPa</b>) ile kuvvetli yüksek basınç sırtı (antisiklonik kararlılık) hakim; 5 günde deniz seviyesi basıncı <b>1031.0 → 1022.5 hPa</b> (<b>-8.5 hPa</b> düşüş; yeni sistem yaklaşımı sinyali).\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>18.12 (Cum)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>2 gecesinde</b> don riski var (<b>Orta şiddette don:</b> 18.12 (Cum), 19.12 (Cmt)). En düşük sıcaklık <b>18.12 (Cum)</b> gecesi <b>-3.9°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>22.12 (Sal)</b> (~2.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2527 m; yağış yağmur formunda)</i>",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -1.2,
+      "temp": -1.8,
       "precip": 0.1,
       "wind_kmh": 4,
-      "wind_dir": "GB",
+      "wind_dir": "B",
       "humidity": 90,
-      "obs_clock": "22:09",
-      "pred_temp": -0.9,
+      "obs_clock": "22:39",
+      "pred_temp": -1.0,
       "pred_precip": 0.0,
       "pred_wind": 1,
       "pred_wind_dir": "B"
     },
     "Bolvadin": {
-      "temp": -2.0,
+      "temp": -2.2,
       "precip": 0.0,
-      "wind_kmh": 8,
+      "wind_kmh": 0,
       "wind_dir": "K",
-      "humidity": 84,
-      "obs_clock": "22:08",
-      "pred_temp": -0.5,
+      "humidity": 82,
+      "obs_clock": "22:38",
+      "pred_temp": -0.7,
       "pred_precip": 0.0,
-      "pred_wind": 5,
-      "pred_wind_dir": "KD"
+      "pred_wind": 4,
+      "pred_wind_dir": "D"
     },
     "Bayat": {
       "temp": -2.1,
       "precip": 0.1,
-      "wind_kmh": 10,
-      "wind_dir": "GB",
-      "humidity": 90,
-      "obs_clock": "22:09",
-      "pred_temp": -0.7,
+      "wind_kmh": 6,
+      "wind_dir": "G",
+      "humidity": 91,
+      "obs_clock": "22:39",
+      "pred_temp": -0.8,
       "pred_precip": 0.0,
       "pred_wind": 3,
       "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": -1.7,
+      "temp": -2.3,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "22:09",
-      "pred_temp": -1.2,
+      "obs_clock": "22:39",
+      "pred_temp": -1.5,
       "pred_precip": 0.0,
       "pred_wind": 4,
       "pred_wind_dir": "GD"
@@ -140,16 +140,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "21:00",
-          "day": "18.12",
-          "temp": -0.9,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "B",
-          "phase": "NONE"
-        },
         {
           "time": "22:00",
           "day": "18.12",
@@ -619,6 +609,16 @@
           "wind": 3,
           "wind_dir": "G",
           "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "20.12",
+          "temp": 2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -770,16 +770,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "21:00",
-          "day": "18.12",
-          "temp": -0.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "KD",
-          "phase": "NONE"
-        },
         {
           "time": "22:00",
           "day": "18.12",
@@ -1249,6 +1239,16 @@
           "wind": 2,
           "wind_dir": "KD",
           "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "20.12",
+          "temp": 3.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -1302,8 +1302,8 @@
         {
           "level": "frost",
           "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-2.1°C)",
-          "detail": "05:00 civarında sıcaklık -2.1°C'ye inerek kırağı/buzlanma yapacak."
+          "title": "Gece Don & Ayaz Riski (-2.2°C)",
+          "detail": "05:00 civarında sıcaklık -2.2°C'ye inerek kırağı/buzlanma yapacak."
         },
         {
           "level": "fog",
@@ -1400,16 +1400,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "21:00",
-          "day": "18.12",
-          "temp": -0.7,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
         {
           "time": "22:00",
           "day": "18.12",
@@ -1879,6 +1869,16 @@
           "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "20.12",
+          "temp": 3.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "GB",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -2030,16 +2030,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "21:00",
-          "day": "18.12",
-          "temp": -1.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
         {
           "time": "22:00",
           "day": "18.12",
@@ -2509,6 +2499,16 @@
           "wind": 3,
           "wind_dir": "GD",
           "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "20.12",
+          "temp": 2.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GD",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
@@ -2562,8 +2562,8 @@
         {
           "level": "frost",
           "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-1.6°C)",
-          "detail": "23:00 civarında sıcaklık -1.6°C'ye inerek kırağı/buzlanma yapacak."
+          "title": "Gece Don & Ayaz Riski (-2.3°C)",
+          "detail": "23:00 civarında sıcaklık -2.3°C'ye inerek kırağı/buzlanma yapacak."
         }
       ]
     },
@@ -2654,16 +2654,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "21:00",
-          "day": "18.12",
-          "temp": -2.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
         {
           "time": "22:00",
           "day": "18.12",
@@ -3128,6 +3118,16 @@
           "time": "20:00",
           "day": "20.12",
           "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "21:00",
+          "day": "20.12",
+          "temp": 1.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
