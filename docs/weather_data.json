@@ -1,51 +1,51 @@
 {
-  "updated_at": "24.12.2026 05:25",
-  "updated_iso": "2026-12-24T05:25:31.862605+03:00",
+  "updated_at": "24.12.2026 11:42",
+  "updated_iso": "2026-12-24T11:42:21.455407+03:00",
   "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzeybatı (Karayel)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>24.12 (Per) (1.8°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (13.5°C)</b>. Belirgin kırılmalar: 25.12 (Cum) gündüz <b>+5.1°C</b> ısınma, 26.12 (Cmt) gündüz <b>-3.9°C</b> soğuma. Açık gökyüzü nedeniyle <b>25.12 (Cum)</b> günü gece-gündüz farkı <b>9.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>902.5 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.6 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1019.7–1017.0 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Emirdağ rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2110 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.1 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2010 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.8 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1893 m; yağış yağmur formunda)</i>",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -0.7,
-      "precip": 0.0,
-      "wind_kmh": 1,
+      "temp": 6.1,
+      "precip": 0.2,
+      "wind_kmh": 3,
       "wind_dir": "K",
-      "humidity": 96,
-      "obs_clock": "05:24",
+      "humidity": 86,
+      "obs_clock": "11:39",
       "pred_temp": 2.3,
       "pred_precip": 0.0,
       "pred_wind": 1,
       "pred_wind_dir": "GD"
     },
     "Bolvadin": {
-      "temp": 0.1,
+      "temp": 8.2,
       "precip": 0.0,
-      "wind_kmh": 8,
-      "wind_dir": "K",
-      "humidity": 88,
-      "obs_clock": "05:23",
+      "wind_kmh": 4,
+      "wind_dir": "B",
+      "humidity": 63,
+      "obs_clock": "11:38",
       "pred_temp": 2.5,
       "pred_precip": 0.0,
       "pred_wind": 3,
       "pred_wind_dir": "D"
     },
     "Bayat": {
-      "temp": 0.9,
+      "temp": 10.0,
       "precip": 0.0,
-      "wind_kmh": 0,
-      "wind_dir": "K",
-      "humidity": 80,
-      "obs_clock": "05:24",
+      "wind_kmh": 3,
+      "wind_dir": "D",
+      "humidity": 55,
+      "obs_clock": "11:39",
       "pred_temp": 3.0,
       "pred_precip": 0.0,
       "pred_wind": 4,
       "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": 4.9,
+      "temp": 10.1,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
-      "humidity": 70,
-      "obs_clock": "05:24",
+      "humidity": 48,
+      "obs_clock": "11:39",
       "pred_temp": 3.4,
       "pred_precip": 0.0,
       "pred_wind": 3,
@@ -622,11 +622,11 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 0.0,
+        "today_mm": 0.2,
         "today_forecast_mm": 0.1,
-        "week_mm": 1.0,
+        "week_mm": 1.2,
         "week_rainy_days": 4,
-        "month_mm": 42.9,
+        "month_mm": 43.1,
         "month_rainy_days": 15,
         "month_name": "12/2026",
         "last_7_days": [
@@ -662,7 +662,7 @@
           },
           {
             "date": "24.12",
-            "mm": 0.0,
+            "mm": 0.2,
             "is_today": true
           }
         ]
