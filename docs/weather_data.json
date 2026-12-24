@@ -1,69 +1,69 @@
 {
-  "updated_at": "24.12.2026 11:42",
-  "updated_iso": "2026-12-24T11:42:21.455407+03:00",
-  "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzeybatı (Karayel)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>24.12 (Per) (1.8°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (13.5°C)</b>. Belirgin kırılmalar: 25.12 (Cum) gündüz <b>+5.1°C</b> ısınma, 26.12 (Cmt) gündüz <b>-3.9°C</b> soğuma. Açık gökyüzü nedeniyle <b>25.12 (Cum)</b> günü gece-gündüz farkı <b>9.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>902.5 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.6 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1019.7–1017.0 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Emirdağ rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2110 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.1 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2010 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.8 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1893 m; yağış yağmur formunda)</i>",
+  "updated_at": "24.12.2026 13:06",
+  "updated_iso": "2026-12-24T13:06:28.884716+03:00",
+  "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Batı (Günbatısı)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>24.12 (Per) (1.9°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (13.5°C)</b>. Belirgin kırılmalar: 25.12 (Cum) gündüz <b>+5.1°C</b> ısınma, 26.12 (Cmt) gündüz <b>-3.8°C</b> soğuma, 27.12 (Paz) gündüz <b>-3.3°C</b> soğuma. Açık gökyüzü nedeniyle <b>25.12 (Cum)</b> günü gece-gündüz farkı <b>9.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>902.3 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.4 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; 5 günde deniz seviyesi basıncı <b>1019.6 → 1016.6 hPa</b> (<b>-3.0 hPa</b> düşüş; yeni sistem yaklaşımı sinyali).\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Emirdağ rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~0.6 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2813 m; yağış yağmur formunda)</i> | <b>26.12 (Cmt)</b> (~0.5 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~1.6 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1607 m; yağış yağmur formunda)</i>",
   "live_mgm": {
     "Emirdağ": {
-      "temp": 6.1,
+      "temp": 8.2,
       "precip": 0.2,
-      "wind_kmh": 3,
+      "wind_kmh": 9,
       "wind_dir": "K",
-      "humidity": 86,
-      "obs_clock": "11:39",
-      "pred_temp": 2.3,
+      "humidity": 69,
+      "obs_clock": "13:04",
+      "pred_temp": 7.2,
       "pred_precip": 0.0,
-      "pred_wind": 1,
-      "pred_wind_dir": "GD"
+      "pred_wind": 4,
+      "pred_wind_dir": "KD"
     },
     "Bolvadin": {
-      "temp": 8.2,
+      "temp": 12.6,
       "precip": 0.0,
-      "wind_kmh": 4,
-      "wind_dir": "B",
-      "humidity": 63,
-      "obs_clock": "11:38",
-      "pred_temp": 2.5,
+      "wind_kmh": 6,
+      "wind_dir": "GD",
+      "humidity": 46,
+      "obs_clock": "13:03",
+      "pred_temp": 10.5,
+      "pred_precip": 0.0,
+      "pred_wind": 4,
+      "pred_wind_dir": "D"
+    },
+    "Bayat": {
+      "temp": 10.2,
+      "precip": 0.0,
+      "wind_kmh": 23,
+      "wind_dir": "KD",
+      "humidity": 56,
+      "obs_clock": "13:04",
+      "pred_temp": 10.8,
       "pred_precip": 0.0,
       "pred_wind": 3,
       "pred_wind_dir": "D"
     },
-    "Bayat": {
-      "temp": 10.0,
-      "precip": 0.0,
-      "wind_kmh": 3,
-      "wind_dir": "D",
-      "humidity": 55,
-      "obs_clock": "11:39",
-      "pred_temp": 3.0,
-      "pred_precip": 0.0,
-      "pred_wind": 4,
-      "pred_wind_dir": "GB"
-    },
     "Kemerkaya": {
-      "temp": 10.1,
+      "temp": 12.5,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
-      "humidity": 48,
-      "obs_clock": "11:39",
-      "pred_temp": 3.4,
+      "humidity": 39,
+      "obs_clock": "13:04",
+      "pred_temp": 11.0,
       "pred_precip": 0.0,
-      "pred_wind": 3,
+      "pred_wind": 4,
       "pred_wind_dir": "GD"
     }
   },
   "locations": {
     "Emirdağ": {
       "elevation": 980,
-      "consensus_pct": 76,
+      "consensus_pct": 64,
       "rainy_hours": [],
       "daily": [
         {
           "date": "24.12 (Thu)",
-          "icon": "🌦",
-          "t_min": -1,
+          "icon": "🥶",
+          "t_min": 2,
           "t_max": 8,
-          "total_precip": 0.1,
+          "total_precip": 0.0,
           "total_snow": 0.0,
           "rain_window": null,
           "card_lines": [
@@ -71,169 +71,89 @@
           ],
           "card_type": "DRY",
           "max_wind": 4,
-          "wind_dir_short": "K",
-          "min_freezing_m": 3303
+          "wind_dir_short": "B",
+          "min_freezing_m": 3337
         },
         {
           "date": "25.12 (Fri)",
-          "icon": "🌦",
+          "icon": "🌧",
           "t_min": 4,
-          "t_max": 14,
-          "total_precip": 0.3,
+          "t_max": 13,
+          "total_precip": 0.6,
+          "total_snow": 0.0,
+          "rain_window": "04:00–06:00",
+          "card_lines": [
+            "Yağmur 0.4mm (04:00-06:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 13,
+          "wind_dir_short": "G",
+          "min_freezing_m": 2350
+        },
+        {
+          "date": "26.12 (Sat)",
+          "icon": "🌧",
+          "t_min": 3,
+          "t_max": 10,
+          "total_precip": 0.5,
           "total_snow": 0.0,
           "rain_window": null,
           "card_lines": [
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 14,
+          "max_wind": 4,
           "wind_dir_short": "G",
-          "min_freezing_m": 2307
-        },
-        {
-          "date": "26.12 (Sat)",
-          "icon": "🌧",
-          "t_min": 2,
-          "t_max": 10,
-          "total_precip": 0.7,
-          "total_snow": 0.0,
-          "rain_window": "18:00–19:00",
-          "card_lines": [
-            "Yağmur 0.3mm (18:00-19:00)"
-          ],
-          "card_type": "RAIN",
-          "max_wind": 5,
-          "wind_dir_short": "G",
-          "min_freezing_m": 2040
+          "min_freezing_m": 1993
         },
         {
           "date": "27.12 (Sun)",
           "icon": "🌧",
-          "t_min": 2,
-          "t_max": 7,
-          "total_precip": 1.1,
+          "t_min": 3,
+          "t_max": 6,
+          "total_precip": 0.7,
           "total_snow": 0.0,
-          "rain_window": "16:00–18:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.6mm (16:00-18:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 8,
+          "card_type": "DRY",
+          "max_wind": 9,
           "wind_dir_short": "D",
-          "min_freezing_m": 1977
+          "min_freezing_m": 1987
         },
         {
           "date": "28.12 (Mon)",
           "icon": "🌧",
           "t_min": 2,
           "t_max": 6,
-          "total_precip": 0.8,
+          "total_precip": 1.6,
           "total_snow": 0.0,
-          "rain_window": "06:00–07:00",
+          "rain_window": "13:00–21:00",
           "card_lines": [
-            "Yağmur 0.3mm (06:00-07:00)"
+            "Yağmur 0.9mm (13:00-21:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 4,
-          "wind_dir_short": "KB",
-          "min_freezing_m": 1640
+          "wind_dir_short": "B",
+          "min_freezing_m": 1523
         }
       ],
       "hourly_48h": [
         {
-          "time": "05:00",
-          "day": "24.12",
-          "temp": 2.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "06:00",
-          "day": "24.12",
-          "temp": 2.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "07:00",
-          "day": "24.12",
-          "temp": 1.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "K",
-          "phase": "NONE"
-        },
-        {
-          "time": "08:00",
-          "day": "24.12",
-          "temp": 1.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "KB",
-          "phase": "NONE"
-        },
-        {
-          "time": "09:00",
-          "day": "24.12",
-          "temp": 2.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "KB",
-          "phase": "NONE"
-        },
-        {
-          "time": "10:00",
-          "day": "24.12",
-          "temp": 3.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "KB",
-          "phase": "NONE"
-        },
-        {
-          "time": "11:00",
-          "day": "24.12",
-          "temp": 4.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "K",
-          "phase": "NONE"
-        },
-        {
-          "time": "12:00",
-          "day": "24.12",
-          "temp": 5.9,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "KD",
-          "phase": "NONE"
-        },
-        {
           "time": "13:00",
           "day": "24.12",
-          "temp": 7.1,
+          "temp": 7.2,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
+          "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE"
         },
         {
           "time": "14:00",
           "day": "24.12",
-          "temp": 8.0,
+          "temp": 8.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -273,11 +193,11 @@
         {
           "time": "18:00",
           "day": "24.12",
-          "temp": 5.3,
+          "temp": 5.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 1,
-          "wind_dir": "G",
+          "wind_dir": "B",
           "phase": "NONE"
         },
         {
@@ -293,7 +213,7 @@
         {
           "time": "20:00",
           "day": "24.12",
-          "temp": 4.6,
+          "temp": 4.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
@@ -303,28 +223,28 @@
         {
           "time": "21:00",
           "day": "24.12",
-          "temp": 4.4,
+          "temp": 4.5,
           "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "22:00",
-          "day": "24.12",
-          "temp": 4.3,
-          "precip": 0.1,
           "snow": 0.0,
           "wind": 2,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
+          "time": "22:00",
+          "day": "24.12",
+          "temp": 4.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
           "time": "23:00",
           "day": "24.12",
-          "temp": 4.3,
-          "precip": 0.1,
+          "temp": 4.1,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
           "wind_dir": "GB",
@@ -333,8 +253,8 @@
         {
           "time": "00:00",
           "day": "25.12",
-          "temp": 4.2,
-          "precip": 0.1,
+          "temp": 3.9,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
           "wind_dir": "GB",
@@ -343,117 +263,117 @@
         {
           "time": "01:00",
           "day": "25.12",
-          "temp": 4.1,
-          "precip": 0.1,
+          "temp": 3.9,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "02:00",
           "day": "25.12",
           "temp": 3.8,
-          "precip": 0.1,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
-          "wind_dir": "GD",
+          "wind_dir": "B",
           "phase": "NONE"
         },
         {
           "time": "03:00",
           "day": "25.12",
-          "temp": 3.9,
-          "precip": 0.1,
+          "temp": 4.1,
+          "precip": 0.0,
           "snow": 0.0,
-          "wind": 2,
+          "wind": 3,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "04:00",
           "day": "25.12",
-          "temp": 4.6,
-          "precip": 0.0,
+          "temp": 4.7,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "GB",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "05:00",
           "day": "25.12",
           "temp": 5.0,
-          "precip": 0.0,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 3,
-          "wind_dir": "GB",
-          "phase": "NONE"
+          "wind_dir": "G",
+          "phase": "RAIN"
         },
         {
           "time": "06:00",
           "day": "25.12",
-          "temp": 5.2,
-          "precip": 0.0,
+          "temp": 4.9,
+          "precip": 0.1,
           "snow": 0.0,
-          "wind": 6,
-          "wind_dir": "G",
-          "phase": "NONE"
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "RAIN"
         },
         {
           "time": "07:00",
           "day": "25.12",
-          "temp": 5.2,
+          "temp": 4.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
-          "wind_dir": "G",
+          "wind": 4,
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "08:00",
           "day": "25.12",
-          "temp": 5.4,
+          "temp": 5.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
-          "wind_dir": "G",
+          "wind": 6,
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "09:00",
           "day": "25.12",
-          "temp": 6.2,
+          "temp": 5.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 8,
+          "wind": 7,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "10:00",
           "day": "25.12",
-          "temp": 8.2,
+          "temp": 7.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 8,
+          "wind": 5,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "11:00",
           "day": "25.12",
-          "temp": 10.6,
+          "temp": 10.2,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 10,
+          "wind": 7,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "12:00",
           "day": "25.12",
-          "temp": 12.3,
+          "temp": 12.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 10,
@@ -463,10 +383,10 @@
         {
           "time": "13:00",
           "day": "25.12",
-          "temp": 13.1,
+          "temp": 12.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 10,
           "wind_dir": "GB",
           "phase": "NONE"
         },
@@ -476,17 +396,17 @@
           "temp": 13.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 13,
+          "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "15:00",
           "day": "25.12",
-          "temp": 13.4,
+          "temp": 13.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 14,
+          "wind": 13,
           "wind_dir": "GB",
           "phase": "NONE"
         },
@@ -496,24 +416,24 @@
           "temp": 12.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
-          "wind_dir": "G",
+          "wind": 10,
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "17:00",
           "day": "25.12",
-          "temp": 10.5,
+          "temp": 10.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 5,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "25.12",
-          "temp": 8.1,
+          "temp": 8.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -523,28 +443,28 @@
         {
           "time": "19:00",
           "day": "25.12",
-          "temp": 6.8,
+          "temp": 6.6,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "G",
+          "wind": 3,
+          "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "20:00",
           "day": "25.12",
-          "temp": 5.8,
+          "temp": 5.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "GB",
+          "wind": 3,
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "21:00",
           "day": "25.12",
-          "temp": 5.0,
-          "precip": 0.0,
+          "temp": 4.7,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "GB",
@@ -553,17 +473,17 @@
         {
           "time": "22:00",
           "day": "25.12",
-          "temp": 4.6,
+          "temp": 4.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
+          "wind": 2,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "25.12",
-          "temp": 4.5,
+          "temp": 4.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
@@ -573,21 +493,21 @@
         {
           "time": "00:00",
           "day": "26.12",
-          "temp": 4.4,
+          "temp": 4.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
+          "wind": 2,
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "01:00",
           "day": "26.12",
-          "temp": 4.1,
+          "temp": 3.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
-          "wind_dir": "G",
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
@@ -613,21 +533,101 @@
         {
           "time": "04:00",
           "day": "26.12",
-          "temp": 3.4,
+          "temp": 3.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
+          "wind": 2,
           "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "26.12",
+          "temp": 3.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "26.12",
+          "temp": 2.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "26.12",
+          "temp": 2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "26.12",
+          "temp": 2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "26.12",
+          "temp": 3.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "26.12",
+          "temp": 4.5,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "26.12",
+          "temp": 6.4,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "26.12",
+          "temp": 7.9,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "K",
           "phase": "NONE"
         }
       ],
       "precip_stats": {
         "today_mm": 0.2,
-        "today_forecast_mm": 0.1,
+        "today_forecast_mm": 0.0,
         "week_mm": 1.2,
-        "week_rainy_days": 4,
+        "week_rainy_days": 5,
         "month_mm": 43.1,
-        "month_rainy_days": 15,
+        "month_rainy_days": 16,
         "month_name": "12/2026",
         "last_7_days": [
           {
@@ -667,80 +667,77 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Kuzey (Yıldız)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzeybatı (Karayel)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>24.12 (Per) (1.8°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (13.5°C)</b>. Belirgin kırılmalar: 25.12 (Cum) gündüz <b>+5.1°C</b> ısınma, 26.12 (Cmt) gündüz <b>-3.9°C</b> soğuma. Açık gökyüzü nedeniyle <b>25.12 (Cum)</b> günü gece-gündüz farkı <b>9.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>902.5 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.6 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1019.7–1017.0 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Emirdağ rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2110 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.1 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2010 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.8 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1893 m; yağış yağmur formunda)</i>",
+      "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Batı (Günbatısı)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>24.12 (Per) (1.9°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (13.5°C)</b>. Belirgin kırılmalar: 25.12 (Cum) gündüz <b>+5.1°C</b> ısınma, 26.12 (Cmt) gündüz <b>-3.8°C</b> soğuma, 27.12 (Paz) gündüz <b>-3.3°C</b> soğuma. Açık gökyüzü nedeniyle <b>25.12 (Cum)</b> günü gece-gündüz farkı <b>9.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>902.3 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.4 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; 5 günde deniz seviyesi basıncı <b>1019.6 → 1016.6 hPa</b> (<b>-3.0 hPa</b> düşüş; yeni sistem yaklaşımı sinyali).\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Emirdağ rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~0.6 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2813 m; yağış yağmur formunda)</i> | <b>26.12 (Cmt)</b> (~0.5 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~1.6 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1607 m; yağış yağmur formunda)</i>",
       "alerts": []
     },
     "Bolvadin": {
       "elevation": 1015,
-      "consensus_pct": 80,
-      "rainy_hours": [
-        "22:00 (💧 0.1 mm)",
-        "23:00 (💧 0.1 mm)"
-      ],
+      "consensus_pct": 70,
+      "rainy_hours": [],
       "daily": [
         {
           "date": "24.12 (Thu)",
-          "icon": "🌦",
-          "t_min": 0,
-          "t_max": 12,
-          "total_precip": 0.2,
+          "icon": "🥶",
+          "t_min": 2,
+          "t_max": 13,
+          "total_precip": 0.0,
           "total_snow": 0.0,
-          "rain_window": "22:00–23:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.2mm (22:00-23:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 5,
+          "card_type": "DRY",
+          "max_wind": 4,
           "wind_dir_short": "D",
-          "min_freezing_m": 3247
+          "min_freezing_m": 3270
         },
         {
           "date": "25.12 (Fri)",
           "icon": "🌧",
           "t_min": 4,
           "t_max": 13,
-          "total_precip": 1.2,
+          "total_precip": 1.8,
           "total_snow": 0.0,
-          "rain_window": "00:00–03:00",
+          "rain_window": "04:00–06:00",
           "card_lines": [
-            "Yağmur 0.9mm (00:00-03:00)"
+            "Yağmur 1.4mm (04:00-06:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 12,
           "wind_dir_short": "D",
-          "min_freezing_m": 2267
+          "min_freezing_m": 2293
         },
         {
           "date": "26.12 (Sat)",
           "icon": "🌦",
           "t_min": 2,
           "t_max": 10,
-          "total_precip": 0.3,
+          "total_precip": 0.4,
           "total_snow": 0.0,
-          "rain_window": "18:00 başlangıç",
+          "rain_window": "15:00–16:00",
           "card_lines": [
-            "Yağmur 0.1mm (18:00)"
+            "Yağmur 0.2mm (15:00-16:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 4,
-          "wind_dir_short": "KD",
-          "min_freezing_m": 2067
+          "wind_dir_short": "K",
+          "min_freezing_m": 2063
         },
         {
           "date": "27.12 (Sun)",
           "icon": "🌧",
           "t_min": 2,
           "t_max": 6,
-          "total_precip": 1.0,
+          "total_precip": 0.9,
           "total_snow": 0.0,
-          "rain_window": "16:00–23:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.6mm (16:00-23:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 12,
+          "card_type": "DRY",
+          "max_wind": 14,
           "wind_dir_short": "D",
-          "min_freezing_m": 1990
+          "min_freezing_m": 1983
         },
         {
           "date": "28.12 (Mon)",
@@ -749,101 +746,21 @@
           "t_max": 7,
           "total_precip": 0.9,
           "total_snow": 0.0,
-          "rain_window": "00:00–06:00",
+          "rain_window": "02:00–03:00",
           "card_lines": [
-            "Yağmur 0.7mm (00:00-06:00)"
+            "Yağmur 0.2mm (02:00-03:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 9,
           "wind_dir_short": "K",
-          "min_freezing_m": 1737
+          "min_freezing_m": 1637
         }
       ],
       "hourly_48h": [
         {
-          "time": "05:00",
-          "day": "24.12",
-          "temp": 2.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "06:00",
-          "day": "24.12",
-          "temp": 2.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "07:00",
-          "day": "24.12",
-          "temp": 2.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "08:00",
-          "day": "24.12",
-          "temp": 2.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "09:00",
-          "day": "24.12",
-          "temp": 2.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "10:00",
-          "day": "24.12",
-          "temp": 4.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "11:00",
-          "day": "24.12",
-          "temp": 6.6,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "12:00",
-          "day": "24.12",
-          "temp": 9.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
           "time": "13:00",
           "day": "24.12",
-          "temp": 10.6,
+          "temp": 10.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -853,7 +770,7 @@
         {
           "time": "14:00",
           "day": "24.12",
-          "temp": 11.6,
+          "temp": 11.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -863,7 +780,7 @@
         {
           "time": "15:00",
           "day": "24.12",
-          "temp": 11.9,
+          "temp": 11.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -873,7 +790,7 @@
         {
           "time": "16:00",
           "day": "24.12",
-          "temp": 11.3,
+          "temp": 11.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -883,7 +800,7 @@
         {
           "time": "17:00",
           "day": "24.12",
-          "temp": 9.6,
+          "temp": 9.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -893,7 +810,7 @@
         {
           "time": "18:00",
           "day": "24.12",
-          "temp": 8.0,
+          "temp": 7.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -903,25 +820,15 @@
         {
           "time": "19:00",
           "day": "24.12",
-          "temp": 7.4,
+          "temp": 7.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "D",
+          "wind_dir": "KD",
           "phase": "NONE"
         },
         {
           "time": "20:00",
-          "day": "24.12",
-          "temp": 7.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "21:00",
           "day": "24.12",
           "temp": 7.0,
           "precip": 0.0,
@@ -931,99 +838,109 @@
           "phase": "NONE"
         },
         {
-          "time": "22:00",
+          "time": "21:00",
           "day": "24.12",
-          "temp": 6.8,
-          "precip": 0.1,
+          "temp": 6.9,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "D",
-          "phase": "RAIN"
+          "phase": "NONE"
+        },
+        {
+          "time": "22:00",
+          "day": "24.12",
+          "temp": 6.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "24.12",
           "temp": 6.4,
-          "precip": 0.1,
+          "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "KD",
-          "phase": "RAIN"
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
         },
         {
           "time": "00:00",
           "day": "25.12",
-          "temp": 6.2,
-          "precip": 0.1,
+          "temp": 6.3,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "KD",
-          "phase": "RAIN"
+          "phase": "NONE"
         },
         {
           "time": "01:00",
           "day": "25.12",
-          "temp": 5.9,
-          "precip": 0.3,
+          "temp": 5.7,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "25.12",
+          "temp": 5.5,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "03:00",
+          "day": "25.12",
+          "temp": 5.5,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "25.12",
+          "temp": 5.2,
+          "precip": 0.5,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "KD",
           "phase": "RAIN"
         },
         {
-          "time": "02:00",
+          "time": "05:00",
           "day": "25.12",
-          "temp": 5.7,
-          "precip": 0.3,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "D",
-          "phase": "RAIN"
-        },
-        {
-          "time": "03:00",
-          "day": "25.12",
-          "temp": 5.7,
-          "precip": 0.3,
-          "snow": 0.0,
-          "wind": 6,
-          "wind_dir": "D",
-          "phase": "RAIN"
-        },
-        {
-          "time": "04:00",
-          "day": "25.12",
-          "temp": 5.4,
-          "precip": 0.0,
+          "temp": 4.9,
+          "precip": 0.5,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "KD",
-          "phase": "NONE"
-        },
-        {
-          "time": "05:00",
-          "day": "25.12",
-          "temp": 5.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 7,
-          "wind_dir": "D",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "06:00",
           "day": "25.12",
-          "temp": 5.1,
-          "precip": 0.0,
+          "temp": 4.9,
+          "precip": 0.5,
           "snow": 0.0,
-          "wind": 8,
+          "wind": 7,
           "wind_dir": "D",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "07:00",
           "day": "25.12",
-          "temp": 4.5,
+          "temp": 4.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
@@ -1033,7 +950,7 @@
         {
           "time": "08:00",
           "day": "25.12",
-          "temp": 4.2,
+          "temp": 4.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -1043,17 +960,17 @@
         {
           "time": "09:00",
           "day": "25.12",
-          "temp": 4.5,
+          "temp": 4.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE"
         },
         {
           "time": "10:00",
           "day": "25.12",
-          "temp": 6.3,
+          "temp": 6.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -1063,17 +980,17 @@
         {
           "time": "11:00",
           "day": "25.12",
-          "temp": 8.9,
+          "temp": 9.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "K",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "12:00",
           "day": "25.12",
-          "temp": 10.8,
+          "temp": 11.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -1086,78 +1003,78 @@
           "temp": 12.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 8,
+          "wind": 9,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "14:00",
           "day": "25.12",
-          "temp": 12.9,
+          "temp": 12.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "15:00",
           "day": "25.12",
-          "temp": 12.8,
+          "temp": 12.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "16:00",
           "day": "25.12",
-          "temp": 12.0,
+          "temp": 11.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 10,
+          "wind": 9,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "17:00",
           "day": "25.12",
-          "temp": 10.5,
+          "temp": 10.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 5,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "25.12",
-          "temp": 8.3,
+          "temp": 8.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
+          "wind": 3,
           "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "19:00",
           "day": "25.12",
-          "temp": 7.0,
+          "temp": 6.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
-          "wind_dir": "D",
+          "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "20:00",
           "day": "25.12",
-          "temp": 6.4,
+          "temp": 6.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "D",
+          "wind_dir": "KB",
           "phase": "NONE"
         },
         {
@@ -1173,57 +1090,57 @@
         {
           "time": "22:00",
           "day": "25.12",
-          "temp": 5.3,
-          "precip": 0.1,
+          "temp": 5.4,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "K",
+          "wind_dir": "KB",
           "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "25.12",
-          "temp": 4.8,
+          "temp": 4.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "KD",
+          "wind": 3,
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "00:00",
           "day": "26.12",
-          "temp": 4.5,
+          "temp": 4.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "KD",
+          "wind": 3,
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "01:00",
           "day": "26.12",
-          "temp": 3.9,
+          "temp": 4.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
+          "wind": 3,
           "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "02:00",
           "day": "26.12",
-          "temp": 3.6,
+          "temp": 3.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
+          "wind": 3,
           "wind_dir": "KD",
           "phase": "NONE"
         },
         {
           "time": "03:00",
           "day": "26.12",
-          "temp": 3.3,
+          "temp": 3.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -1236,14 +1153,94 @@
           "temp": 3.0,
           "precip": 0.0,
           "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "26.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
           "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "26.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "26.12",
+          "temp": 2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "26.12",
+          "temp": 2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "26.12",
+          "temp": 2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "26.12",
+          "temp": 3.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KB",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "26.12",
+          "temp": 5.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
+          "wind_dir": "K",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "26.12",
+          "temp": 7.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 1,
           "wind_dir": "KD",
           "phase": "NONE"
         }
       ],
       "precip_stats": {
         "today_mm": 0.0,
-        "today_forecast_mm": 0.2,
+        "today_forecast_mm": 0.0,
         "week_mm": 0.0,
         "week_rainy_days": 0,
         "month_mm": 15.1,
@@ -1287,19 +1284,19 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Akarçay/Bolvadin kapalı havza tabanı (1015 m)):</b> İlk etapta <b>Doğu (Gündoğusu)</b> (5 km/s) etkili. Devamında yön kırılmasıyla 26.12 (Cmt) <b>Kuzeydoğu (Poyraz)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzey (Yıldız)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>28.12 (Pzt) (1.9°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (12.9°C)</b>. Belirgin kırılmalar: 26.12 (Cmt) gündüz <b>-3.1°C</b> soğuma, 27.12 (Paz) gündüz <b>-3.5°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>9.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1015 m):</b> Yüzey basıncı <b>898.6 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.3 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.7–1016.5 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Bolvadin rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~1.2 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2897 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.0 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2027 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1857 m; yağış yağmur formunda)</i>",
+      "synoptic_html": "🌬 <b>Rüzgar (Akarçay/Bolvadin kapalı havza tabanı (1015 m)):</b> İlk etapta <b>Doğu (Gündoğusu)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 26.12 (Cmt) <b>Kuzey (Yıldız)</b>, 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzey (Yıldız)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>28.12 (Pzt) (1.8°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (12.8°C)</b>. Belirgin kırılmalar: 26.12 (Cmt) gündüz <b>-3.2°C</b> soğuma, 27.12 (Paz) gündüz <b>-3.3°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>9.8°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1015 m):</b> Yüzey basıncı <b>898.4 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.0 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.7–1015.9 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Bolvadin rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~1.8 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2700 m; yağış yağmur formunda)</i> | <b>26.12 (Cmt)</b> (~0.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2180 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1843 m; yağış yağmur formunda)</i>",
       "alerts": []
     },
     "Bayat": {
       "elevation": 1060,
-      "consensus_pct": 72,
+      "consensus_pct": 73,
       "rainy_hours": [],
       "daily": [
         {
           "date": "24.12 (Thu)",
           "icon": "⛅",
-          "t_min": 1,
-          "t_max": 11,
+          "t_min": 3,
+          "t_max": 12,
           "total_precip": 0.0,
           "total_snow": 0.0,
           "rain_window": null,
@@ -1307,160 +1304,80 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 4,
+          "max_wind": 5,
           "wind_dir_short": "G",
-          "min_freezing_m": 3223
+          "min_freezing_m": 3260
         },
         {
           "date": "25.12 (Fri)",
-          "icon": "🌦",
+          "icon": "🌧",
           "t_min": 5,
           "t_max": 12,
-          "total_precip": 0.3,
+          "total_precip": 0.7,
+          "total_snow": 0.0,
+          "rain_window": "01:00–03:00",
+          "card_lines": [
+            "Yağmur 0.5mm (01:00-03:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 22,
+          "wind_dir_short": "G",
+          "min_freezing_m": 2313
+        },
+        {
+          "date": "26.12 (Sat)",
+          "icon": "🌦",
+          "t_min": 3,
+          "t_max": 10,
+          "total_precip": 0.2,
           "total_snow": 0.0,
           "rain_window": null,
           "card_lines": [
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 23,
-          "wind_dir_short": "G",
-          "min_freezing_m": 2273
-        },
-        {
-          "date": "26.12 (Sat)",
-          "icon": "🌧",
-          "t_min": 3,
-          "t_max": 10,
-          "total_precip": 0.6,
-          "total_snow": 0.0,
-          "rain_window": "16:00–18:00",
-          "card_lines": [
-            "Yağmur 0.5mm (16:00-18:00)"
-          ],
-          "card_type": "RAIN",
           "max_wind": 8,
           "wind_dir_short": "GB",
-          "min_freezing_m": 2037
+          "min_freezing_m": 2010
         },
         {
           "date": "27.12 (Sun)",
           "icon": "🌧",
-          "t_min": 2,
+          "t_min": 3,
           "t_max": 5,
-          "total_precip": 2.0,
+          "total_precip": 1.4,
           "total_snow": 0.0,
-          "rain_window": "16:00–18:00",
+          "rain_window": "13:00–18:00",
           "card_lines": [
-            "Yağmur 0.9mm (16:00-18:00)"
+            "Yağmur 0.6mm (13:00-18:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 6,
-          "wind_dir_short": "K",
-          "min_freezing_m": 1997
+          "wind_dir_short": "KD",
+          "min_freezing_m": 1957
         },
         {
           "date": "28.12 (Mon)",
           "icon": "🌧",
           "t_min": 2,
-          "t_max": 6,
-          "total_precip": 1.5,
+          "t_max": 5,
+          "total_precip": 0.7,
           "total_snow": 0.0,
-          "rain_window": "05:00–06:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.8mm (05:00-06:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
+          "card_type": "DRY",
           "max_wind": 7,
           "wind_dir_short": "KB",
-          "min_freezing_m": 1657
+          "min_freezing_m": 1560
         }
       ],
       "hourly_48h": [
         {
-          "time": "05:00",
-          "day": "24.12",
-          "temp": 3.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "06:00",
-          "day": "24.12",
-          "temp": 3.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "07:00",
-          "day": "24.12",
-          "temp": 3.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "08:00",
-          "day": "24.12",
-          "temp": 3.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "09:00",
-          "day": "24.12",
-          "temp": 3.6,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "10:00",
-          "day": "24.12",
-          "temp": 5.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "11:00",
-          "day": "24.12",
-          "temp": 7.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 1,
-          "wind_dir": "KB",
-          "phase": "NONE"
-        },
-        {
-          "time": "12:00",
-          "day": "24.12",
-          "temp": 9.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "KD",
-          "phase": "NONE"
-        },
-        {
           "time": "13:00",
           "day": "24.12",
-          "temp": 10.4,
+          "temp": 10.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -1470,7 +1387,7 @@
         {
           "time": "14:00",
           "day": "24.12",
-          "temp": 11.3,
+          "temp": 11.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -1480,7 +1397,7 @@
         {
           "time": "15:00",
           "day": "24.12",
-          "temp": 11.3,
+          "temp": 11.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -1490,31 +1407,31 @@
         {
           "time": "16:00",
           "day": "24.12",
-          "temp": 10.2,
+          "temp": 10.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "KD",
+          "wind": 4,
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "17:00",
           "day": "24.12",
-          "temp": 8.4,
+          "temp": 8.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
-          "wind_dir": "KD",
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "24.12",
-          "temp": 6.6,
+          "temp": 6.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
-          "wind_dir": "GD",
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
@@ -1523,24 +1440,24 @@
           "temp": 5.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "G",
+          "wind": 1,
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "20:00",
           "day": "24.12",
-          "temp": 5.5,
+          "temp": 5.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "21:00",
           "day": "24.12",
-          "temp": 5.2,
+          "temp": 5.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
@@ -1550,7 +1467,7 @@
         {
           "time": "22:00",
           "day": "24.12",
-          "temp": 5.0,
+          "temp": 4.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -1560,10 +1477,10 @@
         {
           "time": "23:00",
           "day": "24.12",
-          "temp": 4.8,
+          "temp": 4.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
+          "wind": 3,
           "wind_dir": "G",
           "phase": "NONE"
         },
@@ -1573,45 +1490,45 @@
           "temp": 5.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "01:00",
           "day": "25.12",
-          "temp": 7.0,
-          "precip": 0.0,
+          "temp": 6.9,
+          "precip": 0.2,
           "snow": 0.0,
           "wind": 10,
           "wind_dir": "G",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "02:00",
           "day": "25.12",
-          "temp": 7.8,
-          "precip": 0.0,
+          "temp": 7.5,
+          "precip": 0.2,
           "snow": 0.0,
           "wind": 14,
           "wind_dir": "G",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "03:00",
           "day": "25.12",
-          "temp": 8.1,
-          "precip": 0.0,
+          "temp": 7.7,
+          "precip": 0.2,
           "snow": 0.0,
           "wind": 15,
           "wind_dir": "G",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "04:00",
           "day": "25.12",
-          "temp": 8.1,
-          "precip": 0.0,
+          "temp": 7.6,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 15,
           "wind_dir": "G",
@@ -1620,8 +1537,8 @@
         {
           "time": "05:00",
           "day": "25.12",
-          "temp": 8.1,
-          "precip": 0.0,
+          "temp": 7.4,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 14,
           "wind_dir": "G",
@@ -1630,17 +1547,17 @@
         {
           "time": "06:00",
           "day": "25.12",
-          "temp": 7.9,
-          "precip": 0.0,
+          "temp": 7.3,
+          "precip": 0.1,
           "snow": 0.0,
-          "wind": 13,
+          "wind": 14,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "07:00",
           "day": "25.12",
-          "temp": 7.4,
+          "temp": 7.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 13,
@@ -1650,7 +1567,7 @@
         {
           "time": "08:00",
           "day": "25.12",
-          "temp": 7.3,
+          "temp": 6.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 13,
@@ -1660,27 +1577,27 @@
         {
           "time": "09:00",
           "day": "25.12",
-          "temp": 7.5,
+          "temp": 7.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
-          "wind_dir": "G",
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "10:00",
           "day": "25.12",
-          "temp": 8.6,
+          "temp": 8.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 16,
-          "wind_dir": "G",
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "11:00",
           "day": "25.12",
-          "temp": 10.1,
+          "temp": 10.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 19,
@@ -1690,7 +1607,7 @@
         {
           "time": "12:00",
           "day": "25.12",
-          "temp": 11.2,
+          "temp": 11.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 21,
@@ -1700,30 +1617,30 @@
         {
           "time": "13:00",
           "day": "25.12",
-          "temp": 11.9,
+          "temp": 11.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 23,
+          "wind": 22,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "14:00",
           "day": "25.12",
-          "temp": 12.4,
+          "temp": 12.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 23,
+          "wind": 22,
           "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "15:00",
           "day": "25.12",
-          "temp": 12.4,
+          "temp": 12.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 23,
+          "wind": 22,
           "wind_dir": "GB",
           "phase": "NONE"
         },
@@ -1733,7 +1650,7 @@
           "temp": 11.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 19,
+          "wind": 20,
           "wind_dir": "GB",
           "phase": "NONE"
         },
@@ -1743,17 +1660,17 @@
           "temp": 10.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 14,
-          "wind_dir": "G",
+          "wind": 15,
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "25.12",
-          "temp": 8.8,
+          "temp": 8.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 9,
+          "wind": 10,
           "wind_dir": "G",
           "phase": "NONE"
         },
@@ -1763,7 +1680,7 @@
           "temp": 7.6,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 7,
           "wind_dir": "G",
           "phase": "NONE"
         },
@@ -1773,8 +1690,8 @@
           "temp": 6.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
-          "wind_dir": "GB",
+          "wind": 6,
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
@@ -1790,27 +1707,47 @@
         {
           "time": "22:00",
           "day": "25.12",
-          "temp": 5.7,
+          "temp": 5.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "25.12",
-          "temp": 5.3,
+          "temp": 5.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "00:00",
           "day": "26.12",
+          "temp": 5.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "01:00",
+          "day": "26.12",
           "temp": 5.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "02:00",
+          "day": "26.12",
+          "temp": 4.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
@@ -1818,42 +1755,102 @@
           "phase": "NONE"
         },
         {
-          "time": "01:00",
-          "day": "26.12",
-          "temp": 4.6,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "02:00",
-          "day": "26.12",
-          "temp": 4.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
           "time": "03:00",
           "day": "26.12",
-          "temp": 4.2,
+          "temp": 4.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "04:00",
           "day": "26.12",
+          "temp": 4.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "26.12",
           "temp": 3.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "26.12",
+          "temp": 3.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "26.12",
+          "temp": 3.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "26.12",
+          "temp": 2.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "26.12",
+          "temp": 3.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "26.12",
+          "temp": 4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "26.12",
+          "temp": 6.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "GB",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "26.12",
+          "temp": 8.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE"
         }
@@ -1904,78 +1901,75 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Kuzey geçidi ve Köroğlu Beli eteği (1060 m)):</b> İlk etapta <b>Güney (Kıble)</b> (4 km/s) etkili. Devamında yön kırılmasıyla 26.12 (Cmt) <b>Güneybatı (Lodos)</b>, 27.12 (Paz) <b>Kuzey (Yıldız)</b>, 28.12 (Pzt) <b>Kuzeybatı (Karayel)</b> akışına geçiliyor. En sert hamleler <b>25.12 (Cum)</b> günü (<b>23 km/s</b>) bekleniyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>28.12 (Pzt) (2.0°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (12.4°C)</b>. Belirgin kırılmalar: 27.12 (Paz) gündüz <b>-4.9°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>8.3°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1060 m):</b> Yüzey basıncı <b>893.9 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.4 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.7–1017.0 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Bayat rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.6 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2127 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~2.0 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1997 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~1.5 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1853 m; yağış yağmur formunda)</i>",
+      "synoptic_html": "🌬 <b>Rüzgar (Kuzey geçidi ve Köroğlu Beli eteği (1060 m)):</b> İlk etapta <b>Güney (Kıble)</b> (5 km/s) etkili. Devamında yön kırılmasıyla 26.12 (Cmt) <b>Güneybatı (Lodos)</b>, 27.12 (Paz) <b>Kuzeydoğu (Poyraz)</b>, 28.12 (Pzt) <b>Kuzeybatı (Karayel)</b> akışına geçiliyor. En sert hamleler <b>25.12 (Cum)</b> günü (<b>22 km/s</b>) bekleniyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>28.12 (Pzt) (2.0°C)</b>, en ılıman zirvesi <b>25.12 (Cum) (12.3°C)</b>. Belirgin kırılmalar: 27.12 (Paz) gündüz <b>-4.7°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>8.5°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1060 m):</b> Yüzey basıncı <b>893.7 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.2 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.6–1016.7 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Bayat rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2880 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1970 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i>",
       "alerts": []
     },
     "Kemerkaya": {
       "elevation": 1150,
-      "consensus_pct": 77,
-      "rainy_hours": [
-        "22:00 (💧 0.1 mm)",
-        "23:00 (💧 0.1 mm)"
-      ],
+      "consensus_pct": 72,
+      "rainy_hours": [],
       "daily": [
         {
           "date": "24.12 (Thu)",
-          "icon": "🌦",
+          "icon": "⛅",
           "t_min": 3,
           "t_max": 12,
-          "total_precip": 0.2,
+          "total_precip": 0.0,
           "total_snow": 0.0,
-          "rain_window": "22:00–23:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.2mm (22:00-23:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
+          "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "GD",
-          "min_freezing_m": 3260
+          "min_freezing_m": 3283
         },
         {
           "date": "25.12 (Fri)",
           "icon": "🌧",
           "t_min": 4,
           "t_max": 11,
-          "total_precip": 1.1,
+          "total_precip": 1.6,
           "total_snow": 0.0,
-          "rain_window": "00:00–03:00",
+          "rain_window": "04:00–06:00",
           "card_lines": [
-            "Yağmur 0.9mm (00:00-03:00)"
+            "Yağmur 1.4mm (04:00-06:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 17,
           "wind_dir_short": "G",
-          "min_freezing_m": 2287
+          "min_freezing_m": 2307
         },
         {
           "date": "26.12 (Sat)",
-          "icon": "🌧",
+          "icon": "🌦",
           "t_min": 2,
-          "t_max": 9,
-          "total_precip": 0.7,
+          "t_max": 8,
+          "total_precip": 0.4,
           "total_snow": 0.0,
-          "rain_window": "15:00–18:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.5mm (15:00-18:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 5,
+          "card_type": "DRY",
+          "max_wind": 4,
           "wind_dir_short": "D",
-          "min_freezing_m": 2053
+          "min_freezing_m": 2047
         },
         {
           "date": "27.12 (Sun)",
           "icon": "🌧",
-          "t_min": 1,
+          "t_min": 2,
           "t_max": 6,
-          "total_precip": 1.0,
+          "total_precip": 0.7,
           "total_snow": 0.0,
-          "rain_window": "16:00–18:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.4mm (16:00-18:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 10,
+          "card_type": "DRY",
+          "max_wind": 13,
           "wind_dir_short": "D",
           "min_freezing_m": 1990
         },
@@ -1984,99 +1978,19 @@
           "icon": "🌧",
           "t_min": 2,
           "t_max": 6,
-          "total_precip": 1.0,
+          "total_precip": 0.9,
           "total_snow": 0.0,
-          "rain_window": "05:00–06:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.6mm (05:00-06:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 8,
+          "card_type": "DRY",
+          "max_wind": 9,
           "wind_dir_short": "KD",
-          "min_freezing_m": 1663
+          "min_freezing_m": 1570
         }
       ],
       "hourly_48h": [
-        {
-          "time": "05:00",
-          "day": "24.12",
-          "temp": 3.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "06:00",
-          "day": "24.12",
-          "temp": 3.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "07:00",
-          "day": "24.12",
-          "temp": 3.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "08:00",
-          "day": "24.12",
-          "temp": 3.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "09:00",
-          "day": "24.12",
-          "temp": 3.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "D",
-          "phase": "NONE"
-        },
-        {
-          "time": "10:00",
-          "day": "24.12",
-          "temp": 5.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "11:00",
-          "day": "24.12",
-          "temp": 7.6,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "12:00",
-          "day": "24.12",
-          "temp": 9.7,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
         {
           "time": "13:00",
           "day": "24.12",
@@ -2090,7 +2004,7 @@
         {
           "time": "14:00",
           "day": "24.12",
-          "temp": 11.8,
+          "temp": 11.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -2100,10 +2014,10 @@
         {
           "time": "15:00",
           "day": "24.12",
-          "temp": 12.0,
+          "temp": 11.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
+          "wind": 5,
           "wind_dir": "GD",
           "phase": "NONE"
         },
@@ -2113,24 +2027,24 @@
           "temp": 11.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
+          "wind": 4,
           "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "17:00",
           "day": "24.12",
-          "temp": 9.3,
+          "temp": 9.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
-          "wind_dir": "D",
+          "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "24.12",
-          "temp": 7.6,
+          "temp": 7.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
@@ -2140,17 +2054,17 @@
         {
           "time": "19:00",
           "day": "24.12",
-          "temp": 6.9,
+          "temp": 7.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 2,
+          "wind": 3,
           "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "20:00",
           "day": "24.12",
-          "temp": 6.6,
+          "temp": 6.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -2171,104 +2085,94 @@
           "time": "22:00",
           "day": "24.12",
           "temp": 6.4,
-          "precip": 0.1,
+          "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "GD",
-          "phase": "RAIN"
+          "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "24.12",
-          "temp": 6.1,
-          "precip": 0.1,
+          "temp": 6.2,
+          "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 4,
           "wind_dir": "GD",
-          "phase": "RAIN"
+          "phase": "NONE"
         },
         {
           "time": "00:00",
           "day": "25.12",
-          "temp": 5.9,
-          "precip": 0.1,
+          "temp": 6.0,
+          "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 4,
           "wind_dir": "GD",
-          "phase": "RAIN"
+          "phase": "NONE"
         },
         {
           "time": "01:00",
           "day": "25.12",
-          "temp": 5.7,
-          "precip": 0.3,
+          "temp": 5.8,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GD",
-          "phase": "RAIN"
+          "phase": "NONE"
         },
         {
           "time": "02:00",
           "day": "25.12",
-          "temp": 5.9,
-          "precip": 0.3,
+          "temp": 6.0,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "GD",
-          "phase": "RAIN"
+          "phase": "NONE"
         },
         {
           "time": "03:00",
           "day": "25.12",
           "temp": 6.0,
-          "precip": 0.3,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 10,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "25.12",
+          "temp": 5.7,
+          "precip": 0.4,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "GD",
           "phase": "RAIN"
         },
         {
-          "time": "04:00",
+          "time": "05:00",
           "day": "25.12",
-          "temp": 5.8,
-          "precip": 0.0,
+          "temp": 5.3,
+          "precip": 0.5,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "05:00",
-          "day": "25.12",
-          "temp": 5.6,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 10,
-          "wind_dir": "GD",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "06:00",
           "day": "25.12",
-          "temp": 5.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 10,
-          "wind_dir": "GD",
-          "phase": "NONE"
-        },
-        {
-          "time": "07:00",
-          "day": "25.12",
-          "temp": 4.9,
-          "precip": 0.0,
+          "temp": 5.2,
+          "precip": 0.4,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "GD",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
-          "time": "08:00",
+          "time": "07:00",
           "day": "25.12",
           "temp": 4.7,
           "precip": 0.0,
@@ -2278,19 +2182,29 @@
           "phase": "NONE"
         },
         {
-          "time": "09:00",
+          "time": "08:00",
           "day": "25.12",
-          "temp": 5.0,
+          "temp": 4.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 10,
+          "wind": 9,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "25.12",
+          "temp": 4.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 9,
           "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "10:00",
           "day": "25.12",
-          "temp": 6.4,
+          "temp": 6.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 10,
@@ -2300,31 +2214,31 @@
         {
           "time": "11:00",
           "day": "25.12",
-          "temp": 8.1,
+          "temp": 8.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "12:00",
           "day": "25.12",
-          "temp": 9.7,
+          "temp": 9.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "13:00",
           "day": "25.12",
-          "temp": 10.8,
+          "temp": 10.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
@@ -2340,7 +2254,7 @@
         {
           "time": "15:00",
           "day": "25.12",
-          "temp": 11.5,
+          "temp": 11.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 17,
@@ -2350,7 +2264,7 @@
         {
           "time": "16:00",
           "day": "25.12",
-          "temp": 10.7,
+          "temp": 10.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
@@ -2360,37 +2274,37 @@
         {
           "time": "17:00",
           "day": "25.12",
-          "temp": 9.3,
+          "temp": 9.2,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 10,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "25.12",
-          "temp": 7.6,
+          "temp": 7.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "19:00",
           "day": "25.12",
-          "temp": 6.6,
+          "temp": 6.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 4,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "20:00",
           "day": "25.12",
-          "temp": 5.9,
+          "temp": 5.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -2403,24 +2317,24 @@
           "temp": 5.3,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
+          "wind": 4,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "22:00",
           "day": "25.12",
-          "temp": 4.8,
+          "temp": 4.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GB",
+          "wind": 4,
+          "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "25.12",
-          "temp": 4.3,
+          "temp": 4.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -2440,7 +2354,7 @@
         {
           "time": "01:00",
           "day": "26.12",
-          "temp": 3.6,
+          "temp": 3.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -2450,17 +2364,17 @@
         {
           "time": "02:00",
           "day": "26.12",
-          "temp": 3.2,
+          "temp": 3.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "D",
+          "wind_dir": "GD",
           "phase": "NONE"
         },
         {
           "time": "03:00",
           "day": "26.12",
-          "temp": 3.0,
+          "temp": 2.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -2470,17 +2384,97 @@
         {
           "time": "04:00",
           "day": "26.12",
-          "temp": 2.9,
+          "temp": 2.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "D",
           "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "26.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "26.12",
+          "temp": 2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "26.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "08:00",
+          "day": "26.12",
+          "temp": 2.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "26.12",
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "KD",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "26.12",
+          "temp": 3.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "D",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "26.12",
+          "temp": 5.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "26.12",
+          "temp": 6.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "G",
+          "phase": "NONE"
         }
       ],
       "precip_stats": {
         "today_mm": 0.0,
-        "today_forecast_mm": 0.2,
+        "today_forecast_mm": 0.0,
         "week_mm": 0.0,
         "week_rainy_days": 0,
         "month_mm": 24.4,
@@ -2524,19 +2518,19 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları güneybatı yamaç kuşağı (1150 m)):</b> İlk etapta <b>Güneydoğu (Keşişleme)</b> (5 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 26.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzeydoğu (Poyraz)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>27.12 (Paz) (1.5°C)</b>, en ılıman zirvesi <b>24.12 (Per) (12.0°C)</b>. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>8.8°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1150 m):</b> Yüzey basıncı <b>883.9 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.1 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.1–1016.4 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Kemerkaya rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~1.1 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2890 m; yağış yağmur formunda)</i> | <b>26.12 (Cmt)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2117 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.0 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2073 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~1.0 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1863 m; yağış yağmur formunda)</i>",
+      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları güneybatı yamaç kuşağı (1150 m)):</b> İlk etapta <b>Güneydoğu (Keşişleme)</b> (5 km/s) etkili. Devamında yön kırılmasıyla 25.12 (Cum) <b>Güney (Kıble)</b>, 26.12 (Cmt) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Kuzeydoğu (Poyraz)</b> akışına geçiliyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>27.12 (Paz) (1.7°C)</b>, en ılıman zirvesi <b>24.12 (Per) (11.9°C)</b>. Belirgin kırılmalar: 26.12 (Cmt) gündüz <b>-3.0°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>8.9°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1150 m):</b> Yüzey basıncı <b>883.6 hPa</b> (Deniz seviyesine indirgenmiş: <b>1015.8 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.0–1015.9 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Kemerkaya rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~1.6 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2680 m; yağış yağmur formunda)</i> | <b>26.12 (Cmt)</b> (~0.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i>",
       "alerts": []
     },
     "Avdan (Kemerkaya)": {
       "elevation": 1350,
-      "consensus_pct": 73,
+      "consensus_pct": 62,
       "rainy_hours": [],
       "daily": [
         {
           "date": "24.12 (Thu)",
-          "icon": "🥶",
+          "icon": "⛅",
           "t_min": 2,
-          "t_max": 10,
+          "t_max": 11,
           "total_precip": 0.0,
           "total_snow": 0.0,
           "rain_window": null,
@@ -2546,158 +2540,78 @@
           "card_type": "DRY",
           "max_wind": 5,
           "wind_dir_short": "G",
-          "min_freezing_m": 3243
+          "min_freezing_m": 3267
         },
         {
           "date": "25.12 (Fri)",
-          "icon": "🌦",
+          "icon": "🌧",
           "t_min": 4,
           "t_max": 10,
-          "total_precip": 0.1,
+          "total_precip": 0.7,
           "total_snow": 0.0,
-          "rain_window": null,
+          "rain_window": "01:00–03:00",
           "card_lines": [
-            "Yağışsız"
+            "Yağmur 0.5mm (01:00-03:00)"
           ],
-          "card_type": "DRY",
-          "max_wind": 23,
+          "card_type": "RAIN",
+          "max_wind": 22,
           "wind_dir_short": "G",
-          "min_freezing_m": 2293
+          "min_freezing_m": 2330
         },
         {
           "date": "26.12 (Sat)",
           "icon": "🌧",
           "t_min": 2,
           "t_max": 8,
-          "total_precip": 0.7,
+          "total_precip": 0.5,
           "total_snow": 0.0,
-          "rain_window": "15:00–18:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.5mm (15:00-18:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 7,
+          "card_type": "DRY",
+          "max_wind": 8,
           "wind_dir_short": "G",
-          "min_freezing_m": 2057
+          "min_freezing_m": 2037
         },
         {
           "date": "27.12 (Sun)",
           "icon": "🌧",
           "t_min": 1,
-          "t_max": 3,
-          "total_precip": 1.7,
+          "t_max": 4,
+          "total_precip": 1.0,
           "total_snow": 0.0,
-          "rain_window": "16:00–18:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.7mm (16:00-18:00)"
+            "Yağışsız"
           ],
-          "card_type": "RAIN",
-          "max_wind": 7,
+          "card_type": "DRY",
+          "max_wind": 8,
           "wind_dir_short": "KD",
-          "min_freezing_m": 1983
+          "min_freezing_m": 1960
         },
         {
           "date": "28.12 (Mon)",
           "icon": "🌧",
           "t_min": 1,
-          "t_max": 4,
-          "total_precip": 1.4,
+          "t_max": 3,
+          "total_precip": 2.4,
           "total_snow": 0.0,
-          "rain_window": "05:00–06:00",
+          "rain_window": "13:00–21:00",
           "card_lines": [
-            "Yağmur 0.6mm (05:00-06:00)"
+            "Yağmur 1.7mm (13:00-21:00)"
           ],
           "card_type": "RAIN",
-          "max_wind": 6,
-          "wind_dir_short": "K",
-          "min_freezing_m": 1633
+          "max_wind": 7,
+          "wind_dir_short": "KB",
+          "min_freezing_m": 1460
         }
       ],
       "hourly_48h": [
         {
-          "time": "05:00",
-          "day": "24.12",
-          "temp": 2.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "06:00",
-          "day": "24.12",
-          "temp": 2.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "07:00",
-          "day": "24.12",
-          "temp": 2.0,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "08:00",
-          "day": "24.12",
-          "temp": 2.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "09:00",
-          "day": "24.12",
-          "temp": 2.7,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "10:00",
-          "day": "24.12",
-          "temp": 4.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "11:00",
-          "day": "24.12",
-          "temp": 6.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "GB",
-          "phase": "NONE"
-        },
-        {
-          "time": "12:00",
-          "day": "24.12",
-          "temp": 8.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
           "time": "13:00",
           "day": "24.12",
-          "temp": 9.6,
+          "temp": 9.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -2707,7 +2621,17 @@
         {
           "time": "14:00",
           "day": "24.12",
-          "temp": 10.4,
+          "temp": 10.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "GD",
+          "phase": "NONE"
+        },
+        {
+          "time": "15:00",
+          "day": "24.12",
+          "temp": 10.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -2715,47 +2639,47 @@
           "phase": "NONE"
         },
         {
-          "time": "15:00",
-          "day": "24.12",
-          "temp": 10.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "KD",
-          "phase": "NONE"
-        },
-        {
           "time": "16:00",
           "day": "24.12",
-          "temp": 9.2,
+          "temp": 9.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
-          "wind_dir": "KD",
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "17:00",
           "day": "24.12",
-          "temp": 7.1,
+          "temp": 7.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "KD",
+          "wind": 3,
+          "wind_dir": "D",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "24.12",
-          "temp": 5.4,
+          "temp": 5.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 2,
-          "wind_dir": "KD",
+          "wind_dir": "GB",
           "phase": "NONE"
         },
         {
           "time": "19:00",
+          "day": "24.12",
+          "temp": 4.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 2,
+          "wind_dir": "B",
+          "phase": "NONE"
+        },
+        {
+          "time": "20:00",
           "day": "24.12",
           "temp": 4.7,
           "precip": 0.0,
@@ -2765,19 +2689,9 @@
           "phase": "NONE"
         },
         {
-          "time": "20:00",
-          "day": "24.12",
-          "temp": 4.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 2,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
           "time": "21:00",
           "day": "24.12",
-          "temp": 4.4,
+          "temp": 4.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
@@ -2787,7 +2701,17 @@
         {
           "time": "22:00",
           "day": "24.12",
-          "temp": 4.4,
+          "temp": 4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "23:00",
+          "day": "24.12",
+          "temp": 4.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -2795,70 +2719,60 @@
           "phase": "NONE"
         },
         {
-          "time": "23:00",
-          "day": "24.12",
-          "temp": 4.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
           "time": "00:00",
           "day": "25.12",
-          "temp": 4.8,
+          "temp": 4.6,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "01:00",
           "day": "25.12",
-          "temp": 5.3,
-          "precip": 0.0,
+          "temp": 5.0,
+          "precip": 0.2,
           "snow": 0.0,
           "wind": 10,
           "wind_dir": "G",
-          "phase": "NONE"
+          "phase": "RAIN"
         },
         {
           "time": "02:00",
           "day": "25.12",
+          "temp": 5.6,
+          "precip": 0.2,
+          "snow": 0.0,
+          "wind": 13,
+          "wind_dir": "G",
+          "phase": "RAIN"
+        },
+        {
+          "time": "03:00",
+          "day": "25.12",
           "temp": 5.8,
-          "precip": 0.0,
+          "precip": 0.2,
+          "snow": 0.0,
+          "wind": 15,
+          "wind_dir": "G",
+          "phase": "RAIN"
+        },
+        {
+          "time": "04:00",
+          "day": "25.12",
+          "temp": 5.7,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 14,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
-          "time": "03:00",
-          "day": "25.12",
-          "temp": 6.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 15,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
-          "time": "04:00",
-          "day": "25.12",
-          "temp": 6.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 15,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
           "time": "05:00",
           "day": "25.12",
-          "temp": 6.0,
-          "precip": 0.0,
+          "temp": 5.5,
+          "precip": 0.1,
           "snow": 0.0,
           "wind": 15,
           "wind_dir": "G",
@@ -2867,7 +2781,17 @@
         {
           "time": "06:00",
           "day": "25.12",
-          "temp": 6.0,
+          "temp": 5.5,
+          "precip": 0.1,
+          "snow": 0.0,
+          "wind": 15,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "25.12",
+          "temp": 5.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
@@ -2875,9 +2799,9 @@
           "phase": "NONE"
         },
         {
-          "time": "07:00",
+          "time": "08:00",
           "day": "25.12",
-          "temp": 5.7,
+          "temp": 5.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 13,
@@ -2885,19 +2809,9 @@
           "phase": "NONE"
         },
         {
-          "time": "08:00",
-          "day": "25.12",
-          "temp": 5.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 14,
-          "wind_dir": "G",
-          "phase": "NONE"
-        },
-        {
           "time": "09:00",
           "day": "25.12",
-          "temp": 5.7,
+          "temp": 5.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
@@ -2907,7 +2821,7 @@
         {
           "time": "10:00",
           "day": "25.12",
-          "temp": 6.7,
+          "temp": 6.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 17,
@@ -2917,7 +2831,7 @@
         {
           "time": "11:00",
           "day": "25.12",
-          "temp": 8.0,
+          "temp": 7.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 20,
@@ -2940,17 +2854,17 @@
           "temp": 9.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 23,
+          "wind": 22,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "14:00",
           "day": "25.12",
-          "temp": 10.2,
+          "temp": 10.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 23,
+          "wind": 22,
           "wind_dir": "G",
           "phase": "NONE"
         },
@@ -2977,27 +2891,27 @@
         {
           "time": "17:00",
           "day": "25.12",
-          "temp": 8.2,
+          "temp": 8.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 14,
+          "wind": 16,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "18:00",
           "day": "25.12",
-          "temp": 6.8,
+          "temp": 6.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 10,
+          "wind": 11,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "19:00",
           "day": "25.12",
-          "temp": 5.9,
+          "temp": 5.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 8,
@@ -3007,7 +2921,7 @@
         {
           "time": "20:00",
           "day": "25.12",
-          "temp": 5.1,
+          "temp": 4.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -3030,24 +2944,24 @@
           "temp": 3.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 7,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "23:00",
           "day": "25.12",
-          "temp": 3.7,
+          "temp": 3.6,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 7,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "00:00",
           "day": "26.12",
-          "temp": 3.5,
+          "temp": 3.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -3057,10 +2971,10 @@
         {
           "time": "01:00",
           "day": "26.12",
-          "temp": 3.3,
+          "temp": 3.2,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         },
@@ -3070,14 +2984,54 @@
           "temp": 3.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         },
         {
           "time": "03:00",
           "day": "26.12",
-          "temp": 2.6,
+          "temp": 2.7,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "04:00",
+          "day": "26.12",
+          "temp": 2.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "05:00",
+          "day": "26.12",
+          "temp": 2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "06:00",
+          "day": "26.12",
+          "temp": 2.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "07:00",
+          "day": "26.12",
+          "temp": 1.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
@@ -3085,12 +3039,52 @@
           "phase": "NONE"
         },
         {
-          "time": "04:00",
+          "time": "08:00",
           "day": "26.12",
-          "temp": 2.2,
+          "temp": 1.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "09:00",
+          "day": "26.12",
+          "temp": 2.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "10:00",
+          "day": "26.12",
+          "temp": 3.4,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "11:00",
+          "day": "26.12",
+          "temp": 5.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE"
+        },
+        {
+          "time": "12:00",
+          "day": "26.12",
+          "temp": 6.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE"
         }
@@ -3141,7 +3135,7 @@
           }
         ]
       },
-      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları yüksek yayla platosu (1350 m)):</b> İlk etapta <b>Güney (Kıble)</b> (5 km/s) etkili. Devamında yön kırılmasıyla 27.12 (Paz) <b>Kuzeydoğu (Poyraz)</b>, 28.12 (Pzt) <b>Kuzey (Yıldız)</b> akışına geçiliyor. En sert hamleler <b>25.12 (Cum)</b> günü (<b>23 km/s</b>) bekleniyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>28.12 (Pzt) (0.7°C)</b>, en ılıman zirvesi <b>24.12 (Per) (10.5°C)</b>. Belirgin kırılmalar: 27.12 (Paz) gündüz <b>-4.4°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>8.5°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1350 m):</b> Yüzey basıncı <b>862.6 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.2 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.3–1017.0 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Avdan (Kemerkaya) rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2120 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2010 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~1.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1853 m; yağış yağmur formunda)</i>",
+      "synoptic_html": "🌬 <b>Rüzgar (Emirdağları yüksek yayla platosu (1350 m)):</b> İlk etapta <b>Güney (Kıble)</b> (5 km/s) etkili. Devamında yön kırılmasıyla 27.12 (Paz) <b>Kuzeydoğu (Poyraz)</b>, 28.12 (Pzt) <b>Kuzeybatı (Karayel)</b> akışına geçiliyor. En sert hamleler <b>25.12 (Cum)</b> günü (<b>22 km/s</b>) bekleniyor.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>28.12 (Pzt) (0.6°C)</b>, en ılıman zirvesi <b>24.12 (Per) (10.7°C)</b>. Belirgin kırılmalar: 27.12 (Paz) gündüz <b>-3.9°C</b> soğuma. Açık gökyüzü nedeniyle <b>24.12 (Per)</b> günü gece-gündüz farkı <b>8.7°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor.\n🧭 <b>Basınç (1350 m):</b> Yüzey basıncı <b>862.4 hPa</b> (Deniz seviyesine indirgenmiş: <b>1016.0 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; deniz seviyesi <b>1018.2–1016.7 hPa</b> bandında yatay/kararlı seyir.\n💧 <b>Nem & Sis:</b> Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde.\n❄️ <b>Don & Buzlanma:</b> Önümüzdeki 5 gecede Avdan (Kemerkaya) rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor.\n🌧 <b>Cephe & Yağış:</b> <b>25.12 (Cum)</b> (~0.7 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2893 m; yağış yağmur formunda)</i> | <b>26.12 (Cmt)</b> (~0.5 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~1.0 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i> | <b>28.12 (Pzt)</b> (~2.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1527 m; yağış yağmur formunda)</i>",
       "alerts": []
     }
   }
