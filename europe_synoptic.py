@@ -555,6 +555,7 @@ def _regime_for_window(days, arrival_idx):
 
 def _compact_day(day, arrival_idx):
     dipole = classify_dipole(day)
+    azores = day["anchors"].get("azores") or {}
     eu = day["anchors"]["europe"]
     balk = day["anchors"]["balkans"]
     tr = day["anchors"]["afyon"]
@@ -564,6 +565,8 @@ def _compact_day(day, arrival_idx):
         "day_label": day["day_label"],
         "day_index": day["day_index"],
         "is_early_trend": day["is_early_trend"],
+        "azores_msl": azores.get("msl_hpa"),
+        "azores_z500": azores.get("z500_dam"),
         "eu_msl": eu.get("msl_hpa"),
         "eu_z500": eu.get("z500_dam"),
         "balkans_msl": balk.get("msl_hpa"),
@@ -585,8 +588,9 @@ def _compact_day(day, arrival_idx):
 
 
 def _snapshot_points(day):
-    order = ("europe", "balkans", "afyon", "east")
+    order = ("azores", "europe", "balkans", "afyon", "east")
     labels = {
+        "azores": "Azor",
         "europe": "Orta Avrupa",
         "balkans": "Balkanlar",
         "afyon": "Afyon",
@@ -595,15 +599,16 @@ def _snapshot_points(day):
     points = []
     for anchor_id in order:
         block = day["anchors"][anchor_id]
-        points.append(
-            {
-                "id": anchor_id,
-                "label": labels[anchor_id],
-                "msl_hpa": block.get("msl_hpa"),
-                "z500_dam": block.get("z500_dam"),
-                "pill": system_pill(block.get("z500_dam"), block.get("msl_hpa")),
-            }
-        )
+        point = {
+            "id": anchor_id,
+            "label": labels[anchor_id],
+            "msl_hpa": block.get("msl_hpa"),
+            "z500_dam": block.get("z500_dam"),
+            "pill": system_pill(block.get("z500_dam"), block.get("msl_hpa")),
+        }
+        if anchor_id == "afyon":
+            point["t850_c"] = block.get("t850_mean_c")
+        points.append(point)
     return points
 
 
