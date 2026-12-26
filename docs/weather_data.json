@@ -1,8 +1,8 @@
 {
-  "updated_at": "26.12.2026 20:40",
-  "updated_iso": "2026-12-26T20:40:17.743078+03:00",
-  "mgm_updated_at": "26.12.2026 20:40",
-  "mgm_updated_iso": "2026-12-26T20:40:17.743078+03:00",
+  "updated_at": "26.12.2026 20:47",
+  "updated_iso": "2026-12-26T20:47:54.607752+03:00",
+  "mgm_updated_at": "26.12.2026 20:47",
+  "mgm_updated_iso": "2026-12-26T20:47:54.607752+03:00",
   "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Kuzeybatı (Karayel)</b> (6 km/s) etkili. Devamında yön kırılmasıyla 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Batı (Günbatısı)</b>, 29.12 (Sal) <b>Kuzeybatı (Karayel)</b>, 30.12 (Çar) <b>Güneybatı (Lodos)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>30.12 (Çar) (-1.5°C)</b>, en ılıman zirvesi <b>26.12 (Cmt) (8.8°C)</b>.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>903.1 hPa</b> (Deniz seviyesine indirgenmiş: <b>1018.0 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; 5 günde deniz seviyesi basıncı <b>1017.2 → 1026.7 hPa</b> (<b>+9.5 hPa</b> yükseliş; atmosferik oturma ve açılma).\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>30.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>1 gecesinde</b> don riski var (<b>Hafif don:</b> 30.12 (Çar)). En düşük sıcaklık <b>30.12 (Çar)</b> gecesi <b>-1.5°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2073 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~2.5 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1907 m; yağış yağmur formunda)</i> | <b>29.12 (Sal)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1447 m; yağış yağmur formunda)</i>",
   "live_mgm": {
     "Emirdağ": {
@@ -11,8 +11,8 @@
       "wind_kmh": 5,
       "wind_dir": "K",
       "humidity": 96,
-      "obs_clock": "20:39",
-      "obs_iso": "2026-12-26T20:39:00+03:00",
+      "obs_clock": "20:44",
+      "obs_iso": "2026-12-26T20:44:00+03:00",
       "obs_date": "26.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -24,11 +24,11 @@
     "Bolvadin": {
       "temp": 6.5,
       "precip": 0.0,
-      "wind_kmh": 18,
-      "wind_dir": "KB",
+      "wind_kmh": 16,
+      "wind_dir": "K",
       "humidity": 85,
-      "obs_clock": "20:38",
-      "obs_iso": "2026-12-26T20:38:00+03:00",
+      "obs_clock": "20:43",
+      "obs_iso": "2026-12-26T20:43:00+03:00",
       "obs_date": "26.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -38,13 +38,13 @@
       "pred_wind_dir": "KD"
     },
     "Bayat": {
-      "temp": 6.1,
+      "temp": 6.0,
       "precip": 0.8,
-      "wind_kmh": 29,
-      "wind_dir": "K",
-      "humidity": 90,
-      "obs_clock": "20:39",
-      "obs_iso": "2026-12-26T20:39:00+03:00",
+      "wind_kmh": 13,
+      "wind_dir": "KD",
+      "humidity": 91,
+      "obs_clock": "20:44",
+      "obs_iso": "2026-12-26T20:44:00+03:00",
       "obs_date": "26.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "KD"
     },
     "Kemerkaya": {
-      "temp": 4.4,
-      "precip": 1.3,
+      "temp": 4.3,
+      "precip": 1.6,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "20:39",
-      "obs_iso": "2026-12-26T20:39:00+03:00",
+      "obs_clock": "20:44",
+      "obs_iso": "2026-12-26T20:44:00+03:00",
       "obs_date": "26.12.2026",
       "ist_no": 18749,
       "hadise": "HHY",
@@ -2491,11 +2491,11 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 1.3,
+        "today_mm": 1.6,
         "today_forecast_mm": 0.3,
-        "week_mm": 1.3,
+        "week_mm": 1.6,
         "week_rainy_days": 1,
-        "month_mm": 25.7,
+        "month_mm": 26.0,
         "month_rainy_days": 9,
         "month_name": "12/2026",
         "last_7_days": [
@@ -2531,7 +2531,7 @@
           },
           {
             "date": "26.12",
-            "mm": 1.3,
+            "mm": 1.6,
             "is_today": true
           }
         ]
@@ -3158,7 +3158,7 @@
     }
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-26T20:40:17.743078+03:00",
+    "attempted_at": "2026-12-26T20:47:54.607752+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
