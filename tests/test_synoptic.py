@@ -118,7 +118,7 @@ class PressureTrendTests(unittest.TestCase):
         self.assertEqual(info["kind"], "trough")
         self.assertTrue(info["mid_trough"])
         self.assertEqual(info["msl_min_day"], "28.12 (Pzt)")
-        self.assertIn("oluğu", info["text"])
+        self.assertIn("oluk", info["text"])
         self.assertIn("toparlanma", info["text"])
         self.assertNotIn("yatay/kararlı", info["text"])
 
@@ -182,10 +182,12 @@ class DewPointFogFrostTests(unittest.TestCase):
         report = generate_synoptic_report(results, loc_name="Bolvadin")
         humidity = next(item for item in report["items"] if item["key"] == "humidity")
         frost = next(item for item in report["items"] if item["key"] == "frost")
-        self.assertIn("Çiğ noktası depresyonu", humidity["html"])
+        self.assertNotIn("depresyonu", humidity["html"].lower())
+        self.assertNotIn("kırağı ile kırağı", humidity["html"])
+        self.assertIn("yoğun sis", humidity["html"])
         self.assertEqual(humidity["severity"], "warn")
         labels = [b["label"] for b in report["badges"]]
-        self.assertIn("Sis/Kırağı", labels)
+        self.assertIn("Yoğun sis", labels)
         self.assertTrue("kırağı" in frost["html"] or "Don" in frost["title"] or frost["severity"] in ("warn", "alert", "info"))
 
     def test_missing_dew_and_gust_columns_still_builds_report(self):
@@ -220,8 +222,9 @@ class SnowLineComparisonTests(unittest.TestCase):
 
         report = generate_synoptic_report(results, loc_name="Emirdağ")
         precip = next(item for item in report["items"] if item["key"] == "precip")
-        self.assertIn("Rakım kuşağı", precip["html"])
         self.assertIn("Avdan", precip["html"])
+        self.assertTrue("kar" in precip["html"] or "sulu kar" in precip["html"])
+        self.assertNotIn(" | ", precip["html"])
 
 
 class StructuredSynopticOutputTests(unittest.TestCase):
@@ -240,13 +243,19 @@ class StructuredSynopticOutputTests(unittest.TestCase):
             self.assertTrue(item["title"])
             self.assertTrue(item["html"])
         labels = [b["label"] for b in report["badges"]]
-        self.assertTrue(any(lbl.startswith("Model Uzlaşısı %") for lbl in labels))
+        self.assertLessEqual(len(labels), 4)
+        self.assertFalse(any(lbl == "Model Ayrışması" for lbl in labels))
+        self.assertFalse(any(lbl.startswith("Model Uzlaşısı %") for lbl in labels))
 
         html = generate_synoptic_commentary(results, loc_name="Emirdağ")
         self.assertIn("Özet:", html)
         self.assertIn("Rüzgar", html)
         self.assertIn("Cephe & Yağış", html)
         self.assertEqual(html.count("\n"), 6)
+        blob = report["summary"] + html + "".join(item["html"] for item in report["items"])
+        self.assertNotIn("kırağı ile kırağı", blob)
+        self.assertNotIn("depresyonu", blob.lower())
+        self.assertNotIn(" | ", blob)
 
     def test_analyze_location_accepts_missing_optional_columns(self):
         start = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
@@ -270,6 +279,95 @@ class StructuredSynopticOutputTests(unittest.TestCase):
         self.assertIn("raw", result)
         mean_dir = circular_mean_deg(result["hourly"]["wind_dir"])
         self.assertTrue(mean_dir <= 20.0 or mean_dir >= 340.0)
+
+
+class CalibratedSeverityTests(unittest.TestCase):
+    def test_light_gust_stays_info_without_sert_hamle(self):
+        hourly = _hourly_frame(wind=9.0, gust=22.0, precip=0.0, temp=4.0)
+        results = _all_results({"Emirdağ": hourly}, consensus=82)
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        wind = next(item for item in report["items"] if item["key"] == "wind")
+        self.assertEqual(wind["severity"], "info")
+        labels = [b["label"] for b in report["badges"]]
+        self.assertNotIn("Sert Hamle", labels)
+        self.assertNotIn("Devamında yön kırılmasıyla", wind["html"])
+
+    def test_light_rain_stays_info(self):
+        hourly = _hourly_frame(precip=0.08, rain=0.08, freezing=2100.0, temp=5.0, gust=12.0, wind=7.0)
+        # 0.08 mm/h * 24 h ≈ 1.9 mm/day, well below the 10 mm warn threshold.
+        results = _all_results({"Emirdağ": hourly}, consensus=80)
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        precip = next(item for item in report["items"] if item["key"] == "precip")
+        self.assertEqual(precip["severity"], "info")
+        self.assertNotIn(" | ", precip["html"])
+        self.assertNotIn("yağış yağmur formunda", precip["html"])
+
+    def test_gentle_pressure_dip_stays_info(self):
+        hourly = _hourly_frame(pressure_msl=1018.0, pressure=903.0, gust=12.0, wind=6.0)
+        for i in range(48, 72):
+            hourly.at[i, "pressure_msl"] = 1013.3
+        # Diurnal wiggles must not count as a sharp synoptic drop.
+        for i in range(0, 120, 24):
+            hourly.at[i, "pressure_msl"] = float(hourly.at[i, "pressure_msl"]) + 4.5
+            hourly.at[min(i + 12, 119), "pressure_msl"] = float(hourly.at[min(i + 12, 119), "pressure_msl"]) - 4.5
+        results = _all_results({"Emirdağ": hourly})
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        pressure = next(item for item in report["items"] if item["key"] == "pressure")
+        self.assertEqual(pressure["severity"], "info")
+        labels = [b["label"] for b in report["badges"]]
+        self.assertNotIn("Alçak basınç", labels)
+
+    def test_deep_low_or_sharp_drop_marks_pressure_warn(self):
+        hourly = _hourly_frame(pressure_msl=1018.0, pressure=903.0)
+        for i in range(24, 48):
+            hourly.at[i, "pressure_msl"] = 1004.0
+        results = _all_results({"Emirdağ": hourly})
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        pressure = next(item for item in report["items"] if item["key"] == "pressure")
+        self.assertEqual(pressure["severity"], "warn")
+
+    def test_light_haze_is_info_and_has_no_duplicate_kiragi(self):
+        hourly = _hourly_frame(
+            temp=1.2,
+            dew_point=-0.5,
+            humidity=90.0,
+            wind=5.0,
+            gust=8.0,
+            precip=0.0,
+        )
+        results = _all_results({"Emirdağ": hourly})
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        humidity = next(item for item in report["items"] if item["key"] == "humidity")
+        blob = report["summary"] + humidity["html"]
+        self.assertEqual(humidity["severity"], "info")
+        self.assertNotIn("kırağı ile kırağı", blob)
+        self.assertNotIn("depresyonu", blob.lower())
+
+    def test_low_consensus_emits_single_warn_model_badge(self):
+        hourly = _hourly_frame()
+        results = _all_results({"Emirdağ": hourly}, consensus=58)
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        labels = [b["label"] for b in report["badges"]]
+        model_badges = [b for b in report["badges"] if "Model" in b["label"] or "Uzlaşı" in b["label"]]
+        self.assertEqual(len(model_badges), 1)
+        self.assertEqual(model_badges[0]["severity"], "warn")
+        self.assertNotIn("Model Ayrışması", labels)
+        self.assertLessEqual(len(labels), 4)
+
+    def test_summary_is_short_natural_turkish(self):
+        hourly = _hourly_frame(precip=0.05, rain=0.05, temp=3.0, gust=18.0, wind=8.0)
+        for i in range(96, 120):
+            hourly.at[i, "temp"] = -1.5
+        results = _all_results({"Emirdağ": hourly}, consensus=69)
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        summary = report["summary"]
+        self.assertLessEqual(summary.count(".") + summary.count("!"), 3)
+        self.assertNotIn("model uzlaşısı", summary.lower())
+        self.assertNotIn("sert rüzgar hamleleri", summary)
+        self.assertIn("Emirdağ", summary)
+        frost = next(item for item in report["items"] if item["key"] == "frost")
+        self.assertEqual(frost["severity"], "warn")
+        self.assertIn("gizli buzlanma", frost["html"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 import math
+import re
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -21,34 +22,91 @@ STATION_PROFILES = {
     "Emirdağ": {
         "elev": 980,
         "terrain": "Emirdağ ovası ve ilçe merkezi (980 m)",
-        "fog_note": "ova tabanında hafif pus ve kırağı"
+        "fog_note": "ova tabanında pus ve kırağı"
     },
     "Bolvadin": {
         "elev": 1015,
         "terrain": "Akarçay/Bolvadin kapalı havza tabanı (1015 m)",
-        "fog_note": "Akarçay sulak alanı kaynaklı yoğun sis, pus ve kırağı"
+        "fog_note": "Akarçay sulak alanında sis ve kırağı"
     },
     "Bayat": {
         "elev": 1060,
         "terrain": "Kuzey geçidi ve Köroğlu Beli eteği (1060 m)",
-        "fog_note": "geçit hattında soğuk hava drenajı, pus ve gizli buzlanma"
+        "fog_note": "geçit hattında pus ve gizli buzlanma"
     },
     "Kemerkaya": {
         "elev": 1150,
         "terrain": "Emirdağları güneybatı yamaç kuşağı (1150 m)",
-        "fog_note": "yamaç drenajı ve sabah saatlerinde kırağı"
+        "fog_note": "yamaçlarda sabah kırağısı"
     },
     "Avdan (Kemerkaya)": {
         "elev": 1350,
         "terrain": "Emirdağları yüksek yayla platosu (1350 m)",
-        "fog_note": "yüksek yaylada bulut tabanı teması (orografik sis) ve kırağı"
+        "fog_note": "yüksek yaylada yer yer sis ve kırağı"
     }
 }
+
+TR_DAY_LONG = {
+    "Pzt": "Pazartesi", "Sal": "Salı", "Çar": "Çarşamba",
+    "Per": "Perşembe", "Cum": "Cuma", "Cmt": "Cumartesi", "Paz": "Pazar",
+}
+
+NAMED_WIND_SPELLS = {
+    "GB": "Lodos",
+    "KD": "Poyraz",
+    "KB": "Karayel",
+}
+
+_VOICELESS = set("çfhkpsşt")
+_BACK_VOWELS = set("aıou")
+_FRONT_VOWELS = set("eiöü")
 
 def translate_date_short(date_str):
     for en, tr in TR_DAYS.items():
         date_str = date_str.replace(en, tr)
     return date_str
+
+
+def _station_short(name):
+    return "Avdan" if "Avdan" in str(name) else str(name)
+
+
+def _last_vowel(word):
+    for ch in reversed(str(word).lower()):
+        if ch in _BACK_VOWELS or ch in _FRONT_VOWELS:
+            return ch
+    return "a"
+
+
+def locative_da(name):
+    """Turkish locative: Emirdağ'da, Bolvadin'de, Bayat'ta."""
+    short = _station_short(name)
+    last = short[-1].lower() if short else "a"
+    vowel = _last_vowel(short)
+    hard = last in _VOICELESS
+    if vowel in _BACK_VOWELS:
+        suffix = "ta" if hard else "da"
+    else:
+        suffix = "te" if hard else "de"
+    return f"{short}'{suffix}"
+
+
+def join_tr(parts):
+    items = [str(p) for p in parts if p]
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} ve {items[1]}"
+    return ", ".join(items[:-1]) + f" ve {items[-1]}"
+
+
+def day_spoken(label):
+    match = re.match(r"(\d{2}\.\d{2}) \((.+)\)", str(label))
+    if not match:
+        return str(label)
+    return f"{match.group(1)} {TR_DAY_LONG.get(match.group(2), match.group(2))}"
 
 def deg_to_turkish_wind(deg):
     try:
@@ -732,37 +790,37 @@ def describe_pressure_trend(days_stats):
     mid_ridge = n >= 3 and 0 < i_max < n - 1 and rise_to_ridge >= 2.5 and fall_after_ridge >= 2.0
 
     extrema = (
-        f" 5 günün en düşük deniz seviyesi basıncı <b>{vals[i_min]} hPa</b> "
+        f" Beş günün en düşük deniz seviyesi basıncı <b>{vals[i_min]} hPa</b> "
         f"(<b>{labels[i_min]}</b>), en yüksek <b>{vals[i_max]} hPa</b> (<b>{labels[i_max]}</b>)."
     )
 
     if mid_trough:
         trend = (
-            f"<b>{labels[i_min]}</b> günü alçak basınç oluğu "
-            f"(<b>{vals[i_min]} hPa</b>, başlangıca göre <b>-{drop_to_trough} hPa</b>) oluşuyor; "
-            f"ardından <b>{labels[-1]}</b> günü <b>{vals[-1]} hPa</b>'ya toparlanma var"
+            f"<b>{labels[i_min]}</b> günü basınç <b>{vals[i_min]} hPa</b>'ya gerileyerek bir oluk oluşturuyor "
+            f"(başlangıca göre <b>{drop_to_trough} hPa</b> düşüş); ardından <b>{labels[-1]}</b> günü "
+            f"<b>{vals[-1]} hPa</b>'ya toparlanma var"
         )
         kind = "trough"
     elif mid_ridge:
         trend = (
-            f"<b>{labels[i_max]}</b> günü yüksek basınç sırtı "
-            f"(<b>{vals[i_max]} hPa</b>) güçleniyor; sonrasında <b>{vals[-1]} hPa</b>'ya gerileme var"
+            f"<b>{labels[i_max]}</b> günü yüksek basınç <b>{vals[i_max]} hPa</b> ile güçleniyor; "
+            f"sonrasında <b>{vals[-1]} hPa</b>'ya gerileme var"
         )
         kind = "ridge"
     elif dp_msl <= -3.0:
         trend = (
-            f"5 günde deniz seviyesi basıncı <b>{msl_start} → {msl_end} hPa</b> "
-            f"(<b>{dp_msl} hPa</b> düşüş; yeni sistem yaklaşımı sinyali)"
+            f"beş günde deniz seviyesi basıncı <b>{msl_start} hPa</b>'dan <b>{msl_end} hPa</b>'ya iniyor "
+            f"(<b>{abs(dp_msl)} hPa</b> düşüş)"
         )
         kind = "fall"
     elif dp_msl >= 3.0:
         trend = (
-            f"5 günde deniz seviyesi basıncı <b>{msl_start} → {msl_end} hPa</b> "
-            f"(<b>+{dp_msl} hPa</b> yükseliş; atmosferik oturma ve açılma)"
+            f"beş günde deniz seviyesi basıncı <b>{msl_start} hPa</b>'dan <b>{msl_end} hPa</b>'ya çıkıyor "
+            f"(<b>{dp_msl} hPa</b> yükseliş)"
         )
         kind = "rise"
     else:
-        trend = f"deniz seviyesi <b>{msl_start}–{msl_end} hPa</b> bandında yatay/kararlı seyir"
+        trend = f"deniz seviyesi basıncı <b>{msl_start}–{msl_end} hPa</b> bandında sakin seyrediyor"
         kind = "flat"
 
     return {
@@ -837,6 +895,9 @@ def detect_model_divergence(raw_df, day_labels):
                     tmin_by_model[model] = float(tvals.min())
 
         day_notes = []
+        wet_names = []
+        dry_names = []
+        spread_txt = None
         if len(precip_by_model) >= 3:
             pmin = min(precip_by_model.values())
             pmax = max(precip_by_model.values())
@@ -844,11 +905,14 @@ def detect_model_divergence(raw_df, day_labels):
             wet = [m for m, v in precip_by_model.items() if v >= 1.0]
             dry = [m for m, v in precip_by_model.items() if v < 0.3]
             if (wet and dry and spread >= 1.5) or spread >= 4.0:
-                wet_names = ", ".join(MODEL_SHORT_NAMES.get(m, m) for m in wet) or "yok"
-                dry_names = ", ".join(MODEL_SHORT_NAMES.get(m, m) for m in dry) or "yok"
+                wet_names = [MODEL_SHORT_NAMES.get(m, m) for m in wet]
+                dry_names = [MODEL_SHORT_NAMES.get(m, m) for m in dry]
+                spread_txt = f"{round(pmin, 1)}–{round(pmax, 1)}"
+                wet_lbl = ", ".join(wet_names) or "yok"
+                dry_lbl = ", ".join(dry_names) or "yok"
                 day_notes.append(
-                    f"yağış {round(pmin, 1)}–{round(pmax, 1)} mm "
-                    f"(yağışlı: {wet_names}; kuru: {dry_names})"
+                    f"yağış {spread_txt} mm "
+                    f"(yağışlı: {wet_lbl}; kuru: {dry_lbl})"
                 )
         if len(tmax_by_model) >= 3:
             tmax_spread = max(tmax_by_model.values()) - min(tmax_by_model.values())
@@ -859,7 +923,13 @@ def detect_model_divergence(raw_df, day_labels):
                     f"gece {round(min(tmin_by_model.values()), 1)}–{round(max(tmin_by_model.values()), 1)}°C"
                 )
         if day_notes:
-            notes.append({"day": day_lbl, "detail": "; ".join(day_notes)})
+            notes.append({
+                "day": day_lbl,
+                "detail": "; ".join(day_notes),
+                "wet": wet_names,
+                "dry": dry_names,
+                "spread": spread_txt,
+            })
     return notes
 
 
@@ -918,6 +988,87 @@ def _synoptic_item(key, title, icon, severity, html):
         "severity": severity,
         "html": html,
     }
+
+
+def _max_daily_msl_drop(days_stats, span_days):
+    """Largest drop in daily-mean MSL over 1 or 2 days, ignoring the diurnal cycle."""
+    vals = [float(d["pressure_msl"]) for d in days_stats]
+    if len(vals) <= span_days:
+        return 0.0
+    return max(vals[i] - vals[i + span_days] for i in range(len(vals) - span_days))
+
+
+def _day_freeze_m(day):
+    if day["min_freeze_rain"] < 9000:
+        return day["min_freeze_rain"]
+    return day["min_freeze_any"]
+
+
+def _phase_at_station(day, station_elev):
+    if day["precip"] < 0.4 and day["snow"] < 0.3:
+        return None
+    if day["snow"] >= 0.3 and day["precip"] <= day["snow"] * 1.5:
+        return "kar"
+    return classify_phase_by_elevation(_day_freeze_m(day), station_elev)
+
+
+def _is_dense_fog_day(day):
+    dew = day.get("dew")
+    rh_max = day.get("rh_max")
+    calm = day["mean_wind"] <= 8.0 and day["precip"] < 0.4
+    if not calm:
+        return False
+    narrow = dew is not None and dew["min_depression"] <= 1.2
+    very_humid = rh_max is not None and rh_max >= 95
+    if narrow and very_humid:
+        return True
+    if dew is not None and dew["min_depression"] <= 0.8 and day["mean_wind"] <= 8.0:
+        return True
+    return False
+
+
+def _is_light_haze_day(day):
+    dew = day.get("dew")
+    rh_max = day.get("rh_max")
+    calm = day["mean_wind"] <= 11.0 and day["precip"] < 0.4
+    if dew and calm and dew["min_depression"] <= 2.5:
+        return True
+    if rh_max is not None and rh_max >= 88 and day["mean_wind"] <= 10:
+        return True
+    return False
+
+
+def _plain_precip_divergence(notes):
+    lines = []
+    for note in notes:
+        detail = note.get("detail") or ""
+        if "yağış" not in detail:
+            continue
+        wet = note.get("wet") or []
+        dry = note.get("dry") or []
+        spread = note.get("spread")
+        day = note["day"]
+        if wet and dry:
+            wet_txt = join_tr(wet)
+            dry_txt = join_tr(dry)
+            extra = f" ({spread} mm)" if spread else ""
+            lines.append(
+                f"<b>{day}</b> için {wet_txt} yağış beklerken {dry_txt} kuru kalıyor{extra}."
+            )
+        elif spread:
+            lines.append(f"<b>{day}</b> yağış miktarında modeller {spread} mm aralığında ayrışıyor.")
+        else:
+            lines.append(f"<b>{day}</b> yağışında modeller tam anlaşamıyor.")
+    return lines
+
+
+def _plain_temp_divergence(notes):
+    days = [n["day"] for n in notes if "sıcaklık" in (n.get("detail") or "")]
+    if not days:
+        return ""
+    if len(days) == 1:
+        return f" Modeller {days[0]} sıcaklığında birkaç derecelik fark gösteriyor."
+    return f" Modeller {join_tr(days)} sıcaklıklarında tam örtüşmüyor."
 
 
 def generate_synoptic_report(all_results, loc_name="Emirdağ"):
@@ -998,44 +1149,98 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
     items = []
     badges = []
     divergence = detect_model_divergence(raw_df, [d["label"] for d in days_stats])
+    loc_short = _station_short(target_loc)
+    loc_da = locative_da(target_loc)
 
     # 1. RÜZGAR
-    first = days_stats[0]
     peak_wind_day = max(days_stats, key=lambda d: d["max_wind"])
     gust_days = [d for d in days_stats if d["max_gust"] is not None]
     peak_gust_day = max(gust_days, key=lambda d: d["max_gust"]) if gust_days else None
-    wind_changes = []
-    for i in range(1, len(days_stats)):
-        if days_stats[i]["w_short"] != days_stats[i - 1]["w_short"]:
-            wind_changes.append(f"{days_stats[i]['label']} <b>{days_stats[i]['w_name']}</b>")
+    peak_gust = peak_gust_day["max_gust"] if peak_gust_day else None
+    peak_sustained = peak_wind_day["max_wind"]
+    wind_mins = [d["max_wind"] for d in days_stats]
+    wind_lo, wind_hi = min(wind_mins), max(wind_mins)
+    unique_dirs = []
+    for d in days_stats:
+        if d["w_short"] not in unique_dirs:
+            unique_dirs.append(d["w_short"])
+    variable_dir = len(unique_dirs) >= 3
+    moderate_or_strong = peak_sustained >= 20 or (peak_gust is not None and peak_gust >= 30)
 
-    w_html = f"{profile['terrain']}: İlk etapta <b>{first['w_name']}</b> ({first['max_wind']} km/s) etkili."
-    if wind_changes:
-        w_html += f" Devamında yön kırılmasıyla {', '.join(wind_changes)} akışına geçiliyor."
+    named_spell = None
+    for i, d in enumerate(days_stats):
+        spell_name = NAMED_WIND_SPELLS.get(d["w_short"])
+        if not spell_name:
+            continue
+        gust_ok = d["max_gust"] is not None and d["max_gust"] >= 30
+        if d["max_wind"] < 18 and not gust_ok:
+            continue
+        run = 1
+        for nxt in days_stats[i + 1:]:
+            nxt_gust = nxt["max_gust"] is not None and nxt["max_gust"] >= 30
+            if nxt["w_short"] == d["w_short"] and (nxt["max_wind"] >= 18 or nxt_gust):
+                run += 1
+            else:
+                break
+        if run >= 2 or d["max_wind"] >= 25 or (d["max_gust"] or 0) >= 40:
+            named_spell = (d, spell_name, run)
+            break
+
+    if peak_sustained <= 12 and (peak_gust is None or peak_gust < 30):
+        wind_adj = "hafif"
+    elif peak_sustained < 30 and (peak_gust is None or peak_gust < 45):
+        wind_adj = "hafif-orta kuvvette"
     else:
-        w_html += " 5 gün boyunca hakim yön korunuyor."
-    if peak_wind_day["max_wind"] >= 18:
-        w_html += f" En sert sürekli rüzgar <b>{peak_wind_day['label']}</b> günü (<b>{peak_wind_day['max_wind']} km/s</b>)."
-    elif peak_wind_day["max_wind"] <= 10:
-        w_html += " Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık."
-    notable_gust = False
-    if peak_gust_day is not None:
-        gust_gap = peak_gust_day["max_gust"] - peak_gust_day["max_wind"]
-        if peak_gust_day["max_gust"] >= 25 or gust_gap >= 12:
-            notable_gust = True
+        wind_adj = "kuvvetli"
+
+    if wind_lo == wind_hi:
+        speed_txt = f"{wind_lo} km/s"
+    else:
+        speed_txt = f"{wind_lo}–{wind_hi} km/s"
+
+    if moderate_or_strong or named_spell:
+        first = days_stats[0]
+        w_html = (
+            f"Rüzgar önümüzdeki günlerde {wind_adj} ({speed_txt})"
+        )
+        if named_spell:
+            spell_day, spell_name, spell_run = named_spell
             w_html += (
-                f" Ani hamleler <b>{peak_gust_day['label']}</b> günü "
-                f"<b>{peak_gust_day['max_gust']} km/s</b> seviyesine çıkabilir "
-                f"(sürekli rüzgar {peak_gust_day['max_wind']} km/s)."
+                f"; <b>{spell_day['label']}</b> civarında <b>{spell_name}</b> etkisi belirginleşiyor."
             )
+        elif variable_dir:
+            w_html += " ve yön değiştiriyor."
+        else:
+            w_html += f"; hakim yön <b>{first['w_name']}</b>."
+        if peak_sustained >= 20:
+            w_html += (
+                f" En canlı rüzgar <b>{peak_wind_day['label']}</b> günü "
+                f"<b>{peak_sustained} km/s</b>."
+            )
+        if peak_gust is not None and peak_gust >= 30:
+            w_html += (
+                f" Hamleler <b>{peak_gust_day['label']}</b> günü "
+                f"<b>{peak_gust} km/s</b>'ye çıkabilir."
+            )
+    else:
+        dir_txt = "değişken yönlü" if variable_dir else f"{days_stats[0]['w_name']} yönlü"
+        w_html = (
+            f"Rüzgar önümüzdeki günlerde genellikle {wind_adj} ({speed_txt}) ve {dir_txt}."
+        )
+        if peak_gust is not None and peak_gust >= 18:
+            w_html += (
+                f" <b>{peak_gust_day['label']}</b> günü zaman zaman "
+                f"<b>{peak_gust} km/s</b>'ye kadar esebilir."
+            )
+        elif peak_sustained <= 10:
+            w_html += " Gece saatlerinde hava durgunlaşabilir."
+
     wind_sev = "info"
-    if (peak_gust_day and peak_gust_day["max_gust"] >= 40) or peak_wind_day["max_wind"] >= 30:
+    if peak_gust is not None and peak_gust >= 65:
         wind_sev = "alert"
-    elif peak_wind_day["max_wind"] >= 18 or notable_gust:
+    elif peak_sustained >= 30 or (peak_gust is not None and peak_gust >= 45):
         wind_sev = "warn"
     items.append(_synoptic_item("wind", "Rüzgar", "🌬", wind_sev, w_html))
-    if wind_sev in ("warn", "alert"):
-        badges.append({"label": "Sert Hamle", "severity": wind_sev})
 
     # 2. SICAKLIK & GENLİK
     t_min_overall = min(days_stats, key=lambda d: d["t_min"])
@@ -1043,126 +1248,149 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
     max_diurnal = max(days_stats, key=lambda d: (d["t_max"] - d["t_min"]))
     diurnal_diff = round(max_diurnal["t_max"] - max_diurnal["t_min"], 1)
 
-    temp_shifts = []
+    cool_days = []
+    warm_days = []
+    sharp_drop = False
     for i in range(1, len(days_stats)):
         dt_day = round(days_stats[i]["t_max"] - days_stats[i - 1]["t_max"], 1)
         if dt_day >= 3.0:
-            temp_shifts.append(f"{days_stats[i]['label']} gündüz <b>+{dt_day}°C</b> ısınma")
+            warm_days.append((days_stats[i]["label"], dt_day))
         elif dt_day <= -3.0:
-            temp_shifts.append(f"{days_stats[i]['label']} gündüz <b>{dt_day}°C</b> soğuma")
+            cool_days.append((days_stats[i]["label"], dt_day))
+            if dt_day <= -6.0:
+                sharp_drop = True
 
     t_html = (
-        f"İstasyonun 5 günlük en soğuk noktası <b>{t_min_overall['label']} ({t_min_overall['t_min']}°C)</b>, "
-        f"en ılıman zirvesi <b>{t_max_overall['label']} ({t_max_overall['t_max']}°C)</b>."
+        f"En soğuk gece <b>{t_min_overall['label']}</b> "
+        f"(<b>{t_min_overall['t_min']}°C</b>), en ılık gündüz "
+        f"<b>{t_max_overall['label']}</b> (<b>{t_max_overall['t_max']}°C</b>)."
     )
-    if temp_shifts:
-        t_html += f" Belirgin kırılmalar: {', '.join(temp_shifts)}."
+    if cool_days:
+        cool_txt = join_tr(
+            [f"{lbl} gündüz {abs(delta):.1f}°C serinleme" for lbl, delta in cool_days]
+        )
+        t_html += f" {cool_txt} var."
+    if warm_days:
+        warm_txt = join_tr(
+            [f"{lbl} gündüz {delta:.1f}°C ısınma" for lbl, delta in warm_days]
+        )
+        t_html += f" {warm_txt} var."
     if diurnal_diff >= 8.0:
         t_html += (
-            f" Açık gökyüzü nedeniyle <b>{max_diurnal['label']}</b> günü gece-gündüz farkı "
-            f"<b>{diurnal_diff}°C</b>'ye ulaşarak kuvvetli radyasyonel soğuma yaratıyor."
+            f" <b>{max_diurnal['label']}</b> günü gece ile gündüz arasında "
+            f"<b>{diurnal_diff}°C</b> fark oluşuyor; sabahlar serin geçecek."
         )
     temp_div = [n for n in divergence if "sıcaklık" in n["detail"]]
-    if temp_div:
-        t_html += " Model ayrışması: " + " | ".join(f"<b>{n['day']}</b> {n['detail']}" for n in temp_div) + "."
-    temp_sev = "warn" if temp_shifts or temp_div else "info"
+    t_html += _plain_temp_divergence(temp_div)
+    temp_sev = "warn" if sharp_drop else "info"
     items.append(_synoptic_item("temp", "Sıcaklık & Genlik", "🌡", temp_sev, t_html))
 
     # 3. BASINÇ
     p_mean = round(np.mean([d["pressure"] for d in days_stats]), 1)
     msl_mean = round(np.mean([d["pressure_msl"] for d in days_stats]), 1)
+    msl_min = min(d["pressure_msl"] for d in days_stats)
+    msl_min_day = min(days_stats, key=lambda d: d["pressure_msl"])
+    msl_max_day = max(days_stats, key=lambda d: d["pressure_msl"])
+    drop_24 = _max_daily_msl_drop(days_stats, 1)
+    drop_48 = _max_daily_msl_drop(days_stats, 2)
+    sharp_drop_hpa = max(drop_24, drop_48)
+    deep_low = msl_min <= 1005.0
+    sharp_pressure_drop = sharp_drop_hpa >= 8.0
+
     if msl_mean >= 1020.0:
-        regime_lbl = "kuvvetli yüksek basınç sırtı (antisiklonik kararlılık)"
+        regime_lbl = "yüksek basınç etkisi belirgin"
     elif msl_mean >= 1015.0:
-        regime_lbl = "ılımlı yüksek basınç etkisi"
+        regime_lbl = "ılımlı yüksek basınç etkisi sürüyor"
     elif msl_mean <= 1008.0:
-        regime_lbl = "alçak basınç alanı (siklonik hareketlilik)"
+        regime_lbl = "alçak basınç etkisi öne çıkıyor"
     else:
-        regime_lbl = "mevsim normallerine yakın geçiş basıncı"
+        regime_lbl = "basınç mevsim normallerine yakın"
 
     p_info = describe_pressure_trend(days_stats)
     p_html = (
-        f"Yüzey basıncı <b>{p_mean} hPa</b> (Deniz seviyesine indirgenmiş: <b>{msl_mean} hPa</b>) ile "
-        f"{regime_lbl} hakim; {p_info['text']}"
+        f"Deniz seviyesine indirgenmiş basınç ortalama <b>{msl_mean} hPa</b>; {regime_lbl}. "
+        f"{station_elev} m rakımda yüzey basıncı <b>{p_mean} hPa</b>."
     )
-    p_sev = "warn" if p_info["kind"] in ("trough", "fall") else "info"
+    start_msl = round(days_stats[0]["pressure_msl"], 1)
+    min_msl_r = round(msl_min_day["pressure_msl"], 1)
+    max_msl_r = round(msl_max_day["pressure_msl"], 1)
+    if msl_min_day["label"] != days_stats[0]["label"] and (start_msl - min_msl_r) >= 2.5:
+        dip_word = "belirgin bir düşüş" if (start_msl - min_msl_r) >= 8.0 or min_msl_r <= 1005 else "hafif bir gerileme"
+        p_html += (
+            f" <b>{msl_min_day['label']}</b> günü <b>{min_msl_r} hPa</b>'ya {dip_word} var"
+        )
+        if msl_max_day["label"] != msl_min_day["label"] and max_msl_r - min_msl_r >= 2.0:
+            p_html += (
+                f"; ardından <b>{msl_max_day['label']}</b> günü "
+                f"<b>{max_msl_r} hPa</b>'ya toparlanıyor."
+            )
+        else:
+            p_html += "."
+    elif abs(p_info["dp_msl"]) >= 3.0:
+        p_html += " " + p_info["text"].split(".")[0] + "."
+    else:
+        p_html += " Önümüzdeki günlerde basınçta sert bir kırılma görünmüyor."
+
+    p_sev = "warn" if (deep_low or sharp_pressure_drop) else "info"
     items.append(_synoptic_item("pressure", f"Basınç ({station_elev} m)", "🧭", p_sev, p_html))
 
-    # 4. NEM & SİS (çiğ noktası depresyonu dahil)
-    fog_days = []
+    # 4. NEM & SİS
+    dense_fog_days = [d for d in days_stats if _is_dense_fog_day(d)]
+    haze_days = [d for d in days_stats if _is_light_haze_day(d)]
     hoar_days = []
     for d in days_stats:
         dew = d["dew"]
         calm = d["mean_wind"] <= 11.0 and d["precip"] < 0.4
-        if dew and calm and dew["min_depression"] <= 2.0:
-            fog_days.append(d)
         if dew and calm and dew["min_dew"] <= 0.5 and dew["min_temp"] <= 1.5 and dew["min_depression"] <= 2.5:
             hoar_days.append(d)
 
     valid_rh_days = [d for d in days_stats if d["rh_mean"] is not None]
-    if fog_days or hoar_days:
-        focus = (hoar_days or fog_days)[0]
-        dew = focus["dew"]
-        kind = "kırağı" if hoar_days else "sis/pus"
+    if dense_fog_days:
+        focus = dense_fog_days[0]
         hum_html = (
-            f"Çiğ noktası depresyonu <b>{round(dew['min_depression'], 1)}°C</b>'ye kadar daralıyor "
-            f"(çiğ noktası {round(dew['min_dew'], 1)}°C). "
-            f"<b>{focus['label']}</b> sabahı {profile['fog_note']} ile {kind} beklenir."
+            f"<b>{focus['label']}</b> sabahı rüzgar durgun ve nem çok yüksek; "
+            f"{profile['fog_note']} ile yer yer yoğun sis beklenir. Görüş mesafesi düşebilir."
         )
-        if fog_days and hoar_days and fog_days[0]["label"] != hoar_days[0]["label"]:
-            hum_html += f" Sis sinyali ayrıca <b>{fog_days[0]['label']}</b> için de var."
+        if len(dense_fog_days) > 1:
+            extra = join_tr([d["label"] for d in dense_fog_days[1:]])
+            hum_html += f" Benzer sis riski {extra} için de var."
         hum_sev = "warn"
+    elif haze_days or hoar_days:
+        focus = (hoar_days or haze_days)[0]
+        hum_html = (
+            f"Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; "
+            f"<b>{focus['label']}</b> sabahı {profile['fog_note']} görülebilir."
+        )
+        other = [d["label"] for d in (haze_days or hoar_days) if d["label"] != focus["label"]]
+        if other:
+            hum_html += f" Benzer durum {join_tr(other[:2])} için de geçerli."
+        hum_sev = "info"
     elif valid_rh_days:
         avg_rh = round(np.mean([d["rh_mean"] for d in valid_rh_days]))
         peak_rh_day = max(valid_rh_days, key=lambda d: d["rh_max"])
-        if peak_rh_day["rh_max"] >= 88 and peak_rh_day["mean_wind"] <= 10:
+        if avg_rh <= 58:
             hum_html = (
-                f"Sabah/gece bağıl nem <b>%{round(peak_rh_day['rh_max'])}</b> seviyesine çıkıp rüzgar zayıf kaldığından "
-                f"<b>{peak_rh_day['label']}</b> sabahı {profile['fog_note']} oluşumu beklenir."
+                f"Ortalama nem <b>%{avg_rh}</b> ile hava kuru; görüş açık, "
+                f"geceler ayazlı hissedilebilir."
             )
-            hum_sev = "warn"
-            fog_days = [peak_rh_day]
-        elif avg_rh <= 58:
-            hum_html = f"Ortalama bağıl nem <b>%{avg_rh}</b> ile kuru hava kütlesi hakim; görüş mesafesi açık, gece ayazı sert hissedilir."
-            hum_sev = "info"
         else:
-            hum_html = f"Ortalama bağıl nem <b>%{avg_rh}</b> (zirve %{round(peak_rh_day['rh_max'])}); {profile['fog_note']} ihtimali sınırlı."
-            hum_sev = "info"
-        dew_available = [d for d in days_stats if d["dew"] is not None]
-        if dew_available:
-            tight = min(dew_available, key=lambda d: d["dew"]["min_depression"])
-            hum_html += f" En dar çiğ noktası farkı <b>{tight['label']}</b> için <b>{round(tight['dew']['min_depression'], 1)}°C</b>."
+            hum_html = (
+                f"Ortalama nem <b>%{avg_rh}</b> (en yüksek %{round(peak_rh_day['rh_max'])}); "
+                f"yoğun sis beklenmiyor."
+            )
+        hum_sev = "info"
     else:
         calm_cold = [d for d in days_stats if d["t_min"] <= -1.0 and d["mean_wind"] <= 9.0 and d["precip"] < 0.2]
-        dew_available = [d for d in days_stats if d["dew"] is not None]
-        if dew_available:
-            tight = min(dew_available, key=lambda d: d["dew"]["min_depression"])
-            if tight["dew"]["min_depression"] <= 2.5 and tight["mean_wind"] <= 11:
-                hum_html = (
-                    f"Çiğ noktası depresyonu <b>{round(tight['dew']['min_depression'], 1)}°C</b> ile dar; "
-                    f"<b>{tight['label']}</b> sabahı {profile['fog_note']} oluşabilir."
-                )
-                hum_sev = "warn"
-                fog_days = [tight]
-            else:
-                hum_html = (
-                    f"Çiğ noktası farkı en dar <b>{round(tight['dew']['min_depression'], 1)}°C</b> "
-                    f"(<b>{tight['label']}</b>); yoğun sis için yeterli doygunluk görünmüyor."
-                )
-                hum_sev = "info"
-        elif calm_cold:
+        if calm_cold:
             hum_html = (
-                f"Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>{calm_cold[0]['label']}</b> sabahı "
-                f"yer seviyesi nemi yoğunlaşarak {profile['fog_note']} yapabilir."
+                f"Zayıf rüzgar ve gece soğuması nedeniyle <b>{calm_cold[0]['label']}</b> sabahı "
+                f"{profile['fog_note']} görülebilir."
             )
-            hum_sev = "warn"
-            fog_days = calm_cold[:1]
+            haze_days = calm_cold[:1]
         else:
-            hum_html = "Rüzgar karışımı nedeniyle yer seviyesinde yoğun sis birikimi beklenmiyor; hava kuru-serin karakterde."
-            hum_sev = "info"
+            hum_html = "Rüzgar karışımı sayesinde yerde yoğun sis birikmesi beklenmiyor."
+        hum_sev = "info"
     items.append(_synoptic_item("humidity", "Nem & Sis", "💧", hum_sev, hum_html))
-    if fog_days or hoar_days or hum_sev == "warn":
-        badges.append({"label": "Sis/Kırağı", "severity": "warn"})
 
     # 5. DON & BUZLANMA
     frost_days = [d for d in days_stats if d["t_min"] <= 0.0]
@@ -1171,124 +1399,156 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
         if d["dew"] is not None and d["dew"]["min_dew"] <= 0.0 and d["t_min"] <= 2.0
     ]
     if frost_days:
-        severe_days = [d["label"] for d in frost_days if d["t_min"] <= -5.0]
-        mod_days = [d["label"] for d in frost_days if -5.0 < d["t_min"] <= -2.0]
-        light_days = [d["label"] for d in frost_days if -2.0 < d["t_min"] <= 0.0]
-        frost_parts = []
-        if severe_days:
-            frost_parts.append(f"<b>Kuvvetli don (≤-5°C):</b> {', '.join(severe_days)}")
-        if mod_days:
-            frost_parts.append(f"<b>Orta şiddette don:</b> {', '.join(mod_days)}")
-        if light_days:
-            frost_parts.append(f"<b>Hafif don:</b> {', '.join(light_days)}")
         coldest = min(frost_days, key=lambda d: d["t_min"])
-        frost_html = (
-            f"5 günün <b>{len(frost_days)} gecesinde</b> don riski var ({'; '.join(frost_parts)}). "
-            f"En düşük sıcaklık <b>{coldest['label']}</b> gecesi <b>{coldest['t_min']}°C</b>; "
-            f"gece-sabah yollarda gizli buzlanmaya dikkat."
-        )
-        if dew_frost_days:
-            frost_html += (
-                f" Çiğ noktası <b>{', '.join(d['label'] for d in dew_frost_days)}</b> geceleri 0°C altına inerek "
-                f"kırağı ve ince buzlanmayı destekliyor."
+        severe_days = [d for d in frost_days if d["t_min"] <= -4.0]
+        if len(frost_days) == 1:
+            level = "kuvvetli don" if coldest["t_min"] <= -4.0 else (
+                "orta şiddette don" if coldest["t_min"] <= -2.0 else "hafif don"
+            )
+            frost_html = (
+                f"<b>{coldest['label']}</b> gecesi {level} bekleniyor "
+                f"(<b>{coldest['t_min']}°C</b>). "
+                f"Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
+            )
+        else:
+            night_txt = join_tr([d["label"] for d in frost_days])
+            frost_html = (
+                f"{night_txt} geceleri don bekleniyor. "
+                f"En düşük sıcaklık <b>{coldest['label']}</b> gecesi "
+                f"<b>{coldest['t_min']}°C</b>. "
+                f"Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
             )
         frost_sev = "alert" if severe_days else "warn"
-        badges.append({"label": "Don riski", "severity": frost_sev})
     else:
-        frost_html = f"Önümüzdeki 5 gecede {target_loc} rakımında sıcaklık 0°C üzerinde kalarak don riski beklenmiyor."
+        frost_html = (
+            f"Önümüzdeki 5 gecede {loc_da} sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor."
+        )
         if dew_frost_days:
             frost_html += (
-                f" Yine de çiğ noktası <b>{dew_frost_days[0]['label']}</b> gecesi 0°C civarına inerek "
-                f"yer yer kırağı yapabilir."
+                f" Yine de <b>{dew_frost_days[0]['label']}</b> sabahı yer yer kırağı olabilir."
             )
-            frost_sev = "warn"
-            badges.append({"label": "Don riski", "severity": "warn"})
-        else:
-            frost_sev = "info"
+        frost_sev = "info"
     items.append(_synoptic_item("frost", "Don & Buzlanma", "❄️", frost_sev, frost_html))
 
-    # 6. CEPHE & YAĞIŞ + rakım karşılaştırması
+    # 6. CEPHE & YAĞIŞ
     rainy_days = [d for d in days_stats if d["precip"] >= 0.4 or d["snow"] >= 0.3]
     mixed_snowline = False
-    approaching_freeze = any(d["min_freeze_any"] <= 1550 for d in days_stats)
+    station_snow = False
+    heavy_snow = False
+    max_daily_precip = max((d["precip"] for d in days_stats), default=0.0)
     if rainy_days:
-        parts = []
-        station_snow = False
-        freeze_by_day = []
+        station_phases = []
+        snow_days = []
         for d in rainy_days:
-            f_type = _classify_front_short(ref_df, d["indices"])
-            ph_shift = _detect_day_phase_shift_short(d["grp"])
-            freeze_for_day = d["min_freeze_rain"] if d["min_freeze_rain"] < 9000 else d["min_freeze_any"]
-            freeze_by_day.append((freeze_for_day, d))
-            if freeze_for_day <= station_elev + 100 or d["snow"] >= 0.3:
-                snow_note = f" <i>(0°C sınırı {round(freeze_for_day)} m; {station_elev} m rakımda kar/sulu kar uygun)</i>"
+            phase = _phase_at_station(d, station_elev)
+            station_phases.append(phase or "yağmur")
+            if phase in ("kar", "sulu kar") or d["snow"] >= 0.3:
                 station_snow = True
+                snow_days.append(d)
+            if d["snow"] >= 5.0 or (d["snow"] >= 1.0 and d["precip"] >= 10.0):
+                heavy_snow = True
+
+        day_bits = [
+            f"<b>{d['label']}</b> (~{d['precip']} mm)" for d in rainy_days
+        ]
+        rain_html = f"{join_tr(day_bits)} yağış geçişleri bekleniyor."
+        if max_daily_precip < 10 and not station_snow:
+            rain_html = rain_html.replace("yağış geçişleri", "hafif yağmur geçişleri")
+
+        unique_phases = set(station_phases)
+        if station_snow:
+            snow_txt = join_tr([d["label"] for d in snow_days])
+            if "kar" in unique_phases and "sulu kar" in unique_phases:
+                rain_html += f" {snow_txt} yağışın bir kısmı kar ve sulu kar şeklinde düşebilir."
+            elif "kar" in unique_phases:
+                rain_html += f" {snow_txt} yağış kara dönebilir."
             else:
-                snow_note = f" <i>(0°C sınırı {round(freeze_for_day)} m; yağış yağmur formunda)</i>"
-            parts.append(f"<b>{d['label']}</b> (~{d['precip']} mm): {f_type}{ph_shift}{snow_note}")
-        rain_html = " | ".join(parts)
-        crit_freeze, crit_day = min(freeze_by_day, key=lambda x: x[0])
+                rain_html += f" {snow_txt} sulu kar görülebilir."
+        elif unique_phases == {"yağmur"}:
+            rain_html += " Yağış bu rakımda yağmur şeklinde."
+
+        crit_day = min(rainy_days, key=_day_freeze_m)
         cmp_txt, mixed, approaching = build_snowline_comparison(
-            all_results, crit_day["label"], fallback_freeze=crit_freeze
+            all_results, crit_day["label"], fallback_freeze=_day_freeze_m(crit_day)
         )
         mixed_snowline = mixed
-        approaching_freeze = approaching_freeze or approaching
-        if cmp_txt:
-            rain_html += f"<br><b>{crit_day['label']}</b> {cmp_txt}"
-        rain_sev = "alert" if station_snow else "warn"
-        badges.append({"label": "Cephe/Yağış", "severity": rain_sev})
-        if mixed_snowline:
-            badges.append({"label": "Kar sınırı", "severity": "warn"})
-    else:
-        min_f_5d = min(d["min_freeze_any"] for d in days_stats)
-        rain_html = (
-            f"Aktif yağış cephesi beklenmiyor; gökyüzü açık/az bulutlu. "
-            f"(5 günlük en düşük 0°C izotermi: <b>{round(min_f_5d)} m</b>)"
-        )
-        if approaching_freeze:
-            cold_day = min(days_stats, key=lambda d: d["min_freeze_any"])
-            cmp_txt, mixed, _ = build_snowline_comparison(
-                all_results, cold_day["label"], fallback_freeze=cold_day["min_freeze_any"]
+        if mixed:
+            rain_html += (
+                f"<br><b>{crit_day['label']}</b> yükseklerde ayrışma var: {cmp_txt.replace('Rakım kuşağı: ', '')}"
             )
-            mixed_snowline = mixed
-            if cmp_txt:
-                rain_html += f" 0°C sınırı istasyon rakımlarına yaklaşıyor. <b>{cold_day['label']}</b> {cmp_txt}"
-                if mixed:
-                    badges.append({"label": "Kar sınırı", "severity": "info"})
-        rain_sev = "info"
-    precip_div = [n for n in divergence if "yağış" in n["detail"]]
-    if precip_div:
-        rain_html += " Model ayrışması: " + " | ".join(f"<b>{n['day']}</b> {n['detail']}" for n in precip_div) + "."
-        if rain_sev == "info":
+        if max_daily_precip >= 25 or heavy_snow:
+            rain_sev = "alert"
+        elif max_daily_precip >= 10 or station_snow:
             rain_sev = "warn"
+        else:
+            rain_sev = "info"
+    else:
+        rain_html = "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+        rain_sev = "info"
+
+    precip_div = [n for n in divergence if "yağış" in n["detail"]]
+    # Prefer genuine wet/dry splits; keep the note short.
+    precip_div = sorted(precip_div, key=lambda n: (0 if n.get("wet") and n.get("dry") else 1))
+    div_lines = _plain_precip_divergence(precip_div)[:2]
+    if div_lines:
+        rain_html += " Modeller yağışta tam anlaşamıyor: " + " ".join(div_lines)
     items.append(_synoptic_item("precip", "Cephe & Yağış", "🌧" if rainy_days else "☀️", rain_sev, rain_html))
 
-    if consensus_pct is not None:
-        cons_sev = "info" if consensus_pct >= 75 else "warn"
-        badges.append({"label": f"Model Uzlaşısı %{int(consensus_pct)}", "severity": cons_sev})
-    if divergence:
-        badges.append({"label": "Model Ayrışması", "severity": "warn"})
+    # Badges: keep 3–4 genuinely relevant chips, one model badge at most.
+    if frost_sev in ("warn", "alert"):
+        badges.append({"label": "Don riski", "severity": frost_sev})
+    if hum_sev == "warn":
+        badges.append({"label": "Yoğun sis", "severity": "warn"})
+    if rain_sev in ("warn", "alert"):
+        badges.append({
+            "label": "Kar/yağış" if station_snow else "Kuvvetli yağış",
+            "severity": rain_sev,
+        })
+    if wind_sev in ("warn", "alert"):
+        wind_label = "Sert Hamle" if (peak_gust is not None and peak_gust >= 45) else "Kuvvetli rüzgar"
+        badges.append({"label": wind_label, "severity": wind_sev})
+    if p_sev == "warn":
+        badges.append({"label": "Alçak basınç", "severity": "warn"})
+    if consensus_pct is not None and consensus_pct < 65:
+        badges.append({"label": f"Model Uzlaşısı %{int(consensus_pct)}", "severity": "warn"})
+    badges = badges[:4]
 
-    # Executive summary
-    bits = []
+    # Executive summary: 1–2 short sentences, 2–3 highlights.
+    first_bits = []
     if rainy_days:
-        bits.append(f"{len(rainy_days)} günde cephe/yağış geçişi")
+        if station_snow:
+            first_bits.append(f"{loc_da} önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir")
+        elif max_daily_precip >= 10:
+            first_bits.append(f"{loc_da} önümüzdeki 5 gün yer yer kuvvetli yağış geçişleri görülecek")
+        else:
+            first_bits.append(f"{loc_da} önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek")
     else:
-        bits.append("yağışsız ve görece sakin bir 5 gün")
+        first_bits.append(f"{loc_da} önümüzdeki 5 gün yağış beklenmiyor")
+
+    second_bits = []
     if frost_days:
-        bits.append(f"{frost_days[0]['label']} itibarıyla don riski")
-    if fog_days or hoar_days:
-        bits.append("sabah sis/kırağı ihtimali")
-    if p_info["mid_trough"]:
-        bits.append(f"{p_info['msl_min_day']} alçak basınç oluğu")
-    if notable_gust or peak_wind_day["max_wind"] >= 18:
-        bits.append("sert rüzgar hamleleri")
-    if mixed_snowline:
-        bits.append("yüksek rakımda kar/sulu kar ayrışması")
-    if consensus_pct is not None:
-        bits.append(f"model uzlaşısı %{int(consensus_pct)}")
-    loc_short = "Avdan" if "Avdan" in target_loc else target_loc
-    summary = f"{loc_short} için 5 günlük görünüm: " + ", ".join(bits) + "."
+        coldest = min(frost_days, key=lambda d: d["t_min"])
+        frost_word = "kuvvetli don" if coldest["t_min"] <= -4.0 else "hafif don"
+        second_bits.append(
+            f"{day_spoken(coldest['label'])} gecesi sıcaklık sıfırın altına inerek {frost_word} yapabilir"
+        )
+    if dense_fog_days:
+        second_bits.append(f"{day_spoken(dense_fog_days[0]['label'])} sabahı yoğun sis görülebilir")
+    if wind_sev in ("warn", "alert"):
+        second_bits.append("rüzgar zaman zaman kuvvetlenecek")
+    if not second_bits:
+        second_bits.append("genel olarak sakin bir hava hakim")
+    elif wind_sev == "info" and rain_sev == "info" and not dense_fog_days:
+        second_bits.append("genel olarak sakin bir hava hakim")
+
+    summary = first_bits[0][0].upper() + first_bits[0][1:] + ". "
+    if len(second_bits) == 1:
+        summary += second_bits[0][0].upper() + second_bits[0][1:] + "."
+    else:
+        summary += second_bits[0][0].upper() + second_bits[0][1:]
+        for bit in second_bits[1:-1]:
+            summary += f"; {bit}"
+        summary += f"; {second_bits[-1]}."
 
     return {
         "summary": summary,
@@ -1298,7 +1558,6 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
         "model_divergence": divergence,
         "pressure": p_info,
     }
-
 
 def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
     report = generate_synoptic_report(all_results, loc_name=loc_name)
