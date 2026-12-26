@@ -1,9 +1,10 @@
-const CACHE_NAME = 'afyonhava-v15';
+const CACHE_NAME = 'afyonhava-v16';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './solar.js'
+  './solar.js',
+  './weather_scene.js'
 ];
 
 const NETWORK_ONLY_HOSTS = [
