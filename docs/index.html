@@ -746,6 +746,60 @@
       color: #b3e5fc;
     }
 
+    .syn-calm {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-sub);
+      padding: 2px 2px 0;
+    }
+
+    .syn-card.compact {
+      padding: 8px 11px 8px 10px;
+    }
+
+    .syn-card.compact .syn-card-title {
+      margin-bottom: 2px;
+    }
+
+    .syn-card.compact .syn-card-body {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .detail-toggle {
+      width: 100%;
+      margin-top: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e1f5fe;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .detail-toggle:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .detail-panel {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+
+    .detail-panel.open {
+      display: flex;
+    }
+
     .score-note {
       font-size: 12px;
       line-height: 1.4;
@@ -1316,12 +1370,24 @@
     .eu-days::-webkit-scrollbar { display: none; }
 
     .eu-day {
-      flex: 0 0 86px;
+      flex: 0 0 78px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 7px 6px;
       min-width: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .eu-day.selected {
+      border-color: rgba(129, 212, 250, 0.80);
+      box-shadow: 0 0 0 1px rgba(129, 212, 250, 0.28);
+      background: rgba(129, 212, 250, 0.12);
     }
 
     .eu-day.early {
@@ -1351,10 +1417,15 @@
     .eu-day-pair {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       margin-top: 5px;
-      font-size: 10px;
-      font-weight: 800;
+    }
+
+    .eu-day-pair .eu-pill {
+      justify-content: center;
+      margin-top: 0;
+      padding: 1px 5px;
+      font-size: 9px;
       white-space: nowrap;
     }
 
@@ -1364,6 +1435,65 @@
       color: var(--text-sub);
       line-height: 1.3;
       white-space: nowrap;
+    }
+
+    .eu-day-wx.rain {
+      color: #b3e5fc;
+      font-weight: 700;
+    }
+
+    .eu-day-detail {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #eef6ff;
+    }
+
+    .eu-table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .eu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .eu-table th,
+    .eu-table td {
+      text-align: left;
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 420px) {
+      .eu-table th,
+      .eu-table td {
+        white-space: normal;
+      }
+    }
+
+    .eu-table th {
+      color: var(--text-sub);
+      font-size: 10px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .eu-table tr.selected td {
+      background: rgba(129, 212, 250, 0.10);
+    }
+
+    .eu-legend {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-sub);
     }
 
     #europeSynopticCard .card-header {
@@ -1385,6 +1515,12 @@
     @media (max-width: 420px) {
       .eu-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 421px) {
+      .eu-strip.five {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
 
@@ -1597,14 +1733,20 @@
         <span class="syn-badge info" id="europeRegimeBadge">Dengeli</span>
       </div>
       <div class="eu-headline" id="europeHeadline"></div>
-      <div class="eu-meta">
-        <div class="eu-note" id="europeArrivalNote"></div>
-        <div class="eu-note" id="europeEastNote"></div>
-        <div class="eu-note" id="europeRainNote"></div>
-      </div>
-      <div class="eu-strip" id="europeSnapshotStrip"></div>
       <div class="eu-days" id="europeDayStrip"></div>
-      <div class="eu-foot" id="europeConfidenceNote"></div>
+      <div class="eu-day-detail" id="europeDayDetail" hidden></div>
+      <button type="button" class="detail-toggle" id="europeDetailsToggle" aria-expanded="false" aria-controls="europeDetailsPanel" style="margin-top:10px;">Teknik Detayları Göster ▾</button>
+      <div class="detail-panel" id="europeDetailsPanel">
+        <div class="eu-meta">
+          <div class="eu-note" id="europeArrivalNote"></div>
+          <div class="eu-note" id="europeEastNote"></div>
+          <div class="eu-note" id="europeRainNote"></div>
+        </div>
+        <div class="eu-strip" id="europeSnapshotStrip"></div>
+        <div class="eu-table-wrap" id="europeDayTable"></div>
+        <div class="eu-legend" id="europeLegend">AB alçak basınç • YB yüksek basınç • NÖTR geçiş. 7–10. gün erken trenddir; kesikli çerçeve bunu işaret eder.</div>
+        <div class="eu-foot" id="europeConfidenceNote"></div>
+      </div>
     </div>
   </div>
 
@@ -1629,6 +1771,11 @@
 
     let weatherData = null;
     let selectedLoc = 'Emirdağ';
+    let synopticDetailsOpen = false;
+    let synopticFallbackOpen = false;
+    let europeDetailsOpen = false;
+    let europeSelectedDay = 0;
+    let europeDayTouched = false;
 
     function trDate(str) {
       let out = str;
@@ -1851,6 +1998,31 @@
     document.getElementById('radarProductMax').addEventListener('click', () => setRadarProduct('afymax'));
     document.getElementById('radarProductComp').addEventListener('click', () => setRadarProduct('compmax'));
 
+    function synopticSeverity(value) {
+      return ['info', 'warn', 'alert'].includes(value) ? value : 'info';
+    }
+
+    function makeSynopticCard(item, compact) {
+      const sev = synopticSeverity(item.severity);
+      const card = document.createElement('div');
+      card.className = `syn-card ${sev}` + (compact ? ' compact' : '');
+      card.innerHTML = `
+        <div class="syn-card-title"><span>${item.icon || '•'}</span><span>${item.title || ''}</span></div>
+        <div class="syn-card-body">${item.html || ''}</div>
+      `;
+      return card;
+    }
+
+    function makeDetailToggle(open, closedLabel, openLabel, onToggle) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'detail-toggle';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? openLabel : closedLabel;
+      btn.addEventListener('click', onToggle);
+      return btn;
+    }
+
     function renderLocationSynoptic(locData) {
       const shortTitle = selectedLoc.includes('Avdan') ? 'AVDAN (1350M)' : selectedLoc.toUpperCase();
       document.getElementById('synopticStationBadge').textContent = `${shortTitle} ANALİZİ`;
@@ -1875,35 +2047,75 @@
           badgeWrap.className = 'syn-badges';
           badges.forEach(badge => {
             const chip = document.createElement('span');
-            const sev = ['info', 'warn', 'alert'].includes(badge.severity) ? badge.severity : 'info';
-            chip.className = `syn-badge ${sev}`;
+            chip.className = `syn-badge ${synopticSeverity(badge.severity)}`;
             chip.textContent = badge.label || '';
             badgeWrap.appendChild(chip);
           });
           synList.appendChild(badgeWrap);
         }
 
-        structured.items.forEach(item => {
-          const sev = ['info', 'warn', 'alert'].includes(item.severity) ? item.severity : 'info';
-          const card = document.createElement('div');
-          card.className = `syn-card ${sev}`;
-          card.innerHTML = `
-            <div class="syn-card-title"><span>${item.icon || '•'}</span><span>${item.title || ''}</span></div>
-            <div class="syn-card-body">${item.html || ''}</div>
-          `;
-          synList.appendChild(card);
+        const items = structured.items;
+        const riskItems = items.filter(item => {
+          const sev = synopticSeverity(item.severity);
+          return sev === 'warn' || sev === 'alert';
         });
+        const infoItems = items.filter(item => synopticSeverity(item.severity) === 'info');
+        const drawerItems = riskItems.length === 0
+          ? items
+          : (infoItems.length > 0 ? infoItems : items);
+
+        if (!synopticDetailsOpen) {
+          if (riskItems.length > 0) {
+            riskItems.forEach(item => synList.appendChild(makeSynopticCard(item, true)));
+          } else {
+            const calm = document.createElement('div');
+            calm.className = 'syn-calm';
+            calm.textContent = 'Belirgin risk sinyali yok. Ayrıntılı teknik analiz bir dokunuş uzakta.';
+            synList.appendChild(calm);
+          }
+        }
+
+        if (drawerItems.length > 0) {
+          const panel = document.createElement('div');
+          panel.className = 'detail-panel' + (synopticDetailsOpen ? ' open' : '');
+          panel.id = 'synopticDetailsPanel';
+          const expandedItems = synopticDetailsOpen ? items : drawerItems;
+          expandedItems.forEach(item => panel.appendChild(makeSynopticCard(item, false)));
+          synList.appendChild(makeDetailToggle(
+            synopticDetailsOpen,
+            `Detaylı Analizi Göster (${items.length}) ▾`,
+            'Detayları Gizle ▴',
+            () => {
+              synopticDetailsOpen = !synopticDetailsOpen;
+              renderLocationSynoptic(locData);
+            }
+          ));
+          synList.appendChild(panel);
+        }
         return;
       }
 
       const htmlStr = locData.synoptic_html || weatherData.synoptic_html || '';
       const rawLines = htmlStr.split('\n').filter(l => l.trim().length > 0);
-      rawLines.forEach(line => {
+      const collapseFallback = rawLines.length > 2;
+      const visibleLines = collapseFallback && !synopticFallbackOpen ? rawLines.slice(0, 1) : rawLines;
+      visibleLines.forEach(line => {
         const div = document.createElement('div');
         div.className = 'syn-item';
         div.innerHTML = line.replace(/^•\s*/, '');
         synList.appendChild(div);
       });
+      if (collapseFallback) {
+        synList.appendChild(makeDetailToggle(
+          synopticFallbackOpen,
+          `Detaylı Analizi Göster (${rawLines.length}) ▾`,
+          'Detayları Gizle ▴',
+          () => {
+            synopticFallbackOpen = !synopticFallbackOpen;
+            renderLocationSynoptic(locData);
+          }
+        ));
+      }
     }
 
     function pillClass(pill) {
@@ -1922,6 +2134,52 @@
       return Number.isFinite(num) ? `${num.toFixed(0)} dam` : '—';
     }
 
+    function formatTempC(value) {
+      const num = Number(value);
+      return Number.isFinite(num) ? `${num.toFixed(1)}°C` : '—';
+    }
+
+    function europeAnchorRows(day, snapshotPoints) {
+      const byId = {};
+      (snapshotPoints || []).forEach(point => { byId[point.id] = point; });
+      const rows = [
+        { id: 'azores', label: 'Azor', msl: day && day.azores_msl, z: day && day.azores_z500, t850: null },
+        { id: 'europe', label: 'Orta Avrupa', msl: day && day.eu_msl, z: day && day.eu_z500, t850: null },
+        { id: 'balkans', label: 'Balkanlar', msl: day && day.balkans_msl, z: day && day.balkans_z500, t850: null },
+        { id: 'afyon', label: 'Afyon', msl: day && day.tr_msl, z: day && day.tr_z500, t850: day && day.tr_t850 },
+        { id: 'east', label: 'Doğu/Rusya', msl: day && day.east_msl, z: day && day.east_z500, t850: null }
+      ];
+      return rows.map(row => {
+        const snap = byId[row.id] || {};
+        return {
+          id: row.id,
+          label: snap.label || row.label,
+          msl: Number.isFinite(Number(row.msl)) ? row.msl : snap.msl_hpa,
+          z: Number.isFinite(Number(row.z)) ? row.z : snap.z500_dam,
+          t850: row.t850 != null ? row.t850 : snap.t850_c,
+          pill: snap.pill || null
+        };
+      }).filter(row => Number.isFinite(Number(row.msl)) || Number.isFinite(Number(row.z)));
+    }
+
+    function renderEuropeDayDetail(day) {
+      const detail = document.getElementById('europeDayDetail');
+      if (!detail) return;
+      if (!day) {
+        detail.hidden = true;
+        detail.textContent = '';
+        return;
+      }
+      const precip = Number(day.tr_precip);
+      const rainTxt = Number.isFinite(precip) && precip >= 0.2
+        ? `yağış ${precip.toFixed(1)} mm`
+        : 'yağış yok';
+      const early = day.is_early_trend ? ' • erken trend' : '';
+      const arrival = day.is_arrival ? ' • varış penceresi' : '';
+      detail.hidden = false;
+      detail.textContent = `${day.day_label || day.date}: Avrupa ${day.eu_pill || '—'} • Afyon ${day.tr_pill || '—'} • ${rainTxt} • 850 hPa ${formatTempC(day.tr_t850)}${early}${arrival}`;
+    }
+
     function renderEuropeSynoptic(block) {
       const card = document.getElementById('europeSynopticCard');
       if (!card) return;
@@ -1932,6 +2190,8 @@
       }
 
       card.style.display = 'block';
+      if (europeSelectedDay < 0 || europeSelectedDay >= days.length) europeSelectedDay = 0;
+
       const badge = block.regime_badge || {};
       const badgeEl = document.getElementById('europeRegimeBadge');
       const severity = badge.severity || 'neutral';
@@ -1959,9 +2219,14 @@
       const snapshot = (block.snapshot && Array.isArray(block.snapshot.points) && block.snapshot.points.length)
         ? block.snapshot
         : (block.today_snapshot || {});
+      const selected = days[europeSelectedDay] || days[0];
       const strip = document.getElementById('europeSnapshotStrip');
       strip.innerHTML = '';
-      (snapshot.points || []).forEach(point => {
+      const snapshotDay = days.find(day => day.date === snapshot.date) || days[0];
+      const anchorRows = europeAnchorRows(snapshotDay, snapshot.points || []);
+      strip.classList.toggle('five', anchorRows.length >= 5);
+      const afyonT850 = snapshotDay ? snapshotDay.tr_t850 : null;
+      anchorRows.forEach(point => {
         const cell = document.createElement('div');
         cell.className = 'eu-point';
         const name = document.createElement('div');
@@ -1969,13 +2234,16 @@
         name.textContent = point.label || '';
         const msl = document.createElement('div');
         msl.className = 'eu-point-msl';
-        msl.textContent = formatHpa(point.msl_hpa);
+        msl.textContent = formatHpa(point.msl);
         const z = document.createElement('div');
         z.className = 'eu-point-z';
-        z.textContent = formatDam(point.z500_dam);
+        z.textContent = point.id === 'afyon'
+          ? `${formatDam(point.z)} • ${formatTempC(point.t850 != null ? point.t850 : afyonT850)}`
+          : formatDam(point.z);
         const pill = document.createElement('span');
-        pill.className = 'eu-pill ' + pillClass(point.pill);
-        pill.textContent = point.pill || 'NÖTR';
+        const pillVal = point.pill || (point.id === 'europe' ? snapshotDay.eu_pill : point.id === 'afyon' ? snapshotDay.tr_pill : 'NÖTR');
+        pill.className = 'eu-pill ' + pillClass(pillVal);
+        pill.textContent = pillVal || 'NÖTR';
         cell.appendChild(name);
         cell.appendChild(msl);
         cell.appendChild(z);
@@ -1985,9 +2253,14 @@
 
       const dayStrip = document.getElementById('europeDayStrip');
       dayStrip.innerHTML = '';
-      days.forEach(day => {
-        const cell = document.createElement('div');
-        cell.className = 'eu-day' + (day.is_early_trend ? ' early' : '') + (day.is_arrival ? ' arrival' : '');
+      days.forEach((day, idx) => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'eu-day'
+          + (day.is_early_trend ? ' early' : '')
+          + (day.is_arrival ? ' arrival' : '')
+          + (europeDayTouched && idx === europeSelectedDay ? ' selected' : '');
+        cell.setAttribute('aria-pressed', europeDayTouched && idx === europeSelectedDay ? 'true' : 'false');
         const label = document.createElement('div');
         label.className = 'eu-day-label';
         label.textContent = day.day_label || day.date || '';
@@ -2001,22 +2274,66 @@
         const pair = document.createElement('div');
         pair.className = 'eu-day-pair';
         const eu = document.createElement('span');
-        eu.textContent = 'Avrupa ' + (day.eu_pill || '—');
+        eu.className = 'eu-pill ' + pillClass(day.eu_pill);
+        eu.textContent = 'Av ' + (day.eu_pill || '—');
+        eu.title = 'Avrupa';
         const tr = document.createElement('span');
-        tr.textContent = 'Afyon ' + (day.tr_pill || '—');
+        tr.className = 'eu-pill ' + pillClass(day.tr_pill);
+        tr.textContent = 'Af ' + (day.tr_pill || '—');
+        tr.title = 'Afyon';
         pair.appendChild(eu);
         pair.appendChild(tr);
         cell.appendChild(pair);
         const wx = document.createElement('div');
-        wx.className = 'eu-day-wx';
-        const t850 = Number(day.tr_t850);
         const precip = Number(day.tr_precip);
-        const tTxt = Number.isFinite(t850) ? `${t850.toFixed(1)}°` : '—';
-        const pTxt = Number.isFinite(precip) ? `${precip.toFixed(1)} mm` : '—';
-        wx.textContent = `${tTxt}  ${pTxt}`;
+        const rainy = Number.isFinite(precip) && precip >= 0.2;
+        wx.className = 'eu-day-wx' + (rainy ? ' rain' : '');
+        wx.textContent = rainy ? `💧 ${precip.toFixed(1)}` : 'kuru';
         cell.appendChild(wx);
+        cell.addEventListener('click', () => {
+          europeSelectedDay = idx;
+          europeDayTouched = true;
+          renderEuropeSynoptic(block);
+        });
         dayStrip.appendChild(cell);
       });
+
+      renderEuropeDayDetail(europeDayTouched ? selected : null);
+
+      const tableWrap = document.getElementById('europeDayTable');
+      const rowsHtml = days.map((day, idx) => {
+        const precip = Number(day.tr_precip);
+        const rainTxt = Number.isFinite(precip) ? precip.toFixed(1) : '—';
+        const euCell = `${formatHpa(day.eu_msl).replace(' hPa','')} / ${formatDam(day.eu_z500).replace(' dam','')}`;
+        const trCell = `${formatHpa(day.tr_msl).replace(' hPa','')} / ${formatDam(day.tr_z500).replace(' dam','')}`;
+        return `<tr class="${europeDayTouched && idx === europeSelectedDay ? 'selected' : ''}">
+          <td>${day.day_label || day.date || ''}${day.is_early_trend ? ' *' : ''}</td>
+          <td>${day.eu_pill || '—'} ${euCell}</td>
+          <td>${day.tr_pill || '—'} ${trCell}</td>
+          <td>${formatTempC(day.tr_t850)}</td>
+          <td>${rainTxt}</td>
+        </tr>`;
+      }).join('');
+      tableWrap.innerHTML = `
+        <table class="eu-table">
+          <thead>
+            <tr>
+              <th>Gün</th><th>Avrupa</th><th>Afyon</th><th>850</th><th>mm</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      const toggle = document.getElementById('europeDetailsToggle');
+      const panel = document.getElementById('europeDetailsPanel');
+      toggle.textContent = europeDetailsOpen ? 'Teknik Detayları Gizle ▴' : 'Teknik Detayları Göster ▾';
+      toggle.setAttribute('aria-expanded', europeDetailsOpen ? 'true' : 'false');
+      panel.classList.toggle('open', europeDetailsOpen);
+      toggle.onclick = () => {
+        europeDetailsOpen = !europeDetailsOpen;
+        renderEuropeSynoptic(block);
+      };
 
       document.getElementById('europeConfidenceNote').textContent =
         block.confidence_note || '1–6. gün orta-yüksek güven; 7–10. gün erken trend.';
