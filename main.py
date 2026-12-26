@@ -9,7 +9,12 @@ from analyzer import (
     generate_synoptic_commentary,
     generate_synoptic_report,
     deg_to_turkish_wind,
-    classify_hourly_phase
+    classify_hourly_phase,
+    feels_like_temperature,
+    compute_agri_outdoor,
+    build_model_breakdown,
+    TR_MONTHS_SHORT,
+    _finite_number,
 )
 from daily_rain_logger import (
     get_daily_precipitation_report,
@@ -177,6 +182,108 @@ def compute_precip_stats(now, all_results, live_map):
 
     return stats_by_loc
 
+def _empty_precip_archive():
+    return {
+        loc: {"monthly_totals": [], "top_rainy_days": [], "recent_days": []}
+        for loc in LOCATIONS.keys()
+    }
+
+def build_precip_archive(path=None, now=None):
+    """Read yagis_arsivi.csv and export compact monthly/top/recent rain history."""
+    archive_path = path or ARCHIVE_FILE
+    result = _empty_precip_archive()
+    if not archive_path or not os.path.exists(archive_path):
+        return result
+    try:
+        if os.path.getsize(archive_path) == 0:
+            return result
+        df = pd.read_csv(archive_path)
+    except Exception:
+        return result
+    if df is None or df.empty or "Tarih" not in df.columns or "Istasyon" not in df.columns:
+        return result
+
+    val_col = "Gerceklesen_mm" if "Gerceklesen_mm" in df.columns else (
+        "Toplam_Yagis_mm" if "Toplam_Yagis_mm" in df.columns else None
+    )
+    if not val_col:
+        return result
+
+    try:
+        df = df.drop_duplicates(subset=["Tarih", "Istasyon"], keep="last")
+    except Exception:
+        return result
+
+    history = {loc: {} for loc in LOCATIONS.keys()}
+    for _, row in df.iterrows():
+        loc = str(row.get("Istasyon", "")).strip()
+        t_raw = str(row.get("Tarih", "")).strip()
+        if loc not in history:
+            continue
+        try:
+            dt = datetime.strptime(t_raw, "%d.%m.%Y")
+            iso_d = dt.strftime("%Y-%m-%d")
+            raw_val = row.get(val_col)
+            if raw_val is None or (isinstance(raw_val, float) and pd.isna(raw_val)) or str(raw_val).strip() == "":
+                continue
+            val = round(float(raw_val), 1)
+            history[loc][iso_d] = val
+        except Exception:
+            continue
+
+    tz = pytz.timezone("Europe/Istanbul")
+    now = now or datetime.now(tz)
+    month_keys = []
+    cursor = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    for _ in range(12):
+        month_keys.append(cursor.strftime("%Y-%m"))
+        if cursor.month == 1:
+            cursor = cursor.replace(year=cursor.year - 1, month=12)
+        else:
+            cursor = cursor.replace(month=cursor.month - 1)
+    month_keys = list(reversed(month_keys))
+
+    for loc in LOCATIONS.keys():
+        loc_hist = history[loc]
+        monthly = []
+        for month_key in month_keys:
+            total = 0.0
+            rainy_days = 0
+            has_any = False
+            for iso_d, val in loc_hist.items():
+                if iso_d.startswith(month_key):
+                    has_any = True
+                    total += float(val)
+                    if float(val) >= 0.2:
+                        rainy_days += 1
+            if not has_any:
+                continue
+            year, month = month_key.split("-")
+            monthly.append({
+                "month": month_key,
+                "label": f"{TR_MONTHS_SHORT.get(int(month), month)} {year}",
+                "total_mm": round(total, 1),
+                "rainy_days": rainy_days,
+            })
+
+        ranked = sorted(loc_hist.items(), key=lambda item: (-float(item[1]), item[0]))
+        top_days = []
+        for iso_d, val in ranked:
+            if float(val) <= 0:
+                continue
+            top_days.append({"date": iso_d, "mm": round(float(val), 1)})
+            if len(top_days) >= 5:
+                break
+
+        recent_keys = sorted(loc_hist.keys())[-30:]
+        recent_days = [{"date": iso_d, "mm": round(float(loc_hist[iso_d]), 1)} for iso_d in recent_keys]
+        result[loc] = {
+            "monthly_totals": monthly,
+            "top_rainy_days": top_days,
+            "recent_days": recent_days,
+        }
+    return result
+
 def build_station_alerts(loc, res, live_obs, now):
     alerts = []
     now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
@@ -260,7 +367,15 @@ def build_station_alerts(loc, res, live_obs, now):
 
     return alerts
 
-def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip_stats, model_scorecard=None):
+def export_pwa_weather_json(
+    now,
+    all_results,
+    live_map,
+    synoptic_bullets,
+    precip_stats,
+    model_scorecard=None,
+    precip_archive=None,
+):
     elev_map = {
         "Emirdağ": 980,
         "Bolvadin": 1015,
@@ -293,7 +408,15 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
         for _, row in future_h.iloc[:48].iterrows():
             _, w_short = deg_to_turkish_wind(row["wind_dir"])
             ph = classify_hourly_phase(row)
-            hourly_list.append({
+            humidity = _finite_number(row["humidity"]) if "humidity" in row.index else None
+            dew_point = _finite_number(row["dew_point"]) if "dew_point" in row.index else None
+            gust = _finite_number(row["gust"]) if "gust" in row.index else None
+            feels = None
+            if "feels_like" in row.index:
+                feels = _finite_number(row["feels_like"])
+            if feels is None:
+                feels = feels_like_temperature(row["temp"], humidity, row["wind"], dew_point)
+            hour_item = {
                 "time": row["time"].strftime("%H:%M"),
                 "day": row["time"].strftime("%d.%m"),
                 "temp": round(float(row["temp"]), 1),
@@ -301,8 +424,16 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
                 "snow": round(float(row["snow"]), 1),
                 "wind": round(float(row["wind"])),
                 "wind_dir": w_short,
-                "phase": ph
-            })
+                "phase": ph,
+                "feels_like": None if feels is None else round(float(feels), 1),
+            }
+            if humidity is not None:
+                hour_item["humidity"] = round(humidity)
+            if dew_point is not None:
+                hour_item["dew_point"] = round(dew_point, 1)
+            if gust is not None:
+                hour_item["gust"] = round(gust)
+            hourly_list.append(hour_item)
 
         daily_copy = [dict(d) for d in res["daily"]]
         live_obs = live_map.get(loc)
@@ -314,6 +445,24 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
         loc_report = generate_synoptic_report(all_results, loc_name=loc)
         loc_synoptic = generate_synoptic_commentary(all_results, loc_name=loc)
         loc_alerts = build_station_alerts(loc, res, live_obs, now)
+        agri_outdoor = compute_agri_outdoor(df_h, now=now)
+        model_breakdown = build_model_breakdown(res.get("raw"))
+        loc_archive = {}
+        if isinstance(precip_archive, dict):
+            loc_archive = precip_archive.get(loc) or {}
+
+        current_feels = None
+        if hourly_list:
+            current_feels = hourly_list[0].get("feels_like")
+        if live_obs and live_obs.get("temp") is not None:
+            live_feels = feels_like_temperature(
+                live_obs.get("temp"),
+                live_obs.get("humidity"),
+                live_obs.get("wind_kmh"),
+            )
+            if live_feels is not None:
+                current_feels = live_feels
+                live_obs["feels_like"] = live_feels
 
         payload["locations"][loc] = {
             "elevation": elev_map.get(loc, 1000),
@@ -324,7 +473,11 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
             "precip_stats": precip_stats.get(loc, {}),
             "synoptic_html": loc_synoptic,
             "synoptic": loc_report,
-            "alerts": loc_alerts
+            "alerts": loc_alerts,
+            "feels_like": current_feels,
+            "agri_outdoor": agri_outdoor,
+            "model_breakdown": model_breakdown,
+            "precip_archive": loc_archive,
         }
 
     save_json(WEB_DATA_FILE, payload)
@@ -405,6 +558,7 @@ def run():
         previous_live=previous_live
     )
     precip_stats = compute_precip_stats(now, all_results, live_map)
+    precip_archive = build_precip_archive(now=now)
 
     model_scorecard = None
     try:
@@ -413,7 +567,13 @@ def run():
         print(f"Model doğruluk karnesi güncellenemedi: {exc}")
 
     export_pwa_weather_json(
-        now, all_results, live_map, synoptic_bullets, precip_stats, model_scorecard=model_scorecard
+        now,
+        all_results,
+        live_map,
+        synoptic_bullets,
+        precip_stats,
+        model_scorecard=model_scorecard,
+        precip_archive=precip_archive,
     )
     check_and_send_forecast_alerts(all_results, live_map, now)
     check_and_send_live_rain_alert(live_map, now)

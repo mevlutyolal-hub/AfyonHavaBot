@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="AfyonHava" />
   <meta name="theme-color" content="#123a70" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.png" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
 
   <script>
@@ -83,6 +84,11 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -884,6 +890,315 @@
       line-height: 1.4;
       color: rgba(220, 235, 255, 0.70);
     }
+
+    .hero-feels {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e1f5fe;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .hour-feels {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b3e5fc;
+      min-height: 13px;
+    }
+
+    .agri-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .agri-block {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .agri-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .agri-level {
+      display: inline-flex;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .agri-level.yok { background: rgba(105, 240, 174, 0.16); color: #b9f6ca; }
+    .agri-level.hafif { background: rgba(129, 212, 250, 0.18); color: #b3e5fc; }
+    .agri-level.orta { background: rgba(255, 213, 79, 0.18); color: #ffe082; }
+    .agri-level.kuvvetli { background: rgba(239, 83, 80, 0.22); color: #ffcdd2; }
+
+    .agri-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #eef6ff;
+      overflow-wrap: anywhere;
+    }
+
+    .agri-windows {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .agri-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(105, 240, 174, 0.16);
+      color: #b9f6ca;
+      border: 1px solid rgba(105, 240, 174, 0.35);
+    }
+
+    .radar-map {
+      width: 100%;
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0c1a30;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .radar-fallback {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #eef6ff;
+      padding: 14px 4px 4px;
+    }
+
+    .radar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+
+    .radar-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .radar-slider {
+      flex: 1;
+      min-width: 0;
+      accent-color: #4fc3f7;
+    }
+
+    .radar-time {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e1f5fe;
+      white-space: nowrap;
+    }
+
+    .radar-time.nowcast {
+      background: rgba(255, 213, 79, 0.18);
+      color: #ffe082;
+    }
+
+    .radar-attr {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: rgba(220, 235, 255, 0.68);
+    }
+
+    .radar-attr a { color: #b3e5fc; }
+
+    .leaflet-container { background: #0c1a30; font: inherit; }
+    .leaflet-control-attribution { font-size: 9px !important; }
+    .radar-label {
+      background: rgba(12, 26, 48, 0.82) !important;
+      border: 1px solid rgba(255,255,255,0.22) !important;
+      color: #ffffff !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      box-shadow: none !important;
+    }
+    .radar-label::before { display: none !important; }
+    .radar-map .leaflet-basemap-pane {
+      filter: brightness(0.62) invert(1) contrast(1.08) hue-rotate(180deg) saturate(0.55);
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chart-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #e1f5fe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chart-toggle.active {
+      background: rgba(129, 212, 250, 0.22);
+      border-color: rgba(129, 212, 250, 0.50);
+    }
+
+    .chart-tooltip {
+      display: none;
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      background: rgba(10, 22, 40, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #ffffff;
+      max-width: 180px;
+    }
+
+    .model-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+    }
+    .model-pills::-webkit-scrollbar { display: none; }
+
+    .model-pill {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.10);
+      color: #e1f5fe;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .model-pill.active {
+      background: #ffffff;
+      color: #0f2442;
+    }
+
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .model-table th,
+    .model-table td {
+      text-align: left;
+      padding: 7px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      overflow-wrap: anywhere;
+    }
+
+    .model-table th {
+      color: var(--text-sub);
+      font-size: 10.5px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .model-spread {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .archive-toggle {
+      width: 100%;
+      margin-top: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e1f5fe;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .archive-panel { display: none; margin-top: 10px; }
+    .archive-panel.open { display: block; }
+
+    .month-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 92px;
+      margin-bottom: 10px;
+    }
+
+    .top-rain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .top-rain-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #eef6ff;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
   </style>
 </head>
 <body>
@@ -911,6 +1226,45 @@
       </div>
       <div class="hero-cond" id="heroCond">Veriler alınıyor...</div>
       <div class="hero-minmax" id="heroMinMax">En Yüksek: --°   En Düşük: --°</div>
+      <div class="hero-feels" id="heroFeels" style="display:none;"></div>
+    </div>
+
+    <div class="glass-card" id="agriCard" style="display:none;">
+      <div class="card-header">
+        <span>🌡 Hissedilen & Tarım / Açık Hava</span>
+        <span id="agriStationBadge">İstasyon</span>
+      </div>
+      <div class="agri-grid">
+        <div class="agri-block">
+          <div class="agri-kicker">Hissedilen sıcaklık</div>
+          <div class="agri-text" id="agriFeelsText">Hesaplanıyor...</div>
+        </div>
+        <div class="agri-block">
+          <div class="agri-kicker">Zirai don riski (24–48s)</div>
+          <div class="agri-level yok" id="agriFrostLevel">—</div>
+          <div class="agri-text" id="agriFrostText">—</div>
+        </div>
+        <div class="agri-block">
+          <div class="agri-kicker">İlaçlama / açık hava penceresi (24s)</div>
+          <div class="agri-text" id="agriSprayText">—</div>
+          <div class="agri-windows" id="agriSprayWindows"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card" id="radarCard">
+      <div class="card-header">
+        <span>📡 Canlı Yağış Radarı</span>
+        <span id="radarStatusBadge">Yükleniyor</span>
+      </div>
+      <div class="radar-map" id="radarMap"></div>
+      <div class="radar-fallback" id="radarFallback" style="display:none;"></div>
+      <div class="radar-controls" id="radarControls" style="display:none;">
+        <button type="button" class="radar-btn" id="radarPlayBtn">Oynat</button>
+        <input class="radar-slider" id="radarSlider" type="range" min="0" max="0" value="0" />
+        <span class="radar-time" id="radarTimeBadge">--:--</span>
+      </div>
+      <div class="radar-attr">Kaynak: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> • OpenStreetMap</div>
     </div>
 
     <div class="glass-card">
@@ -921,12 +1275,36 @@
       <div class="hourly-strip" id="hourlyStrip"></div>
     </div>
 
+    <div class="glass-card" id="chart48Card">
+      <div class="card-header">
+        <span>📈 48 Saat Sıcaklık & Yağış</span>
+        <span>Dokun / üzerine gel</span>
+      </div>
+      <div class="chart-toolbar">
+        <button type="button" class="chart-toggle active" id="feelsToggle">Hissedilen çizgi</button>
+        <span id="chartHint" style="font-size:11px;color:var(--text-sub);">Yağış çubukları faza göre renklenir</span>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <svg class="chart-svg" id="chart48" viewBox="0 0 480 220" role="img" aria-label="48 saatlik sıcaklık ve yağış grafiği"></svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </div>
+
     <div class="glass-card">
       <div class="card-header">
         <span>📅 5 Günlük Bölge Tahmini</span>
         <span>Faz & Rüzgar Yönü</span>
       </div>
       <div id="dailyList"></div>
+    </div>
+
+    <div class="glass-card" id="modelBreakdownCard" style="display:none;">
+      <div class="card-header">
+        <span>🧩 5 Model Karşılaştırması</span>
+        <span>Günlük ayrışma</span>
+      </div>
+      <div class="model-pills" id="modelDayPills"></div>
+      <div id="modelBreakdownBody"></div>
     </div>
 
     <div class="glass-card" id="precipArchiveCard" style="display:none;">
@@ -952,6 +1330,11 @@
         </div>
       </div>
       <div class="week-bars" id="weekBars"></div>
+      <button type="button" class="archive-toggle" id="archiveToggle" style="display:none;">Yağış Arşivi ▾</button>
+      <div class="archive-panel" id="archivePanel">
+        <div class="month-bars" id="monthBars"></div>
+        <div class="top-rain-list" id="topRainList"></div>
+      </div>
     </div>
 
     <div class="glass-card" id="modelScorecardCard" style="display:none;">
@@ -1192,6 +1575,28 @@
       });
     }
 
+    document.getElementById('archiveToggle').addEventListener('click', () => {
+      archiveOpen = !archiveOpen;
+      if (weatherData && weatherData.locations[selectedLoc]) {
+        renderRainArchive(weatherData.locations[selectedLoc].precip_archive);
+      }
+    });
+    document.getElementById('feelsToggle').addEventListener('click', () => {
+      showFeelsLine = !showFeelsLine;
+      document.getElementById('feelsToggle').classList.toggle('active', showFeelsLine);
+      if (weatherData && weatherData.locations[selectedLoc]) {
+        renderChart48(weatherData.locations[selectedLoc]);
+      }
+    });
+    document.getElementById('radarPlayBtn').addEventListener('click', () => {
+      if (radarPlaying) stopRadarPlay();
+      else startRadarPlay();
+    });
+    document.getElementById('radarSlider').addEventListener('input', evt => {
+      stopRadarPlay();
+      showRadarFrame(Number(evt.target.value) || 0);
+    });
+
     function renderLocationSynoptic(locData) {
       const shortTitle = selectedLoc.includes('Avdan') ? 'AVDAN (1350M)' : selectedLoc.toUpperCase();
       document.getElementById('synopticStationBadge').textContent = `${shortTitle} ANALİZİ`;
@@ -1342,6 +1747,595 @@
       footEl.textContent = `${updated}${scorecard.note || 'Önerilen ağırlıklar yalnızca bilgilendirme amaçlıdır; canlı tahmin ağırlıkları değiştirilmez.'}`;
     }
 
+    const STATION_COORDS = {
+      'Emirdağ': [39.0197, 31.1500],
+      'Bolvadin': [38.7111, 31.0486],
+      'Bayat': [38.9831, 30.9250],
+      'Kemerkaya': [38.8542, 31.0156],
+      'Avdan (Kemerkaya)': [38.8850, 31.0280]
+    };
+    const MODEL_ORDER = [
+      ['ecmwf_ifs025', 'ECMWF IFS'],
+      ['ecmwf_aifs025', 'ECMWF AIFS'],
+      ['icon_seamless', 'ICON'],
+      ['meteofrance_arpege_europe', 'ARPEGE'],
+      ['gfs_seamless', 'GFS']
+    ];
+
+    let radarMap = null;
+    let radarMarkers = {};
+    let radarFrames = [];
+    let radarLayers = [];
+    let radarIndex = 0;
+    let radarTimer = null;
+    let radarPlaying = false;
+    let showFeelsLine = true;
+    let selectedModelDay = 0;
+    let archiveOpen = false;
+
+    function satVaporHpa(tempC) {
+      return 6.105 * Math.exp((17.27 * tempC) / (237.7 + tempC));
+    }
+
+    function heatIndexC(tempC, humidity) {
+      const tF = tempC * 9 / 5 + 32;
+      const rh = Math.max(0, Math.min(100, humidity));
+      let hi = -42.379 + 2.04901523 * tF + 10.14333127 * rh - 0.22475541 * tF * rh
+        - 0.00683783 * tF * tF - 0.05481717 * rh * rh + 0.00122874 * tF * tF * rh
+        + 0.00085282 * tF * rh * rh - 0.00000199 * tF * tF * rh * rh;
+      if (rh < 13 && tF >= 80 && tF <= 112) {
+        hi -= ((13 - rh) / 4) * Math.sqrt((17 - Math.abs(tF - 95)) / 17);
+      } else if (rh > 85 && tF >= 80 && tF <= 87) {
+        hi += ((rh - 85) / 10) * ((87 - tF) / 5);
+      }
+      return (hi - 32) * 5 / 9;
+    }
+
+    function computeFeelsLike(temp, humidity, wind, dewPoint) {
+      const t = Number(temp);
+      if (!Number.isFinite(t)) return null;
+      const w = Number.isFinite(Number(wind)) ? Number(wind) : 0;
+      let rh = Number.isFinite(Number(humidity)) ? Number(humidity) : null;
+      const dew = Number.isFinite(Number(dewPoint)) ? Number(dewPoint) : null;
+      if (t <= 10 && w > 4.8) {
+        const wc = 13.12 + 0.6215 * t - 11.37 * Math.pow(w, 0.16) + 0.3965 * t * Math.pow(w, 0.16);
+        return Math.round(wc * 10) / 10;
+      }
+      if (t >= 20) {
+        if (rh === null && dew !== null) {
+          rh = Math.max(0, Math.min(100, 100 * (satVaporHpa(dew) / Math.max(satVaporHpa(t), 0.01))));
+        }
+        if (rh !== null) {
+          if (t >= 27) return Math.round(heatIndexC(t, rh) * 10) / 10;
+          const vapor = (rh / 100) * satVaporHpa(t);
+          const steadman = t + 0.33 * vapor - 0.70 * (w / 3.6) - 4.00;
+          return Math.round(steadman * 10) / 10;
+        }
+      }
+      return Math.round(t * 10) / 10;
+    }
+
+    function hourFeels(hour) {
+      if (!hour) return null;
+      if (hour.feels_like !== null && hour.feels_like !== undefined && Number.isFinite(Number(hour.feels_like))) {
+        return Number(hour.feels_like);
+      }
+      return computeFeelsLike(hour.temp, hour.humidity, hour.wind, hour.dew_point);
+    }
+
+    function frostLevelFromMin(minTemp) {
+      if (minTemp <= -4) return 'kuvvetli';
+      if (minTemp <= -2) return 'orta';
+      if (minTemp <= 0) return 'hafif';
+      return 'yok';
+    }
+
+    function frostGuidance(level, minTemp) {
+      if (level === 'kuvvetli') return `Kuvvetli zirai don bekleniyor (${minTemp}°C); açık alandaki ürünleri koruyun.`;
+      if (level === 'orta') return `Orta şiddette don riski var (${minTemp}°C); hassas bitkileri örtün.`;
+      if (level === 'hafif') return `Hafif don/kırağı riski var (${minTemp}°C); fide ve çiçekli ürünleri örtmek yeterli olabilir.`;
+      return 'Önümüzdeki 48 saatte zirai don beklenmiyor.';
+    }
+
+    function fallbackAgri(locData) {
+      const hours = locData.hourly_48h || [];
+      if (!hours.length) return null;
+      const next48 = hours.slice(0, 48);
+      let minHour = next48[0];
+      next48.forEach(h => { if (Number(h.temp) < Number(minHour.temp)) minHour = h; });
+      const minTemp = Math.round(Number(minHour.temp) * 10) / 10;
+      const level = frostLevelFromMin(minTemp);
+      const frostHours = next48.filter(h => Number(h.temp) <= 0);
+      const timeWindow = frostHours.length
+        ? (frostHours[0].time === frostHours[frostHours.length - 1].time
+          ? `${frostHours[0].day || ''} ${frostHours[0].time}`.trim()
+          : `${frostHours[0].time}–${frostHours[frostHours.length - 1].time}`)
+        : `${minHour.time}`;
+
+      const windows = [];
+      let runStart = null;
+      let runEnd = null;
+      const fail = { yagis: 0, ruzgar: 0, soguk: 0, sicak: 0, nem: 0 };
+      hours.slice(0, 24).forEach(h => {
+        const hh = Number(String(h.time || '00:00').slice(0, 2));
+        if (hh < 6 || hh > 20) return;
+        const precip = Number(h.precip) || 0;
+        const wind = Number(h.wind) || 0;
+        const gust = (h.gust === null || h.gust === undefined) ? null : Number(h.gust);
+        const temp = Number(h.temp);
+        const rh = (h.humidity === null || h.humidity === undefined) ? null : Number(h.humidity);
+        let ok = true;
+        if (precip >= 0.1) { ok = false; fail.yagis += 1; }
+        else if (wind > 15 || (gust !== null && gust > 25)) { ok = false; fail.ruzgar += 1; }
+        else if (temp < 5) { ok = false; fail.soguk += 1; }
+        else if (temp > 30) { ok = false; fail.sicak += 1; }
+        else if (rh !== null && (rh < 35 || rh > 85)) { ok = false; fail.nem += 1; }
+        if (ok) {
+          if (!runStart) runStart = h.time;
+          runEnd = h.time;
+        } else if (runStart) {
+          windows.push({ label: runStart === runEnd ? runStart : `${runStart}–${runEnd}` });
+          runStart = null;
+          runEnd = null;
+        }
+      });
+      if (runStart) windows.push({ label: runStart === runEnd ? runStart : `${runStart}–${runEnd}` });
+
+      let spray;
+      if (windows.length) {
+        spray = { suitable: true, windows, reason: 'Gündüz saatlerinde uygun açık hava pencereleri var.' };
+      } else {
+        const dominant = Object.entries(fail).sort((a, b) => b[1] - a[1])[0];
+        const map = {
+          yagis: 'Bugün ilaçlama uygun değil: gündüz saatlerinde yağış bekleniyor.',
+          ruzgar: 'Bugün ilaçlama uygun değil: rüzgâr veya hamleler sınırın üzerinde.',
+          soguk: 'Bugün ilaçlama uygun değil: hava ilaçlama için fazla soğuk.',
+          sicak: 'Bugün ilaçlama uygun değil: hava ilaçlama için fazla sıcak.',
+          nem: 'Bugün ilaçlama uygun değil: bağıl nem uygun aralığın dışında.'
+        };
+        spray = {
+          suitable: false,
+          windows: [],
+          reason: (dominant && dominant[1] > 0) ? map[dominant[0]] : 'Bugün ilaçlama/açık hava için uygun saat bulunamadı.'
+        };
+      }
+      return {
+        frost: { level, min_temp: minTemp, time_window: timeWindow, guidance: frostGuidance(level, minTemp) },
+        spray
+      };
+    }
+
+    function renderAgriCard(locData, liveEntry, displayFeels) {
+      const card = document.getElementById('agriCard');
+      const agri = (locData && locData.agri_outdoor && locData.agri_outdoor.frost)
+        ? locData.agri_outdoor
+        : fallbackAgri(locData);
+      if (!agri) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      const shortTitle = selectedLoc.includes('Avdan') ? 'AVDAN' : selectedLoc.toUpperCase();
+      document.getElementById('agriStationBadge').textContent = shortTitle;
+      const feelsTxt = (displayFeels === null || displayFeels === undefined)
+        ? 'Hissedilen sıcaklık hesaplanamadı.'
+        : `Şu an hissedilen ${Number(displayFeels).toFixed(1)}°C. Saatlik şeritte gerçek ve hissedilen değer birlikte gösterilir.`;
+      document.getElementById('agriFeelsText').textContent = feelsTxt;
+
+      const frost = agri.frost || {};
+      const level = frost.level || 'yok';
+      const levelEl = document.getElementById('agriFrostLevel');
+      levelEl.className = `agri-level ${level}`;
+      const levelLabel = { yok: 'Yok', hafif: 'Hafif', orta: 'Orta', kuvvetli: 'Kuvvetli' }[level] || level;
+      const minTxt = (frost.min_temp === null || frost.min_temp === undefined) ? '' : ` • min ${frost.min_temp}°C`;
+      const winTxt = frost.time_window ? ` • ${frost.time_window}` : '';
+      levelEl.textContent = `${levelLabel}${minTxt}${winTxt}`;
+      document.getElementById('agriFrostText').textContent = frost.guidance || '';
+
+      const spray = agri.spray || {};
+      document.getElementById('agriSprayText').textContent = spray.reason || '';
+      const winEl = document.getElementById('agriSprayWindows');
+      winEl.innerHTML = '';
+      (spray.windows || []).forEach(win => {
+        const chip = document.createElement('span');
+        chip.className = 'agri-chip';
+        chip.textContent = win.label || `${win.start || ''}–${win.end || ''}`;
+        winEl.appendChild(chip);
+      });
+    }
+
+    function phaseBarColor(phase) {
+      if (phase === 'SNOW') return '#e1f5fe';
+      if (phase === 'MIX') return '#b39ddb';
+      if (phase === 'RAIN') return '#4fc3f7';
+      return 'rgba(255,255,255,0.18)';
+    }
+
+    function renderChart48(locData) {
+      const svg = document.getElementById('chart48');
+      const tooltip = document.getElementById('chartTooltip');
+      const hours = (locData.hourly_48h || []).slice(0, 48);
+      svg.innerHTML = '';
+      tooltip.style.display = 'none';
+      if (!hours.length) return;
+
+      const W = 480, H = 220;
+      const pad = { l: 34, r: 12, t: 16, b: 32 };
+      const innerW = W - pad.l - pad.r;
+      const innerH = H - pad.t - pad.b;
+      const temps = hours.map(h => Number(h.temp));
+      const feels = hours.map(h => hourFeels(h));
+      const precips = hours.map(h => Number(h.precip) || 0);
+      const tMin = Math.min(...temps, ...feels.filter(v => v !== null)) - 1;
+      const tMax = Math.max(...temps, ...feels.filter(v => v !== null)) + 1;
+      const tSpan = Math.max(1, tMax - tMin);
+      const pMax = Math.max(1, ...precips);
+      const xAt = i => pad.l + (hours.length === 1 ? innerW / 2 : (i / (hours.length - 1)) * innerW);
+      const yTemp = t => pad.t + (1 - ((t - tMin) / tSpan)) * innerH;
+      const barW = Math.max(3, innerW / hours.length * 0.55);
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const add = (name, attrs) => {
+        const el = document.createElementNS(ns, name);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        svg.appendChild(el);
+        return el;
+      };
+
+      add('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' });
+      [0, 0.5, 1].forEach(frac => {
+        const y = pad.t + frac * innerH;
+        add('line', { x1: pad.l, y1: y, x2: W - pad.r, y2: y, stroke: 'rgba(255,255,255,0.10)', 'stroke-width': 1 });
+        const label = (tMax - frac * tSpan).toFixed(0);
+        const text = add('text', { x: 4, y: y + 4, fill: 'rgba(220,235,255,0.7)', 'font-size': '10' });
+        text.textContent = `${label}°`;
+      });
+
+      hours.forEach((h, i) => {
+        const p = Number(h.precip) || 0;
+        const bh = p > 0 ? Math.max(4, (p / pMax) * (innerH * 0.42)) : 0;
+        if (bh > 0) {
+          add('rect', {
+            x: xAt(i) - barW / 2,
+            y: pad.t + innerH - bh,
+            width: barW,
+            height: bh,
+            rx: 2,
+            fill: phaseBarColor(h.phase),
+            opacity: 0.9
+          });
+        }
+      });
+
+      const linePath = temps.map((t, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yTemp(t).toFixed(1)}`).join(' ');
+      add('path', { d: linePath, fill: 'none', stroke: '#ffe082', 'stroke-width': 2.2, 'stroke-linejoin': 'round' });
+
+      if (showFeelsLine) {
+        const feelsPath = feels.map((t, i) => {
+          const val = (t === null || t === undefined) ? temps[i] : t;
+          return `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yTemp(val).toFixed(1)}`;
+        }).join(' ');
+        add('path', {
+          d: feelsPath, fill: 'none', stroke: '#81d4fa', 'stroke-width': 1.8,
+          'stroke-dasharray': '4 4', 'stroke-linejoin': 'round'
+        });
+      }
+
+      [0, 12, 24, 36, 47].forEach(i => {
+        if (!hours[i]) return;
+        const text = add('text', {
+          x: xAt(i), y: H - 10, fill: 'rgba(220,235,255,0.72)', 'font-size': '10', 'text-anchor': 'middle'
+        });
+        text.textContent = i === 0 ? 'Şimdi' : hours[i].time;
+      });
+
+      const hover = add('rect', { x: pad.l, y: pad.t, width: innerW, height: innerH, fill: 'transparent' });
+      const marker = add('circle', { cx: xAt(0), cy: yTemp(temps[0]), r: 3.5, fill: '#ffffff', opacity: 0 });
+
+      function showTip(evt, idx) {
+        const h = hours[idx];
+        if (!h) return;
+        marker.setAttribute('opacity', '1');
+        marker.setAttribute('cx', xAt(idx));
+        marker.setAttribute('cy', yTemp(Number(h.temp)));
+        const feelsVal = hourFeels(h);
+        tooltip.innerHTML = `<b>${h.day || ''} ${h.time}</b><br>Sıcaklık: ${Number(h.temp).toFixed(1)}°C<br>Hissedilen: ${feelsVal === null ? '—' : Number(feelsVal).toFixed(1) + '°C'}<br>Yağış: ${Number(h.precip || 0).toFixed(1)} mm<br>Rüzgar: ${h.wind ?? '—'} km/s`;
+        tooltip.style.display = 'block';
+        const wrap = document.getElementById('chartWrap').getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        let left = clientX - wrap.left + 10;
+        let top = clientY - wrap.top - 10;
+        if (left > wrap.width - 170) left = wrap.width - 170;
+        if (left < 4) left = 4;
+        if (top < 4) top = 4;
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      }
+
+      function idxFromEvent(evt) {
+        const rect = svg.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const x = ((clientX - rect.left) / rect.width) * W;
+        const ratio = Math.max(0, Math.min(1, (x - pad.l) / innerW));
+        return Math.round(ratio * (hours.length - 1));
+      }
+
+      hover.addEventListener('mousemove', evt => showTip(evt, idxFromEvent(evt)));
+      hover.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; marker.setAttribute('opacity', '0'); });
+      hover.addEventListener('touchstart', evt => { evt.preventDefault(); showTip(evt, idxFromEvent(evt)); }, { passive: false });
+      hover.addEventListener('touchmove', evt => { evt.preventDefault(); showTip(evt, idxFromEvent(evt)); }, { passive: false });
+    }
+
+    function renderModelBreakdown(locData) {
+      const card = document.getElementById('modelBreakdownCard');
+      const days = Array.isArray(locData.model_breakdown) ? locData.model_breakdown : [];
+      if (!days.length) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'block';
+      if (selectedModelDay >= days.length) selectedModelDay = 0;
+      const pills = document.getElementById('modelDayPills');
+      pills.innerHTML = '';
+      days.forEach((day, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'model-pill' + (idx === selectedModelDay ? ' active' : '');
+        btn.textContent = idx === 0 ? 'Bugün' : (day.date || `Gün ${idx + 1}`);
+        btn.onclick = () => {
+          selectedModelDay = idx;
+          renderModelBreakdown(locData);
+        };
+        pills.appendChild(btn);
+      });
+
+      const day = days[selectedModelDay] || days[0];
+      const models = day.models || {};
+      let rows = '';
+      MODEL_ORDER.forEach(([id, label]) => {
+        const m = models[id] || {};
+        const tMin = (m.t_min === null || m.t_min === undefined) ? '—' : `${m.t_min}°`;
+        const tMax = (m.t_max === null || m.t_max === undefined) ? '—' : `${m.t_max}°`;
+        const precip = (m.precip_mm === null || m.precip_mm === undefined) ? '—' : `${Number(m.precip_mm).toFixed(1)} mm`;
+        const rainH = m.rainy_hours ? ` • ${m.rainy_hours}` : '';
+        rows += `<tr><td>${m.name || label}</td><td>${tMin} / ${tMax}</td><td>${precip}${rainH}</td></tr>`;
+      });
+      const spread = day.spread || {};
+      let spreadTxt = '';
+      if (spread.precip_spread !== undefined) {
+        spreadTxt = `Yağış aralığı ${spread.precip_min}–${spread.precip_max} mm`;
+        if (spread.t_max_min !== undefined) {
+          spreadTxt += ` • gündüz ${spread.t_max_min}–${spread.t_max_max}°C`;
+        }
+      }
+      document.getElementById('modelBreakdownBody').innerHTML = `
+        <table class="model-table">
+          <thead><tr><th>Model</th><th>Min / Max</th><th>Yağış</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="model-spread">${spreadTxt || 'Modeller bu gün için yakın seyrediyor.'}</div>
+      `;
+    }
+
+    function renderRainArchive(archive) {
+      const toggle = document.getElementById('archiveToggle');
+      const panel = document.getElementById('archivePanel');
+      const monthBars = document.getElementById('monthBars');
+      const topList = document.getElementById('topRainList');
+      const months = (archive && Array.isArray(archive.monthly_totals)) ? archive.monthly_totals : [];
+      const tops = (archive && Array.isArray(archive.top_rainy_days)) ? archive.top_rainy_days : [];
+      if (!months.length && !tops.length) {
+        toggle.style.display = 'none';
+        panel.classList.remove('open');
+        return;
+      }
+      toggle.style.display = 'block';
+      toggle.textContent = archiveOpen ? 'Yağış Arşivi ▴' : 'Yağış Arşivi ▾';
+      panel.classList.toggle('open', archiveOpen);
+      monthBars.innerHTML = '';
+      const maxMm = Math.max(1, ...months.map(m => Number(m.total_mm) || 0));
+      months.forEach(m => {
+        const val = Number(m.total_mm) || 0;
+        const hPct = val > 0 ? Math.max(12, Math.round((val / maxMm) * 100)) : 8;
+        const col = document.createElement('div');
+        col.className = 'w-bar-col';
+        col.innerHTML = `
+          <div class="w-bar-mm">${val > 0 ? val.toFixed(0) : '0'}</div>
+          <div class="w-bar-fill ${val <= 0 ? 'zero' : ''}" style="height:${hPct}%;"></div>
+          <div class="w-bar-day">${(m.label || m.month || '').split(' ')[0]}</div>
+        `;
+        monthBars.appendChild(col);
+      });
+      topList.innerHTML = '';
+      if (!tops.length) {
+        topList.innerHTML = '<div class="agri-text">Kayıtlı yağışlı gün yok.</div>';
+      } else {
+        tops.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'top-rain-row';
+          row.innerHTML = `<span>${item.date}</span><b>${Number(item.mm).toFixed(1)} mm</b>`;
+          topList.appendChild(row);
+        });
+      }
+    }
+
+    function setRadarFallback(message) {
+      const fallback = document.getElementById('radarFallback');
+      const mapEl = document.getElementById('radarMap');
+      const controls = document.getElementById('radarControls');
+      document.getElementById('radarStatusBadge').textContent = 'Çevrimdışı';
+      fallback.style.display = 'block';
+      fallback.textContent = message;
+      controls.style.display = 'none';
+      if (mapEl) mapEl.style.display = 'none';
+    }
+
+    function formatRadarStamp(unix, kind) {
+      try {
+        const dt = new Date(unix * 1000);
+        const parts = new Intl.DateTimeFormat('tr-TR', {
+          timeZone: 'Europe/Istanbul',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(dt);
+        const hh = (parts.find(p => p.type === 'hour') || {}).value || '--';
+        const mm = (parts.find(p => p.type === 'minute') || {}).value || '--';
+        return `${kind === 'nowcast' ? 'Öngörü' : 'Geçmiş'} ${hh}:${mm}`;
+      } catch (e) {
+        return kind === 'nowcast' ? 'Öngörü --:--' : 'Geçmiş --:--';
+      }
+    }
+
+    function updateRadarMarkers() {
+      if (!radarMap || !window.L) return;
+      Object.keys(STATION_COORDS).forEach(name => {
+        const selected = name === selectedLoc;
+        const marker = radarMarkers[name];
+        if (!marker) return;
+        marker.setStyle({
+          radius: selected ? 8 : 5,
+          color: selected ? '#ffe082' : '#81d4fa',
+          fillColor: selected ? '#ffd54f' : '#4fc3f7',
+          fillOpacity: 0.95,
+          weight: selected ? 2 : 1
+        });
+      });
+    }
+
+    function showRadarFrame(idx) {
+      if (!radarFrames.length || !radarMap) return;
+      radarIndex = (idx + radarFrames.length) % radarFrames.length;
+      radarLayers.forEach((layer, i) => {
+        if (!layer) return;
+        layer.setOpacity(i === radarIndex ? 0.72 : 0);
+      });
+      const frame = radarFrames[radarIndex];
+      const badge = document.getElementById('radarTimeBadge');
+      badge.textContent = formatRadarStamp(frame.time, frame.kind);
+      badge.className = 'radar-time' + (frame.kind === 'nowcast' ? ' nowcast' : '');
+      document.getElementById('radarSlider').value = String(radarIndex);
+    }
+
+    function stopRadarPlay() {
+      radarPlaying = false;
+      if (radarTimer) {
+        clearInterval(radarTimer);
+        radarTimer = null;
+      }
+      const btn = document.getElementById('radarPlayBtn');
+      if (btn) btn.textContent = 'Oynat';
+    }
+
+    function startRadarPlay() {
+      if (!radarFrames.length) return;
+      radarPlaying = true;
+      document.getElementById('radarPlayBtn').textContent = 'Duraklat';
+      radarTimer = setInterval(() => showRadarFrame(radarIndex + 1), 650);
+    }
+
+    function loadLeafletAssets() {
+      return new Promise(resolve => {
+        if (window.L) {
+          resolve(true);
+          return;
+        }
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.onload = () => resolve(!!window.L);
+        script.onerror = () => resolve(false);
+        document.head.appendChild(script);
+        setTimeout(() => resolve(!!window.L), 8000);
+      });
+    }
+
+    async function initRadarCard() {
+      const mapEl = document.getElementById('radarMap');
+      try {
+        const leafletOk = await loadLeafletAssets();
+        if (!leafletOk || !window.L) {
+          setRadarFallback('Radar haritası yüklenemedi. Leaflet kütüphanesi çevrimdışı veya engellenmiş olabilir.');
+          return;
+        }
+        mapEl.style.display = 'block';
+        document.getElementById('radarFallback').style.display = 'none';
+        radarMap = L.map(mapEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([38.88, 31.03], 9);
+        radarMap.createPane('basemap');
+        radarMap.getPane('basemap').style.zIndex = 200;
+        radarMap.getPane('basemap').classList.add('leaflet-basemap-pane');
+        radarMap.createPane('radar');
+        radarMap.getPane('radar').style.zIndex = 350;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 12,
+          pane: 'basemap',
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(radarMap);
+
+        const shortNames = {
+          'Emirdağ': 'Emirdağ',
+          'Bolvadin': 'Bolvadin',
+          'Bayat': 'Bayat',
+          'Kemerkaya': 'Kemer.',
+          'Avdan (Kemerkaya)': 'Avdan'
+        };
+        const labelDir = {
+          'Emirdağ': 'right',
+          'Bolvadin': 'bottom',
+          'Bayat': 'left',
+          'Kemerkaya': 'left',
+          'Avdan (Kemerkaya)': 'right'
+        };
+        Object.entries(STATION_COORDS).forEach(([name, coords]) => {
+          const marker = L.circleMarker(coords, { radius: 5, color: '#81d4fa', fillColor: '#4fc3f7', fillOpacity: 0.95, weight: 1 }).addTo(radarMap);
+          marker.bindTooltip(shortNames[name] || name, {
+            permanent: true,
+            direction: labelDir[name] || 'top',
+            offset: [0, -2],
+            className: 'radar-label'
+          });
+          radarMarkers[name] = marker;
+        });
+        updateRadarMarkers();
+
+        const res = await fetch('https://api.rainviewer.com/public/weather-maps.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('RainViewer yanıt vermedi');
+        const data = await res.json();
+        const host = data.host || 'https://tilecache.rainviewer.com';
+        const past = ((data.radar || {}).past || []).map(f => ({ ...f, kind: 'past' }));
+        const nowcast = ((data.radar || {}).nowcast || []).map(f => ({ ...f, kind: 'nowcast' }));
+        radarFrames = past.concat(nowcast);
+        if (!radarFrames.length) {
+          setRadarFallback('RainViewer şu an kare döndürmedi. Daha sonra yeniden deneyin.');
+          return;
+        }
+        radarLayers = radarFrames.map(frame => {
+          const layer = L.tileLayer(`${host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+            opacity: 0.001,
+            maxNativeZoom: 7,
+            maxZoom: 12,
+            tileSize: 256,
+            pane: 'radar'
+          });
+          layer.addTo(radarMap);
+          return layer;
+        });
+        const slider = document.getElementById('radarSlider');
+        slider.max = String(radarFrames.length - 1);
+        slider.value = String(radarFrames.length - 1);
+        document.getElementById('radarControls').style.display = 'flex';
+        document.getElementById('radarStatusBadge').textContent = nowcast.length ? 'Geçmiş + öngörü' : 'Son 2 saat';
+        showRadarFrame(radarFrames.length - 1);
+        setTimeout(() => radarMap.invalidateSize(), 200);
+      } catch (err) {
+        setRadarFallback('Canlı yağış radarı alınamadı. Bağlantı yoksa veya RainViewer kapalıysa bu not görünür.');
+      }
+    }
+
     function renderLocation() {
       if (!weatherData || !weatherData.locations[selectedLoc]) return;
       const locData = weatherData.locations[selectedLoc];
@@ -1400,17 +2394,37 @@
       document.getElementById('heroMinMax').textContent = `En Yüksek: ${today.t_max}°   En Düşük: ${today.t_min}°`;
       document.getElementById('consensusBadge').textContent = `Uzlaşı: %${locData.consensus_pct}`;
 
+      let displayFeels = null;
+      if (hasLiveTemp) {
+        displayFeels = computeFeelsLike(liveEntry.temp, liveEntry.humidity, liveEntry.wind_kmh, liveEntry.dew_point);
+      }
+      if (displayFeels === null) {
+        displayFeels = (locData.feels_like !== undefined && locData.feels_like !== null)
+          ? Number(locData.feels_like)
+          : hourFeels(firstHour);
+      }
+      const feelsEl = document.getElementById('heroFeels');
+      if (displayFeels !== null && Number.isFinite(displayFeels)) {
+        feelsEl.style.display = 'inline-block';
+        feelsEl.textContent = `Hissedilen ${Number(displayFeels).toFixed(1)}°C`;
+      } else {
+        feelsEl.style.display = 'none';
+      }
+
       const hStrip = document.getElementById('hourlyStrip');
       hStrip.innerHTML = '';
       locData.hourly_48h.slice(0, 24).forEach((h, i) => {
         const div = document.createElement('div');
         div.className = 'hour-item';
         const pTxt = h.precip >= 0.1 ? `${h.precip}mm` : '';
+        const feelsH = hourFeels(h);
+        const feelsTxt = (feelsH === null || Math.abs(feelsH - Number(h.temp)) < 0.15) ? '' : `${Math.round(feelsH)}°`;
         div.innerHTML = `
           <div class="hour-time">${i === 0 ? 'Şimdi' : h.time}</div>
           <div class="hour-icon">${phaseIcon(h.phase, h.temp)}</div>
           <div class="hour-precip">${pTxt}</div>
           <div class="hour-temp">${Math.round(h.temp)}°</div>
+          <div class="hour-feels">${feelsTxt}</div>
         `;
         hStrip.appendChild(div);
       });
@@ -1451,9 +2465,14 @@
         dList.appendChild(row);
       });
 
+      renderAgriCard(locData, liveEntry, displayFeels);
+      renderChart48(locData);
+      renderModelBreakdown(locData);
       renderPrecipArchive(locData.precip_stats);
+      renderRainArchive(locData.precip_archive);
       renderModelScorecard(weatherData.model_scorecard);
       renderLocationSynoptic(locData);
+      updateRadarMarkers();
 
       const updateBtn = document.getElementById('updateBtn');
       if (updateBtn && !updateBtn.classList.contains('loading')) {
@@ -1634,6 +2653,7 @@
     }, 300000);
 
     loadWeatherData(true);
+    initRadarCard();
   </script>
 </body>
 </html>
