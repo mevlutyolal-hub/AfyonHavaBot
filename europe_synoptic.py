@@ -54,9 +54,9 @@ ANCHORS = (
 
 TR_WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
 
-DIPOLE_BLOCKING = "Avrupa AB • Türkiye YB Blokajı"
-DIPOLE_CORRIDOR = "Avrupa YB • Türkiye'ye Koridor Açık"
-DIPOLE_NEUTRAL = "Geçiş / Dengeli Akış"
+DIPOLE_BLOCKING = "Avrupa'da alçak, Türkiye'de yüksek basınç blokajı"
+DIPOLE_CORRIDOR = "Avrupa'da yüksek basınç, Türkiye'ye koridor açık"
+DIPOLE_NEUTRAL = "Geçiş / dengeli akış"
 
 BADGE_LABELS = {
     "blocking": "YB Blokajı",
@@ -416,7 +416,7 @@ def _east_block_status(days, arrival_idx):
     east_vals = [_anchor(day, "east", "msl_hpa") for day in days]
     east_vals = [v for v in east_vals if v is not None]
     if not east_vals:
-        return "Doğu/Rusya YB bloğu için yeterli basınç verisi yok."
+        return "Doğu/Rusya yüksek basıncı için yeterli veri yok."
 
     today = east_vals[0]
     later = east_vals[arrival_idx] if arrival_idx is not None else min(east_vals)
@@ -424,21 +424,21 @@ def _east_block_status(days, arrival_idx):
 
     if today >= MSL_EAST_WALL_HPA and (arrival_idx is None or later >= MSL_EAST_WEAK_HPA):
         return (
-            f"Doğu/Rusya üzerinde {today:.0f} hPa YB duvarı duruyor; "
-            "blokaj henüz kırılmamış görünüyor."
+            f"Doğu/Rusya üzerinde {today:.0f} hPa yüksek basınç duvarı duruyor; "
+            "blokaj henüz kırılmış görünmüyor."
         )
     if arrival_idx is not None and later < today - 1.5:
         return (
-            f"Doğu YB bloğu {today:.0f} hPa seviyesinden "
+            f"Doğu yüksek basıncı {today:.0f} hPa'dan "
             f"{later:.0f} hPa civarına geriliyor; duvar zayıflıyor."
         )
     if peak >= MSL_EAST_WALL_HPA:
         return (
-            f"Doğu/Rusya YB zaman zaman {peak:.0f} hPa duvarına çıkıyor; "
+            f"Doğu/Rusya yüksek basıncı zaman zaman {peak:.0f} hPa duvarına çıkıyor; "
             "blokaj aralıklı güçleniyor."
         )
     if today < MSL_EAST_WEAK_HPA:
-        return f"Doğu/Rusya YB zayıf ({today:.0f} hPa); doğu kapısı açık."
+        return f"Doğu/Rusya yüksek basıncı zayıf ({today:.0f} hPa); doğu kapısı açık."
     return f"Doğu/Rusya basıncı {today:.0f} hPa; blokaj orta kuvvette."
 
 
@@ -468,24 +468,24 @@ def _afyon_rain_signal(days, arrival_idx):
         t850 = _anchor(day, "afyon", "t850_min_c")
         t_txt = f"{t850:.1f}°C" if t850 is not None else "—"
         return (
-            f"{day['day_label']} civarında Afyon'da {precip:.1f} mm yağış ve "
-            f"850 hPa {t_txt} sinyali var. 10 günlük toplam ~{total:.1f} mm."
+            f"{day['day_label']} civarında Afyon'da {precip:.1f} mm yağış bekleniyor; "
+            f"850 hPa sıcaklığı {t_txt}. 10 günlük toplam yaklaşık {total:.1f} mm."
         )
     if rainy:
         first = rainy[0]
         precip = _anchor(first, "afyon", "precip_mm") or 0.0
-        extra = f" En düşük 850 hPa {t_min:.1f}°C." if t_min is not None else ""
+        extra = f" 850 hPa'da en düşük sıcaklık {t_min:.1f}°C." if t_min is not None else ""
         return (
             f"Afyon'da {first['day_label']} {precip:.1f} mm yağış görünüyor; "
-            f"10 günlük toplam ~{total:.1f} mm.{extra}"
+            f"10 günlük toplam yaklaşık {total:.1f} mm.{extra}"
         )
     if cold:
         return (
-            f"Belirgin yağış yok; 850 hPa {cold[0]['day_label']} "
-            f"{_anchor(cold[0], 'afyon', 't850_min_c'):.1f}°C ile soğuyor."
+            f"Belirgin yağış yok; {cold[0]['day_label']} 850 hPa sıcaklığı "
+            f"{_anchor(cold[0], 'afyon', 't850_min_c'):.1f}°C'ye inerek soğuyor."
         )
-    t_txt = f" En düşük 850 hPa {t_min:.1f}°C." if t_min is not None else ""
-    return f"10 günde Afyon için belirgin yağış sinyali yok (toplam ~{total:.1f} mm).{t_txt}"
+    t_txt = f" 850 hPa'da en düşük sıcaklık {t_min:.1f}°C." if t_min is not None else ""
+    return f"Önümüzdeki 10 günde Afyon için belirgin yağış görünmüyor (toplam yaklaşık {total:.1f} mm).{t_txt}"
 
 
 def _arrival_window(days, arrival_idx):
@@ -512,30 +512,30 @@ def _headline(days, regime, arrival_idx):
         day = days[arrival_idx]
         if day.get("is_early_trend"):
             return (
-                f"Avrupa'daki AB şu an doğu bloğuna takılı; {day['day_label']} "
-                "civarında erken trend olarak Türkiye'ye doğulama sinyali veriyor."
+                f"Avrupa'daki alçak basınç şu an doğu bloğuna takılı; {day['day_label']} "
+                "civarında erken eğilim olarak Türkiye'ye doğru kayma sinyali veriyor."
             )
         if today_state == DIPOLE_BLOCKING:
             return (
-                f"Avrupa'daki AB şu an Rusya YB blokajına takılı; {day['day_label']} "
-                "blokaj zayıflayıp Türkiye'ye doğulama sinyali veriyor."
+                f"Avrupa'daki alçak basınç şu an Rusya yüksek basıncına takılı; {day['day_label']} "
+                "blokaj zayıflayıp sistemin Türkiye'ye doğru kayması bekleniyor."
             )
         return (
-            f"Avrupa oluğu Balkan kapısına kayıyor; {day['day_label']} "
-            "Türkiye'ye yağış/soğuma ile ulaşma sinyali var."
+            f"Avrupa oluğu Balkanlar'a kayıyor; {day['day_label']} "
+            "Türkiye'ye yağış ve soğuma getirme ihtimali var."
         )
     if regime == "corridor_open":
-        return "Avrupa'ya YB oturuyor; soğuk ve yağışlı koridor Türkiye'ye açılıyor."
+        return "Avrupa üzerine yüksek basınç yerleşiyor; soğuk ve yağışlı koridor Türkiye'ye açılıyor."
     if regime == "blocking":
         return (
-            "Önümüzdeki 10 günde Avrupa'daki AB'nin Türkiye'ye ulaşması "
-            "beklenmiyor; YB hakim."
+            "Önümüzdeki 10 günde Avrupa'daki alçak basıncın Türkiye'ye ulaşması "
+            "beklenmiyor; yüksek basınç hakim."
         )
     if today_state == DIPOLE_CORRIDOR:
-        return "Avrupa'ya YB oturuyor; soğuk ve yağışlı koridor Türkiye'ye açılıyor."
+        return "Avrupa üzerine yüksek basınç yerleşiyor; soğuk ve yağışlı koridor Türkiye'ye açılıyor."
     return (
-        "Önümüzdeki 10 günde Avrupa–Türkiye hattı geçiş rejiminde; "
-        "belirgin bir doğulama veya kalıcı blokaj yok."
+        "Önümüzdeki 10 günde Avrupa–Türkiye hattı geçiş halinde; "
+        "belirgin bir doğuya kayma veya kalıcı blokaj yok."
     )
 
 
@@ -614,7 +614,7 @@ def _snapshot_points(day):
 
 def analyze_daily_window(days, models_used=None):
     if not days:
-        raise RuntimeError("Günlük sinoptik özet üretilemedi")
+        raise RuntimeError("Günlük sinoptik özet hazırlanamadı.")
 
     arrival_idx = detect_eastward_progression(days)
     regime = _regime_for_window(days, arrival_idx)
@@ -645,7 +645,7 @@ def analyze_daily_window(days, models_used=None):
         },
         "days": compact_days,
         "models_used": list(models_used or []),
-        "confidence_note": "1–6. gün orta-yüksek güven; 7–10. gün erken trend.",
+        "confidence_note": "İlk 6 gün için güven orta-yüksek; 7–10. günler erken eğilim olarak okunmalı.",
     }
 
 

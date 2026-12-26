@@ -154,7 +154,7 @@ class DipoleClassificationTests(unittest.TestCase):
         self.assertIn("ulaşması beklenmiyor", report["headline"])
         self.assertEqual(len(report["days"]), 10)
         self.assertTrue(all(not d["is_arrival"] for d in report["days"]))
-        self.assertIn("YB duvarı", report["east_block_status"])
+        self.assertIn("yüksek basınç duvarı", report["east_block_status"])
         self.assertIn("1028", report["east_block_status"])
 
     def test_reverse_dipole_opens_turkey_corridor(self):
@@ -167,6 +167,7 @@ class DipoleClassificationTests(unittest.TestCase):
         self.assertEqual(report["regime_badge"]["severity"], "corridor_open")
         self.assertEqual(report["regime_badge"]["label"], "Koridor Açık")
         self.assertIn("koridor Türkiye'ye açılıyor", report["headline"])
+        self.assertIn("yüksek basınç", report["headline"])
         self.assertIsNone(report["arrival_window"])
         self.assertGreaterEqual(report["days"][0]["tr_precip"], 1.5)
 
@@ -185,7 +186,7 @@ class EastwardProgressionTests(unittest.TestCase):
         self.assertEqual(report["arrival_window"]["confidence"], "Orta-Yüksek (1–6. gün)")
         self.assertTrue(report["days"][4]["is_arrival"])
         self.assertFalse(report["days"][4]["is_early_trend"])
-        self.assertIn("doğulama", report["headline"])
+        self.assertIn("Türkiye'ye doğru kayması", report["headline"])
         self.assertIn("zayıflıyor", report["east_block_status"])
         self.assertIn("mm", report["afyon_rain_signal"])
 
@@ -202,7 +203,7 @@ class EastwardProgressionTests(unittest.TestCase):
         self.assertTrue(report["days"][7]["is_early_trend"])
         self.assertTrue(report["days"][6]["is_early_trend"])
         self.assertFalse(report["days"][5]["is_early_trend"])
-        self.assertIn("erken trend", report["headline"])
+        self.assertIn("erken eğilim", report["headline"])
 
 
 class AggregationAndFetchTests(unittest.TestCase):
@@ -371,7 +372,7 @@ class FallbackAndExportTests(unittest.TestCase):
         sw_path = os.path.join(os.path.dirname(__file__), "..", "docs", "sw.js")
         with open(sw_path, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v12", sw)
+        self.assertIn("afyonhava-v13", sw)
         self.assertIn("Teknik Detayları Göster", html)
         self.assertIn("Detaylı Analizi Göster", html)
 
