@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 import tempfile
@@ -7,7 +8,16 @@ from unittest.mock import patch
 
 import pytz
 
-from daily_rain_logger import _normalize_mgm_precip, fetch_station_instant_obs
+from analyzer import deg_to_turkish_wind
+from daily_rain_logger import (
+    _normalize_mgm_precip,
+    archive_has_date,
+    fetch_station_instant_obs,
+    get_daily_precipitation_report,
+)
+from notifier import _encode_ntfy_header
+from scraper_models import atomic_write_json, get_retry_session
+import daily_rain_logger
 import mgm_fast_update
 
 
@@ -74,6 +84,84 @@ class FastUpdatePreserveTests(unittest.TestCase):
         self.assertEqual(saved["live_mgm"]["Emirdağ"]["obs_clock"], "19:14")
         self.assertEqual(saved["updated_at"], "26.12.2026 19:15")
         self.assertEqual(saved["mgm_fetch"]["failed"], ["Emirdağ", "Bolvadin", "Bayat", "Kemerkaya"])
+
+
+class ReliabilityFixTests(unittest.TestCase):
+    def test_turkish_ntfy_title_is_rfc2047(self):
+        encoded = _encode_ntfy_header("Kar Yağışı Başlamak Üzere")
+        self.assertTrue(encoded.startswith("=?utf-8?"))
+        self.assertNotIn("Yağış", encoded)
+
+    def test_wind_dir_handles_missing_value(self):
+        self.assertEqual(deg_to_turkish_wind(None), ("Bilinmiyor", "-"))
+
+    def test_retry_session_ignores_long_retry_after(self):
+        session = get_retry_session()
+        retry = session.get_adapter("https://").max_retries
+        self.assertFalse(retry.respect_retry_after_header)
+        self.assertLessEqual(retry.backoff_max, 8)
+
+    def test_atomic_json_write_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "sample.json")
+            atomic_write_json(path, {"il": "Afyon", "mm": 2.2})
+            with open(path, encoding="utf-8") as f:
+                saved = json.load(f)
+            self.assertEqual(saved["mm"], 2.2)
+            leftovers = [name for name in os.listdir(tmp) if name.startswith(".tmp-")]
+            self.assertEqual(leftovers, [])
+
+    def test_precip_stats_roll_over_after_midnight(self):
+        stats = {
+            "today_mm": 2.2,
+            "week_mm": 3.0,
+            "week_rainy_days": 4,
+            "month_mm": 45.3,
+            "month_rainy_days": 17,
+            "month_name": "12/2026",
+            "last_7_days": [
+                {"date": "20.12", "mm": 0.0, "is_today": False},
+                {"date": "21.12", "mm": 0.2, "is_today": False},
+                {"date": "22.12", "mm": 0.0, "is_today": False},
+                {"date": "23.12", "mm": 0.4, "is_today": False},
+                {"date": "24.12", "mm": 0.2, "is_today": False},
+                {"date": "25.12", "mm": 0.0, "is_today": False},
+                {"date": "26.12", "mm": 2.2, "is_today": True},
+            ],
+        }
+        now = TZ.localize(datetime(2026, 12, 27, 0, 20))
+        mgm_fast_update._refresh_precip_stats(stats, now, 0.0)
+        self.assertEqual(stats["today_mm"], 0.0)
+        self.assertEqual(stats["last_7_days"][-1]["date"], "27.12")
+        self.assertTrue(stats["last_7_days"][-1]["is_today"])
+        self.assertEqual(stats["last_7_days"][-2]["date"], "26.12")
+        self.assertFalse(stats["last_7_days"][-2]["is_today"])
+        self.assertEqual(stats["week_mm"], 3.0)
+
+    def test_archive_skips_existing_station_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = os.path.join(tmp, "yagis_arsivi.csv")
+            with open(archive, "w", newline="", encoding="utf-8") as f:
+                writer = csv.writer(f)
+                writer.writerow(["Tarih", "Istasyon", "Gerceklesen_mm", "Tahmin_mm", "Fark_mm", "Basari_Yuzdesi", "Kaynak"])
+                for loc in ["Emirdağ", "Bolvadin", "Bayat", "Kemerkaya", "Avdan (Kemerkaya)"]:
+                    writer.writerow(["25.12.2026", loc, "0.0", "0.0", "0.0", "100", "MGM"])
+
+            cwd = os.getcwd()
+            os.chdir(tmp)
+            try:
+                with patch.object(daily_rain_logger, "ARCHIVE_FILE", "yagis_arsivi.csv"):
+                    self.assertTrue(archive_has_date("25.12.2026"))
+                    report = get_daily_precipitation_report(
+                        target_day=TZ.localize(datetime(2026, 12, 25, 23, 10)),
+                        use_live=False,
+                    )
+                    self.assertEqual(report, "")
+                    with open(archive, encoding="utf-8") as f:
+                        rows = list(csv.DictReader(f))
+                    self.assertEqual(len(rows), 5)
+            finally:
+                os.chdir(cwd)
 
 
 class LiveMgmFetchTests(unittest.TestCase):

@@ -110,12 +110,13 @@
     }
 
     .app-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
       color: var(--text-sub);
       min-width: 0;
+      line-height: 1.25;
     }
 
     .update-pill {
@@ -775,6 +776,41 @@
       return temp <= 1 ? '🥶' : '⛅';
     }
 
+    const HADISE_TR = {
+      A: 'Açık',
+      AB: 'Az bulutlu',
+      PB: 'Parçalı bulutlu',
+      CB: 'Çok bulutlu',
+      HY: 'Hafif yağmurlu',
+      HHY: 'Hafif yağmurlu',
+      Y: 'Yağmurlu',
+      KY: 'Kuvvetli yağmurlu',
+      SY: 'Sağanak yağışlı',
+      HSY: 'Hafif sağanak yağışlı',
+      K: 'Karlı',
+      HK: 'Hafif karlı',
+      YKY: 'Karla karışık yağmur',
+      KKY: 'Karla karışık yağmur',
+      SIS: 'Sisli',
+      PUS: 'Puslu'
+    };
+
+    function currentConditionText(locData, liveEntry) {
+      const code = String((liveEntry && liveEntry.hadise) || '').trim().toUpperCase();
+      if (code && HADISE_TR[code]) return HADISE_TR[code];
+      const hour = (locData.hourly_48h || [])[0];
+      if (!hour) {
+        const lines = ((locData.daily || [])[0] || {}).card_lines || [];
+        return lines.join(' ➔ ') || '—';
+      }
+      if (hour.phase === 'SNOW') return 'Kar yağışı bekleniyor';
+      if (hour.phase === 'MIX') return 'Karla karışık yağmur bekleniyor';
+      if (hour.phase === 'RAIN' || Number(hour.precip) >= 0.1) {
+        return `Yağış bekleniyor (~${hour.precip} mm/sa)`;
+      }
+      return Number(hour.temp) <= 1 ? 'Soğuk' : 'Açık / az bulutlu';
+    }
+
     function getWindArrowSvg(dirShort) {
       const dir = (dirShort || '-').toUpperCase();
       const deg = WIND_FLOW_DEG[dir] !== undefined ? WIND_FLOW_DEG[dir] : 0;
@@ -891,7 +927,8 @@
       }
 
       card.style.display = 'block';
-      document.getElementById('precipMonthBadge').textContent = `${stats.month_name} Kümülatif`;
+      const sourceTag = stats.source ? ` • ${stats.source}` : '';
+      document.getElementById('precipMonthBadge').textContent = `${stats.month_name} Kümülatif${sourceTag}`;
       document.getElementById('statTodayMm').textContent = `${Number(stats.today_mm).toFixed(1)} mm`;
       document.getElementById('statTodaySub').textContent = `Gün sonu tahmini: ${Number(stats.today_forecast_mm).toFixed(1)} mm`;
 
@@ -955,7 +992,8 @@
         srcEl.className = 'source-pill source-live';
         const obsLabel = formatObsStamp(liveEntry);
         const staleNote = isObsStale(liveEntry) ? ' • gecikmeli' : '';
-        srcEl.textContent = `● MGM Canlı Gözlem (${obsLabel}${staleNote}) • Tahmin: ${liveEntry.pred_temp}°`;
+        const predTemp = (liveEntry.pred_temp === null || liveEntry.pred_temp === undefined) ? '--' : liveEntry.pred_temp;
+        srcEl.textContent = `● MGM Canlı Gözlem (${obsLabel}${staleNote}) • Tahmin: ${predTemp}°`;
       } else {
         srcEl.className = 'source-pill source-model';
         srcEl.textContent = `5 Model Konsensüs Tahmini`;
@@ -964,25 +1002,33 @@
       const windPill = document.getElementById('heroWindPill');
       if (liveEntry && liveEntry.wind_kmh !== null && liveEntry.wind_kmh !== undefined) {
         const wDir = liveEntry.wind_dir || '-';
-        windPill.innerHTML = `${getWindArrowSvg(wDir)} <span>Rüzgar: ${wDir} ${liveEntry.wind_kmh} km/s • Tahmin: ${liveEntry.pred_wind_dir} ${liveEntry.pred_wind} km/s</span>`;
+        const predDir = liveEntry.pred_wind_dir || '-';
+        const predSpd = (liveEntry.pred_wind === null || liveEntry.pred_wind === undefined) ? '--' : liveEntry.pred_wind;
+        windPill.innerHTML = `${getWindArrowSvg(wDir)} <span>Rüzgar: ${wDir} ${liveEntry.wind_kmh} km/s • Tahmin: ${predDir} ${predSpd} km/s</span>`;
       } else {
         const mDir = firstHour.wind_dir || today.wind_dir_short || '-';
         const mSpd = firstHour.wind !== undefined ? firstHour.wind : today.max_wind;
-        windPill.innerHTML = `${getWindArrowSvg(mDir)} <span>Rüzgar: ${mDir} ${mSpd} km/s (Model)</span>`;
+        const liveMissing = liveEntry && (liveEntry.wind_kmh === null || liveEntry.wind_kmh === undefined);
+        const windLabel = liveMissing ? `Rüzgar ölçümü yok • Model: ${mDir} ${mSpd} km/s` : `Rüzgar: ${mDir} ${mSpd} km/s (Model)`;
+        windPill.innerHTML = `${getWindArrowSvg(mDir)} <span>${windLabel}</span>`;
       }
 
       const rainPill = document.getElementById('heroRainPill');
       if (liveEntry && Number(liveEntry.precip) > 0) {
         rainPill.style.display = 'inline-block';
-        rainPill.textContent = `💧 Bugünkü Yağış: ${liveEntry.precip} mm • Tahmin: ${liveEntry.pred_precip} mm`;
+        const predRain = (liveEntry.pred_precip === null || liveEntry.pred_precip === undefined)
+          ? ((locData.precip_stats || {}).today_forecast_mm ?? '--')
+          : liveEntry.pred_precip;
+        rainPill.textContent = `💧 Bugünkü Yağış: ${liveEntry.precip} mm • Tahmin: ${predRain} mm`;
       } else {
         rainPill.style.display = 'none';
+        rainPill.textContent = '';
       }
 
       document.getElementById('heroCity').textContent = selectedLoc.includes('Avdan') ? 'Avdan Yaylası' : selectedLoc;
       document.getElementById('heroElev').textContent = ELEV_DESC[selectedLoc] || `${locData.elevation} m`;
       document.getElementById('heroTemp').textContent = `${displayTemp}°`;
-      document.getElementById('heroCond').textContent = today.card_lines.join(' ➔ ');
+      document.getElementById('heroCond').textContent = currentConditionText(locData, liveEntry);
       document.getElementById('heroMinMax').textContent = `En Yüksek: ${today.t_max}°   En Düşük: ${today.t_min}°`;
       document.getElementById('consensusBadge').textContent = `Uzlaşı: %${locData.consensus_pct}`;
 
@@ -1140,7 +1186,7 @@
       }
       if (kind === 'error') {
         btn.classList.add('error');
-        labelEl.textContent = data ? currentStatusLabel(data) : 'Bağlantı hatası';
+        labelEl.textContent = 'Bağlantı hatası';
         return;
       }
       const entry = newestLiveEntry(data);

@@ -1,3 +1,7 @@
+import json
+import os
+import tempfile
+
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -19,6 +23,25 @@ MODELS = [
     "gfs_seamless"
 ]
 
+def atomic_write_json(path, data):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", suffix=".json", dir=parent or ".")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        raise
+
+
 def get_retry_session(retries=3, backoff_factor=0.6):
     session = requests.Session()
     retry = Retry(
@@ -26,8 +49,11 @@ def get_retry_session(retries=3, backoff_factor=0.6):
         read=retries,
         connect=retries,
         backoff_factor=backoff_factor,
+        backoff_max=8,
         status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=("GET", "POST")
+        allowed_methods=("GET", "POST"),
+        respect_retry_after_header=False,
+        raise_on_status=False,
     )
     adapter = HTTPAdapter(max_retries=retry)
     session.mount("http://", adapter)
@@ -50,6 +76,8 @@ def fetch_multimodel_data(location_name):
     
     session = get_retry_session()
     response = session.get(url, params=params, timeout=25)
+    if response.status_code == 429:
+        raise RuntimeError(f"Open-Meteo istek limiti aşıldı ({location_name})")
     response.raise_for_status()
     data = response.json()
     

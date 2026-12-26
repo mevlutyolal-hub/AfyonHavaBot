@@ -2,8 +2,10 @@ import os
 import json
 import requests
 from datetime import datetime, timedelta
+from email.header import Header
 import pytz
 from analyzer import classify_hourly_phase, deg_to_turkish_wind
+from scraper_models import atomic_write_json
 
 STATE_FILE = "alert_state.json"
 
@@ -17,8 +19,15 @@ def _load_state():
     return {}
 
 def _save_state(state):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
+    atomic_write_json(STATE_FILE, state)
+
+def _encode_ntfy_header(value):
+    text = "" if value is None else str(value)
+    try:
+        text.encode("latin-1")
+        return text
+    except UnicodeEncodeError:
+        return Header(text, "utf-8").encode()
 
 def send_ntfy_push(title, message, priority="default", tags="partly_sunny"):
     topic = os.environ.get("NTFY_TOPIC", "").strip()
@@ -27,7 +36,7 @@ def send_ntfy_push(title, message, priority="default", tags="partly_sunny"):
 
     url = f"https://ntfy.sh/{topic}"
     headers = {
-        "Title": title.encode("utf-8"),
+        "Title": _encode_ntfy_header(title),
         "Priority": priority,
         "Tags": tags
     }
