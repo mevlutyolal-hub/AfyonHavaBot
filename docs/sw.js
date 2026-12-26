@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afyonhava-v9';
+const CACHE_NAME = 'afyonhava-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -6,14 +6,10 @@ const ASSETS = [
 ];
 
 const NETWORK_ONLY_HOSTS = [
-  'unpkg.com',
-  'cdn.jsdelivr.net',
-  'cdnjs.cloudflare.com',
-  'api.rainviewer.com',
-  'tilecache.rainviewer.com',
-  'basemaps.cartocdn.com',
-  'tile.openstreetmap.org',
-  'openstreetmap.org'
+  'www.mgm.gov.tr',
+  'mgm.gov.tr',
+  'embed.windy.com',
+  'www.windy.com'
 ];
 
 function isNetworkOnly(url) {

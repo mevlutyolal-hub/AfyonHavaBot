@@ -257,6 +257,15 @@ class ModelBreakdownTests(unittest.TestCase):
         self.assertEqual(loc["precip_archive"]["monthly_totals"][0]["month"], "2026-12")
         self.assertIn("daily", loc)
         self.assertIn("alerts", loc)
+        self.assertIn("station_coords", payload)
+        self.assertEqual(payload["station_coords"]["Kemerkaya"]["lat"], 38.8898)
+        self.assertEqual(payload["station_coords"]["Avdan (Kemerkaya)"]["lat"], 38.8612)
+        self.assertGreater(
+            payload["station_coords"]["Kemerkaya"]["lat"],
+            payload["station_coords"]["Avdan (Kemerkaya)"]["lat"],
+        )
+        self.assertEqual(loc["lat"], 39.0197)
+        self.assertEqual(loc["lon"], 31.1500)
 
 
 class PrecipArchiveTests(unittest.TestCase):

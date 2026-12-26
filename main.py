@@ -393,6 +393,10 @@ def export_pwa_weather_json(
         "mgm_updated_iso": now.isoformat(),
         "synoptic_html": synoptic_bullets,
         "live_mgm": live_map,
+        "station_coords": {
+            loc: {"lat": info["lat"], "lon": info["lon"], "elev": info["elev"]}
+            for loc, info in LOCATIONS.items()
+        },
         "locations": {}
     }
     if model_scorecard:
@@ -464,8 +468,11 @@ def export_pwa_weather_json(
                 current_feels = live_feels
                 live_obs["feels_like"] = live_feels
 
+        loc_coords = LOCATIONS.get(loc, {})
         payload["locations"][loc] = {
             "elevation": elev_map.get(loc, 1000),
+            "lat": loc_coords.get("lat"),
+            "lon": loc_coords.get("lon"),
             "consensus_pct": res["consensus_pct"],
             "rainy_hours": res["rainy_hours"],
             "daily": daily_copy,
