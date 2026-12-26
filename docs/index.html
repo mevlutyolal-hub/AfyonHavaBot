@@ -971,13 +971,71 @@
       border: 1px solid rgba(105, 240, 174, 0.35);
     }
 
+    .radar-tabs,
+    .radar-product-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .radar-tab,
+    .radar-chip,
+    .radar-mgm-link {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #e1f5fe;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .radar-tab.active,
+    .radar-chip.active {
+      background: #ffffff;
+      color: #0f2442;
+      border-color: #ffffff;
+    }
+
+    .radar-mgm-link {
+      margin-left: auto;
+    }
+
     .radar-map {
       width: 100%;
-      height: 260px;
+      min-height: 180px;
       border-radius: 16px;
       overflow: hidden;
       background: #0c1a30;
       border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .radar-map img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #0c1a30;
+    }
+
+    .radar-map img:not([src]) {
+      display: none;
+    }
+
+    .radar-windy-wrap {
+      height: 320px;
+    }
+
+    .radar-windy-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0c1a30;
     }
 
     .radar-fallback {
@@ -990,6 +1048,7 @@
     .radar-controls {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 10px;
       min-width: 0;
@@ -1009,7 +1068,7 @@
 
     .radar-slider {
       flex: 1;
-      min-width: 0;
+      min-width: 90px;
       accent-color: #4fc3f7;
     }
 
@@ -1024,11 +1083,6 @@
       white-space: nowrap;
     }
 
-    .radar-time.nowcast {
-      background: rgba(255, 213, 79, 0.18);
-      color: #ffe082;
-    }
-
     .radar-attr {
       margin-top: 8px;
       font-size: 10.5px;
@@ -1036,21 +1090,6 @@
     }
 
     .radar-attr a { color: #b3e5fc; }
-
-    .leaflet-container { background: #0c1a30; font: inherit; }
-    .leaflet-control-attribution { font-size: 9px !important; }
-    .radar-label {
-      background: rgba(12, 26, 48, 0.82) !important;
-      border: 1px solid rgba(255,255,255,0.22) !important;
-      color: #ffffff !important;
-      font-size: 10px !important;
-      font-weight: 700 !important;
-      box-shadow: none !important;
-    }
-    .radar-label::before { display: none !important; }
-    .radar-map .leaflet-basemap-pane {
-      filter: brightness(0.62) invert(1) contrast(1.08) hue-rotate(180deg) saturate(0.55);
-    }
 
     .chart-wrap {
       width: 100%;
@@ -1257,14 +1296,34 @@
         <span>📡 Canlı Yağış Radarı</span>
         <span id="radarStatusBadge">Yükleniyor</span>
       </div>
-      <div class="radar-map" id="radarMap"></div>
-      <div class="radar-fallback" id="radarFallback" style="display:none;"></div>
-      <div class="radar-controls" id="radarControls" style="display:none;">
-        <button type="button" class="radar-btn" id="radarPlayBtn">Oynat</button>
-        <input class="radar-slider" id="radarSlider" type="range" min="0" max="0" value="0" />
-        <span class="radar-time" id="radarTimeBadge">--:--</span>
+      <div class="radar-tabs" id="radarTabs">
+        <button type="button" class="radar-tab active" id="radarTabMgm" data-radar-tab="mgm">MGM Afyon Radarı</button>
+        <button type="button" class="radar-tab" id="radarTabWindy" data-radar-tab="windy">Etkileşimli Harita</button>
       </div>
-      <div class="radar-attr">Kaynak: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> • OpenStreetMap</div>
+      <div id="radarMgmPane">
+        <div class="radar-product-row">
+          <button type="button" class="radar-chip active" id="radarProductMax">Afyon MAX</button>
+          <button type="button" class="radar-chip" id="radarProductComp">Türkiye Kompozit</button>
+          <a class="radar-mgm-link" id="radarMgmPageLink" href="https://www.mgm.gov.tr/sondurum/radar.aspx?rG=img&amp;rR=03&amp;rU=max" target="_blank" rel="noopener">MGM Radar Sayfası</a>
+        </div>
+        <div class="radar-map" id="radarMap">
+          <img id="radarImage" alt="MGM Afyon yağış radarı" referrerpolicy="no-referrer" />
+        </div>
+        <div class="radar-fallback" id="radarFallback" style="display:none;"></div>
+        <div class="radar-controls" id="radarControls" style="display:none;">
+          <button type="button" class="radar-btn" id="radarPlayBtn">Oynat</button>
+          <input class="radar-slider" id="radarSlider" type="range" min="1" max="15" value="15" />
+          <span class="radar-time" id="radarTimeBadge">Kare 15/15 — En Güncel</span>
+        </div>
+        <div class="radar-attr">Kaynak: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a> • Afyon Doppler Radar</div>
+      </div>
+      <div id="radarWindyPane" style="display:none;">
+        <div class="radar-map radar-windy-wrap" id="radarWindyWrap">
+          <iframe id="radarWindyFrame" title="Windy etkileşimli yağış radarı" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+        </div>
+        <div class="radar-fallback" id="radarWindyFallback" style="display:none;"></div>
+        <div class="radar-attr">Kaynak: <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> • seçili istasyon merkezli etkileşimli radar</div>
+      </div>
     </div>
 
     <div class="glass-card">
@@ -1594,8 +1653,12 @@
     });
     document.getElementById('radarSlider').addEventListener('input', evt => {
       stopRadarPlay();
-      showRadarFrame(Number(evt.target.value) || 0);
+      showRadarFrame(Number(evt.target.value) || 1);
     });
+    document.getElementById('radarTabMgm').addEventListener('click', () => setRadarTab('mgm'));
+    document.getElementById('radarTabWindy').addEventListener('click', () => setRadarTab('windy'));
+    document.getElementById('radarProductMax').addEventListener('click', () => setRadarProduct('afymax'));
+    document.getElementById('radarProductComp').addEventListener('click', () => setRadarProduct('compmax'));
 
     function renderLocationSynoptic(locData) {
       const shortTitle = selectedLoc.includes('Avdan') ? 'AVDAN (1350M)' : selectedLoc.toUpperCase();
@@ -1748,11 +1811,11 @@
     }
 
     const STATION_COORDS = {
-      'Emirdağ': [39.0197, 31.1500],
-      'Bolvadin': [38.7111, 31.0486],
-      'Bayat': [38.9831, 30.9250],
-      'Kemerkaya': [38.8542, 31.0156],
-      'Avdan (Kemerkaya)': [38.8850, 31.0280]
+      'Emirdağ': { lat: 39.0197, lon: 31.1500, elev: 980 },
+      'Bolvadin': { lat: 38.7111, lon: 31.0486, elev: 1015 },
+      'Bayat': { lat: 38.9831, lon: 30.9250, elev: 1060 },
+      'Kemerkaya': { lat: 38.8898, lon: 31.0643, elev: 1150 },
+      'Avdan (Kemerkaya)': { lat: 38.8612, lon: 31.0720, elev: 1350 }
     };
     const MODEL_ORDER = [
       ['ecmwf_ifs025', 'ECMWF IFS'],
@@ -1762,13 +1825,16 @@
       ['gfs_seamless', 'GFS']
     ];
 
-    let radarMap = null;
-    let radarMarkers = {};
+    const MGM_RADAR_BASE = 'https://www.mgm.gov.tr/FTPDATA/uzal/radar';
+    const MGM_FRAME_COUNT = 15;
+    let radarTab = 'mgm';
+    let radarProduct = 'afymax';
     let radarFrames = [];
-    let radarLayers = [];
-    let radarIndex = 0;
+    let radarIndex = 14;
     let radarTimer = null;
     let radarPlaying = false;
+    let radarLoadToken = 0;
+    let windyLoadedKey = '';
     let showFeelsLine = true;
     let selectedModelDay = 0;
     let archiveOpen = false;
@@ -2160,62 +2226,97 @@
       }
     }
 
+    function applyExportedStationCoords(data) {
+      if (!data || typeof data !== 'object') return;
+      const exported = data.station_coords && typeof data.station_coords === 'object' ? data.station_coords : {};
+      Object.keys(STATION_COORDS).forEach(name => {
+        const fromExport = exported[name] || {};
+        const fromLoc = (data.locations && data.locations[name]) || {};
+        const lat = Number(fromExport.lat != null ? fromExport.lat : fromLoc.lat);
+        const lon = Number(fromExport.lon != null ? fromExport.lon : fromLoc.lon);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          STATION_COORDS[name] = {
+            lat,
+            lon,
+            elev: Number(fromExport.elev != null ? fromExport.elev : (fromLoc.elevation != null ? fromLoc.elevation : STATION_COORDS[name].elev))
+          };
+        }
+      });
+    }
+
+    function getStationLatLon(name) {
+      const coords = STATION_COORDS[name] || STATION_COORDS['Emirdağ'];
+      return { lat: Number(coords.lat), lon: Number(coords.lon) };
+    }
+
+    function radarCacheBucket() {
+      return Math.floor(Date.now() / 300000);
+    }
+
+    function mgmRadarFolder(product) {
+      return product === 'compmax' ? 'comp' : 'afy';
+    }
+
+    function mgmRadarFrameUrl(product, frameNo) {
+      return `${MGM_RADAR_BASE}/${mgmRadarFolder(product)}/${product}${frameNo}.jpg?t=${radarCacheBucket()}`;
+    }
+
+    function mgmRadarPageUrl(product) {
+      if (product === 'compmax') {
+        return 'https://www.mgm.gov.tr/sondurum/radar.aspx?rG=img&rR=00&rU=max';
+      }
+      return 'https://www.mgm.gov.tr/sondurum/radar.aspx?rG=img&rR=03&rU=max';
+    }
+
     function setRadarFallback(message) {
       const fallback = document.getElementById('radarFallback');
       const mapEl = document.getElementById('radarMap');
       const controls = document.getElementById('radarControls');
-      document.getElementById('radarStatusBadge').textContent = 'Çevrimdışı';
-      fallback.style.display = 'block';
-      fallback.textContent = message;
-      controls.style.display = 'none';
-      if (mapEl) mapEl.style.display = 'none';
-    }
-
-    function formatRadarStamp(unix, kind) {
-      try {
-        const dt = new Date(unix * 1000);
-        const parts = new Intl.DateTimeFormat('tr-TR', {
-          timeZone: 'Europe/Istanbul',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false
-        }).formatToParts(dt);
-        const hh = (parts.find(p => p.type === 'hour') || {}).value || '--';
-        const mm = (parts.find(p => p.type === 'minute') || {}).value || '--';
-        return `${kind === 'nowcast' ? 'Öngörü' : 'Geçmiş'} ${hh}:${mm}`;
-      } catch (e) {
-        return kind === 'nowcast' ? 'Öngörü --:--' : 'Geçmiş --:--';
+      const img = document.getElementById('radarImage');
+      if (radarTab === 'mgm') {
+        document.getElementById('radarStatusBadge').textContent = 'Çevrimdışı';
       }
+      if (fallback) {
+        fallback.style.display = 'block';
+        fallback.textContent = message;
+      }
+      if (controls) controls.style.display = 'none';
+      if (mapEl) mapEl.style.display = 'none';
+      if (img) img.removeAttribute('src');
     }
 
-    function updateRadarMarkers() {
-      if (!radarMap || !window.L) return;
-      Object.keys(STATION_COORDS).forEach(name => {
-        const selected = name === selectedLoc;
-        const marker = radarMarkers[name];
-        if (!marker) return;
-        marker.setStyle({
-          radius: selected ? 8 : 5,
-          color: selected ? '#ffe082' : '#81d4fa',
-          fillColor: selected ? '#ffd54f' : '#4fc3f7',
-          fillOpacity: 0.95,
-          weight: selected ? 2 : 1
-        });
-      });
+    function clearRadarFallback() {
+      const fallback = document.getElementById('radarFallback');
+      const mapEl = document.getElementById('radarMap');
+      if (fallback) fallback.style.display = 'none';
+      if (mapEl) mapEl.style.display = 'block';
     }
 
-    function showRadarFrame(idx) {
-      if (!radarFrames.length || !radarMap) return;
-      radarIndex = (idx + radarFrames.length) % radarFrames.length;
-      radarLayers.forEach((layer, i) => {
-        if (!layer) return;
-        layer.setOpacity(i === radarIndex ? 0.72 : 0);
-      });
+    function frameIndicator(frameNo, total) {
+      if (frameNo >= total) return `Kare ${frameNo}/${total} — En Güncel`;
+      return `Kare ${frameNo}/${total}`;
+    }
+
+    function showRadarFrame(frameNo) {
+      if (!radarFrames.length) return;
+      const total = radarFrames.length;
+      let next = Number(frameNo) || 1;
+      if (next < 1) next = total;
+      if (next > total) next = 1;
+      radarIndex = next - 1;
+      const img = document.getElementById('radarImage');
       const frame = radarFrames[radarIndex];
+      if (img && frame) {
+        img.alt = radarProduct === 'compmax' ? 'MGM Türkiye kompozit yağış radarı' : 'MGM Afyon yağış radarı';
+        img.src = frame.url;
+      }
       const badge = document.getElementById('radarTimeBadge');
-      badge.textContent = formatRadarStamp(frame.time, frame.kind);
-      badge.className = 'radar-time' + (frame.kind === 'nowcast' ? ' nowcast' : '');
-      document.getElementById('radarSlider').value = String(radarIndex);
+      if (badge) badge.textContent = frameIndicator(next, total);
+      const slider = document.getElementById('radarSlider');
+      if (slider) {
+        slider.max = String(total);
+        slider.value = String(next);
+      }
     }
 
     function stopRadarPlay() {
@@ -2232,108 +2333,132 @@
       if (!radarFrames.length) return;
       radarPlaying = true;
       document.getElementById('radarPlayBtn').textContent = 'Duraklat';
-      radarTimer = setInterval(() => showRadarFrame(radarIndex + 1), 650);
+      radarTimer = setInterval(() => showRadarFrame(radarIndex + 2), 650);
     }
 
-    function loadLeafletAssets() {
+    function probeRadarImage(url) {
       return new Promise(resolve => {
-        if (window.L) {
-          resolve(true);
-          return;
-        }
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-        document.head.appendChild(css);
-        const script = document.createElement('script');
-        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        script.onload = () => resolve(!!window.L);
-        script.onerror = () => resolve(false);
-        document.head.appendChild(script);
-        setTimeout(() => resolve(!!window.L), 8000);
+        const probe = new Image();
+        probe.referrerPolicy = 'no-referrer';
+        probe.onload = () => resolve(probe.naturalWidth > 0);
+        probe.onerror = () => resolve(false);
+        probe.src = url;
       });
     }
 
-    async function initRadarCard() {
-      const mapEl = document.getElementById('radarMap');
-      try {
-        const leafletOk = await loadLeafletAssets();
-        if (!leafletOk || !window.L) {
-          setRadarFallback('Radar haritası yüklenemedi. Leaflet kütüphanesi çevrimdışı veya engellenmiş olabilir.');
-          return;
-        }
-        mapEl.style.display = 'block';
-        document.getElementById('radarFallback').style.display = 'none';
-        radarMap = L.map(mapEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([38.88, 31.03], 9);
-        radarMap.createPane('basemap');
-        radarMap.getPane('basemap').style.zIndex = 200;
-        radarMap.getPane('basemap').classList.add('leaflet-basemap-pane');
-        radarMap.createPane('radar');
-        radarMap.getPane('radar').style.zIndex = 350;
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 12,
-          pane: 'basemap',
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(radarMap);
+    async function loadMgmRadarFrames() {
+      const token = ++radarLoadToken;
+      stopRadarPlay();
+      document.getElementById('radarStatusBadge').textContent = 'Yükleniyor';
+      const product = radarProduct;
+      const pageLink = document.getElementById('radarMgmPageLink');
+      if (pageLink) pageLink.href = mgmRadarPageUrl(product);
 
-        const shortNames = {
-          'Emirdağ': 'Emirdağ',
-          'Bolvadin': 'Bolvadin',
-          'Bayat': 'Bayat',
-          'Kemerkaya': 'Kemer.',
-          'Avdan (Kemerkaya)': 'Avdan'
-        };
-        const labelDir = {
-          'Emirdağ': 'right',
-          'Bolvadin': 'bottom',
-          'Bayat': 'left',
-          'Kemerkaya': 'left',
-          'Avdan (Kemerkaya)': 'right'
-        };
-        Object.entries(STATION_COORDS).forEach(([name, coords]) => {
-          const marker = L.circleMarker(coords, { radius: 5, color: '#81d4fa', fillColor: '#4fc3f7', fillOpacity: 0.95, weight: 1 }).addTo(radarMap);
-          marker.bindTooltip(shortNames[name] || name, {
-            permanent: true,
-            direction: labelDir[name] || 'top',
-            offset: [0, -2],
-            className: 'radar-label'
-          });
-          radarMarkers[name] = marker;
-        });
-        updateRadarMarkers();
-
-        const res = await fetch('https://api.rainviewer.com/public/weather-maps.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('RainViewer yanıt vermedi');
-        const data = await res.json();
-        const host = data.host || 'https://tilecache.rainviewer.com';
-        const past = ((data.radar || {}).past || []).map(f => ({ ...f, kind: 'past' }));
-        const nowcast = ((data.radar || {}).nowcast || []).map(f => ({ ...f, kind: 'nowcast' }));
-        radarFrames = past.concat(nowcast);
-        if (!radarFrames.length) {
-          setRadarFallback('RainViewer şu an kare döndürmedi. Daha sonra yeniden deneyin.');
-          return;
-        }
-        radarLayers = radarFrames.map(frame => {
-          const layer = L.tileLayer(`${host}${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-            opacity: 0.001,
-            maxNativeZoom: 7,
-            maxZoom: 12,
-            tileSize: 256,
-            pane: 'radar'
-          });
-          layer.addTo(radarMap);
-          return layer;
-        });
-        const slider = document.getElementById('radarSlider');
-        slider.max = String(radarFrames.length - 1);
-        slider.value = String(radarFrames.length - 1);
-        document.getElementById('radarControls').style.display = 'flex';
-        document.getElementById('radarStatusBadge').textContent = nowcast.length ? 'Geçmiş + öngörü' : 'Son 2 saat';
-        showRadarFrame(radarFrames.length - 1);
-        setTimeout(() => radarMap.invalidateSize(), 200);
-      } catch (err) {
-        setRadarFallback('Canlı yağış radarı alınamadı. Bağlantı yoksa veya RainViewer kapalıysa bu not görünür.');
+      const frames = [];
+      for (let n = 1; n <= MGM_FRAME_COUNT; n += 1) {
+        frames.push({ no: n, url: mgmRadarFrameUrl(product, n) });
       }
+
+      const latestOk = await probeRadarImage(frames[frames.length - 1].url);
+      if (token !== radarLoadToken) return;
+      if (!latestOk) {
+        radarFrames = [];
+        setRadarFallback('MGM radar görüntüsü şu an alınamadı. Bağlantı yoksa veya MGM geçici olarak kapalıysa bu not görünür. Resmi sayfadan da kontrol edebilirsiniz.');
+        return;
+      }
+
+      radarFrames = frames;
+      clearRadarFallback();
+      document.getElementById('radarControls').style.display = 'flex';
+      document.getElementById('radarStatusBadge').textContent = product === 'compmax' ? 'Türkiye Kompozit' : 'Afyon MAX';
+      showRadarFrame(frames.length);
+
+      frames.forEach(frame => {
+        const preload = new Image();
+        preload.referrerPolicy = 'no-referrer';
+        preload.src = frame.url;
+      });
+    }
+
+    function windyEmbedUrl(lat, lon) {
+      return 'https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=9&overlay=radar&product=radar&level=surface'
+        + `&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&marker=true`;
+    }
+
+    function loadWindyRadar(force) {
+      const frame = document.getElementById('radarWindyFrame');
+      const fallback = document.getElementById('radarWindyFallback');
+      const wrap = document.getElementById('radarWindyWrap');
+      if (!frame) return;
+      const { lat, lon } = getStationLatLon(selectedLoc);
+      const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+      if (!force && windyLoadedKey === key && frame.getAttribute('src')) return;
+      try {
+        if (fallback) fallback.style.display = 'none';
+        if (wrap) wrap.style.display = 'block';
+        frame.src = windyEmbedUrl(lat, lon);
+        windyLoadedKey = key;
+        document.getElementById('radarStatusBadge').textContent = 'Windy';
+      } catch (err) {
+        if (wrap) wrap.style.display = 'none';
+        if (fallback) {
+          fallback.style.display = 'block';
+          fallback.textContent = 'Etkileşimli Windy haritası yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.';
+        }
+        document.getElementById('radarStatusBadge').textContent = 'Çevrimdışı';
+      }
+    }
+
+    function setRadarTab(tab) {
+      radarTab = tab === 'windy' ? 'windy' : 'mgm';
+      const mgmPane = document.getElementById('radarMgmPane');
+      const windyPane = document.getElementById('radarWindyPane');
+      document.getElementById('radarTabMgm').classList.toggle('active', radarTab === 'mgm');
+      document.getElementById('radarTabWindy').classList.toggle('active', radarTab === 'windy');
+      if (mgmPane) mgmPane.style.display = radarTab === 'mgm' ? 'block' : 'none';
+      if (windyPane) windyPane.style.display = radarTab === 'windy' ? 'block' : 'none';
+      if (radarTab === 'windy') {
+        stopRadarPlay();
+        loadWindyRadar(false);
+      } else if (radarFrames.length) {
+        document.getElementById('radarStatusBadge').textContent = radarProduct === 'compmax' ? 'Türkiye Kompozit' : 'Afyon MAX';
+      }
+    }
+
+    function setRadarProduct(product) {
+      const next = product === 'compmax' ? 'compmax' : 'afymax';
+      document.getElementById('radarProductMax').classList.toggle('active', next === 'afymax');
+      document.getElementById('radarProductComp').classList.toggle('active', next === 'compmax');
+      if (radarProduct === next && radarFrames.length) return;
+      radarProduct = next;
+      loadMgmRadarFrames();
+    }
+
+    function syncRadarStationFocus() {
+      if (radarTab === 'windy') loadWindyRadar(false);
+    }
+
+    function initRadarCard() {
+      const img = document.getElementById('radarImage');
+      if (img) {
+        img.addEventListener('error', () => {
+          if (!img.getAttribute('src') || !radarFrames.length) return;
+          setRadarFallback('MGM radar görüntüsü yüklenemedi. Bağlantı yoksa veya görüntü geçici olarak yoksa bu not görünür.');
+        });
+      }
+      const windyFrame = document.getElementById('radarWindyFrame');
+      if (windyFrame) {
+        windyFrame.addEventListener('error', () => {
+          const fallback = document.getElementById('radarWindyFallback');
+          const wrap = document.getElementById('radarWindyWrap');
+          if (wrap) wrap.style.display = 'none';
+          if (fallback) {
+            fallback.style.display = 'block';
+            fallback.textContent = 'Etkileşimli Windy haritası yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.';
+          }
+        });
+      }
+      loadMgmRadarFrames();
     }
 
     function renderLocation() {
@@ -2472,7 +2597,7 @@
       renderRainArchive(locData.precip_archive);
       renderModelScorecard(weatherData.model_scorecard);
       renderLocationSynoptic(locData);
-      updateRadarMarkers();
+      syncRadarStationFocus();
 
       const updateBtn = document.getElementById('updateBtn');
       if (updateBtn && !updateBtn.classList.contains('loading')) {
@@ -2622,6 +2747,7 @@
           const remain = 450 - (Date.now() - startedAt);
           if (remain > 0) await new Promise(resolve => setTimeout(resolve, remain));
         }
+        applyExportedStationCoords(weatherData);
         renderTabs();
         renderLocation();
 

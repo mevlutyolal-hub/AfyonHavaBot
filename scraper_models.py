@@ -11,8 +11,8 @@ LOCATIONS = {
     "Emirdağ": {"lat": 39.0197, "lon": 31.1500, "elev": 980},
     "Bolvadin": {"lat": 38.7111, "lon": 31.0486, "elev": 1015},
     "Bayat": {"lat": 38.9831, "lon": 30.9250, "elev": 1060},
-    "Kemerkaya": {"lat": 38.8542, "lon": 31.0156, "elev": 1150},
-    "Avdan (Kemerkaya)": {"lat": 38.8850, "lon": 31.0280, "elev": 1350}
+    "Kemerkaya": {"lat": 38.8898, "lon": 31.0643, "elev": 1150},
+    "Avdan (Kemerkaya)": {"lat": 38.8612, "lon": 31.0720, "elev": 1350}
 }
 
 MODELS = [
