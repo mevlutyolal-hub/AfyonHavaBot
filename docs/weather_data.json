@@ -1,27 +1,27 @@
 {
-  "updated_at": "26.12.2026 05:53",
-  "updated_iso": "2026-12-26T05:53:57.957721+03:00",
+  "updated_at": "26.12.2026 10:12",
+  "updated_iso": "2026-12-26T10:12:22.784182+03:00",
   "synoptic_html": "🌬 <b>Rüzgar (Emirdağ ovası ve ilçe merkezi (980 m)):</b> İlk etapta <b>Batı (Günbatısı)</b> (6 km/s) etkili. Devamında yön kırılmasıyla 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Batı (Günbatısı)</b>, 29.12 (Sal) <b>Kuzeybatı (Karayel)</b>, 30.12 (Çar) <b>Güneybatı (Lodos)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık.\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>30.12 (Çar) (-1.9°C)</b>, en ılıman zirvesi <b>26.12 (Cmt) (9.1°C)</b>.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>903.5 hPa</b> (Deniz seviyesine indirgenmiş: <b>1018.4 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; 5 günde deniz seviyesi basıncı <b>1017.1 → 1027.0 hPa</b> (<b>+9.9 hPa</b> yükseliş; atmosferik oturma ve açılma).\n💧 <b>Nem & Sis:</b> Zayıf rüzgar ve gece soğuması nedeniyle özellikle <b>30.12 (Çar)</b> sabahı yer seviyesi nemi yoğunlaşarak ova tabanında hafif pus ve kırağı yapabilir.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>1 gecesinde</b> don riski var (<b>Hafif don:</b> 30.12 (Çar)). En düşük sıcaklık <b>30.12 (Çar)</b> gecesi <b>-1.9°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.8 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 2110 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~2.3 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1953 m; yağış yağmur formunda)</i> | <b>29.12 (Sal)</b> (~0.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 9999 m; yağış yağmur formunda)</i>",
   "live_mgm": {
     "Emirdağ": {
-      "temp": 5.0,
+      "temp": 5.8,
       "precip": 0.0,
-      "wind_kmh": 5,
+      "wind_kmh": 1,
       "wind_dir": "K",
-      "humidity": 87,
-      "obs_clock": "05:49",
+      "humidity": 93,
+      "obs_clock": "10:09",
       "pred_temp": 2.9,
       "pred_precip": 0.1,
       "pred_wind": 3,
       "pred_wind_dir": "G"
     },
     "Bolvadin": {
-      "temp": 6.4,
+      "temp": 5.9,
       "precip": 0.0,
-      "wind_kmh": 0,
-      "wind_dir": "GD",
-      "humidity": 81,
-      "obs_clock": "05:48",
+      "wind_kmh": 9,
+      "wind_dir": "D",
+      "humidity": 88,
+      "obs_clock": "10:08",
       "pred_temp": 3.5,
       "pred_precip": 0.1,
       "pred_wind": 3,
@@ -29,23 +29,23 @@
     },
     "Bayat": {
       "temp": 4.9,
-      "precip": 0.0,
-      "wind_kmh": 13,
-      "wind_dir": "KB",
-      "humidity": 87,
-      "obs_clock": "05:49",
+      "precip": 0.3,
+      "wind_kmh": 0,
+      "wind_dir": "K",
+      "humidity": 94,
+      "obs_clock": "10:09",
       "pred_temp": 4.1,
       "pred_precip": 0.1,
       "pred_wind": 3,
       "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": 5.3,
-      "precip": 0.0,
+      "temp": 5.1,
+      "precip": 0.1,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "05:49",
+      "obs_clock": "10:09",
       "pred_temp": 3.3,
       "pred_precip": 0.1,
       "pred_wind": 3,
@@ -1863,11 +1863,11 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 0.0,
+        "today_mm": 0.3,
         "today_forecast_mm": 0.8,
-        "week_mm": 1.8,
+        "week_mm": 2.1,
         "week_rainy_days": 2,
-        "month_mm": 41.5,
+        "month_mm": 41.8,
         "month_rainy_days": 12,
         "month_name": "12/2026",
         "last_7_days": [
@@ -1903,7 +1903,7 @@
           },
           {
             "date": "26.12",
-            "mm": 0.0,
+            "mm": 0.3,
             "is_today": true
           }
         ]
@@ -2482,11 +2482,11 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 0.0,
+        "today_mm": 0.1,
         "today_forecast_mm": 0.6,
-        "week_mm": 0.0,
+        "week_mm": 0.1,
         "week_rainy_days": 0,
-        "month_mm": 24.4,
+        "month_mm": 24.5,
         "month_rainy_days": 8,
         "month_name": "12/2026",
         "last_7_days": [
@@ -2522,7 +2522,7 @@
           },
           {
             "date": "26.12",
-            "mm": 0.0,
+            "mm": 0.1,
             "is_today": true
           }
         ]
