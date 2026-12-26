@@ -1,3 +1,4 @@
+import re
 import unittest
 from datetime import datetime, timedelta
 
@@ -368,6 +369,154 @@ class CalibratedSeverityTests(unittest.TestCase):
         frost = next(item for item in report["items"] if item["key"] == "frost")
         self.assertEqual(frost["severity"], "warn")
         self.assertIn("gizli buzlanma", frost["html"])
+
+
+DATE_TOKEN = re.compile(r"\b(\d{2})\.(\d{2})\b")
+
+
+def _plain(text):
+    return re.sub(r"<[^>]+>", " ", str(text or ""))
+
+
+def _date_keys(text):
+    keys = []
+    for day, month in DATE_TOKEN.findall(_plain(text)):
+        keys.append((int(month), int(day)))
+    return keys
+
+
+def _assert_chronological(test, text, label):
+    keys = _date_keys(text)
+    for earlier, later in zip(keys, keys[1:]):
+        test.assertLessEqual(
+            earlier,
+            later,
+            f"{label} dates out of order: {keys} :: {_plain(text)}",
+        )
+
+
+def _set_day(hourly, day_offset, **values):
+    start = day_offset * 24
+    for hour in range(start, start + 24):
+        for col, val in values.items():
+            hourly.at[hour, col] = val
+
+
+class ChronologicalSynopticDateTests(unittest.TestCase):
+    def _report_warm_then_cold(self):
+        hourly = _hourly_frame(temp=4.0, wind=8.0, gust=10.0, humidity=62.0, dew_point=-2.0)
+        _set_day(hourly, 0, temp=8.8)
+        _set_day(hourly, 4, temp=-1.5)
+        for hour in range(48, 72):
+            hourly.at[hour, "pressure_msl"] = 1013.3
+        for hour in range(96, 120):
+            hourly.at[hour, "pressure_msl"] = 1026.7
+        results = _all_results({"Emirdağ": hourly}, consensus=80)
+        return generate_synoptic_report(results, loc_name="Emirdağ")
+
+    def _report_haze_then_hoar(self):
+        hourly = _hourly_frame(temp=4.0, wind=8.0, gust=10.0, humidity=62.0, dew_point=-2.0)
+        # Haze on the nearest days, hoar later — old code mentioned 30.12 first.
+        _set_day(hourly, 0, temp=2.0, dew_point=0.8, humidity=90.0, wind=5.0)
+        _set_day(hourly, 1, temp=2.1, dew_point=0.9, humidity=89.0, wind=5.0)
+        _set_day(hourly, 4, temp=-1.5, dew_point=-0.4, humidity=96.0, wind=4.0)
+        results = _all_results({"Emirdağ": hourly}, consensus=80)
+        return generate_synoptic_report(results, loc_name="Emirdağ")
+
+    def test_temp_mentions_earlier_extreme_before_later_extreme(self):
+        report = self._report_warm_then_cold()
+        temp = next(item for item in report["items"] if item["key"] == "temp")
+        text = _plain(temp["html"])
+        self.assertIn("26.12", text)
+        self.assertIn("30.12", text)
+        self.assertLess(text.find("26.12"), text.find("30.12"), text)
+        self.assertIn("en ılıman", text.lower())
+        _assert_chronological(self, temp["html"], "temp")
+
+        hourly = _hourly_frame(temp=4.0)
+        _set_day(hourly, 0, temp=-2.0)
+        _set_day(hourly, 4, temp=9.0)
+        cold_first = generate_synoptic_report(_all_results({"Emirdağ": hourly}), loc_name="Emirdağ")
+        cold_temp = next(item for item in cold_first["items"] if item["key"] == "temp")
+        cold_text = _plain(cold_temp["html"])
+        self.assertLess(cold_text.find("26.12"), cold_text.find("30.12"), cold_text)
+        self.assertIn("en soğuk", cold_text.lower())
+        _assert_chronological(self, cold_temp["html"], "temp-cold-first")
+
+    def test_humidity_fog_days_are_nearest_to_farthest(self):
+        report = self._report_haze_then_hoar()
+        humidity = next(item for item in report["items"] if item["key"] == "humidity")
+        text = _plain(humidity["html"])
+        self.assertIn("26.12", text)
+        self.assertIn("30.12", text)
+        self.assertLess(text.find("26.12"), text.find("30.12"), text)
+        _assert_chronological(self, humidity["html"], "humidity")
+
+    def test_pressure_events_are_chronological(self):
+        report = self._report_warm_then_cold()
+        pressure = next(item for item in report["items"] if item["key"] == "pressure")
+        text = _plain(pressure["html"])
+        if "28.12" in text and "30.12" in text:
+            self.assertLess(text.find("28.12"), text.find("30.12"), text)
+        _assert_chronological(self, pressure["html"], "pressure")
+
+        days = [
+            {"label": "26.12 (Cmt)", "pressure_msl": 1022.0},
+            {"label": "27.12 (Paz)", "pressure_msl": 1018.0},
+            {"label": "28.12 (Pzt)", "pressure_msl": 1011.0},
+            {"label": "29.12 (Sal)", "pressure_msl": 1016.4},
+            {"label": "30.12 (Çar)", "pressure_msl": 1014.0},
+        ]
+        info = describe_pressure_trend(days)
+        _assert_chronological(self, info["text"], "pressure-trend")
+
+        ridge_then_trough = _hourly_frame(pressure_msl=1012.0, pressure=900.0)
+        _set_day(ridge_then_trough, 1, pressure_msl=1022.0)
+        _set_day(ridge_then_trough, 3, pressure_msl=1009.0)
+        ridge_report = generate_synoptic_report(
+            _all_results({"Emirdağ": ridge_then_trough}), loc_name="Emirdağ"
+        )
+        ridge_pressure = next(item for item in ridge_report["items"] if item["key"] == "pressure")
+        ridge_text = _plain(ridge_pressure["html"])
+        if "27.12" in ridge_text and "29.12" in ridge_text:
+            self.assertLess(ridge_text.find("27.12"), ridge_text.find("29.12"), ridge_text)
+        _assert_chronological(self, ridge_pressure["html"], "pressure-ridge-then-trough")
+
+    def test_summary_wind_frost_precip_dates_are_chronological(self):
+        hourly = _hourly_frame(temp=3.0, wind=8.0, gust=12.0, precip=0.0, humidity=62.0, dew_point=-2.0)
+        _set_day(hourly, 0, precip=0.08, rain=0.08, temp=8.5)
+        _set_day(hourly, 2, temp=0.4, dew_point=-0.2, humidity=96.0, wind=4.0, gust=7.0)
+        _set_day(hourly, 3, precip=0.12, rain=0.12, wind=16.0, gust=32.0)
+        _set_day(hourly, 4, temp=-1.6)
+        raw = _raw_models(
+            n=120,
+            precip_by_model={
+                "ecmwf_ifs025": 0.0,
+                "ecmwf_aifs025": 0.0,
+                "icon_seamless": 0.0,
+                "meteofrance_arpege_europe": 0.0,
+                "gfs_seamless": 0.0,
+            },
+        )
+        # Divergence on day 0 and day 3.
+        for hour in range(0, 24):
+            raw.at[hour, "precipitation_ecmwf_ifs025"] = 0.20
+            raw.at[hour, "precipitation_ecmwf_aifs025"] = 0.18
+        for hour in range(72, 96):
+            raw.at[hour, "precipitation_ecmwf_ifs025"] = 0.22
+            raw.at[hour, "temperature_2m_icon_seamless"] = 8.0
+            raw.at[hour, "temperature_2m_gfs_seamless"] = 2.0
+        results = _all_results({"Emirdağ": hourly}, consensus=70, raw=raw)
+        report = generate_synoptic_report(results, loc_name="Emirdağ")
+        _assert_chronological(self, report["summary"], "summary")
+        for item in report["items"]:
+            _assert_chronological(self, item["html"], item["key"])
+        commentary = generate_synoptic_commentary(results, loc_name="Emirdağ")
+        for line in commentary.split("\n"):
+            _assert_chronological(self, line, "synoptic_html-line")
+        summary = report["summary"]
+        if "28.12" in summary and "30.12" in summary:
+            self.assertLess(summary.find("28.12"), summary.find("30.12"), summary)
 
 
 if __name__ == "__main__":

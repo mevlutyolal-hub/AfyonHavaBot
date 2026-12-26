@@ -804,7 +804,20 @@
       font-size: 12px;
       line-height: 1.4;
       color: var(--text-sub);
-      margin: -4px 0 10px;
+      margin: 0 0 10px;
+    }
+
+    #modelScorecardCard .card-header {
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+
+    #modelScorecardCard .detail-toggle {
+      margin-top: 0;
+    }
+
+    #scorecardPanel.detail-panel {
+      margin-top: 10px;
     }
 
     .score-status {
@@ -1718,7 +1731,7 @@
 
     <div class="alert-banner-stack" id="alertBannerStack" style="display:none;"></div>
 
-    <div class="hero">
+    <div class="hero" id="liveObsCard">
       <div class="hero-city" id="heroCity">Emirdağ</div>
       <div class="hero-elev" id="heroElev">980 m • İlçe Merkezi</div>
       <div class="hero-temp" id="heroTemp">--°</div>
@@ -1732,27 +1745,35 @@
       <div class="hero-feels" id="heroFeels" style="display:none;"></div>
     </div>
 
-    <div class="glass-card" id="agriCard" style="display:none;">
+    <div class="glass-card" id="hourlyCard">
       <div class="card-header">
-        <span>🌡 Hissedilen & Tarım / Açık Hava</span>
-        <span id="agriStationBadge">İstasyon</span>
+        <span>🕒 Saatlik Tahmin & Faz Geçişi</span>
+        <span id="consensusBadge">Uzlaşı: --%</span>
       </div>
-      <div class="agri-grid">
-        <div class="agri-block">
-          <div class="agri-kicker">Hissedilen sıcaklık</div>
-          <div class="agri-text" id="agriFeelsText">Hesaplanıyor...</div>
-        </div>
-        <div class="agri-block">
-          <div class="agri-kicker">Zirai don riski (24–48s)</div>
-          <div class="agri-level yok" id="agriFrostLevel">—</div>
-          <div class="agri-text" id="agriFrostText">—</div>
-        </div>
-        <div class="agri-block">
-          <div class="agri-kicker">İlaçlama / açık hava penceresi (24s)</div>
-          <div class="agri-text" id="agriSprayText">—</div>
-          <div class="agri-windows" id="agriSprayWindows"></div>
-        </div>
+      <div class="hourly-strip" id="hourlyStrip"></div>
+    </div>
+
+    <div class="glass-card" id="chart48Card">
+      <div class="card-header">
+        <span>📈 48 Saat Sıcaklık & Yağış</span>
+        <span>Dokun / üzerine gel</span>
       </div>
+      <div class="chart-toolbar">
+        <button type="button" class="chart-toggle active" id="feelsToggle">Hissedilen çizgi</button>
+        <span id="chartHint" style="font-size:11px;color:var(--text-sub);">Yağış çubukları faza göre renklenir</span>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <svg class="chart-svg" id="chart48" viewBox="0 0 480 220" role="img" aria-label="48 saatlik sıcaklık ve yağış grafiği"></svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </div>
+
+    <div class="glass-card" id="dailyForecastCard">
+      <div class="card-header">
+        <span>📅 5 Günlük Bölge Tahmini</span>
+        <span>Faz & Rüzgar Yönü</span>
+      </div>
+      <div id="dailyList"></div>
     </div>
 
     <div class="glass-card" id="solarCard">
@@ -1831,35 +1852,37 @@
       </div>
     </div>
 
-    <div class="glass-card">
+    <div class="glass-card" id="agriCard" style="display:none;">
       <div class="card-header">
-        <span>🕒 Saatlik Tahmin & Faz Geçişi</span>
-        <span id="consensusBadge">Uzlaşı: --%</span>
+        <span>🌡 Hissedilen & Tarım / Açık Hava</span>
+        <span id="agriStationBadge">İstasyon</span>
       </div>
-      <div class="hourly-strip" id="hourlyStrip"></div>
+      <div class="agri-grid">
+        <div class="agri-block">
+          <div class="agri-kicker">Hissedilen sıcaklık</div>
+          <div class="agri-text" id="agriFeelsText">Hesaplanıyor...</div>
+        </div>
+        <div class="agri-block">
+          <div class="agri-kicker">Zirai don riski (24–48s)</div>
+          <div class="agri-level yok" id="agriFrostLevel">—</div>
+          <div class="agri-text" id="agriFrostText">—</div>
+        </div>
+        <div class="agri-block">
+          <div class="agri-kicker">İlaçlama / açık hava penceresi (24s)</div>
+          <div class="agri-text" id="agriSprayText">—</div>
+          <div class="agri-windows" id="agriSprayWindows"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="glass-card" id="chart48Card">
+    <div class="glass-card" id="synopticCard">
       <div class="card-header">
-        <span>📈 48 Saat Sıcaklık & Yağış</span>
-        <span>Dokun / üzerine gel</span>
+        <span>🧭 Sinoptik Değerlendirme</span>
+        <span id="synopticStationBadge">İstasyon Analizi</span>
       </div>
-      <div class="chart-toolbar">
-        <button type="button" class="chart-toggle active" id="feelsToggle">Hissedilen çizgi</button>
-        <span id="chartHint" style="font-size:11px;color:var(--text-sub);">Yağış çubukları faza göre renklenir</span>
+      <div class="synoptic-list" id="synopticList">
+        <div class="syn-item">Sinoptik analiz yükleniyor...</div>
       </div>
-      <div class="chart-wrap" id="chartWrap">
-        <svg class="chart-svg" id="chart48" viewBox="0 0 480 220" role="img" aria-label="48 saatlik sıcaklık ve yağış grafiği"></svg>
-        <div class="chart-tooltip" id="chartTooltip"></div>
-      </div>
-    </div>
-
-    <div class="glass-card">
-      <div class="card-header">
-        <span>📅 5 Günlük Bölge Tahmini</span>
-        <span>Faz & Rüzgar Yönü</span>
-      </div>
-      <div id="dailyList"></div>
     </div>
 
     <div class="glass-card" id="modelBreakdownCard" style="display:none;">
@@ -1869,6 +1892,19 @@
       </div>
       <div class="model-pills" id="modelDayPills"></div>
       <div id="modelBreakdownBody"></div>
+    </div>
+
+    <div class="glass-card" id="modelScorecardCard" style="display:none;">
+      <div class="card-header">
+        <span>🎯 Model Doğruluk Karnesi</span>
+        <span class="score-status" id="scorecardStatus">Veri birikiyor</span>
+      </div>
+      <button type="button" class="detail-toggle" id="scorecardToggle" aria-expanded="false" aria-controls="scorecardPanel">Karneyi Göster ▾</button>
+      <div class="detail-panel" id="scorecardPanel">
+        <div class="score-note" id="scorecardNote"></div>
+        <div class="score-list" id="scorecardList"></div>
+        <div class="score-foot" id="scorecardFoot"></div>
+      </div>
     </div>
 
     <div class="glass-card" id="precipArchiveCard" style="display:none;">
@@ -1898,26 +1934,6 @@
       <div class="archive-panel" id="archivePanel">
         <div class="month-bars" id="monthBars"></div>
         <div class="top-rain-list" id="topRainList"></div>
-      </div>
-    </div>
-
-    <div class="glass-card" id="modelScorecardCard" style="display:none;">
-      <div class="card-header">
-        <span>🎯 Model Doğruluk Karnesi</span>
-        <span class="score-status" id="scorecardStatus">Veri birikiyor</span>
-      </div>
-      <div class="score-note" id="scorecardNote"></div>
-      <div class="score-list" id="scorecardList"></div>
-      <div class="score-foot" id="scorecardFoot"></div>
-    </div>
-
-    <div class="glass-card">
-      <div class="card-header">
-        <span>🧭 Sinoptik Değerlendirme</span>
-        <span id="synopticStationBadge">İstasyon Analizi</span>
-      </div>
-      <div class="synoptic-list" id="synopticList">
-        <div class="syn-item">Sinoptik analiz yükleniyor...</div>
       </div>
     </div>
 
@@ -1973,6 +1989,7 @@
     let solarPlayStartedAt = 0;
     let synopticDetailsOpen = false;
     let synopticFallbackOpen = false;
+    let scorecardOpen = false;
     let europeDetailsOpen = false;
     let europeSelectedDay = 0;
     let europeDayTouched = false;
@@ -2177,6 +2194,10 @@
       if (weatherData && weatherData.locations[selectedLoc]) {
         renderRainArchive(weatherData.locations[selectedLoc].precip_archive);
       }
+    });
+    document.getElementById('scorecardToggle').addEventListener('click', () => {
+      scorecardOpen = !scorecardOpen;
+      applyScorecardCollapse();
     });
     document.getElementById('feelsToggle').addEventListener('click', () => {
       showFeelsLine = !showFeelsLine;
@@ -2566,6 +2587,30 @@
       };
     }
 
+    function applyScorecardCollapse() {
+      const panel = document.getElementById('scorecardPanel');
+      const toggle = document.getElementById('scorecardToggle');
+      if (!panel || !toggle) return;
+      panel.classList.toggle('open', scorecardOpen);
+      toggle.setAttribute('aria-expanded', scorecardOpen ? 'true' : 'false');
+      toggle.textContent = scorecardOpen ? 'Karneyi Gizle ▴' : 'Karneyi Göster ▾';
+    }
+
+    function scorecardStatusLabel(scorecard, scope, models, ready) {
+      const ranked = (models || []).slice().sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
+      const top = ranked[0];
+      if (ready && top && (top.label || top.id)) return top.label || top.id;
+      const progress = (scorecard && scorecard.progress) || {};
+      const sampleN = Number(progress.temp_n);
+      const sampleTarget = Number(progress.temp_target || scorecard.min_temp_samples || 24);
+      if (Number.isFinite(sampleN) && sampleTarget > 0) return `${sampleN}/${sampleTarget} ölçüm`;
+      if (top && Number(top.temp_n) >= 0) {
+        const minTemp = Number((scorecard && scorecard.min_temp_samples) || 24);
+        return `${Number(top.temp_n)}/${minTemp} ölçüm`;
+      }
+      return ready ? 'Önerilen ağırlık hazır' : 'Veri birikiyor';
+    }
+
     function renderModelScorecard(scorecard) {
       const card = document.getElementById('modelScorecardCard');
       const list = document.getElementById('scorecardList');
@@ -2589,7 +2634,7 @@
       card.style.display = 'block';
       const ready = !!(scope && scope.ready);
       statusEl.className = 'score-status' + (ready ? ' ready' : '');
-      statusEl.textContent = ready ? 'Önerilen ağırlık hazır' : 'Veri birikiyor';
+      statusEl.textContent = scorecardStatusLabel(scorecard, scope, models, ready);
       noteEl.textContent = (scope && scope.note) || '';
       list.innerHTML = '';
 
@@ -2632,6 +2677,7 @@
 
       const updated = scorecard.updated_at ? `Güncelleme: ${scorecard.updated_at}. ` : '';
       footEl.textContent = `${updated}${scorecard.note || 'Önerilen ağırlıklar yalnızca bilgilendirme amaçlıdır; canlı tahmin ağırlıkları değiştirilmez.'}`;
+      applyScorecardCollapse();
     }
 
     const STATION_COORDS = {

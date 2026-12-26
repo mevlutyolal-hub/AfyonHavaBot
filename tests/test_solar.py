@@ -103,11 +103,11 @@ class SolarUiContractTests(unittest.TestCase):
         self.assertIn('id="solarPlayBtn"', html)
         self.assertIn("getStationLatLon(selectedLoc)", html)
         self.assertIn("Europe/Istanbul", html)
-        agri = html.find('id="agriCard"')
         solar = html.find('id="solarCard"')
         radar = html.find('id="radarCard"')
-        self.assertGreater(solar, agri)
+        agri = html.find('id="agriCard"')
         self.assertGreater(radar, solar)
+        self.assertGreater(agri, radar)
 
     def test_solar_js_uses_noaa_julian_equations(self):
         with open(SOLAR_JS, encoding="utf-8") as f:
@@ -123,7 +123,7 @@ class SolarUiContractTests(unittest.TestCase):
     def test_service_worker_caches_solar_js(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v14", sw)
+        self.assertIn("afyonhava-v15", sw)
         self.assertIn("./solar.js", sw)
 
 

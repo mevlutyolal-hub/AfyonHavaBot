@@ -362,17 +362,19 @@ class FallbackAndExportTests(unittest.TestCase):
             html = f.read()
         syn_idx = html.find('id="synopticList"')
         eu_idx = html.find('id="europeSynopticCard"')
+        score_idx = html.find('id="modelScorecardCard"')
+        rain_idx = html.find('id="precipArchiveCard"')
         self.assertGreater(syn_idx, 0)
-        self.assertGreater(eu_idx, syn_idx)
-        between = html[syn_idx:eu_idx]
-        self.assertEqual(between.count('class="glass-card"'), 1)
+        self.assertGreater(score_idx, syn_idx)
+        self.assertGreater(rain_idx, score_idx)
+        self.assertGreater(eu_idx, rain_idx)
         self.assertIn("Avrupa–Türkiye 10 Günlük Sistem Takibi", html[eu_idx:eu_idx + 400])
         self.assertIn("europe_synoptic", html)
         self.assertIn("card.style.display = 'none'", html)
         sw_path = os.path.join(os.path.dirname(__file__), "..", "docs", "sw.js")
         with open(sw_path, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v14", sw)
+        self.assertIn("afyonhava-v15", sw)
         self.assertIn("Teknik Detayları Göster", html)
         self.assertIn("Detaylı Analizi Göster", html)
 
