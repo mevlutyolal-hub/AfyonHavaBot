@@ -1549,6 +1549,159 @@
       border-radius: 10px;
       padding: 7px 9px;
     }
+
+    .solar-sky {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #071428;
+    }
+
+    .solar-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .solar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .solar-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f4f8ff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .solar-btn.active {
+      background: #ffffff;
+      color: #0f2442;
+      border-color: #ffffff;
+    }
+
+    .solar-btn:active {
+      transform: scale(0.96);
+    }
+
+    .solar-scrubber {
+      flex: 1;
+      min-width: 0;
+      accent-color: #ffd54f;
+      height: 22px;
+    }
+
+    .solar-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .solar-readout strong {
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .solar-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .solar-metric {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      min-width: 0;
+    }
+
+    .solar-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .solar-value {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .solar-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: rgba(226, 238, 255, 0.82);
+    }
+
+    .solar-delta {
+      display: inline-flex;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+    }
+
+    .solar-delta.up {
+      background: rgba(105, 240, 174, 0.18);
+      color: #b9f6ca;
+      border: 1px solid rgba(105, 240, 174, 0.38);
+    }
+
+    .solar-delta.down {
+      background: rgba(255, 183, 77, 0.18);
+      color: #ffe0b2;
+      border: 1px solid rgba(255, 183, 77, 0.40);
+    }
+
+    .solar-delta.flat {
+      background: rgba(179, 229, 252, 0.16);
+      color: #e1f5fe;
+      border: 1px solid rgba(179, 229, 252, 0.34);
+    }
+
+    .solar-orb-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: solarPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes solarPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .solar-orb-pulse { animation: none; }
+    }
+
+    @media (max-width: 390px) {
+      .solar-value { font-size: 14px; }
+      .solar-controls { gap: 6px; }
+      .solar-btn { padding: 6px 9px; font-size: 11.5px; }
+    }
   </style>
 </head>
 <body>
@@ -1598,6 +1751,47 @@
           <div class="agri-kicker">İlaçlama / açık hava penceresi (24s)</div>
           <div class="agri-text" id="agriSprayText">—</div>
           <div class="agri-windows" id="agriSprayWindows"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card" id="solarCard">
+      <div class="card-header">
+        <span>☀️ Güneş & Gün Işığı</span>
+        <span id="solarStationBadge">Emirdağ</span>
+      </div>
+      <div class="solar-sky" id="solarSky">
+        <svg class="solar-svg" id="solarSvg" viewBox="0 0 480 236" role="img" aria-label="Güneşin gün içindeki gökyüzü yayı"></svg>
+      </div>
+      <div class="solar-controls">
+        <button type="button" class="solar-btn" id="solarPlayBtn">Oynat</button>
+        <input class="solar-scrubber" id="solarScrubber" type="range" min="0" max="1439" value="0" aria-label="Günün saatini kaydır" />
+        <button type="button" class="solar-btn active" id="solarLiveBtn">Canlı</button>
+      </div>
+      <div class="solar-readout">
+        <span id="solarModeLabel">Canlı konum</span>
+        <strong id="solarTimeReadout">--:--</strong>
+      </div>
+      <div class="solar-metrics">
+        <div class="solar-metric">
+          <div class="solar-kicker">Gün Doğumu / Batımı</div>
+          <div class="solar-value" id="solarRiseSet">--:--  /  --:--</div>
+          <div class="solar-sub" id="solarNoonLine">Öğle zirvesi --:--</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Gündüz Süresi</div>
+          <div class="solar-value" id="solarDaylight">—</div>
+          <div class="solar-delta up" id="solarDelta">—</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Geliş Açısı</div>
+          <div class="solar-value" id="solarElevNow">—</div>
+          <div class="solar-sub" id="solarElevNoon">Öğle zirvesi —</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Azimut & Kalan Süre</div>
+          <div class="solar-value" id="solarAzimuth">—</div>
+          <div class="solar-sub" id="solarRemain">—</div>
         </div>
       </div>
     </div>
@@ -1750,6 +1944,7 @@
     </div>
   </div>
 
+  <script src="./solar.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1771,6 +1966,11 @@
 
     let weatherData = null;
     let selectedLoc = 'Emirdağ';
+    let solarLive = true;
+    let solarScrubMinutes = null;
+    let solarPlaying = false;
+    let solarPlayRaf = 0;
+    let solarPlayStartedAt = 0;
     let synopticDetailsOpen = false;
     let synopticFallbackOpen = false;
     let europeDetailsOpen = false;
@@ -3085,6 +3285,237 @@
       loadMgmRadarFrames();
     }
 
+    function solarSkyStops(elevation) {
+      if (elevation >= 12) {
+        return ['#4aa3e8', '#1d6fbf', '#0d3d78'];
+      }
+      if (elevation >= 0) {
+        return ['#f6c56b', '#e0893a', '#7a3b2a'];
+      }
+      if (elevation >= -6) {
+        return ['#c46a4a', '#5a3d78', '#1a1840'];
+      }
+      return ['#1a2758', '#10183a', '#070d22'];
+    }
+
+    function solarPoint(mins, elev, peakElev) {
+      const x = 28 + (mins / 1439) * 424;
+      const horizon = 148;
+      const peak = Math.max(peakElev, 18);
+      let y;
+      if (elev >= 0) {
+        y = horizon - (elev / peak) * 112;
+      } else {
+        y = horizon + Math.min(1, -elev / 72) * 58;
+      }
+      return { x, y };
+    }
+
+    function solarPathD(points) {
+      if (!points.length) return '';
+      return points.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    }
+
+    function solarSegments(points, predicate) {
+      const segs = [];
+      let cur = [];
+      points.forEach(p => {
+        if (predicate(p)) {
+          cur.push(p);
+        } else if (cur.length) {
+          segs.push(cur);
+          cur = [];
+        }
+      });
+      if (cur.length) segs.push(cur);
+      return segs;
+    }
+
+    function solarSegmentsD(segments) {
+      return segments.map(solarPathD).filter(Boolean).join(' ');
+    }
+
+    function stopSolarPlay() {
+      solarPlaying = false;
+      if (solarPlayRaf) cancelAnimationFrame(solarPlayRaf);
+      solarPlayRaf = 0;
+      const btn = document.getElementById('solarPlayBtn');
+      if (btn) btn.textContent = 'Oynat';
+    }
+
+    function currentSolarMinutes() {
+      if (solarLive || solarScrubMinutes == null) {
+        return AfyonSolar.localMinutesNow();
+      }
+      return solarScrubMinutes;
+    }
+
+    function renderSolarSvg(bundle, lat, lon, parts, minutes, pos) {
+      const svg = document.getElementById('solarSvg');
+      if (!svg || !window.AfyonSolar) return;
+      const today = bundle.today;
+      const peakElev = Math.max(today.noonElevation || 18, 18);
+      const samples = [];
+      for (let i = 0; i <= 180; i++) {
+        const m = (i / 180) * 1439;
+        const p = AfyonSolar.positionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3);
+        const xy = solarPoint(m, p.elevation, peakElev);
+        samples.push({ m, elev: p.elevation, x: xy.x, y: xy.y });
+      }
+      const nightSegs = solarSegments(samples, p => p.elev < 0);
+      const daySegs = solarSegments(samples, p => p.elev >= 0);
+      const elapsedSegs = solarSegments(samples, p => p.elev >= 0 && p.m <= minutes + 0.5);
+      const sunXY = solarPoint(minutes, pos.elevation, peakElev);
+      const stops = solarSkyStops(pos.elevation);
+      const noonXY = solarPoint(today.noonLocal, today.noonElevation, peakElev);
+      const above = pos.elevation >= 0;
+      const elevLabel = pos.elevation.toFixed(1) + '°';
+      const calloutX = Math.min(438, Math.max(42, sunXY.x + ((above ? sunXY.x > 300 : sunXY.x > 240) ? -54 : 54)));
+      const calloutY = above
+        ? Math.min(136, Math.max(28, sunXY.y + 4))
+        : Math.min(214, Math.max(176, sunXY.y + 5));
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="solarSkyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${stops[0]}"/>
+            <stop offset="55%" stop-color="${stops[1]}"/>
+            <stop offset="100%" stop-color="${stops[2]}"/>
+          </linearGradient>
+          <radialGradient id="solarHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,236,160,0.95)"/>
+            <stop offset="45%" stop-color="rgba(255,196,64,0.45)"/>
+            <stop offset="100%" stop-color="rgba(255,196,64,0)"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="480" height="236" fill="url(#solarSkyGrad)"/>
+        <path d="${solarSegmentsD(nightSegs)}" fill="none" stroke="rgba(186,210,255,0.42)" stroke-width="2" stroke-dasharray="5 6"/>
+        <path d="${solarSegmentsD(daySegs)}" fill="none" stroke="rgba(255, 213, 79, 0.40)" stroke-width="3"/>
+        <path d="${solarSegmentsD(elapsedSegs)}" fill="none" stroke="#ffd54f" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="22" y1="148" x2="458" y2="148" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+        <text x="36" y="168" text-anchor="start" fill="rgba(255,255,255,0.86)" font-size="11" font-weight="700">Doğuş ${AfyonSolar.formatHM(today.sunriseLocal)}</text>
+        <text x="${noonXY.x}" y="${Math.max(16, noonXY.y - 18)}" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="11" font-weight="700">Öğle ${AfyonSolar.formatHM(today.noonLocal)}</text>
+        <text x="444" y="168" text-anchor="end" fill="rgba(255,255,255,0.86)" font-size="11" font-weight="700">Batış ${AfyonSolar.formatHM(today.sunsetLocal)}</text>
+        ${above ? `<line x1="${sunXY.x.toFixed(1)}" y1="${sunXY.y.toFixed(1)}" x2="${sunXY.x.toFixed(1)}" y2="148" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="3 4"/>` : ''}
+        ${above
+          ? `<circle class="solar-orb-pulse" cx="${sunXY.x.toFixed(1)}" cy="${sunXY.y.toFixed(1)}" r="18" fill="url(#solarHalo)"/>
+             <circle cx="${sunXY.x.toFixed(1)}" cy="${sunXY.y.toFixed(1)}" r="8.5" fill="#ffe082" stroke="#fff8e1" stroke-width="1.4"/>`
+          : `<circle cx="${sunXY.x.toFixed(1)}" cy="${sunXY.y.toFixed(1)}" r="7" fill="#9eb6d9" stroke="rgba(220,232,255,0.7)" stroke-width="1.2" opacity="0.85"/>`}
+        <rect x="${(calloutX - 22).toFixed(1)}" y="${(calloutY - 12).toFixed(1)}" width="44" height="16" rx="8" fill="rgba(8,18,36,0.55)"/>
+        <text x="${calloutX.toFixed(1)}" y="${(calloutY).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${elevLabel}</text>
+      `;
+    }
+
+    function renderSolarCard() {
+      if (!window.AfyonSolar) return;
+      const badge = document.getElementById('solarStationBadge');
+      if (badge) badge.textContent = selectedLoc.includes('Avdan') ? 'Avdan' : selectedLoc;
+
+      const { lat, lon } = getStationLatLon(selectedLoc);
+      const nowParts = AfyonSolar.istanbulParts();
+      const minutes = currentSolarMinutes();
+      const bundle = AfyonSolar.dayBundle(lat, lon, nowParts.year, nowParts.month, nowParts.day, 3);
+      const pos = AfyonSolar.positionAtLocal(lat, lon, nowParts.year, nowParts.month, nowParts.day, minutes, 3);
+      const remain = AfyonSolar.remainingDaylight(bundle, minutes);
+      const delta = AfyonSolar.formatDelta(bundle.deltaSeconds);
+      const clock = AfyonSolar.formatHM(minutes);
+
+      const scrubber = document.getElementById('solarScrubber');
+      if (scrubber && document.activeElement !== scrubber) {
+        scrubber.value = String(Math.round(minutes));
+      } else if (scrubber && solarLive) {
+        scrubber.value = String(Math.round(minutes));
+      }
+
+      const liveBtn = document.getElementById('solarLiveBtn');
+      if (liveBtn) liveBtn.classList.toggle('active', solarLive && !solarPlaying);
+
+      document.getElementById('solarModeLabel').textContent = solarPlaying
+        ? 'Gün animasyonu'
+        : (solarLive ? 'Canlı konum' : 'Kaydırılan saat');
+      document.getElementById('solarTimeReadout').textContent = clock;
+      document.getElementById('solarRiseSet').textContent =
+        `${AfyonSolar.formatHM(bundle.today.sunriseLocal)}  /  ${AfyonSolar.formatHM(bundle.today.sunsetLocal)}`;
+      document.getElementById('solarNoonLine').textContent =
+        `Öğle zirvesi ${AfyonSolar.formatHM(bundle.today.noonLocal)}`;
+      document.getElementById('solarDaylight').textContent = AfyonSolar.formatDaylight(bundle.today.daylightMinutes);
+      const deltaEl = document.getElementById('solarDelta');
+      deltaEl.textContent = delta.text;
+      deltaEl.className = 'solar-delta ' + delta.kind;
+      document.getElementById('solarElevNow').textContent = AfyonSolar.formatElevation(pos.elevation);
+      document.getElementById('solarElevNoon').textContent =
+        `Öğle zirvesi ${bundle.today.noonElevation.toFixed(1)}°`;
+      document.getElementById('solarAzimuth').textContent = AfyonSolar.formatAzimuth(pos.azimuth);
+      document.getElementById('solarRemain').textContent = remain.label;
+
+      renderSolarSvg(bundle, lat, lon, nowParts, minutes, pos);
+    }
+
+    function setSolarScrub(minutes, fromLive) {
+      solarLive = !!fromLive;
+      solarScrubMinutes = fromLive ? null : Math.max(0, Math.min(1439, minutes));
+      renderSolarCard();
+    }
+
+    function playSolarDay() {
+      if (!window.AfyonSolar) return;
+      if (solarPlaying) {
+        stopSolarPlay();
+        renderSolarCard();
+        return;
+      }
+      solarPlaying = true;
+      solarLive = false;
+      solarPlayStartedAt = performance.now();
+      const btn = document.getElementById('solarPlayBtn');
+      if (btn) btn.textContent = 'Duraklat';
+
+      const tick = (now) => {
+        if (!solarPlaying) return;
+        const t = Math.min(1, (now - solarPlayStartedAt) / 6000);
+        solarScrubMinutes = t * 1439;
+        renderSolarCard();
+        if (t < 1) {
+          solarPlayRaf = requestAnimationFrame(tick);
+        } else {
+          stopSolarPlay();
+          setSolarScrub(AfyonSolar.localMinutesNow(), true);
+        }
+      };
+      solarPlayRaf = requestAnimationFrame(tick);
+    }
+
+    function initSolarCard() {
+      const scrubber = document.getElementById('solarScrubber');
+      const playBtn = document.getElementById('solarPlayBtn');
+      const liveBtn = document.getElementById('solarLiveBtn');
+      if (scrubber) {
+        scrubber.addEventListener('input', () => {
+          stopSolarPlay();
+          setSolarScrub(Number(scrubber.value), false);
+        });
+      }
+      if (playBtn) playBtn.addEventListener('click', playSolarDay);
+      if (liveBtn) {
+        liveBtn.addEventListener('click', () => {
+          stopSolarPlay();
+          setSolarScrub(0, true);
+        });
+      }
+      const preview = new URLSearchParams(location.search).get('solar');
+      if (preview && /^\d{1,2}:\d{2}$/.test(preview)) {
+        const [hh, mm] = preview.split(':').map(Number);
+        setSolarScrub(hh * 60 + mm, false);
+      } else {
+        renderSolarCard();
+      }
+      setInterval(() => {
+        if (solarLive && !solarPlaying && document.visibilityState === 'visible') {
+          renderSolarCard();
+        }
+      }, 30000);
+    }
+
     function renderLocation() {
       if (!weatherData || !weatherData.locations[selectedLoc]) return;
       const locData = weatherData.locations[selectedLoc];
@@ -3215,6 +3646,7 @@
       });
 
       renderAgriCard(locData, liveEntry, displayFeels);
+      renderSolarCard();
       renderChart48(locData);
       renderModelBreakdown(locData);
       renderPrecipArchive(locData.precip_stats);
@@ -3375,6 +3807,7 @@
         applyExportedStationCoords(weatherData);
         renderTabs();
         renderLocation();
+        renderSolarCard();
 
         if (forceRefresh) {
           btn.classList.remove('stale', 'error');
@@ -3405,6 +3838,7 @@
 
     loadWeatherData(true);
     initRadarCard();
+    initSolarCard();
   </script>
 </body>
 </html>
