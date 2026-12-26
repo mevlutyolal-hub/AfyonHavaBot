@@ -20,6 +20,7 @@ on:
       - 'model_accuracy.py'
       - 'notifier.py'
       - 'generate_icon.py'
+      - 'europe_synoptic.py'
 
 permissions:
   contents: write

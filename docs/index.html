@@ -1213,6 +1213,181 @@
     .archive-panel { display: none; margin-top: 10px; }
     .archive-panel.open { display: block; }
 
+    .eu-headline {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #f4f9ff;
+      overflow-wrap: anywhere;
+      margin-bottom: 10px;
+    }
+
+    .eu-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .eu-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e8f3ff;
+      overflow-wrap: anywhere;
+    }
+
+    .eu-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .eu-point {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .eu-point-name {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .eu-point-msl {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .eu-point-z {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .eu-pill {
+      display: inline-flex;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .eu-pill.ab {
+      background: rgba(79, 195, 247, 0.22);
+      color: #b3e5fc;
+      border: 1px solid rgba(79, 195, 247, 0.45);
+    }
+
+    .eu-pill.yb {
+      background: rgba(255, 213, 79, 0.20);
+      color: #ffe082;
+      border: 1px solid rgba(255, 213, 79, 0.45);
+    }
+
+    .eu-pill.notr {
+      background: rgba(255, 255, 255, 0.10);
+      color: #e1f5fe;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+    }
+
+    .eu-days {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      max-width: 100%;
+    }
+    .eu-days::-webkit-scrollbar { display: none; }
+
+    .eu-day {
+      flex: 0 0 86px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 7px 6px;
+      min-width: 0;
+    }
+
+    .eu-day.early {
+      border-style: dashed;
+      opacity: 0.88;
+    }
+
+    .eu-day.arrival {
+      border-color: rgba(105, 240, 174, 0.75);
+      box-shadow: 0 0 0 1px rgba(105, 240, 174, 0.28);
+    }
+
+    .eu-day-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .eu-day-early {
+      font-size: 9px;
+      color: #ffe082;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .eu-day-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .eu-day-wx {
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: var(--text-sub);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    #europeSynopticCard .card-header {
+      align-items: flex-start;
+    }
+
+    #europeRegimeBadge {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .eu-foot {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 420px) {
+      .eu-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     .month-bars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(28px, 1fr));
@@ -1406,7 +1581,7 @@
       <div class="score-foot" id="scorecardFoot"></div>
     </div>
 
-    <div class="glass-card" style="margin-bottom:0;">
+    <div class="glass-card">
       <div class="card-header">
         <span>🧭 Sinoptik Değerlendirme</span>
         <span id="synopticStationBadge">İstasyon Analizi</span>
@@ -1414,6 +1589,22 @@
       <div class="synoptic-list" id="synopticList">
         <div class="syn-item">Sinoptik analiz yükleniyor...</div>
       </div>
+    </div>
+
+    <div class="glass-card" id="europeSynopticCard" style="display:none; margin-bottom:0;">
+      <div class="card-header">
+        <span>🌍 Avrupa–Türkiye 10 Günlük Sistem Takibi</span>
+        <span class="syn-badge info" id="europeRegimeBadge">Dengeli</span>
+      </div>
+      <div class="eu-headline" id="europeHeadline"></div>
+      <div class="eu-meta">
+        <div class="eu-note" id="europeArrivalNote"></div>
+        <div class="eu-note" id="europeEastNote"></div>
+        <div class="eu-note" id="europeRainNote"></div>
+      </div>
+      <div class="eu-strip" id="europeSnapshotStrip"></div>
+      <div class="eu-days" id="europeDayStrip"></div>
+      <div class="eu-foot" id="europeConfidenceNote"></div>
     </div>
   </div>
 
@@ -1713,6 +1904,122 @@
         div.innerHTML = line.replace(/^•\s*/, '');
         synList.appendChild(div);
       });
+    }
+
+    function pillClass(pill) {
+      if (pill === 'AB') return 'ab';
+      if (pill === 'YB') return 'yb';
+      return 'notr';
+    }
+
+    function formatHpa(value) {
+      const num = Number(value);
+      return Number.isFinite(num) ? `${Math.round(num)} hPa` : '—';
+    }
+
+    function formatDam(value) {
+      const num = Number(value);
+      return Number.isFinite(num) ? `${num.toFixed(0)} dam` : '—';
+    }
+
+    function renderEuropeSynoptic(block) {
+      const card = document.getElementById('europeSynopticCard');
+      if (!card) return;
+      const days = block && Array.isArray(block.days) ? block.days : [];
+      if (!block || days.length === 0) {
+        card.style.display = 'none';
+        return;
+      }
+
+      card.style.display = 'block';
+      const badge = block.regime_badge || {};
+      const badgeEl = document.getElementById('europeRegimeBadge');
+      const severity = badge.severity || 'neutral';
+      badgeEl.textContent = badge.label || 'Dengeli';
+      badgeEl.className = 'syn-badge ' + (
+        severity === 'approaching' ? 'alert' :
+        severity === 'blocking' ? 'warn' : 'info'
+      );
+
+      document.getElementById('europeHeadline').textContent = block.headline || '';
+
+      const arrival = block.arrival_window;
+      const arrivalEl = document.getElementById('europeArrivalNote');
+      if (arrival && (arrival.label || arrival.day_label)) {
+        arrivalEl.style.display = 'block';
+        arrivalEl.textContent = 'Varış penceresi: ' + (arrival.label || `${arrival.day_label} • ${arrival.confidence || ''}`);
+      } else {
+        arrivalEl.style.display = 'none';
+        arrivalEl.textContent = '';
+      }
+
+      document.getElementById('europeEastNote').textContent = block.east_block_status || '';
+      document.getElementById('europeRainNote').textContent = block.afyon_rain_signal || '';
+
+      const snapshot = (block.snapshot && Array.isArray(block.snapshot.points) && block.snapshot.points.length)
+        ? block.snapshot
+        : (block.today_snapshot || {});
+      const strip = document.getElementById('europeSnapshotStrip');
+      strip.innerHTML = '';
+      (snapshot.points || []).forEach(point => {
+        const cell = document.createElement('div');
+        cell.className = 'eu-point';
+        const name = document.createElement('div');
+        name.className = 'eu-point-name';
+        name.textContent = point.label || '';
+        const msl = document.createElement('div');
+        msl.className = 'eu-point-msl';
+        msl.textContent = formatHpa(point.msl_hpa);
+        const z = document.createElement('div');
+        z.className = 'eu-point-z';
+        z.textContent = formatDam(point.z500_dam);
+        const pill = document.createElement('span');
+        pill.className = 'eu-pill ' + pillClass(point.pill);
+        pill.textContent = point.pill || 'NÖTR';
+        cell.appendChild(name);
+        cell.appendChild(msl);
+        cell.appendChild(z);
+        cell.appendChild(pill);
+        strip.appendChild(cell);
+      });
+
+      const dayStrip = document.getElementById('europeDayStrip');
+      dayStrip.innerHTML = '';
+      days.forEach(day => {
+        const cell = document.createElement('div');
+        cell.className = 'eu-day' + (day.is_early_trend ? ' early' : '') + (day.is_arrival ? ' arrival' : '');
+        const label = document.createElement('div');
+        label.className = 'eu-day-label';
+        label.textContent = day.day_label || day.date || '';
+        cell.appendChild(label);
+        if (day.is_early_trend) {
+          const early = document.createElement('div');
+          early.className = 'eu-day-early';
+          early.textContent = 'Erken trend';
+          cell.appendChild(early);
+        }
+        const pair = document.createElement('div');
+        pair.className = 'eu-day-pair';
+        const eu = document.createElement('span');
+        eu.textContent = 'Avrupa ' + (day.eu_pill || '—');
+        const tr = document.createElement('span');
+        tr.textContent = 'Afyon ' + (day.tr_pill || '—');
+        pair.appendChild(eu);
+        pair.appendChild(tr);
+        cell.appendChild(pair);
+        const wx = document.createElement('div');
+        wx.className = 'eu-day-wx';
+        const t850 = Number(day.tr_t850);
+        const precip = Number(day.tr_precip);
+        const tTxt = Number.isFinite(t850) ? `${t850.toFixed(1)}°` : '—';
+        const pTxt = Number.isFinite(precip) ? `${precip.toFixed(1)} mm` : '—';
+        wx.textContent = `${tTxt}  ${pTxt}`;
+        cell.appendChild(wx);
+        dayStrip.appendChild(cell);
+      });
+
+      document.getElementById('europeConfidenceNote').textContent =
+        block.confidence_note || '1–6. gün orta-yüksek güven; 7–10. gün erken trend.';
     }
 
     function formatBiasBadge(bias) {
@@ -2597,6 +2904,7 @@
       renderRainArchive(locData.precip_archive);
       renderModelScorecard(weatherData.model_scorecard);
       renderLocationSynoptic(locData);
+      renderEuropeSynoptic(weatherData.europe_synoptic);
       syncRadarStationFocus();
 
       const updateBtn = document.getElementById('updateBtn');
