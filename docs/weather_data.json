@@ -1,8 +1,8 @@
 {
-  "updated_at": "26.12.2026 22:32",
-  "updated_iso": "2026-12-26T22:32:35.107047+03:00",
-  "mgm_updated_at": "26.12.2026 22:32",
-  "mgm_updated_iso": "2026-12-26T22:32:35.107047+03:00",
+  "updated_at": "26.12.2026 22:33",
+  "updated_iso": "2026-12-26T22:33:53.853211+03:00",
+  "mgm_updated_at": "26.12.2026 22:33",
+  "mgm_updated_iso": "2026-12-26T22:33:53.853211+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ için 5 günlük görünüm: 3 günde cephe/yağış geçişi, 30.12 (Çar) itibarıyla don riski, sabah sis/kırağı ihtimali, 28.12 (Pzt) alçak basınç oluğu, sert rüzgar hamleleri, yüksek rakımda kar/sulu kar ayrışması, model uzlaşısı %69.\n🌬 <b>Rüzgar:</b> Emirdağ ovası ve ilçe merkezi (980 m): İlk etapta <b>Kuzeybatı (Karayel)</b> (6 km/s) etkili. Devamında yön kırılmasıyla 27.12 (Paz) <b>Doğu (Gündoğusu)</b>, 28.12 (Pzt) <b>Batı (Günbatısı)</b>, 29.12 (Sal) <b>Kuzeybatı (Karayel)</b>, 30.12 (Çar) <b>Güneybatı (Lodos)</b> akışına geçiliyor. Rüzgar hızları zayıf (≤10 km/s); gece saatlerinde soğuk hava çökmesine açık. Ani hamleler <b>29.12 (Sal)</b> günü <b>22 km/s</b> seviyesine çıkabilir (sürekli rüzgar 9 km/s).\n🌡 <b>Sıcaklık & Genlik:</b> İstasyonun 5 günlük en soğuk noktası <b>30.12 (Çar) (-1.5°C)</b>, en ılıman zirvesi <b>26.12 (Cmt) (8.8°C)</b>.\n🧭 <b>Basınç (980 m):</b> Yüzey basıncı <b>903.1 hPa</b> (Deniz seviyesine indirgenmiş: <b>1018.0 hPa</b>) ile ılımlı yüksek basınç etkisi hakim; <b>28.12 (Pzt)</b> günü alçak basınç oluğu (<b>1013.3 hPa</b>, başlangıca göre <b>-3.9 hPa</b>) oluşuyor; ardından <b>30.12 (Çar)</b> günü <b>1026.7 hPa</b>'ya toparlanma var. 5 günün en düşük deniz seviyesi basıncı <b>1013.3 hPa</b> (<b>28.12 (Pzt)</b>), en yüksek <b>1026.7 hPa</b> (<b>30.12 (Çar)</b>).\n💧 <b>Nem & Sis:</b> Çiğ noktası depresyonu <b>1.7°C</b>'ye kadar daralıyor (çiğ noktası -4.1°C). <b>30.12 (Çar)</b> sabahı ova tabanında hafif pus ve kırağı ile kırağı beklenir. Sis sinyali ayrıca <b>28.12 (Pzt)</b> için de var.\n❄️ <b>Don & Buzlanma:</b> 5 günün <b>1 gecesinde</b> don riski var (<b>Hafif don:</b> 30.12 (Çar)). En düşük sıcaklık <b>30.12 (Çar)</b> gecesi <b>-1.5°C</b>; gece-sabah yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>29.12 (Sal), 30.12 (Çar)</b> geceleri 0°C altına inerek kırağı ve ince buzlanmayı destekliyor.\n🌧 <b>Cephe & Yağış:</b> <b>26.12 (Cmt)</b> (~0.9 mm): <b>soğuk cephe</b> (rüzgar KD'ye dönüp soğutuyor) <i>(0°C sınırı 2067 m; yağış yağmur formunda)</i> | <b>27.12 (Paz)</b> (~2.4 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1893 m; yağış yağmur formunda)</i> | <b>29.12 (Sal)</b> (~0.9 mm): <b>siklonik cephe</b> (güneyli nem taşınımı) <i>(0°C sınırı 1413 m; yağış yağmur formunda)</i><br><b>29.12 (Sal)</b> Rakım kuşağı: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m yağmur, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar. Model ayrışması: <b>26.12 (Cmt)</b> yağış 0.1–2.7 mm (yağışlı: IFS; kuru: ARPEGE, GFS) | <b>27.12 (Paz)</b> yağış 1.1–5.8 mm (yağışlı: IFS, ICON, ARPEGE, GFS; kuru: yok) | <b>29.12 (Sal)</b> yağış 0.0–2.6 mm (yağışlı: IFS; kuru: ICON, ARPEGE, GFS).",
   "live_mgm": {
     "Emirdağ": {
@@ -19,7 +19,8 @@
       "pred_temp": 4.5,
       "pred_precip": 0.9,
       "pred_wind": 2,
-      "pred_wind_dir": "K"
+      "pred_wind_dir": "K",
+      "feels_like": 5.5
     },
     "Bolvadin": {
       "temp": 5.3,
@@ -35,7 +36,8 @@
       "pred_temp": 4.2,
       "pred_precip": 0.3,
       "pred_wind": 4,
-      "pred_wind_dir": "KD"
+      "pred_wind_dir": "KD",
+      "feels_like": 5.3
     },
     "Bayat": {
       "temp": 5.7,
@@ -51,7 +53,8 @@
       "pred_temp": 4.5,
       "pred_precip": 0.6,
       "pred_wind": 4,
-      "pred_wind_dir": "K"
+      "pred_wind_dir": "K",
+      "feels_like": 3.5
     },
     "Kemerkaya": {
       "temp": 3.9,
@@ -67,7 +70,8 @@
       "pred_temp": 4.0,
       "pred_precip": 0.4,
       "pred_wind": 5,
-      "pred_wind_dir": "KD"
+      "pred_wind_dir": "KD",
+      "feels_like": 3.9
     }
   },
   "station_coords": {
@@ -1017,7 +1021,7 @@
         }
       },
       "alerts": [],
-      "feels_like": 3.5,
+      "feels_like": 5.5,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -2388,7 +2392,7 @@
         }
       },
       "alerts": [],
-      "feels_like": 3.4,
+      "feels_like": 5.3,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -3755,7 +3759,7 @@
         }
       },
       "alerts": [],
-      "feels_like": 3.1,
+      "feels_like": 3.5,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -5126,7 +5130,7 @@
         }
       },
       "alerts": [],
-      "feels_like": 4.0,
+      "feels_like": 3.9,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -6959,8 +6963,8 @@
     }
   },
   "model_scorecard": {
-    "updated_at": "26.12.2026 22:20",
-    "updated_iso": "2026-12-26T22:20:03.324468+03:00",
+    "updated_at": "26.12.2026 22:33",
+    "updated_iso": "2026-12-26T22:33:53.853211+03:00",
     "window_days": 30,
     "retention_days": 90,
     "ready_for_weighting": false,
@@ -7520,6 +7524,13 @@
       "kind": "today",
       "points": [
         {
+          "id": "azores",
+          "label": "Azor",
+          "msl_hpa": 1033.3,
+          "z500_dam": 588.2,
+          "pill": "YB"
+        },
+        {
           "id": "europe",
           "label": "Orta Avrupa",
           "msl_hpa": 1029.0,
@@ -7538,7 +7549,8 @@
           "label": "Afyon",
           "msl_hpa": 1016.9,
           "z500_dam": 557.5,
-          "pill": "NÖTR"
+          "pill": "NÖTR",
+          "t850_c": 4.2
         },
         {
           "id": "east",
@@ -7554,6 +7566,13 @@
       "day_label": "Bugün Cmt",
       "points": [
         {
+          "id": "azores",
+          "label": "Azor",
+          "msl_hpa": 1033.3,
+          "z500_dam": 588.2,
+          "pill": "YB"
+        },
+        {
           "id": "europe",
           "label": "Orta Avrupa",
           "msl_hpa": 1029.0,
@@ -7572,7 +7591,8 @@
           "label": "Afyon",
           "msl_hpa": 1016.9,
           "z500_dam": 557.5,
-          "pill": "NÖTR"
+          "pill": "NÖTR",
+          "t850_c": 4.2
         },
         {
           "id": "east",
@@ -7589,6 +7609,8 @@
         "day_label": "Bugün Cmt",
         "day_index": 1,
         "is_early_trend": false,
+        "azores_msl": 1033.3,
+        "azores_z500": 588.2,
         "eu_msl": 1029.0,
         "eu_z500": 569.5,
         "balkans_msl": 1022.7,
@@ -7612,6 +7634,8 @@
         "day_label": "27.12 Paz",
         "day_index": 2,
         "is_early_trend": false,
+        "azores_msl": 1033.6,
+        "azores_z500": 587.4,
         "eu_msl": 1019.0,
         "eu_z500": 564.9,
         "balkans_msl": 1018.8,
@@ -7635,6 +7659,8 @@
         "day_label": "28.12 Pzt",
         "day_index": 3,
         "is_early_trend": false,
+        "azores_msl": 1029.2,
+        "azores_z500": 585.3,
         "eu_msl": 1019.4,
         "eu_z500": 561.7,
         "balkans_msl": 1017.8,
@@ -7658,6 +7684,8 @@
         "day_label": "29.12 Sal",
         "day_index": 4,
         "is_early_trend": false,
+        "azores_msl": 1026.3,
+        "azores_z500": 581.9,
         "eu_msl": 1022.4,
         "eu_z500": 566.9,
         "balkans_msl": 1021.9,
@@ -7681,6 +7709,8 @@
         "day_label": "30.12 Çar",
         "day_index": 5,
         "is_early_trend": false,
+        "azores_msl": 1024.3,
+        "azores_z500": 575.0,
         "eu_msl": 1020.4,
         "eu_z500": 565.1,
         "balkans_msl": 1025.1,
@@ -7704,6 +7734,8 @@
         "day_label": "31.12 Per",
         "day_index": 6,
         "is_early_trend": false,
+        "azores_msl": 1026.7,
+        "azores_z500": 570.6,
         "eu_msl": 1007.6,
         "eu_z500": 554.0,
         "balkans_msl": 1020.1,
@@ -7727,6 +7759,8 @@
         "day_label": "01.01 Cum",
         "day_index": 7,
         "is_early_trend": true,
+        "azores_msl": 1027.4,
+        "azores_z500": 570.7,
         "eu_msl": 1006.6,
         "eu_z500": 542.2,
         "balkans_msl": 1015.5,
@@ -7750,6 +7784,8 @@
         "day_label": "02.01 Cmt",
         "day_index": 8,
         "is_early_trend": true,
+        "azores_msl": 1024.0,
+        "azores_z500": 573.5,
         "eu_msl": 1010.5,
         "eu_z500": 542.6,
         "balkans_msl": 1012.2,
@@ -7773,6 +7809,8 @@
         "day_label": "03.01 Paz",
         "day_index": 9,
         "is_early_trend": true,
+        "azores_msl": 1024.9,
+        "azores_z500": 576.9,
         "eu_msl": 1010.4,
         "eu_z500": 550.8,
         "balkans_msl": 1012.8,
@@ -7796,6 +7834,8 @@
         "day_label": "04.01 Pzt",
         "day_index": 10,
         "is_early_trend": true,
+        "azores_msl": 1027.4,
+        "azores_z500": 580.3,
         "eu_msl": 1007.1,
         "eu_z500": 550.3,
         "balkans_msl": 1013.9,
@@ -7854,17 +7894,5 @@
     ],
     "source": "Open-Meteo",
     "unit_z500": "dam"
-  },
-  "mgm_fetch": {
-    "attempted_at": "2026-12-26T22:32:35.107047+03:00",
-    "updated": [
-      "Emirdağ",
-      "Bolvadin",
-      "Bayat",
-      "Kemerkaya"
-    ],
-    "failed": [],
-    "unchanged": [],
-    "ok_count": 4
   }
 }
