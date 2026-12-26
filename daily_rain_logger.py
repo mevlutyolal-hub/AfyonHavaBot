@@ -40,10 +40,26 @@ def _load_peaks():
             return {}
     return {}
 
-def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, yesterday_key):
+def _mgm_headers():
+    return {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Origin": "https://www.mgm.gov.tr",
+        "Referer": "https://www.mgm.gov.tr/",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    }
+
+
+def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, yesterday_key, now=None):
     """
     1. MGM'nin gece yarısı sıfırlamadığı eski gün yağış artıklarını filtreler.
     2. Yağış hadisesi yokken tek seferde >= 3.0 mm oluşan sensör sıçramalarını reddeder.
+
+    Artık gün filtresi yalnızca sabah erken saatlerde uygulanır. Gün içinde
+    bugünkü toplam dünün toplamına eşit diye yağışı sıfırlamak, öğleden sonra
+    gerçek ölçümleri yok ediyordu.
     """
     if raw_val <= 0:
         return 0.0
@@ -51,11 +67,13 @@ def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, 
     ev = str(event_code or "").strip().upper()
     y_val = peaks_dict.get(yesterday_key, {}).get(loc_name)
     curr_peak = peaks_dict.get(today_key, {}).get(loc_name, 0.0)
+    hour = now.hour if now is not None else 12
+    leftover_window = hour < 4
 
-    if y_val is not None and y_val > 0:
-        if abs(raw_val - y_val) < 0.05 and ev not in PRECIP_EVENT_CODES:
+    if leftover_window and y_val is not None and y_val > 0:
+        if abs(raw_val - y_val) < 0.05 and ev not in PRECIP_EVENT_CODES and curr_peak <= 0:
             return 0.0
-        if raw_val > y_val:
+        if raw_val > y_val and curr_peak <= 0:
             raw_val = round(raw_val - y_val, 1)
 
     jump = raw_val - curr_peak
@@ -91,66 +109,76 @@ def fetch_station_instant_obs(loc_name):
     peaks = _load_peaks()
 
     session = get_retry_session()
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
-        "Origin": "https://www.mgm.gov.tr",
-        "Referer": "https://www.mgm.gov.tr/"
-    }
+    headers = _mgm_headers()
 
     urls = [f"https://servis.mgm.gov.tr/web/sondurumlar?istno={i}" for i in cfg.get("istno", [])]
     urls += [f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={m}" for m in cfg.get("merkezid", [])]
 
+    last_error = None
     for url in urls:
         try:
-            r = session.get(url, headers=headers, timeout=10)
-            if r.status_code == 200 and r.text.strip().startswith("["):
-                data = r.json()
-                if not data:
-                    continue
-                item = data[0]
+            r = session.get(url, headers=headers, timeout=12)
+            body = (r.text or "").strip()
+            if r.status_code != 200 or not body.startswith("["):
+                last_error = f"{url} -> HTTP {r.status_code} {body[:80]}"
+                continue
+            data = r.json()
+            if not data:
+                last_error = f"{url} -> boş liste"
+                continue
+            item = data[0]
 
-                temp_raw = item.get("sicaklik")
-                temp = round(float(temp_raw), 1) if temp_raw is not None and float(temp_raw) > -100 else None
+            temp_raw = item.get("sicaklik")
+            temp = round(float(temp_raw), 1) if temp_raw is not None and float(temp_raw) > -100 else None
 
-                raw_precip = _extract_00now(item)
-                event_code = item.get("hadiseKodu", "")
-                clean_precip = _normalize_mgm_precip(
-                    loc_name, raw_precip or 0.0, event_code, peaks, today_key, yesterday_key
-                )
+            raw_precip = _extract_00now(item)
+            event_code = item.get("hadiseKodu", "")
+            clean_precip = _normalize_mgm_precip(
+                loc_name, raw_precip or 0.0, event_code, peaks, today_key, yesterday_key, now=now
+            )
 
-                wind_ms_raw = item.get("ruzgarHiz")
-                wind_kmh = round(float(wind_ms_raw) * 3.6) if wind_ms_raw is not None and float(wind_ms_raw) >= 0 else None
+            wind_ms_raw = item.get("ruzgarHiz")
+            wind_kmh = round(float(wind_ms_raw) * 3.6) if wind_ms_raw is not None and float(wind_ms_raw) >= 0 else None
 
-                wind_deg_raw = item.get("ruzgarYon")
-                wind_dir = _deg_to_short_dir(wind_deg_raw) if wind_deg_raw is not None and float(wind_deg_raw) >= 0 else "-"
+            wind_deg_raw = item.get("ruzgarYon")
+            wind_dir = _deg_to_short_dir(wind_deg_raw) if wind_deg_raw is not None and float(wind_deg_raw) >= 0 else "-"
 
-                nem_raw = item.get("nem")
-                humidity = int(round(float(nem_raw))) if nem_raw is not None and float(nem_raw) >= 0 else None
+            nem_raw = item.get("nem")
+            humidity = int(round(float(nem_raw))) if nem_raw is not None and float(nem_raw) >= 0 else None
 
-                obs_time_raw = str(item.get("veriZamani", ""))
-                obs_clock = ""
-                if "T" in obs_time_raw:
-                    try:
-                        dt_utc = datetime.fromisoformat(obs_time_raw.replace("Z", "+00:00"))
-                        dt_tr = dt_utc.astimezone(tz)
-                        obs_clock = dt_tr.strftime("%H:%M")
-                    except Exception:
-                        obs_clock = ""
+            obs_time_raw = str(item.get("veriZamani", ""))
+            obs_clock = ""
+            obs_iso = ""
+            obs_date = ""
+            if "T" in obs_time_raw:
+                try:
+                    dt_utc = datetime.fromisoformat(obs_time_raw.replace("Z", "+00:00"))
+                    dt_tr = dt_utc.astimezone(tz)
+                    obs_clock = dt_tr.strftime("%H:%M")
+                    obs_iso = dt_tr.isoformat()
+                    obs_date = dt_tr.strftime("%d.%m.%Y")
+                except Exception:
+                    obs_clock = ""
 
-                if temp is not None or raw_precip is not None:
-                    return {
-                        "temp": temp,
-                        "precip": clean_precip,
-                        "wind_kmh": wind_kmh,
-                        "wind_dir": wind_dir,
-                        "humidity": humidity,
-                        "obs_clock": obs_clock
-                    }
-        except Exception:
+            if temp is not None or raw_precip is not None:
+                return {
+                    "temp": temp,
+                    "precip": clean_precip,
+                    "wind_kmh": wind_kmh,
+                    "wind_dir": wind_dir,
+                    "humidity": humidity,
+                    "obs_clock": obs_clock,
+                    "obs_iso": obs_iso,
+                    "obs_date": obs_date,
+                    "ist_no": item.get("istNo"),
+                    "hadise": event_code,
+                }
+        except Exception as exc:
+            last_error = f"{url} -> {exc}"
             continue
 
+    if last_error:
+        print(f"MGM anlık ölçüm alınamadı ({loc_name}): {last_error}")
     return None
 
 def save_morning_forecast_log(date_str, all_results):
@@ -183,13 +211,7 @@ def fetch_mgm_live():
 
     mgm_results = {}
     session = get_retry_session()
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
-        "Origin": "https://www.mgm.gov.tr",
-        "Referer": "https://www.mgm.gov.tr/sondurum/toplam-yagis.aspx"
-    }
+    headers = _mgm_headers()
 
     for loc_name, cfg in MGM_STATIONS.items():
         found_val = None
@@ -197,38 +219,42 @@ def fetch_mgm_live():
         for ist_id in cfg.get("istno", []):
             try:
                 u1 = f"https://servis.mgm.gov.tr/web/sondurumlar?istno={ist_id}"
-                r1 = session.get(u1, headers=headers, timeout=10)
+                r1 = session.get(u1, headers=headers, timeout=12)
                 if r1.status_code == 200 and r1.text.strip().startswith("["):
                     data = r1.json()
                     if data:
                         raw_v = _extract_00now(data[0])
                         if raw_v is not None:
                             found_val = _normalize_mgm_precip(
-                                loc_name, raw_v, data[0].get("hadiseKodu", ""), peaks, today_key, yesterday_key
+                                loc_name, raw_v, data[0].get("hadiseKodu", ""), peaks, today_key, yesterday_key, now=now
                             )
                             break
-            except Exception:
+            except Exception as exc:
+                print(f"MGM yağış okunamadı ({loc_name} istno={ist_id}): {exc}")
                 continue
 
         if found_val is None:
             for m_id in cfg.get("merkezid", []):
                 try:
                     u2 = f"https://servis.mgm.gov.tr/web/sondurumlar?merkezid={m_id}"
-                    r2 = session.get(u2, headers=headers, timeout=10)
+                    r2 = session.get(u2, headers=headers, timeout=12)
                     if r2.status_code == 200 and r2.text.strip().startswith("["):
                         data = r2.json()
                         if data:
                             raw_v = _extract_00now(data[0])
                             if raw_v is not None:
                                 found_val = _normalize_mgm_precip(
-                                    loc_name, raw_v, data[0].get("hadiseKodu", ""), peaks, today_key, yesterday_key
+                                    loc_name, raw_v, data[0].get("hadiseKodu", ""), peaks, today_key, yesterday_key, now=now
                                 )
                                 break
-                except Exception:
+                except Exception as exc:
+                    print(f"MGM yağış okunamadı ({loc_name} merkezid={m_id}): {exc}")
                     continue
 
         if found_val is not None:
             mgm_results[loc_name] = found_val
+        else:
+            print(f"MGM yağış verisi yok, önceki zirve korunacak: {loc_name}")
 
     return mgm_results
 

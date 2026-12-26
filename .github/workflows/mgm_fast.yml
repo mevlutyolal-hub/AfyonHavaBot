@@ -2,19 +2,35 @@ name: Hizli MGM Canli Guncelleme
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # GitHub zamanlayıcısı gecikebilir; asıl süreklilik aşağıdaki zincir dispatch ile sağlanır.
+    - cron: '*/10 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mgm_fast.yml'
+      - 'mgm_fast_update.py'
+      - 'daily_rain_logger.py'
+      - 'scraper_models.py'
+      - 'notifier.py'
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   fast-mgm-sync:
     runs-on: ubuntu-latest
+    concurrency:
+      group: afyonhava-data-write
+      cancel-in-progress: false
 
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -24,14 +40,63 @@ jobs:
       - name: Bagimliliklari yukle
         run: pip install requests pandas pytz
 
-      - name: MGM Canli Verisini Cek
+      - name: MGM Canli Verisini Cek ve Kaydet
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python mgm_fast_update.py
-
-      - name: JSON ve Zirve Kaydini Guncelle
         run: |
+          set -euo pipefail
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add docs/weather_data.json daily_mgm_peak.json alert_state.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "MGM hizli guncelleme" && git push)
+
+          commit_and_push() {
+            git add docs/weather_data.json daily_mgm_peak.json alert_state.json
+            if git diff --quiet && git diff --staged --quiet; then
+              echo "Kaydedilecek MGM değişikliği yok."
+              return 0
+            fi
+            git commit -m "MGM hizli guncelleme"
+            git push origin HEAD:main
+          }
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            set +e
+            python mgm_fast_update.py
+            py_status=$?
+            set -e
+            if commit_and_push; then
+              echo "MGM güncellemesi kaydedildi (deneme ${attempt}, python=${py_status})."
+              exit 0
+            fi
+            echo "Push yarışı veya geçici hata, yeniden denenecek (${attempt}/5)."
+            sleep $((attempt * 3))
+          done
+
+          echo "MGM güncellemesi 5 denemede kaydedilemedi."
+          exit 1
+
+  zinciri-surdur:
+    needs: fast-mgm-sync
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mgm-fast-chain
+      cancel-in-progress: true
+    steps:
+      - name: Sonraki MGM guncellemesini planla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "Bir sonraki MGM turu 7 dakika sonra tetiklenecek."
+          sleep 420
+          code=$(curl -sS -o /tmp/dispatch.json -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/mgm_fast.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "workflow_dispatch HTTP ${code}"
+          cat /tmp/dispatch.json || true
+          test "${code}" = "204"
