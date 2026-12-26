@@ -7,6 +7,7 @@ from scraper_models import LOCATIONS, atomic_write_json, fetch_multimodel_data
 from analyzer import (
     analyze_location,
     generate_synoptic_commentary,
+    generate_synoptic_report,
     deg_to_turkish_wind,
     classify_hourly_phase
 )
@@ -303,6 +304,7 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
             daily_copy[0]["t_max"] = max(daily_copy[0]["t_max"], lt_round)
             daily_copy[0]["t_min"] = min(daily_copy[0]["t_min"], lt_round)
 
+        loc_report = generate_synoptic_report(all_results, loc_name=loc)
         loc_synoptic = generate_synoptic_commentary(all_results, loc_name=loc)
         loc_alerts = build_station_alerts(loc, res, live_obs, now)
 
@@ -314,6 +316,7 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
             "hourly_48h": hourly_list,
             "precip_stats": precip_stats.get(loc, {}),
             "synoptic_html": loc_synoptic,
+            "synoptic": loc_report,
             "alerts": loc_alerts
         }
 
