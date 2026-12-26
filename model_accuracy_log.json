@@ -385,6 +385,102 @@
           "wind": 8.7
         }
       }
+    },
+    {
+      "station": "Emirdağ",
+      "hour_key": "2026-12-27T01",
+      "obs_temp": 4.9,
+      "obs_wind": 8.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.6,
+          "wind": 1.4
+        },
+        "icon_seamless": {
+          "temp": 4.0,
+          "wind": 4.0
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 4.4,
+          "wind": 7.0
+        },
+        "gfs_seamless": {
+          "temp": 3.3,
+          "wind": 5.5
+        }
+      }
+    },
+    {
+      "station": "Bolvadin",
+      "hour_key": "2026-12-27T01",
+      "obs_temp": 5.5,
+      "obs_wind": 13.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 2.3,
+          "wind": 4.6
+        },
+        "icon_seamless": {
+          "temp": 4.3,
+          "wind": 4.9
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.2,
+          "wind": 12.2
+        },
+        "gfs_seamless": {
+          "temp": 5.4,
+          "wind": 11.7
+        }
+      }
+    },
+    {
+      "station": "Bayat",
+      "hour_key": "2026-12-27T01",
+      "obs_temp": 4.9,
+      "obs_wind": 25.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.9,
+          "wind": 4.5
+        },
+        "icon_seamless": {
+          "temp": 3.3,
+          "wind": 4.3
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 4.1,
+          "wind": 7.1
+        },
+        "gfs_seamless": {
+          "temp": 3.6,
+          "wind": 8.7
+        }
+      }
+    },
+    {
+      "station": "Kemerkaya",
+      "hour_key": "2026-12-27T01",
+      "obs_temp": 3.3,
+      "obs_wind": null,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.3,
+          "wind": 4.5
+        },
+        "icon_seamless": {
+          "temp": 3.9,
+          "wind": 7.6
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 1.7,
+          "wind": 7.6
+        },
+        "gfs_seamless": {
+          "temp": 2.9,
+          "wind": 9.4
+        }
+      }
     }
   ],
   "daily_forecasts": {
