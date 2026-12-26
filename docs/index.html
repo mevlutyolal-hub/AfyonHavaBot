@@ -739,6 +739,151 @@
     .syn-card i {
       color: #b3e5fc;
     }
+
+    .score-note {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-sub);
+      margin: -4px 0 10px;
+    }
+
+    .score-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      background: rgba(255, 213, 79, 0.16);
+      color: #ffe082;
+      border: 1px solid rgba(255, 213, 79, 0.38);
+      white-space: nowrap;
+    }
+
+    .score-status.ready {
+      background: rgba(105, 240, 174, 0.16);
+      color: #b9f6ca;
+      border-color: rgba(105, 240, 174, 0.40);
+    }
+
+    .score-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .score-row {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 11px;
+      min-width: 0;
+    }
+
+    .score-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .score-model {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .score-rank {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .score-name {
+      font-size: 14px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .score-weight {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(129, 212, 250, 0.18);
+      color: #e1f5fe;
+      border: 1px solid rgba(129, 212, 250, 0.38);
+    }
+
+    .score-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .score-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #eef6ff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .score-chip.warm {
+      background: rgba(255, 138, 101, 0.18);
+      color: #ffccbc;
+      border-color: rgba(255, 138, 101, 0.40);
+    }
+
+    .score-chip.cold {
+      background: rgba(129, 212, 250, 0.18);
+      color: #b3e5fc;
+      border-color: rgba(129, 212, 250, 0.40);
+    }
+
+    .score-chip.neutral {
+      background: rgba(255, 255, 255, 0.10);
+      color: #e0f2f1;
+    }
+
+    .score-bar-track {
+      margin-top: 8px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4fc3f7, #69f0ae);
+    }
+
+    .score-foot {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: rgba(220, 235, 255, 0.70);
+    }
   </style>
 </head>
 <body>
@@ -807,6 +952,16 @@
         </div>
       </div>
       <div class="week-bars" id="weekBars"></div>
+    </div>
+
+    <div class="glass-card" id="modelScorecardCard" style="display:none;">
+      <div class="card-header">
+        <span>🎯 Model Doğruluk Karnesi</span>
+        <span class="score-status" id="scorecardStatus">Veri birikiyor</span>
+      </div>
+      <div class="score-note" id="scorecardNote"></div>
+      <div class="score-list" id="scorecardList"></div>
+      <div class="score-foot" id="scorecardFoot"></div>
     </div>
 
     <div class="glass-card" style="margin-bottom:0;">
@@ -1092,6 +1247,101 @@
       });
     }
 
+    function formatBiasBadge(bias) {
+      if (bias === null || bias === undefined || Number.isNaN(Number(bias))) return null;
+      const val = Number(bias);
+      const abs = Math.abs(val).toFixed(1);
+      if (val > 0.15) return { text: `+${abs}°C sıcak`, cls: 'warm' };
+      if (val < -0.15) return { text: `-${abs}°C soğuk`, cls: 'cold' };
+      return { text: '0.0°C nötr', cls: 'neutral' };
+    }
+
+    function scorecardScope(scorecard) {
+      if (!scorecard) return null;
+      const isAvdan = selectedLoc && selectedLoc.includes('Avdan');
+      if (isAvdan) {
+        return {
+          block: scorecard.overall || null,
+          note: scorecard.avdan_note || 'Avdan yaylasında MGM sensörü yok; karne 4 istasyonun bölgesel özetini gösterir.',
+          ready: !!(scorecard.overall && scorecard.overall.ready_for_weighting) || !!scorecard.ready_for_weighting
+        };
+      }
+      const stationBlock = scorecard.by_station ? scorecard.by_station[selectedLoc] : null;
+      return {
+        block: stationBlock || scorecard.overall || null,
+        note: `${selectedLoc} MGM ölçümlerine göre son ${scorecard.window_days || 30} gün`,
+        ready: !!(stationBlock && stationBlock.ready_for_weighting)
+      };
+    }
+
+    function renderModelScorecard(scorecard) {
+      const card = document.getElementById('modelScorecardCard');
+      const list = document.getElementById('scorecardList');
+      const noteEl = document.getElementById('scorecardNote');
+      const footEl = document.getElementById('scorecardFoot');
+      const statusEl = document.getElementById('scorecardStatus');
+      if (!card || !list) return;
+
+      if (!scorecard || (!scorecard.overall && !scorecard.by_station)) {
+        card.style.display = 'none';
+        return;
+      }
+
+      const scope = scorecardScope(scorecard);
+      const models = (scope && scope.block && Array.isArray(scope.block.models)) ? scope.block.models : [];
+      if (!models.length) {
+        card.style.display = 'none';
+        return;
+      }
+
+      card.style.display = 'block';
+      const ready = !!(scope && scope.ready);
+      statusEl.className = 'score-status' + (ready ? ' ready' : '');
+      statusEl.textContent = ready ? 'Önerilen ağırlık hazır' : 'Veri birikiyor';
+      noteEl.textContent = (scope && scope.note) || '';
+      list.innerHTML = '';
+
+      const minTemp = Number(scorecard.min_temp_samples || 24);
+      models.forEach(model => {
+        const tempMae = (model.temp_mae === null || model.temp_mae === undefined) ? '—' : `${Number(model.temp_mae).toFixed(1)}°C`;
+        const precipMae = (model.precip_mae === null || model.precip_mae === undefined) ? '—' : `${Number(model.precip_mae).toFixed(1)} mm`;
+        const hit = (model.rain_hit_rate === null || model.rain_hit_rate === undefined) ? '—' : `%${Number(model.rain_hit_rate).toFixed(0)}`;
+        const samples = Number(model.temp_n || 0);
+        const precipN = Number(model.precip_n || 0);
+        const bias = formatBiasBadge(model.temp_bias);
+        const acc = (model.accuracy_pct === null || model.accuracy_pct === undefined)
+          ? Math.max(8, Math.min(100, 100 - (Number(model.temp_mae) || 3) * 18))
+          : Math.max(8, Math.min(100, Number(model.accuracy_pct)));
+        const weightHtml = (ready && model.suggested_weight_pct !== null && model.suggested_weight_pct !== undefined)
+          ? `<span class="score-weight">Önerilen %${Number(model.suggested_weight_pct).toFixed(0)}</span>`
+          : `<span class="score-weight">Veri birikiyor (${samples}/${minTemp} ölçüm)</span>`;
+
+        const row = document.createElement('div');
+        row.className = 'score-row';
+        row.innerHTML = `
+          <div class="score-row-top">
+            <div class="score-model">
+              <span class="score-rank">${model.rank || ''}</span>
+              <span class="score-name">${model.label || model.id || ''}</span>
+            </div>
+            ${weightHtml}
+          </div>
+          <div class="score-metrics">
+            <span class="score-chip">Sıc. MAE ${tempMae}</span>
+            ${bias ? `<span class="score-chip ${bias.cls}">${bias.text}</span>` : ''}
+            <span class="score-chip">Yağış MAE ${precipMae}</span>
+            <span class="score-chip">İsabet ${hit}</span>
+            <span class="score-chip">${samples} saat • ${precipN} gün</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:${acc}%;"></div></div>
+        `;
+        list.appendChild(row);
+      });
+
+      const updated = scorecard.updated_at ? `Güncelleme: ${scorecard.updated_at}. ` : '';
+      footEl.textContent = `${updated}${scorecard.note || 'Önerilen ağırlıklar yalnızca bilgilendirme amaçlıdır; canlı tahmin ağırlıkları değiştirilmez.'}`;
+    }
+
     function renderLocation() {
       if (!weatherData || !weatherData.locations[selectedLoc]) return;
       const locData = weatherData.locations[selectedLoc];
@@ -1202,6 +1452,7 @@
       });
 
       renderPrecipArchive(locData.precip_stats);
+      renderModelScorecard(weatherData.model_scorecard);
       renderLocationSynoptic(locData);
 
       const updateBtn = document.getElementById('updateBtn');

@@ -17,6 +17,7 @@ on:
       - 'analyzer.py'
       - 'scraper_models.py'
       - 'daily_rain_logger.py'
+      - 'model_accuracy.py'
       - 'notifier.py'
       - 'generate_icon.py'
 
@@ -56,7 +57,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
 
           commit_and_push() {
-            git add docs/weather_data.json docs/icon.png docs/icon-512.png alert_state.json daily_mgm_peak.json *.csv forecast_log.json previous_forecast.json
+            git add docs/weather_data.json docs/icon.png docs/icon-512.png alert_state.json daily_mgm_peak.json *.csv forecast_log.json previous_forecast.json model_accuracy_log.json
             if git diff --quiet && git diff --staged --quiet; then
               echo "Kaydedilecek tahmin değişikliği yok."
               return 0

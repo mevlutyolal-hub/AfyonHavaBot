@@ -21,6 +21,11 @@ from daily_rain_logger import (
     MGM_STATIONS,
     archive_has_date
 )
+from model_accuracy import (
+    save_morning_model_precip_snapshot,
+    score_completed_daily_precip,
+    update_accuracy_pipeline,
+)
 from notifier import check_and_send_forecast_alerts, check_and_send_live_rain_alert, send_ntfy_push
 
 STATE_FILE = "alert_state.json"
@@ -255,7 +260,7 @@ def build_station_alerts(loc, res, live_obs, now):
 
     return alerts
 
-def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip_stats):
+def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip_stats, model_scorecard=None):
     elev_map = {
         "Emirdağ": 980,
         "Bolvadin": 1015,
@@ -275,6 +280,8 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
         "live_mgm": live_map,
         "locations": {}
     }
+    if model_scorecard:
+        payload["model_scorecard"] = model_scorecard
 
     for loc, res in all_results.items():
         df_h = res["hourly"]
@@ -365,6 +372,11 @@ def run():
             state["last_midnight_date"] = day_key
             save_json(STATE_FILE, state)
 
+    try:
+        score_completed_daily_precip(now=now)
+    except Exception as exc:
+        print(f"Model yağış doğrulaması yapılamadı: {exc}")
+
     all_results = {}
     failed_locs = []
     for loc in LOCATIONS.keys():
@@ -378,6 +390,10 @@ def run():
         raise RuntimeError(f"Eksik model verisi: {', '.join(failed_locs)}")
 
     save_morning_forecast_log(today_key, all_results)
+    try:
+        save_morning_model_precip_snapshot(today_key, all_results, now=now)
+    except Exception as exc:
+        print(f"Model sabah yağış kaydı yazılamadı: {exc}")
 
     synoptic_bullets = generate_synoptic_commentary(all_results, loc_name="Emirdağ")
     previous_live = load_json(WEB_DATA_FILE).get("live_mgm", {})
@@ -390,7 +406,15 @@ def run():
     )
     precip_stats = compute_precip_stats(now, all_results, live_map)
 
-    export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip_stats)
+    model_scorecard = None
+    try:
+        model_scorecard = update_accuracy_pipeline(all_results, live_map, now=now)
+    except Exception as exc:
+        print(f"Model doğruluk karnesi güncellenemedi: {exc}")
+
+    export_pwa_weather_json(
+        now, all_results, live_map, synoptic_bullets, precip_stats, model_scorecard=model_scorecard
+    )
     check_and_send_forecast_alerts(all_results, live_map, now)
     check_and_send_live_rain_alert(live_map, now)
 
