@@ -372,7 +372,7 @@ class FallbackAndExportTests(unittest.TestCase):
         sw_path = os.path.join(os.path.dirname(__file__), "..", "docs", "sw.js")
         with open(sw_path, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v13", sw)
+        self.assertIn("afyonhava-v14", sw)
         self.assertIn("Teknik Detayları Göster", html)
         self.assertIn("Detaylı Analizi Göster", html)
 
