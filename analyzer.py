@@ -1,3 +1,4 @@
+import math
 import pandas as pd
 import numpy as np
 from datetime import datetime
@@ -164,6 +165,350 @@ MODEL_SHORT_NAMES = {
     "gfs_seamless": "GFS",
 }
 
+MODEL_DISPLAY_NAMES = {
+    "ecmwf_ifs025": "ECMWF IFS",
+    "ecmwf_aifs025": "ECMWF AIFS",
+    "icon_seamless": "ICON",
+    "meteofrance_arpege_europe": "ARPEGE",
+    "gfs_seamless": "GFS",
+}
+
+TR_MONTHS_SHORT = {
+    1: "Oca", 2: "Şub", 3: "Mar", 4: "Nis", 5: "May", 6: "Haz",
+    7: "Tem", 8: "Ağu", 9: "Eyl", 10: "Eki", 11: "Kas", 12: "Ara",
+}
+
+
+def _finite_number(value, default=None):
+    try:
+        if value is None:
+            return default
+        num = float(value)
+        if math.isnan(num) or math.isinf(num):
+            return default
+        return num
+    except (TypeError, ValueError):
+        return default
+
+
+def _sat_vapor_hpa(temp_c):
+    return 6.105 * math.exp((17.27 * temp_c) / (237.7 + temp_c))
+
+
+def _heat_index_c(temp_c, humidity):
+    """NOAA heat index converted to Celsius."""
+    t_f = temp_c * 9.0 / 5.0 + 32.0
+    rh = max(0.0, min(100.0, humidity))
+    hi = (
+        -42.379
+        + 2.04901523 * t_f
+        + 10.14333127 * rh
+        - 0.22475541 * t_f * rh
+        - 0.00683783 * t_f * t_f
+        - 0.05481717 * rh * rh
+        + 0.00122874 * t_f * t_f * rh
+        + 0.00085282 * t_f * rh * rh
+        - 0.00000199 * t_f * t_f * rh * rh
+    )
+    if rh < 13.0 and 80.0 <= t_f <= 112.0:
+        hi -= ((13.0 - rh) / 4.0) * math.sqrt((17.0 - abs(t_f - 95.0)) / 17.0)
+    elif rh > 85.0 and 80.0 <= t_f <= 87.0:
+        hi += ((rh - 85.0) / 10.0) * ((87.0 - t_f) / 5.0)
+    return (hi - 32.0) * 5.0 / 9.0
+
+
+def feels_like_temperature(temp_c, humidity=None, wind_kmh=None, dew_point=None):
+    """Apparent temperature: wind chill in cold wind, heat index/Steadman when warm."""
+    temp = _finite_number(temp_c)
+    if temp is None:
+        return None
+    wind = _finite_number(wind_kmh, 0.0) or 0.0
+    rh = _finite_number(humidity)
+    dew = _finite_number(dew_point)
+
+    if temp <= 10.0 and wind > 4.8:
+        wind_chill = (
+            13.12
+            + 0.6215 * temp
+            - 11.37 * (wind ** 0.16)
+            + 0.3965 * temp * (wind ** 0.16)
+        )
+        return round(wind_chill, 1)
+
+    if temp >= 20.0:
+        if rh is None and dew is not None:
+            rh = 100.0 * (_sat_vapor_hpa(dew) / max(_sat_vapor_hpa(temp), 0.01))
+            rh = max(0.0, min(100.0, rh))
+        if rh is not None:
+            if temp >= 27.0:
+                return round(_heat_index_c(temp, rh), 1)
+            vapor = (rh / 100.0) * _sat_vapor_hpa(temp)
+            wind_ms = wind / 3.6
+            steadman = temp + 0.33 * vapor - 0.70 * wind_ms - 4.00
+            return round(steadman, 1)
+
+    return round(temp, 1)
+
+
+def _frost_level(min_temp):
+    if min_temp is None:
+        return "yok"
+    if min_temp <= -4.0:
+        return "kuvvetli"
+    if min_temp <= -2.0:
+        return "orta"
+    if min_temp <= 0.0:
+        return "hafif"
+    return "yok"
+
+
+def _frost_guidance(level, min_temp):
+    if level == "kuvvetli":
+        return f"Kuvvetli zirai don bekleniyor ({min_temp}°C); açık alandaki ürünleri ve sulama hatlarını koruyun."
+    if level == "orta":
+        return f"Orta şiddette don riski var ({min_temp}°C); hassas bitkileri örtün ve sabah sulamasını erteleyin."
+    if level == "hafif":
+        return f"Hafif don/kırağı riski var ({min_temp}°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
+    return "Önümüzdeki 48 saatte zirai don beklenmiyor; tarla işleri için sıcaklık uygun görünüyor."
+
+
+def _hour_is_spray_ok(row):
+    precip = _finite_number(row.get("precip") if hasattr(row, "get") else row["precip"], 0.0) or 0.0
+    wind = _finite_number(row.get("wind") if hasattr(row, "get") else row["wind"], 0.0) or 0.0
+    temp = _finite_number(row.get("temp") if hasattr(row, "get") else row["temp"])
+    gust = None
+    humidity = None
+    try:
+        gust = _finite_number(row["gust"]) if "gust" in row.index else None
+    except Exception:
+        gust = _finite_number(row.get("gust") if hasattr(row, "get") else None)
+    try:
+        humidity = _finite_number(row["humidity"]) if "humidity" in row.index else None
+    except Exception:
+        humidity = _finite_number(row.get("humidity") if hasattr(row, "get") else None)
+
+    if temp is None:
+        return False, "sıcaklık verisi yok"
+    if precip >= 0.1:
+        return False, "yağış"
+    if wind > 15.0:
+        return False, "rüzgâr"
+    if gust is not None and gust > 25.0:
+        return False, "rüzgâr"
+    if temp < 5.0:
+        return False, "soğuk"
+    if temp > 30.0:
+        return False, "sıcak"
+    if humidity is not None and (humidity < 35.0 or humidity > 85.0):
+        return False, "nem"
+    return True, None
+
+
+def _merge_hour_windows(hours):
+    if not hours:
+        return []
+    windows = []
+    start = hours[0]
+    prev = hours[0]
+    for current in hours[1:]:
+        if (current - prev).total_seconds() <= 3600:
+            prev = current
+            continue
+        windows.append((start, prev))
+        start = current
+        prev = current
+    windows.append((start, prev))
+    return windows
+
+
+def compute_agri_outdoor(hourly_df, now=None):
+    """Build frost-risk and spraying/outdoor windows from existing hourly fields."""
+    empty = {
+        "frost": {
+            "level": "yok",
+            "min_temp": None,
+            "time_window": None,
+            "guidance": "Zirai don değerlendirmesi için yeterli saatlik veri yok.",
+        },
+        "spray": {
+            "suitable": False,
+            "windows": [],
+            "reason": "İlaçlama penceresi için yeterli saatlik veri yok.",
+        },
+    }
+    if hourly_df is None or getattr(hourly_df, "empty", True) or "time" not in hourly_df.columns:
+        return empty
+
+    work = hourly_df.copy()
+    if now is not None:
+        now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
+        future = work[work["time"] >= now_naive]
+        if not future.empty:
+            work = future
+
+    next_48 = work.iloc[:48]
+    next_24 = work.iloc[:24]
+    if next_48.empty:
+        return empty
+
+    temps = pd.to_numeric(next_48["temp"], errors="coerce")
+    if temps.dropna().empty:
+        return empty
+    min_idx = temps.idxmin()
+    min_temp = round(float(temps.loc[min_idx]), 1)
+    min_time = next_48.loc[min_idx, "time"]
+    frost_hours = next_48.loc[temps <= 0.0, "time"].tolist()
+    if frost_hours:
+        window_start = frost_hours[0]
+        window_end = frost_hours[-1]
+        if window_start == window_end:
+            time_window = window_start.strftime("%d.%m %H:%M")
+        else:
+            time_window = f"{window_start.strftime('%d.%m %H:%M')}–{window_end.strftime('%H:%M')}"
+    else:
+        time_window = min_time.strftime("%d.%m %H:%M")
+
+    level = _frost_level(min_temp)
+    frost = {
+        "level": level,
+        "min_temp": min_temp,
+        "time_window": time_window,
+        "guidance": _frost_guidance(level, min_temp),
+    }
+
+    suitable_times = []
+    fail_counts = {"yağış": 0, "rüzgâr": 0, "soğuk": 0, "sıcak": 0, "nem": 0}
+    daytime_count = 0
+    for _, row in next_24.iterrows():
+        hour = int(row["time"].hour)
+        if hour < 6 or hour > 20:
+            continue
+        daytime_count += 1
+        ok, reason = _hour_is_spray_ok(row)
+        if ok:
+            suitable_times.append(row["time"])
+        elif reason in fail_counts:
+            fail_counts[reason] += 1
+
+    windows = []
+    for start, end in _merge_hour_windows(suitable_times):
+        label = start.strftime("%H:%M") if start == end else f"{start.strftime('%H:%M')}–{end.strftime('%H:%M')}"
+        windows.append({
+            "start": start.strftime("%H:%M"),
+            "end": end.strftime("%H:%M"),
+            "label": label,
+            "hours": int((end - start).total_seconds() // 3600) + 1,
+        })
+    windows.sort(key=lambda item: item["hours"], reverse=True)
+    windows = windows[:3]
+
+    if windows:
+        spray = {
+            "suitable": True,
+            "windows": windows,
+            "reason": "Gündüz saatlerinde yağışsız, rüzgârı sakin ve sıcaklığı uygun pencereler var.",
+        }
+    else:
+        if daytime_count == 0:
+            reason = "Önümüzdeki 24 saatte 06:00–20:00 arası gündüz penceresi kalmadı."
+        else:
+            dominant = max(fail_counts, key=fail_counts.get)
+            if fail_counts[dominant] <= 0:
+                reason = "Bugün ilaçlama/açık hava için uygun saat bulunamadı."
+            elif dominant == "yağış":
+                reason = "Bugün ilaçlama uygun değil: gündüz saatlerinde yağış bekleniyor."
+            elif dominant == "rüzgâr":
+                reason = "Bugün ilaçlama uygun değil: rüzgâr veya hamleler sınırın üzerinde."
+            elif dominant == "soğuk":
+                reason = "Bugün ilaçlama uygun değil: hava ilaçlama için fazla soğuk."
+            elif dominant == "sıcak":
+                reason = "Bugün ilaçlama uygun değil: hava ilaçlama için fazla sıcak."
+            else:
+                reason = "Bugün ilaçlama uygun değil: bağıl nem uygun aralığın dışında."
+        spray = {"suitable": False, "windows": [], "reason": reason}
+
+    return {"frost": frost, "spray": spray}
+
+
+def _rainy_hour_spread(times, precip_values):
+    rainy = []
+    for ts, precip in zip(times, precip_values):
+        val = _finite_number(precip, 0.0) or 0.0
+        if val >= 0.1:
+            rainy.append(ts)
+    if not rainy:
+        return None
+    start = rainy[0].strftime("%H:%M")
+    end = rainy[-1].strftime("%H:%M")
+    return start if start == end else f"{start}–{end}"
+
+
+def build_model_breakdown(raw_df, max_days=5):
+    """Export per-model daily t_min/t_max/precip for the next forecast days."""
+    if raw_df is None or getattr(raw_df, "empty", True) or "time" not in raw_df.columns:
+        return []
+
+    work = raw_df.copy()
+    work["day_label"] = work["time"].dt.strftime("%d.%m (%a)").apply(translate_date_short)
+    breakdown = []
+    for day_lbl, grp in work.groupby("day_label", sort=False):
+        if len(breakdown) >= max_days:
+            break
+        models = {}
+        precip_vals = []
+        tmax_vals = []
+        tmin_vals = []
+        for model in MODEL_WEIGHTS.keys():
+            tcol = f"temperature_2m_{model}"
+            pcol = f"precipitation_{model}"
+            t_min = t_max = precip_mm = None
+            rainy_hours = None
+            if tcol in grp.columns:
+                tvals = pd.to_numeric(grp[tcol], errors="coerce")
+                if tvals.notna().any():
+                    t_min = round(float(tvals.min()), 1)
+                    t_max = round(float(tvals.max()), 1)
+                    tmin_vals.append(t_min)
+                    tmax_vals.append(t_max)
+            if pcol in grp.columns:
+                pvals = pd.to_numeric(grp[pcol], errors="coerce")
+                if pvals.notna().any():
+                    precip_mm = round(float(pvals.fillna(0.0).sum()), 1)
+                    precip_vals.append(precip_mm)
+                    if precip_mm > 0:
+                        rainy_hours = _rainy_hour_spread(grp["time"].tolist(), pvals.fillna(0.0).tolist())
+            models[model] = {
+                "name": MODEL_DISPLAY_NAMES.get(model, model),
+                "short": MODEL_SHORT_NAMES.get(model, model),
+                "t_min": t_min,
+                "t_max": t_max,
+                "precip_mm": precip_mm,
+                "rainy_hours": rainy_hours,
+            }
+
+        spread = {}
+        if precip_vals:
+            spread["precip_min"] = round(min(precip_vals), 1)
+            spread["precip_max"] = round(max(precip_vals), 1)
+            spread["precip_spread"] = round(max(precip_vals) - min(precip_vals), 1)
+        if tmax_vals:
+            spread["t_max_min"] = round(min(tmax_vals), 1)
+            spread["t_max_max"] = round(max(tmax_vals), 1)
+        if tmin_vals:
+            spread["t_min_min"] = round(min(tmin_vals), 1)
+            spread["t_min_max"] = round(max(tmin_vals), 1)
+
+        iso_date = None
+        if not grp.empty:
+            iso_date = grp["time"].iloc[0].strftime("%Y-%m-%d")
+        breakdown.append({
+            "date": day_lbl,
+            "iso_date": iso_date,
+            "models": models,
+            "spread": spread,
+        })
+    return breakdown
+
 def classify_hourly_phase(row):
     p = float(row["precip"])
     s = float(row["snow"])
@@ -239,6 +584,10 @@ def analyze_location(df):
     res["humidity"] = optional_weighted(df, "relative_humidity_2m", fill_zero=False)
     res["dew_point"] = optional_weighted(df, "dew_point_2m", fill_zero=False)
     res["gust"] = optional_weighted(df, "wind_gusts_10m", fill_zero=False)
+    res["feels_like"] = [
+        feels_like_temperature(temp, humidity, wind, dew)
+        for temp, humidity, wind, dew in zip(res["temp"], res["humidity"], res["wind"], res["dew_point"])
+    ]
 
     future_res = res[res["time"] >= now_naive]
     if future_res.empty:
