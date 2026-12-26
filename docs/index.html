@@ -99,10 +99,21 @@
       padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
       padding-left: 16px;
       padding-right: 16px;
-      transition: background 0.6s ease;
+      transition: background 0.8s ease;
+    }
+
+    #weatherBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .app-container {
+      position: relative;
+      z-index: 1;
       max-width: 520px;
       margin: 0 auto;
     }
@@ -1718,6 +1729,7 @@
   </style>
 </head>
 <body>
+  <canvas id="weatherBgCanvas" aria-hidden="true"></canvas>
   <div class="app-container">
     <div class="top-bar">
       <div class="app-title">AFYONHAVA • 5 MODEL KONSENSÜSÜ</div>
@@ -1961,6 +1973,7 @@
   </div>
 
   <script src="./solar.js"></script>
+  <script src="./weather_scene.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -2000,11 +2013,44 @@
       return out;
     }
 
-    function phaseIcon(ph, temp) {
+    function weatherYearHint() {
+      const iso = weatherData && (weatherData.updated_iso || weatherData.mgm_updated_iso);
+      if (iso) {
+        const y = Number(String(iso).slice(0, 4));
+        if (Number.isFinite(y)) return y;
+      }
+      if (window.AfyonSolar) return AfyonSolar.istanbulParts().year;
+      return new Date().getFullYear();
+    }
+
+    function hourIsNight(hour, locName) {
+      const Scene = window.AfyonWeatherScene;
+      if (!Scene) return false;
+      const stamp = Scene.parseHourStamp(hour, weatherYearHint());
+      const { lat, lon } = getStationLatLon(locName || selectedLoc);
+      if (window.AfyonSolar) {
+        const dayInfo = AfyonSolar.computeDay(lat, lon, stamp.year, stamp.month, stamp.day, 3);
+        return Scene.isNightBySun(stamp.minutes, dayInfo.sunriseLocal, dayInfo.sunsetLocal);
+      }
+      return Scene.isNightBySun(stamp.minutes, null, null);
+    }
+
+    function phaseIcon(ph, temp, hour) {
+      const Scene = window.AfyonWeatherScene;
+      const isNight = hour ? hourIsNight(hour, selectedLoc) : false;
+      if (Scene) {
+        return Scene.hourlyWeatherIcon({
+          phase: ph,
+          temp,
+          humidity: hour && hour.humidity,
+          isNight
+        });
+      }
       if (ph === 'SNOW') return '❄️';
       if (ph === 'MIX') return '🌨';
       if (ph === 'RAIN') return '🌧';
-      return temp <= 1 ? '🥶' : '⛅';
+      if (temp <= 1) return '🥶';
+      return isNight ? '🌙' : '⛅';
     }
 
     const HADISE_TR = {
@@ -2057,21 +2103,343 @@
       return `<span class="wind-chip ${toneClass}" title="Hakim Rüzgar: ${dir}">${getWindArrowSvg(dir)}<span>${dir} ${maxWind} km/s</span></span>`;
     }
 
-    function applyDynamicSky(cardType) {
+    const weatherBg = {
+      canvas: null,
+      ctx: null,
+      raf: 0,
+      running: false,
+      reducedMotion: false,
+      dpr: 1,
+      width: 0,
+      height: 0,
+      scene: null,
+      particles: [],
+      clouds: [],
+      stars: [],
+      fog: [],
+      lightning: 0,
+      lastTs: 0,
+      windAngle: 0.18
+    };
+
+    function currentSolarElevation(locName) {
+      if (!window.AfyonSolar) return -12;
+      const { lat, lon } = getStationLatLon(locName || selectedLoc);
+      const parts = AfyonSolar.istanbulParts();
+      const minutes = AfyonSolar.localMinutesNow();
+      return AfyonSolar.positionAtLocal(lat, lon, parts.year, parts.month, parts.day, minutes, 3).elevation;
+    }
+
+    function liveSceneInput(locData, liveEntry) {
+      const hour = ((locData && locData.hourly_48h) || [])[0] || {};
+      const conditionText = currentConditionText(locData || {}, liveEntry);
+      return {
+        conditionText,
+        hadise: liveEntry && liveEntry.hadise,
+        wmo: (liveEntry && (liveEntry.wmo != null ? liveEntry.wmo : liveEntry.weather_code))
+          || (locData && (locData.wmo != null ? locData.wmo : locData.weather_code))
+          || hour.weather_code
+          || hour.wmo,
+        precip: hour.precip,
+        snow: hour.snow,
+        phase: hour.phase,
+        livePrecip: liveEntry && liveEntry.precip,
+        elevation: currentSolarElevation(selectedLoc)
+      };
+    }
+
+    function applyScenePalette(scene) {
+      const palette = (scene && scene.palette) || { top: '#102442', mid: '#1c3d6e', bot: '#0c1a30', theme: '#123a70' };
       const root = document.documentElement.style;
-      if (cardType === 'SNOW') {
-        root.setProperty('--bg-top', '#14233c');
-        root.setProperty('--bg-mid', '#25416b');
-        root.setProperty('--bg-bot', '#111e33');
-      } else if (cardType === 'RAIN' || cardType === 'MIX') {
-        root.setProperty('--bg-top', '#162b46');
-        root.setProperty('--bg-mid', '#274873');
-        root.setProperty('--bg-bot', '#122238');
-      } else {
-        root.setProperty('--bg-top', '#123a70');
-        root.setProperty('--bg-mid', '#2364b0');
-        root.setProperty('--bg-bot', '#143563');
+      root.setProperty('--bg-top', palette.top);
+      root.setProperty('--bg-mid', palette.mid);
+      root.setProperty('--bg-bot', palette.bot);
+      const theme = document.querySelector('meta[name="theme-color"]');
+      if (theme) theme.setAttribute('content', palette.theme || palette.top);
+      document.body.dataset.wxKind = scene ? scene.kind : '';
+      document.body.dataset.wxTod = scene ? scene.timeOfDay : '';
+      document.body.dataset.wxEffect = scene ? scene.effect : '';
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function rand() {
+        a |= 0;
+        a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function resizeWeatherCanvas() {
+      const canvas = weatherBg.canvas;
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      weatherBg.dpr = dpr;
+      weatherBg.width = width;
+      weatherBg.height = height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      if (weatherBg.ctx) weatherBg.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seedWeatherParticles(scene) {
+      const rand = mulberry32(0xA17F02 ^ ((scene && scene.particleCount) || 0) * 97);
+      const w = weatherBg.width || window.innerWidth;
+      const h = weatherBg.height || window.innerHeight;
+      const count = (scene && scene.particleCount) || 0;
+      const kind = scene ? scene.kind : 'clear';
+      weatherBg.particles = [];
+      weatherBg.stars = [];
+      weatherBg.clouds = [];
+      weatherBg.fog = [];
+      weatherBg.lightning = 0;
+
+      if (kind === 'drizzle' || kind === 'rain' || kind === 'heavy-rain' || kind === 'storm' || kind === 'sleet') {
+        const rainCount = kind === 'sleet' ? Math.round(count * 0.45) : count;
+        for (let i = 0; i < rainCount; i++) {
+          weatherBg.particles.push({
+            type: 'rain',
+            x: rand() * w,
+            y: rand() * h,
+            len: 8 + rand() * (kind === 'drizzle' ? 8 : 16),
+            speed: (kind === 'drizzle' ? 4.2 : kind === 'heavy-rain' || kind === 'storm' ? 9.4 : 6.6) + rand() * 2.4,
+            alpha: kind === 'drizzle' ? 0.18 + rand() * 0.16 : 0.22 + rand() * 0.22
+          });
+        }
       }
+      if (kind === 'snow' || kind === 'sleet') {
+        const snowCount = kind === 'sleet' ? Math.round(count * 0.55) : count;
+        for (let i = 0; i < snowCount; i++) {
+          weatherBg.particles.push({
+            type: 'snow',
+            x: rand() * w,
+            y: rand() * h,
+            r: 0.8 + rand() * 2.1,
+            speed: 0.35 + rand() * 0.7,
+            sway: 0.4 + rand() * 0.9,
+            phase: rand() * Math.PI * 2,
+            alpha: 0.28 + rand() * 0.4
+          });
+        }
+      }
+      if (scene && (scene.effect === 'stars' || scene.effect === 'stars-clouds' || scene.effect === 'twilight' || scene.effect === 'twilight-clouds')) {
+        const starCount = scene.timeOfDay === 'twilight' ? 42 : 78;
+        for (let i = 0; i < starCount; i++) {
+          weatherBg.stars.push({
+            x: rand() * w,
+            y: rand() * h * (scene.timeOfDay === 'twilight' ? 0.55 : 0.92),
+            r: rand() < 0.12 ? 1.3 : 0.7,
+            phase: rand() * Math.PI * 2,
+            speed: 0.6 + rand() * 1.4
+          });
+        }
+      }
+      if (scene && (scene.effect === 'clouds' || scene.effect === 'stars-clouds' || scene.effect === 'sun-clouds' || scene.effect === 'twilight-clouds')) {
+        for (let i = 0; i < 4; i++) {
+          weatherBg.clouds.push({
+            x: rand() * w,
+            y: 40 + rand() * h * 0.38,
+            rx: 70 + rand() * 90,
+            ry: 18 + rand() * 22,
+            speed: 0.08 + rand() * 0.12,
+            alpha: scene.timeOfDay === 'day' ? 0.08 : 0.06
+          });
+        }
+      }
+      if (kind === 'fog') {
+        for (let i = 0; i < 5; i++) {
+          weatherBg.fog.push({
+            y: h * (0.18 + i * 0.14),
+            amp: 10 + rand() * 16,
+            speed: 0.12 + rand() * 0.1,
+            phase: rand() * Math.PI * 2,
+            thickness: 36 + rand() * 28,
+            alpha: 0.07 + rand() * 0.05
+          });
+        }
+      }
+    }
+
+    function drawWeatherFrame(ts) {
+      const ctx = weatherBg.ctx;
+      if (!ctx) return;
+      const w = weatherBg.width;
+      const h = weatherBg.height;
+      const scene = weatherBg.scene;
+      const dt = weatherBg.lastTs ? Math.min(32, ts - weatherBg.lastTs) / 16.67 : 1;
+      weatherBg.lastTs = ts;
+      ctx.clearRect(0, 0, w, h);
+      if (!scene) return;
+
+      if (scene.effect === 'sun' || scene.effect === 'sun-clouds') {
+        const glow = ctx.createRadialGradient(w * 0.82, h * 0.08, 8, w * 0.82, h * 0.08, Math.max(w, h) * 0.42);
+        glow.addColorStop(0, 'rgba(255, 214, 120, 0.28)');
+        glow.addColorStop(0.45, 'rgba(255, 196, 92, 0.08)');
+        glow.addColorStop(1, 'rgba(255, 196, 92, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      if (scene.effect === 'twilight' || scene.effect === 'twilight-clouds') {
+        const horizon = ctx.createLinearGradient(0, h * 0.42, 0, h);
+        horizon.addColorStop(0, 'rgba(255, 168, 92, 0)');
+        horizon.addColorStop(0.55, 'rgba(214, 112, 92, 0.16)');
+        horizon.addColorStop(1, 'rgba(92, 48, 78, 0.22)');
+        ctx.fillStyle = horizon;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      weatherBg.stars.forEach(star => {
+        const twinkle = weatherBg.reducedMotion ? 0.75 : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.001 * star.speed + star.phase));
+        ctx.fillStyle = `rgba(236, 244, 255, ${0.35 + twinkle * 0.55})`;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      weatherBg.clouds.forEach(cloud => {
+        if (!weatherBg.reducedMotion) {
+          cloud.x += cloud.speed * dt;
+          if (cloud.x - cloud.rx > w) cloud.x = -cloud.rx;
+        }
+        ctx.fillStyle = `rgba(220, 232, 245, ${cloud.alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(cloud.x, cloud.y, cloud.rx, cloud.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      weatherBg.fog.forEach(band => {
+        if (!weatherBg.reducedMotion) band.phase += 0.008 * dt;
+        const y = band.y + Math.sin(band.phase) * band.amp;
+        const fogGrad = ctx.createLinearGradient(0, y - band.thickness, 0, y + band.thickness);
+        fogGrad.addColorStop(0, 'rgba(210, 222, 232, 0)');
+        fogGrad.addColorStop(0.5, `rgba(210, 222, 232, ${band.alpha})`);
+        fogGrad.addColorStop(1, 'rgba(210, 222, 232, 0)');
+        ctx.fillStyle = fogGrad;
+        ctx.fillRect(0, y - band.thickness, w, band.thickness * 2);
+      });
+
+      const angle = weatherBg.windAngle;
+      weatherBg.particles.forEach(p => {
+        if (p.type === 'rain') {
+          if (!weatherBg.reducedMotion) {
+            p.y += p.speed * dt;
+            p.x += p.speed * angle * 0.35 * dt;
+            if (p.y > h + 12) {
+              p.y = -12;
+              p.x = Math.random() * w;
+            }
+            if (p.x > w + 8) p.x = -8;
+          }
+          ctx.strokeStyle = `rgba(196, 220, 240, ${p.alpha})`;
+          ctx.lineWidth = scene.kind === 'drizzle' ? 1 : 1.25;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x + p.len * angle, p.y + p.len);
+          ctx.stroke();
+        } else if (p.type === 'snow') {
+          if (!weatherBg.reducedMotion) {
+            p.phase += 0.02 * dt;
+            p.y += p.speed * dt;
+            p.x += Math.sin(p.phase) * p.sway * dt;
+            if (p.y > h + 6) {
+              p.y = -6;
+              p.x = Math.random() * w;
+            }
+          }
+          ctx.fillStyle = `rgba(236, 244, 255, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      if (scene.kind === 'storm') {
+        if (!weatherBg.reducedMotion) {
+          if (weatherBg.lightning > 0) weatherBg.lightning = Math.max(0, weatherBg.lightning - 0.035 * dt);
+          else if (Math.random() < 0.004) weatherBg.lightning = 0.22;
+        }
+        if (weatherBg.lightning > 0.01) {
+          ctx.fillStyle = `rgba(210, 220, 255, ${weatherBg.lightning})`;
+          ctx.fillRect(0, 0, w, h * 0.42);
+        }
+      }
+    }
+
+    function weatherBgLoop(ts) {
+      if (!weatherBg.running) return;
+      drawWeatherFrame(ts || 0);
+      weatherBg.raf = requestAnimationFrame(weatherBgLoop);
+    }
+
+    function startWeatherBgLoop() {
+      if (weatherBg.reducedMotion || document.hidden || weatherBg.running) {
+        if (weatherBg.reducedMotion) drawWeatherFrame(0);
+        return;
+      }
+      weatherBg.running = true;
+      weatherBg.lastTs = 0;
+      weatherBg.raf = requestAnimationFrame(weatherBgLoop);
+    }
+
+    function stopWeatherBgLoop() {
+      weatherBg.running = false;
+      if (weatherBg.raf) cancelAnimationFrame(weatherBg.raf);
+      weatherBg.raf = 0;
+    }
+
+    function setWeatherScene(scene) {
+      weatherBg.scene = scene;
+      applyScenePalette(scene);
+      seedWeatherParticles(scene);
+      drawWeatherFrame(performance.now());
+      startWeatherBgLoop();
+    }
+
+    function applyLiveWeatherBackground(locData, liveEntry) {
+      const Scene = window.AfyonWeatherScene;
+      if (!Scene) return;
+      const scene = Scene.resolveWeatherScene(liveSceneInput(locData, liveEntry));
+      const wind = liveEntry && Number(liveEntry.wind_kmh);
+      weatherBg.windAngle = Number.isFinite(wind) ? Math.min(0.42, 0.12 + wind / 80) : 0.18;
+      setWeatherScene(scene);
+      window.__afyonWeatherScene = scene;
+    }
+
+    function initWeatherBackground() {
+      weatherBg.canvas = document.getElementById('weatherBgCanvas');
+      if (!weatherBg.canvas) return;
+      weatherBg.ctx = weatherBg.canvas.getContext('2d', { alpha: true });
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      weatherBg.reducedMotion = !!(motion && motion.matches);
+      if (motion && motion.addEventListener) {
+        motion.addEventListener('change', ev => {
+          weatherBg.reducedMotion = !!ev.matches;
+          if (weatherBg.reducedMotion) {
+            stopWeatherBgLoop();
+            drawWeatherFrame(0);
+          } else {
+            startWeatherBgLoop();
+          }
+        });
+      }
+      resizeWeatherCanvas();
+      window.addEventListener('resize', () => {
+        resizeWeatherCanvas();
+        if (weatherBg.scene) seedWeatherParticles(weatherBg.scene);
+        drawWeatherFrame(performance.now());
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopWeatherBgLoop();
+        else startWeatherBgLoop();
+      });
+      startWeatherBgLoop();
     }
 
     function renderTabs() {
@@ -3559,6 +3927,11 @@
         if (solarLive && !solarPlaying && document.visibilityState === 'visible') {
           renderSolarCard();
         }
+        if (document.visibilityState === 'visible' && weatherData && weatherData.locations[selectedLoc]) {
+          const locData = weatherData.locations[selectedLoc];
+          const liveEntry = weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null;
+          applyLiveWeatherBackground(locData, liveEntry);
+        }
       }, 30000);
     }
 
@@ -3568,10 +3941,10 @@
       const today = locData.daily[0];
       const firstHour = locData.hourly_48h[0] || { temp: today.t_max, wind: today.max_wind, wind_dir: today.wind_dir_short, phase: 'NONE' };
 
-      applyDynamicSky(today.card_type);
       renderAlertsBanner(locData);
 
       const liveEntry = weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null;
+      applyLiveWeatherBackground(locData, liveEntry);
       const hasLiveTemp = (liveEntry && liveEntry.temp !== null && liveEntry.temp !== undefined);
       const displayTemp = hasLiveTemp ? Number(liveEntry.temp).toFixed(1) : Number(firstHour.temp).toFixed(1);
 
@@ -3647,7 +4020,7 @@
         const feelsTxt = (feelsH === null || Math.abs(feelsH - Number(h.temp)) < 0.15) ? '' : `${Math.round(feelsH)}°`;
         div.innerHTML = `
           <div class="hour-time">${i === 0 ? 'Şimdi' : h.time}</div>
-          <div class="hour-icon">${phaseIcon(h.phase, h.temp)}</div>
+          <div class="hour-icon">${phaseIcon(h.phase, h.temp, h)}</div>
           <div class="hour-precip">${pTxt}</div>
           <div class="hour-temp">${Math.round(h.temp)}°</div>
           <div class="hour-feels">${feelsTxt}</div>
@@ -3882,6 +4255,7 @@
       if (document.visibilityState === 'visible') loadWeatherData(false);
     }, 300000);
 
+    initWeatherBackground();
     loadWeatherData(true);
     initRadarCard();
     initSolarCard();
