@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afyonhava-v4';
+const CACHE_NAME = 'afyonhava-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -21,11 +21,12 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.url.includes('weather_data.json')) {
-    event.respondWith(fetch(event.request));
+  const url = event.request.url || '';
+  if (url.includes('weather_data.json') || url.includes('api.github.com') || url.includes('raw.githubusercontent.com')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
     return;
   }
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request))
   );
 });

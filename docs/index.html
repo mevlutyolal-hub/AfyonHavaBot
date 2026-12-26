@@ -105,6 +105,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -114,6 +115,7 @@
       letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--text-sub);
+      min-width: 0;
     }
 
     .update-pill {
@@ -129,6 +131,8 @@
       color: var(--text-sub);
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
@@ -140,6 +144,16 @@
     .update-pill.loading {
       border-color: #81d4fa;
       color: #ffffff;
+    }
+
+    .update-pill.stale {
+      border-color: rgba(255, 213, 79, 0.75);
+      color: #ffe082;
+    }
+
+    .update-pill.error {
+      border-color: rgba(239, 154, 154, 0.8);
+      color: #ffcdd2;
     }
 
     .live-dot {
@@ -939,7 +953,9 @@
       const srcEl = document.getElementById('heroSource');
       if (hasLiveTemp) {
         srcEl.className = 'source-pill source-live';
-        srcEl.textContent = `● MGM Canlı Gözlem (${liveEntry.obs_clock || 'Anlık'}) • Tahmin: ${liveEntry.pred_temp}°`;
+        const obsLabel = formatObsStamp(liveEntry);
+        const staleNote = isObsStale(liveEntry) ? ' • gecikmeli' : '';
+        srcEl.textContent = `● MGM Canlı Gözlem (${obsLabel}${staleNote}) • Tahmin: ${liveEntry.pred_temp}°`;
       } else {
         srcEl.className = 'source-pill source-model';
         srcEl.textContent = `5 Model Konsensüs Tahmini`;
@@ -1023,41 +1039,172 @@
 
       renderPrecipArchive(locData.precip_stats);
       renderLocationSynoptic(locData);
+
+      const updateBtn = document.getElementById('updateBtn');
+      if (updateBtn && !updateBtn.classList.contains('loading')) {
+        applyUpdatePillState(weatherData, 'ok');
+      }
+    }
+
+    function weatherJsonSources() {
+      const local = () => './weather_data.json?t=' + Date.now();
+      const remote = [
+        () => 'https://api.github.com/repos/mevlutyolal-hub/AfyonHavaBot/contents/docs/weather_data.json?ref=main&t=' + Date.now(),
+        () => 'https://raw.githubusercontent.com/mevlutyolal-hub/AfyonHavaBot/main/docs/weather_data.json?t=' + Date.now()
+      ];
+      const host = location.hostname || '';
+      if (host === 'localhost' || host === '127.0.0.1') return [local, ...remote];
+      return [...remote, local];
+    }
+
+    let refreshInFlight = false;
+
+    function parseObsDate(entry) {
+      if (!entry) return null;
+      if (entry.obs_iso) {
+        const dt = new Date(entry.obs_iso);
+        if (!Number.isNaN(dt.getTime())) return dt;
+      }
+      return null;
+    }
+
+    function formatObsStamp(entry) {
+      if (!entry) return 'Anlık';
+      const dt = parseObsDate(entry);
+      if (dt) {
+        const parts = new Intl.DateTimeFormat('tr-TR', {
+          timeZone: 'Europe/Istanbul',
+          day: '2-digit',
+          month: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(dt);
+        const pick = type => (parts.find(p => p.type === type) || {}).value || '';
+        return `${pick('day')}.${pick('month')} ${pick('hour')}:${pick('minute')}`;
+      }
+      if (entry.obs_date && entry.obs_clock) return `${entry.obs_date} ${entry.obs_clock}`;
+      return entry.obs_clock || 'Anlık';
+    }
+
+    function newestLiveEntry(data) {
+      const live = (data && data.live_mgm) || {};
+      const preferred = live[selectedLoc] && live[selectedLoc].temp != null ? live[selectedLoc] : null;
+      if (preferred) return preferred;
+      let best = null;
+      Object.values(live).forEach(entry => {
+        if (!entry) return;
+        if (!best) {
+          best = entry;
+          return;
+        }
+        const a = parseObsDate(entry);
+        const b = parseObsDate(best);
+        if (a && b && a > b) best = entry;
+        else if (!b && entry.obs_clock && (!best.obs_clock || entry.obs_clock > best.obs_clock)) best = entry;
+      });
+      return best;
+    }
+
+    function isObsStale(entry) {
+      const dt = parseObsDate(entry);
+      if (!dt) return false;
+      return (Date.now() - dt.getTime()) > (45 * 60 * 1000);
+    }
+
+    function currentStatusLabel(data) {
+      const selectedLive = data && data.live_mgm ? data.live_mgm[selectedLoc] : null;
+      if (selectedLive && selectedLive.temp !== null && selectedLive.temp !== undefined) {
+        const stamp = formatObsStamp(selectedLive);
+        return isObsStale(selectedLive) ? `MGM ${stamp} • gecikmeli` : `MGM ${stamp}`;
+      }
+      if (selectedLoc && selectedLoc.includes('Avdan')) {
+        return (data && data.updated_at) ? `Tahmin ${data.updated_at}` : 'Model tahmini';
+      }
+      const entry = newestLiveEntry(data);
+      if (entry) {
+        const stamp = formatObsStamp(entry);
+        return isObsStale(entry) ? `MGM ${stamp} • gecikmeli` : `MGM ${stamp}`;
+      }
+      return (data && data.updated_at) ? data.updated_at : 'Ölçüm yok';
+    }
+
+    function applyUpdatePillState(data, kind) {
+      const btn = document.getElementById('updateBtn');
+      const labelEl = document.getElementById('updatedAt');
+      btn.classList.remove('loading', 'stale', 'error');
+      if (kind === 'loading') {
+        btn.classList.add('loading');
+        labelEl.textContent = 'Ölçümler alınıyor...';
+        return;
+      }
+      if (kind === 'error') {
+        btn.classList.add('error');
+        labelEl.textContent = data ? currentStatusLabel(data) : 'Bağlantı hatası';
+        return;
+      }
+      const entry = newestLiveEntry(data);
+      if (entry && isObsStale(entry)) btn.classList.add('stale');
+      labelEl.textContent = currentStatusLabel(data);
+    }
+
+    async function fetchWeatherJson() {
+      let lastError = null;
+      for (const makeUrl of weatherJsonSources()) {
+        const url = makeUrl();
+        try {
+          const headers = { 'Accept': 'application/json' };
+          if (url.includes('api.github.com')) {
+            headers['Accept'] = 'application/vnd.github.raw';
+          }
+          const res = await fetch(url, { cache: 'no-store', headers });
+          if (!res.ok) {
+            lastError = new Error('Kaynak yanıt vermedi: ' + res.status);
+            continue;
+          }
+          const data = await res.json();
+          if (data && data.locations) return data;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error('JSON bulunamadı');
     }
 
     async function loadWeatherData(forceRefresh = false) {
+      if (refreshInFlight) return;
+      refreshInFlight = true;
       const btn = document.getElementById('updateBtn');
       const labelEl = document.getElementById('updatedAt');
 
-      if (forceRefresh) {
-        btn.classList.add('loading');
-        labelEl.textContent = 'Yenileniyor...';
+      const startedAt = Date.now();
+      if (forceRefresh || !weatherData) {
+        applyUpdatePillState(weatherData, 'loading');
       }
 
       try {
-        const url = './weather_data.json?t=' + Date.now();
-        const res = await fetch(url, {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache' }
-        });
-        if (!res.ok) throw new Error('JSON bulunamadı');
-        weatherData = await res.json();
+        weatherData = await fetchWeatherJson();
+        if (forceRefresh) {
+          const remain = 450 - (Date.now() - startedAt);
+          if (remain > 0) await new Promise(resolve => setTimeout(resolve, remain));
+        }
         renderTabs();
         renderLocation();
 
         if (forceRefresh) {
-          labelEl.textContent = '✓ Güncellendi';
+          btn.classList.remove('stale', 'error');
+          btn.classList.add('loading');
+          labelEl.textContent = '✓ ' + currentStatusLabel(weatherData);
           setTimeout(() => {
-            btn.classList.remove('loading');
-            labelEl.textContent = weatherData.updated_at;
+            applyUpdatePillState(weatherData, 'ok');
           }, 900);
         } else {
-          btn.classList.remove('loading');
-          labelEl.textContent = weatherData.updated_at;
+          applyUpdatePillState(weatherData, 'ok');
         }
       } catch (err) {
-        btn.classList.remove('loading');
-        labelEl.textContent = weatherData ? weatherData.updated_at : 'Bağlantı hatası';
+        applyUpdatePillState(weatherData, 'error');
+      } finally {
+        refreshInFlight = false;
       }
     }
 
@@ -1067,7 +1214,11 @@
       }
     });
 
-    loadWeatherData();
+    setInterval(() => {
+      if (document.visibilityState === 'visible') loadWeatherData(false);
+    }, 300000);
+
+    loadWeatherData(true);
   </script>
 </body>
 </html>

@@ -51,13 +51,16 @@ def collect_live_comparison_data(
     all_results,
     today_key,
     now,
-    all_stations=("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya")
+    all_stations=("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya"),
+    previous_live=None
 ):
-    live_map = {}
+    live_map = dict(previous_live or {})
 
     for loc_name in all_stations:
         obs = fetch_station_instant_obs(loc_name)
         if not obs or loc_name not in all_results:
+            if loc_name in live_map:
+                print(f"{loc_name}: MGM alınamadı, önceki canlı ölçüm korundu.")
             continue
 
         loc_hourly = all_results[loc_name]["hourly"]
@@ -270,6 +273,8 @@ def export_pwa_weather_json(now, all_results, live_map, synoptic_bullets, precip
     payload = {
         "updated_at": now.strftime("%d.%m.%Y %H:%M"),
         "updated_iso": now.isoformat(),
+        "mgm_updated_at": now.strftime("%d.%m.%Y %H:%M"),
+        "mgm_updated_iso": now.isoformat(),
         "synoptic_html": synoptic_bullets,
         "live_mgm": live_map,
         "locations": {}
@@ -349,11 +354,13 @@ def run():
     save_morning_forecast_log(today_key, all_results)
 
     synoptic_bullets = generate_synoptic_commentary(all_results, loc_name="Emirdağ")
+    previous_live = load_json(WEB_DATA_FILE).get("live_mgm", {})
     live_map = collect_live_comparison_data(
         all_results,
         today_key,
         now,
-        all_stations=("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya")
+        all_stations=("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya"),
+        previous_live=previous_live
     )
     precip_stats = compute_precip_stats(now, all_results, live_map)
 
