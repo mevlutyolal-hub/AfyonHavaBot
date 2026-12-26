@@ -50,7 +50,10 @@ def translate_date_short(date_str):
     return date_str
 
 def deg_to_turkish_wind(deg):
-    deg = deg % 360
+    try:
+        deg = float(deg) % 360
+    except (TypeError, ValueError):
+        return "Bilinmiyor", "-"
     if 337.5 <= deg or deg < 22.5:
         return "Kuzey (Yıldız)", "K"
     elif 22.5 <= deg < 67.5:

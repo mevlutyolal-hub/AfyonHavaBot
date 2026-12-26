@@ -65,6 +65,11 @@ jobs:
             python mgm_fast_update.py
             py_status=$?
             set -e
+            if [ "${py_status}" -ne 0 ] && [ "${py_status}" -ne 2 ]; then
+              echo "MGM betiği çöktü (python=${py_status}), yeniden denenecek (${attempt}/5)."
+              sleep $((attempt * 3))
+              continue
+            fi
             if commit_and_push; then
               echo "MGM güncellemesi kaydedildi (deneme ${attempt}, python=${py_status})."
               exit 0
@@ -91,12 +96,19 @@ jobs:
           set -euo pipefail
           echo "Bir sonraki MGM turu 7 dakika sonra tetiklenecek."
           sleep 420
-          code=$(curl -sS -o /tmp/dispatch.json -w "%{http_code}" -X POST \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/mgm_fast.yml/dispatches" \
-            -d '{"ref":"main"}')
-          echo "workflow_dispatch HTTP ${code}"
-          cat /tmp/dispatch.json || true
-          test "${code}" = "204"
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -sS -o /tmp/dispatch.json -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/mgm_fast.yml/dispatches" \
+              -d '{"ref":"main"}')
+            echo "workflow_dispatch HTTP ${code} (deneme ${attempt})"
+            cat /tmp/dispatch.json || true
+            if [ "${code}" = "204" ]; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "MGM zincir dispatch başarısız."
+          exit 1

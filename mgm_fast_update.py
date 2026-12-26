@@ -8,6 +8,7 @@ from daily_rain_logger import (
     fetch_station_instant_obs,
 )
 from notifier import check_and_send_live_rain_alert
+from scraper_models import atomic_write_json
 
 WEB_DATA_FILE = "docs/weather_data.json"
 STATIONS = ("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya")
@@ -17,6 +18,48 @@ def _obs_is_older(new_obs, prev_obs):
     new_iso = (new_obs or {}).get("obs_iso") or ""
     prev_iso = (prev_obs or {}).get("obs_iso") or ""
     return bool(new_iso and prev_iso and new_iso < prev_iso)
+
+
+def _refresh_precip_stats(stats, now, live_precip):
+    if not stats or live_precip is None:
+        return
+
+    live_v = round(float(live_precip), 1)
+    today_dm = now.strftime("%d.%m")
+    month_name = now.strftime("%m/%Y")
+    series = list(stats.get("last_7_days") or [])
+
+    if not series or series[-1].get("date") != today_dm:
+        for item in series:
+            item["is_today"] = False
+        series.append({"date": today_dm, "mm": live_v, "is_today": True})
+        series = series[-7:]
+        stats["last_7_days"] = series
+        stats["today_mm"] = live_v
+        stats["week_mm"] = round(sum(float(x.get("mm") or 0.0) for x in series), 1)
+        stats["week_rainy_days"] = sum(1 for x in series if float(x.get("mm") or 0.0) >= 0.2)
+        if stats.get("month_name") != month_name:
+            stats["month_name"] = month_name
+            stats["month_mm"] = live_v
+            stats["month_rainy_days"] = 1 if live_v >= 0.2 else 0
+        else:
+            stats["month_mm"] = round(float(stats.get("month_mm") or 0.0) + live_v, 1)
+            if live_v >= 0.2:
+                stats["month_rainy_days"] = int(stats.get("month_rainy_days") or 0) + 1
+        return
+
+    old_today_mm = round(float(stats.get("today_mm", 0.0)), 1)
+    diff_mm = round(live_v - old_today_mm, 1)
+    if diff_mm > 0:
+        stats["today_mm"] = live_v
+        stats["week_mm"] = round(float(stats.get("week_mm", 0.0)) + diff_mm, 1)
+        stats["month_mm"] = round(float(stats.get("month_mm", 0.0)) + diff_mm, 1)
+        series[-1]["mm"] = live_v
+        series[-1]["is_today"] = True
+        stats["last_7_days"] = series
+        if old_today_mm < 0.2 <= live_v:
+            stats["week_rainy_days"] = int(stats.get("week_rainy_days") or 0) + 1
+            stats["month_rainy_days"] = int(stats.get("month_rainy_days") or 0) + 1
 
 
 def run_fast_mgm():
@@ -32,8 +75,12 @@ def run_fast_mgm():
     except Exception as exc:
         print(f"Günlük MGM zirve kaydı güncellenemedi: {exc}")
 
-    with open(WEB_DATA_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(WEB_DATA_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as exc:
+        print(f"docs/weather_data.json okunamadı: {exc}")
+        return 1
 
     live_map = dict(data.get("live_mgm") or {})
     updated = []
@@ -70,16 +117,7 @@ def run_fast_mgm():
         loc_block = data.get("locations", {}).get(loc, {})
         stats = loc_block.get("precip_stats")
         if stats and obs.get("precip") is not None:
-            new_today_mm = round(float(obs["precip"]), 1)
-            old_today_mm = round(float(stats.get("today_mm", 0.0)), 1)
-            diff_mm = round(new_today_mm - old_today_mm, 1)
-
-            if diff_mm > 0:
-                stats["today_mm"] = new_today_mm
-                stats["week_mm"] = round(float(stats.get("week_mm", 0.0)) + diff_mm, 1)
-                stats["month_mm"] = round(float(stats.get("month_mm", 0.0)) + diff_mm, 1)
-                if stats.get("last_7_days"):
-                    stats["last_7_days"][-1]["mm"] = new_today_mm
+            _refresh_precip_stats(stats, now, obs.get("precip"))
 
     data["live_mgm"] = live_map
     data["mgm_fetch"] = {
@@ -104,8 +142,7 @@ def run_fast_mgm():
         data["mgm_checked_iso"] = now.isoformat()
         print("MGM geçici olarak yanıt vermedi; iyi veri üzerine yazılmadı.")
 
-    with open(WEB_DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    atomic_write_json(WEB_DATA_FILE, data)
 
     if live_map:
         try:

@@ -5,7 +5,7 @@ import calendar
 import pandas as pd
 from datetime import datetime, timedelta
 import pytz
-from scraper_models import LOCATIONS, get_retry_session
+from scraper_models import LOCATIONS, atomic_write_json, get_retry_session
 
 ARCHIVE_FILE = "yagis_arsivi.csv"
 FORECAST_LOG_FILE = "forecast_log.json"
@@ -35,7 +35,8 @@ def _load_peaks():
     if os.path.exists(MGM_PEAK_FILE):
         try:
             with open(MGM_PEAK_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+                return data if isinstance(data, dict) else {}
         except Exception:
             return {}
     return {}
@@ -199,8 +200,7 @@ def save_morning_forecast_log(date_str, all_results):
     recent_keys = sorted(logs.keys())[-15:]
     logs = {k: logs[k] for k in recent_keys}
     
-    with open(FORECAST_LOG_FILE, "w", encoding="utf-8") as f:
-        json.dump(logs, f, ensure_ascii=False, indent=2)
+    atomic_write_json(FORECAST_LOG_FILE, logs)
 
 def fetch_mgm_live():
     tz = pytz.timezone("Europe/Istanbul")
@@ -280,8 +280,7 @@ def update_daily_mgm_checkpoint():
     recent_keys = sorted(peaks.keys())[-10:]
     peaks = {k: peaks[k] for k in recent_keys}
 
-    with open(MGM_PEAK_FILE, "w", encoding="utf-8") as f:
-        json.dump(peaks, f, ensure_ascii=False, indent=2)
+    atomic_write_json(MGM_PEAK_FILE, peaks)
 
 def get_mgm_for_target_date(target_date_str, is_past_midnight):
     saved_peaks = _load_peaks().get(target_date_str, {})
@@ -367,18 +366,49 @@ def get_monthly_cumulative_summary(target_day):
     except Exception:
         return None
 
-def get_daily_precipitation_report():
+def archive_has_date(display_date):
+    if not os.path.exists(ARCHIVE_FILE):
+        return False
+    try:
+        with open(ARCHIVE_FILE, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if str(row.get("Tarih", "")).strip() == display_date:
+                    return True
+    except Exception:
+        return False
+    return False
+
+
+def _existing_archive_stations(display_date):
+    found = set()
+    if not os.path.exists(ARCHIVE_FILE):
+        return found
+    try:
+        with open(ARCHIVE_FILE, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if str(row.get("Tarih", "")).strip() == display_date:
+                    found.add(str(row.get("Istasyon", "")).strip())
+    except Exception:
+        return found
+    return found
+
+
+def get_daily_precipitation_report(target_day=None, use_live=None):
     tz = pytz.timezone("Europe/Istanbul")
     now = datetime.now(tz)
-    
-    is_past_midnight = (now.hour < 4)
-    if is_past_midnight:
-        target_day = now - timedelta(days=1)
-    else:
-        target_day = now
-        
+
+    if target_day is None:
+        is_past_midnight = (now.hour < 4)
+        target_day = (now - timedelta(days=1)) if is_past_midnight else now
+        use_live = not is_past_midnight
+    elif use_live is None:
+        use_live = target_day.strftime("%Y-%m-%d") == now.strftime("%Y-%m-%d") and now.hour >= 4
+
     target_date_str = target_day.strftime("%Y-%m-%d")
     display_date = target_day.strftime("%d.%m.%Y")
+    existing_stations = _existing_archive_stations(display_date)
     
     morning_forecasts = {}
     if os.path.exists(FORECAST_LOG_FILE):
@@ -389,10 +419,12 @@ def get_daily_precipitation_report():
         except Exception:
             pass
 
-    mgm_data = get_mgm_for_target_date(target_date_str, is_past_midnight)
+    mgm_data = get_mgm_for_target_date(target_date_str, is_past_midnight=not use_live)
     results = []
     
     for loc, coords in LOCATIONS.items():
+        if loc in existing_stations:
+            continue
         if loc in mgm_data:
             precip_mm = mgm_data[loc]
             source_tag = "MGM"
@@ -408,6 +440,9 @@ def get_daily_precipitation_report():
             "pred_mm": pred_mm,
             "source": source_tag
         })
+
+    if not results:
+        return ""
         
     file_exists = os.path.exists(ARCHIVE_FILE)
     with open(ARCHIVE_FILE, "a", newline="", encoding="utf-8") as f:

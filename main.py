@@ -3,7 +3,7 @@ import json
 import pandas as pd
 from datetime import datetime, timedelta
 import pytz
-from scraper_models import LOCATIONS, fetch_multimodel_data
+from scraper_models import LOCATIONS, atomic_write_json, fetch_multimodel_data
 from analyzer import (
     analyze_location,
     generate_synoptic_commentary,
@@ -15,11 +15,12 @@ from daily_rain_logger import (
     save_morning_forecast_log,
     update_daily_mgm_checkpoint,
     fetch_station_instant_obs,
-    fetch_reanalysis_daily_precip,
     ARCHIVE_FILE,
-    MGM_PEAK_FILE
+    MGM_PEAK_FILE,
+    MGM_STATIONS,
+    archive_has_date
 )
-from notifier import check_and_send_forecast_alerts, check_and_send_live_rain_alert
+from notifier import check_and_send_forecast_alerts, check_and_send_live_rain_alert, send_ntfy_push
 
 STATE_FILE = "alert_state.json"
 WEB_DATA_FILE = "docs/weather_data.json"
@@ -34,11 +35,7 @@ def load_json(path):
     return {}
 
 def save_json(path, data):
-    parent = os.path.dirname(path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    atomic_write_json(path, data)
 
 def _get_current_hour_row(df_hourly, now):
     now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
@@ -70,14 +67,11 @@ def collect_live_comparison_data(
         pred_wind = round(float(curr_row["wind"]))
         _, pred_w_short = deg_to_turkish_wind(curr_row["wind_dir"])
 
-        coords = LOCATIONS[loc_name]
-        try:
-            pred_cum_precip = fetch_reanalysis_daily_precip(coords["lat"], coords["lon"], today_key)
-        except Exception:
-            pred_cum_precip = round(float(curr_row["precip"]), 1)
+        daily_list = all_results[loc_name].get("daily") or []
+        pred_day_precip = round(float(daily_list[0]["total_precip"]), 1) if daily_list else round(float(curr_row["precip"]), 1)
 
         obs["pred_temp"] = pred_temp
-        obs["pred_precip"] = pred_cum_precip
+        obs["pred_precip"] = pred_day_precip
         obs["pred_wind"] = pred_wind
         obs["pred_wind_dir"] = pred_w_short
         live_map[loc_name] = obs
@@ -171,7 +165,8 @@ def compute_precip_stats(now, all_results, live_map):
             "month_mm": month_mm,
             "month_rainy_days": month_rainy_days,
             "month_name": now.strftime("%m/%Y"),
-            "last_7_days": week_series
+            "last_7_days": week_series,
+            "source": "MGM" if loc in MGM_STATIONS else "Radar/Grid"
         }
 
     return stats_by_loc
@@ -333,23 +328,51 @@ def run():
 
     update_daily_mgm_checkpoint()
 
-    report_day_key = (now - timedelta(days=1)).strftime("%Y-%m-%d") if current_hour < 4 else today_key
     state = load_json(STATE_FILE)
 
     force_midnight = os.environ.get("FORCE_MIDNIGHT", "false").lower() == "true"
-    midnight_already_sent = (state.get("last_midnight_date") == report_day_key)
     in_night_window = (current_hour == 22 and current_minute >= 35) or (current_hour == 23) or (0 <= current_hour <= 3)
-    is_midnight_archive = force_midnight or (in_night_window and not midnight_already_sent)
+    yesterday = now - timedelta(days=1)
+    yesterday_disp = yesterday.strftime("%d.%m.%Y")
+    today_disp = now.strftime("%d.%m.%Y")
 
-    if is_midnight_archive:
-        get_daily_precipitation_report()
-        state["last_midnight_date"] = report_day_key
-        save_json(STATE_FILE, state)
+    archive_jobs = []
+    if force_midnight:
+        if current_hour < 4:
+            archive_jobs.append((yesterday, False, yesterday.strftime("%Y-%m-%d")))
+        else:
+            archive_jobs.append((now, True, today_key))
+    else:
+        # Gece penceresi GitHub gecikmesiyle kaçarsa öğlene kadar dünü tamamla.
+        if not archive_has_date(yesterday_disp) and (in_night_window or current_hour < 12):
+            archive_jobs.append((yesterday, False, yesterday.strftime("%Y-%m-%d")))
+        if in_night_window and current_hour >= 22 and not archive_has_date(today_disp):
+            archive_jobs.append((now, True, today_key))
+
+    for target_day, use_live, day_key in archive_jobs:
+        report_text = get_daily_precipitation_report(target_day=target_day, use_live=use_live)
+        if report_text:
+            plain = (
+                report_text.replace("<b>", "")
+                .replace("</b>", "")
+                .replace("<i>", "")
+                .replace("</i>", "")
+            )
+            send_ntfy_push("Gün Sonu Yağış Karnesi", plain, priority="default", tags="bar_chart")
+            state["last_midnight_date"] = day_key
+            save_json(STATE_FILE, state)
 
     all_results = {}
+    failed_locs = []
     for loc in LOCATIONS.keys():
-        df, _ = fetch_multimodel_data(loc)
-        all_results[loc] = analyze_location(df)
+        try:
+            df, _ = fetch_multimodel_data(loc)
+            all_results[loc] = analyze_location(df)
+        except Exception as exc:
+            failed_locs.append(loc)
+            print(f"{loc}: model verisi alınamadı: {exc}")
+    if failed_locs:
+        raise RuntimeError(f"Eksik model verisi: {', '.join(failed_locs)}")
 
     save_morning_forecast_log(today_key, all_results)
 
