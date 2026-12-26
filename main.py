@@ -4,6 +4,7 @@ import pandas as pd
 from datetime import datetime, timedelta
 import pytz
 from scraper_models import LOCATIONS, atomic_write_json, fetch_multimodel_data
+from europe_synoptic import resolve_europe_synoptic
 from analyzer import (
     analyze_location,
     generate_synoptic_commentary,
@@ -375,6 +376,7 @@ def export_pwa_weather_json(
     precip_stats,
     model_scorecard=None,
     precip_archive=None,
+    europe_synoptic=None,
 ):
     elev_map = {
         "Emirdağ": 980,
@@ -401,6 +403,8 @@ def export_pwa_weather_json(
     }
     if model_scorecard:
         payload["model_scorecard"] = model_scorecard
+    if isinstance(europe_synoptic, dict) and europe_synoptic.get("days"):
+        payload["europe_synoptic"] = europe_synoptic
 
     for loc, res in all_results.items():
         df_h = res["hourly"]
@@ -556,7 +560,8 @@ def run():
         print(f"Model sabah yağış kaydı yazılamadı: {exc}")
 
     synoptic_bullets = generate_synoptic_commentary(all_results, loc_name="Emirdağ")
-    previous_live = load_json(WEB_DATA_FILE).get("live_mgm", {})
+    previous_web = load_json(WEB_DATA_FILE)
+    previous_live = previous_web.get("live_mgm", {})
     live_map = collect_live_comparison_data(
         all_results,
         today_key,
@@ -573,6 +578,8 @@ def run():
     except Exception as exc:
         print(f"Model doğruluk karnesi güncellenemedi: {exc}")
 
+    europe_synoptic = resolve_europe_synoptic(previous_web.get("europe_synoptic"))
+
     export_pwa_weather_json(
         now,
         all_results,
@@ -581,6 +588,7 @@ def run():
         precip_stats,
         model_scorecard=model_scorecard,
         precip_archive=precip_archive,
+        europe_synoptic=europe_synoptic,
     )
     check_and_send_forecast_alerts(all_results, live_map, now)
     check_and_send_live_rain_alert(live_map, now)
