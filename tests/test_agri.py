@@ -574,8 +574,9 @@ process.stdout.write(JSON.stringify({
         )
         self.assertEqual(payload["level"], "yok")
         self.assertIn("48 saatte don yok", payload["guidance"])
-        self.assertIn("31.12", payload["guidance"])
-        self.assertIn("-2.0°C", payload["guidance"])
+        self.assertIn("Sonrasında don bekleniyor: 31.12 (-2.0°C).", payload["guidance"])
+        self.assertNotIn("31.12'de", payload["guidance"])
+        self.assertNotIn("31.12'te", payload["guidance"])
         self.assertNotIn("Don bekleniyor", payload["summary"])
         self.assertNotIn("5 günde don", payload["summary"])
 

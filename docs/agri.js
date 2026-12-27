@@ -343,11 +343,11 @@
     if (!later) return frost;
     const next = Object.assign({}, frost, { later_date: later.date, later_min: later.min });
     if (frost.level === 'yok') {
-      next.guidance = `Önümüzdeki 48 saatte don yok. ${later.date}'de sıcaklığın ${formatTemp(later.min)}'ye düşmesi bekleniyor.`;
+      next.guidance = `Önümüzdeki 48 saatte don yok. Sonrasında don bekleniyor: ${later.date} (${formatTemp(later.min)}).`;
       return next;
     }
     if (frost.min_temp !== null && later.min < frost.min_temp) {
-      next.guidance = `${frost.guidance} ${later.date}'de sıcaklık ${formatTemp(later.min)}'ye inebilir.`;
+      next.guidance = `${frost.guidance} Sonrasında don bekleniyor: ${later.date} (${formatTemp(later.min)}).`;
     }
     return next;
   }
