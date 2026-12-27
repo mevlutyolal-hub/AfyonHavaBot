@@ -1323,6 +1323,14 @@
       margin-bottom: 10px;
     }
 
+    .syn-ai-note,
+    .eu-ai-note {
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--text-sub);
+      margin: -4px 0 8px;
+    }
+
     .eu-meta {
       display: flex;
       flex-direction: column;
@@ -1984,6 +1992,7 @@
         <span class="syn-badge info" id="europeRegimeBadge">Dengeli</span>
       </div>
       <div class="eu-headline" id="europeHeadline"></div>
+      <div class="eu-ai-note" id="europeAiNote" hidden>Yapay zeka destekli özet</div>
       <div class="eu-days" id="europeDayStrip"></div>
       <div class="eu-day-detail" id="europeDayDetail" hidden></div>
       <button type="button" class="detail-toggle" id="europeDetailsToggle" aria-expanded="false" aria-controls="europeDetailsPanel" style="margin-top:10px;">Teknik Detayları Göster ▾</button>
@@ -2678,6 +2687,12 @@
           summary.textContent = structured.summary;
           synList.appendChild(summary);
         }
+        if (structured.ai_assisted) {
+          const aiNote = document.createElement('div');
+          aiNote.className = 'syn-ai-note';
+          aiNote.textContent = 'Yapay zeka destekli özet';
+          synList.appendChild(aiNote);
+        }
 
         const badges = Array.isArray(structured.badges) ? structured.badges : [];
         if (badges.length > 0) {
@@ -2853,6 +2868,10 @@
       );
 
       document.getElementById('europeHeadline').textContent = block.headline || '';
+      const europeAiNote = document.getElementById('europeAiNote');
+      if (europeAiNote) {
+        europeAiNote.hidden = !block.ai_assisted;
+      }
 
       const arrival = block.arrival_window;
       const arrivalEl = document.getElementById('europeArrivalNote');

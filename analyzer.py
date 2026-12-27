@@ -1851,11 +1851,14 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
         "pressure": p_info,
     }
 
-def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
-    report = generate_synoptic_report(all_results, loc_name=loc_name)
-    if not report.get("items"):
+def commentary_from_report(report):
+    if not report or not report.get("items"):
         return "• Sinoptik veri hazırlanamadı."
     lines = [f"📌 <b>Özet:</b> {report['summary']}"]
     for item in report["items"]:
         lines.append(f"{item['icon']} <b>{item['title']}:</b> {item['html']}")
     return "\n".join(lines)
+
+
+def generate_synoptic_commentary(all_results, loc_name="Emirdağ"):
+    return commentary_from_report(generate_synoptic_report(all_results, loc_name=loc_name))

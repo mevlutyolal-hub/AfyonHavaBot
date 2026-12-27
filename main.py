@@ -7,6 +7,7 @@ from scraper_models import LOCATIONS, atomic_write_json, fetch_multimodel_data
 from europe_synoptic import resolve_europe_synoptic
 from analyzer import (
     analyze_location,
+    commentary_from_report,
     generate_synoptic_commentary,
     generate_synoptic_report,
     deg_to_turkish_wind,
@@ -17,6 +18,7 @@ from analyzer import (
     TR_MONTHS_SHORT,
     _finite_number,
 )
+from synoptic_ai import enhance_synoptic_texts
 from daily_rain_logger import (
     get_daily_precipitation_report,
     save_morning_forecast_log,
@@ -418,6 +420,7 @@ def export_pwa_weather_json(
     model_scorecard=None,
     precip_archive=None,
     europe_synoptic=None,
+    synoptic_reports=None,
 ):
     elev_map = {
         "Emirdağ": 980,
@@ -491,8 +494,12 @@ def export_pwa_weather_json(
             daily_copy[0]["t_max"] = max(daily_copy[0]["t_max"], lt_round)
             daily_copy[0]["t_min"] = min(daily_copy[0]["t_min"], lt_round)
 
-        loc_report = generate_synoptic_report(all_results, loc_name=loc)
-        loc_synoptic = generate_synoptic_commentary(all_results, loc_name=loc)
+        loc_report = None
+        if isinstance(synoptic_reports, dict):
+            loc_report = synoptic_reports.get(loc)
+        if not isinstance(loc_report, dict):
+            loc_report = generate_synoptic_report(all_results, loc_name=loc)
+        loc_synoptic = commentary_from_report(loc_report)
         loc_alerts = build_station_alerts(loc, res, live_obs, now)
         agri_outdoor = compute_agri_outdoor(df_h, now=now)
         model_breakdown = build_model_breakdown(res.get("raw"))
@@ -600,8 +607,11 @@ def run():
     except Exception as exc:
         print(f"Model sabah yağış kaydı yazılamadı: {exc}")
 
-    synoptic_bullets = generate_synoptic_commentary(all_results, loc_name="Emirdağ")
     previous_web = load_json(WEB_DATA_FILE)
+    synoptic_reports = {
+        loc: generate_synoptic_report(all_results, loc_name=loc)
+        for loc in all_results
+    }
     previous_live = previous_web.get("live_mgm", {})
     live_map = collect_live_comparison_data(
         all_results,
@@ -620,6 +630,17 @@ def run():
         print(f"Model doğruluk karnesi güncellenemedi: {exc}")
 
     europe_synoptic = resolve_europe_synoptic(previous_web.get("europe_synoptic"))
+    try:
+        synoptic_reports, europe_synoptic = enhance_synoptic_texts(
+            synoptic_reports,
+            europe_synoptic,
+            now=now,
+        )
+    except Exception:
+        print("Sinoptik yapay zeka adımı atlandı; kural tabanlı metin kullanılıyor.")
+
+    emirdag_report = synoptic_reports.get("Emirdağ") or next(iter(synoptic_reports.values()), None)
+    synoptic_bullets = commentary_from_report(emirdag_report)
 
     export_pwa_weather_json(
         now,
@@ -630,6 +651,7 @@ def run():
         model_scorecard=model_scorecard,
         precip_archive=precip_archive,
         europe_synoptic=europe_synoptic,
+        synoptic_reports=synoptic_reports,
     )
     check_and_send_forecast_alerts(all_results, live_map, now)
     check_and_send_live_rain_alert(live_map, now)
