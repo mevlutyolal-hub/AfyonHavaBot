@@ -137,9 +137,10 @@ class SolarUiContractTests(unittest.TestCase):
     def test_service_worker_caches_solar_js(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v27", sw)
+        self.assertIn("afyonhava-v28", sw)
         self.assertIn("./solar.js", sw)
         self.assertIn("./agri.js", sw)
+        self.assertNotIn("afyonhava-v27", sw)
         self.assertNotIn("afyonhava-v26", sw)
         self.assertNotIn("afyonhava-v23", sw)
         self.assertNotIn("afyonhava-v22", sw)

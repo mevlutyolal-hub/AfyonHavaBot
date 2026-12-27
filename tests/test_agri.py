@@ -65,13 +65,17 @@ const out = {
 process.stdout.write(JSON.stringify(out));
 """
         )
-        self.assertEqual(payload["emirdag"], ["bugday", "arpa", "pancar", "patates", "aycicegi", "hashas"])
+        self.assertEqual(payload["emirdag"], ["bugday", "arpa", "pancar", "patates", "aycicegi", "hashas", "misir"])
         self.assertIn("pancar", payload["bolvadin"])
         self.assertIn("hashas", payload["bolvadin"])
+        self.assertIn("misir", payload["bolvadin"])
         self.assertEqual(payload["bayat"][0], "bugday")
         self.assertIn("visne", payload["bayat"])
+        self.assertIn("misir", payload["bayat"])
         self.assertEqual(payload["kemerkaya"], payload["bolvadin"])
         self.assertEqual(payload["avdan"], payload["bolvadin"])
+        for station in ("emirdag", "bolvadin", "bayat", "kemerkaya", "avdan"):
+            self.assertIn("misir", payload[station])
 
     def test_december_stages_are_winter_for_cereals_and_poppy(self):
         payload = _run_agri(
@@ -83,6 +87,7 @@ process.stdout.write(JSON.stringify({
   pancar: Agri.cropStage('pancar', 12),
   patates: Agri.cropStage('patates', 12),
   aycicegi: Agri.cropStage('aycicegi', 12),
+  misir: Agri.cropStage('misir', 12),
   visne: Agri.cropStage('visne', 12),
   visneApril: Agri.cropStage('visne', 4),
   bugdayJuly: Agri.cropStage('bugday', 7),
@@ -95,6 +100,7 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(payload["pancar"]["id"], "bos")
         self.assertEqual(payload["patates"]["id"], "depo")
         self.assertEqual(payload["aycicegi"]["id"], "bos")
+        self.assertEqual(payload["misir"]["id"], "bos")
         self.assertEqual(payload["visne"]["id"], "dinlenme")
         self.assertEqual(payload["visneApril"]["id"], "cicek")
         self.assertEqual(payload["bugdayJuly"]["id"], "hasat")
@@ -266,7 +272,7 @@ process.stdout.write(JSON.stringify({
             {"loc": loc, "live": data["live_mgm"]["Emirdağ"]},
         )
         self.assertTrue(report["ok"])
-        self.assertGreaterEqual(report["crops"], 6)
+        self.assertGreaterEqual(report["crops"], 7)
         self.assertTrue(report["summary"])
 
     def test_null_live_fields_are_missing_not_zero(self):
@@ -640,11 +646,83 @@ process.stdout.write(JSON.stringify(hashas));
         ):
             self.assertNotIn(phrase, src)
 
-    def test_service_worker_caches_agri_js_as_v27(self):
+    def test_misir_stages_and_weather_advice(self):
+        payload = _run_agri(
+            """
+function report(month, hours, daily, stats) {
+  return Agri.buildReport({
+    station: 'Emirdağ',
+    nowParts: { year: 2026, month, day: 12, hour: 10, minute: 0, second: 0 },
+    hours,
+    locData: { hourly_48h: hours, daily, precip_stats: stats }
+  }).crops.find(c => c.id === 'misir');
+}
+process.stdout.write(JSON.stringify({
+  april: Agri.cropStage('misir', 4),
+  may: Agri.cropStage('misir', 5),
+  june: Agri.cropStage('misir', 6),
+  july: Agri.cropStage('misir', 7),
+  august: Agri.cropStage('misir', 8),
+  september: Agri.cropStage('misir', 9),
+  december: Agri.cropStage('misir', 12),
+  mayFrost: report(5, input.frostHours, input.frostDaily, { week_mm: 2, today_mm: 0 }),
+  julyDry: report(7, input.dryHours, input.dryDaily, { week_mm: 1, today_mm: 0 }),
+  augustHeat: report(8, input.heatHours, input.heatDaily, { week_mm: 10, today_mm: 0 }),
+  juneWind: report(6, input.windHours, input.windDaily, { week_mm: 10, today_mm: 0 }),
+  septemberWet: report(9, input.wetHours, input.wetDaily, { week_mm: 8, today_mm: 2 }),
+  decemberWet: report(12, input.winterHours, input.winterDaily, { week_mm: 7, today_mm: 3 }),
+  note: Agri.buildReport({
+    station: 'Emirdağ',
+    nowParts: { year: 2026, month: 12, day: 27, hour: 10, minute: 0, second: 0 },
+    hours: input.winterHours,
+    locData: { hourly_48h: input.winterHours, daily: input.winterDaily, precip_stats: { week_mm: 7, today_mm: 3 } }
+  }).regionNote
+}));
+""",
+            {
+                "frostHours": _hours(datetime(2026, 5, 12, 10, 0), 48, temp=6.0, humidity=60.0),
+                "frostDaily": [{"date": "12.05 (Tue)", "t_min": -1.0, "t_max": 12, "total_precip": 0, "total_snow": 0}],
+                "dryHours": _hours(datetime(2026, 7, 12, 10, 0), 48, temp=28.0, humidity=35.0),
+                "dryDaily": [
+                    {"date": "12.07 (Sun)", "t_min": 16, "t_max": 30, "total_precip": 0, "total_snow": 0},
+                    {"date": "13.07 (Mon)", "t_min": 17, "t_max": 31, "total_precip": 0, "total_snow": 0},
+                    {"date": "14.07 (Tue)", "t_min": 16, "t_max": 30, "total_precip": 0, "total_snow": 0},
+                    {"date": "15.07 (Wed)", "t_min": 15, "t_max": 29, "total_precip": 0, "total_snow": 0},
+                    {"date": "16.07 (Thu)", "t_min": 16, "t_max": 30, "total_precip": 0, "total_snow": 0},
+                ],
+                "heatHours": _hours(datetime(2026, 8, 12, 10, 0), 48, temp=33.0, humidity=30.0),
+                "heatDaily": [{"date": "12.08 (Wed)", "t_min": 18, "t_max": 34, "total_precip": 3, "total_snow": 0}],
+                "windHours": _hours(datetime(2026, 6, 12, 10, 0), 48, temp=22.0, humidity=45.0, wind=34.0, gust=42.0),
+                "windDaily": [{"date": "12.06 (Fri)", "t_min": 12, "t_max": 24, "total_precip": 3, "total_snow": 0}],
+                "wetHours": _hours(datetime(2026, 9, 12, 10, 0), 48, temp=18.0, humidity=88.0, precip=0.4, phase="RAIN"),
+                "wetDaily": [{"date": "12.09 (Sat)", "t_min": 10, "t_max": 20, "total_precip": 6, "total_snow": 0}],
+                "winterHours": _hours(datetime(2026, 12, 27, 10, 0), 48, temp=4.0, humidity=80.0),
+                "winterDaily": [{"date": "27.12 (Sun)", "t_min": 1, "t_max": 6, "total_precip": 5, "total_snow": 0}],
+            },
+        )
+        # frost hours need a cold night
+        self.assertEqual(payload["april"]["id"], "ekim")
+        self.assertEqual(payload["may"]["id"], "cikis")
+        self.assertEqual(payload["june"]["id"], "gelisim")
+        self.assertEqual(payload["july"]["id"], "tepe")
+        self.assertEqual(payload["august"]["id"], "dane")
+        self.assertEqual(payload["september"]["id"], "hasat")
+        self.assertEqual(payload["december"]["id"], "bos")
+        self.assertIn("don", payload["mayFrost"]["advice"].lower())
+        self.assertIn("su", payload["julyDry"]["advice"].lower())
+        self.assertTrue("sıcak" in payload["augustHeat"]["advice"].lower() or "sicak" in payload["augustHeat"]["advice"].lower())
+        self.assertIn("rüzgâr", payload["juneWind"]["advice"].lower())
+        self.assertTrue("nem" in payload["septemberWet"]["advice"].lower() or "yağış" in payload["septemberWet"]["advice"].lower())
+        self.assertIn("tarlada yok", payload["decemberWet"]["advice"].lower())
+        self.assertNotEqual(payload["decemberWet"]["advice"], "")
+        self.assertIn("mısır", payload["note"].lower())
+
+    def test_service_worker_caches_agri_js_as_v28(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v27", sw)
+        self.assertIn("afyonhava-v28", sw)
         self.assertIn("./agri.js", sw)
+        self.assertNotIn("afyonhava-v27", sw)
         self.assertNotIn("afyonhava-v26", sw)
 
 

@@ -20,23 +20,24 @@
     patates: { id: 'patates', name: 'Patates' },
     aycicegi: { id: 'aycicegi', name: 'Ayçiçeği' },
     hashas: { id: 'hashas', name: 'Haşhaş' },
-    visne: { id: 'visne', name: 'Vişne' }
+    visne: { id: 'visne', name: 'Vişne' },
+    misir: { id: 'misir', name: 'Mısır' }
   };
 
   const STATION_CROPS = {
-    'Emirdağ': ['bugday', 'arpa', 'pancar', 'patates', 'aycicegi', 'hashas'],
-    'Bolvadin': ['bugday', 'arpa', 'pancar', 'patates', 'hashas', 'visne'],
-    'Bayat': ['bugday', 'arpa', 'patates', 'aycicegi', 'hashas', 'visne'],
-    'Kemerkaya': ['bugday', 'arpa', 'pancar', 'patates', 'hashas', 'visne'],
-    'Avdan (Kemerkaya)': ['bugday', 'arpa', 'pancar', 'patates', 'hashas', 'visne']
+    'Emirdağ': ['bugday', 'arpa', 'pancar', 'patates', 'aycicegi', 'hashas', 'misir'],
+    'Bolvadin': ['bugday', 'arpa', 'pancar', 'patates', 'hashas', 'visne', 'misir'],
+    'Bayat': ['bugday', 'arpa', 'patates', 'aycicegi', 'hashas', 'visne', 'misir'],
+    'Kemerkaya': ['bugday', 'arpa', 'pancar', 'patates', 'hashas', 'visne', 'misir'],
+    'Avdan (Kemerkaya)': ['bugday', 'arpa', 'pancar', 'patates', 'hashas', 'visne', 'misir']
   };
 
   const STATION_NOTES = {
-    'Emirdağ': 'Emirdağ’da en çok şeker pancarı, patates, buğday, arpa ve ayçiçeği ekilir; haşhaş da vardır.',
-    'Bolvadin': 'Bolvadin’de şeker pancarı, patates, arpa ve buğday öndedir; haşhaş ve vişne de yetişir.',
-    'Bayat': 'Bayat’ta tarlanın çoğu buğday ve arpadır; patates, ayçiçeği, haşhaş ve vişne de üretilir.',
-    'Kemerkaya': 'Kemerkaya, Bolvadin ovasındadır. Buğday, arpa, şeker pancarı, patates ve haşhaş öne çıkar.',
-    'Avdan (Kemerkaya)': 'Avdan yaylası daha serin ve rüzgârlıdır. Ürünler Bolvadin ile aynıdır; don daha erken gelir.'
+    'Emirdağ': 'Emirdağ’da en çok şeker pancarı, patates, buğday, arpa ve ayçiçeği ekilir; haşhaş ve mısır da vardır.',
+    'Bolvadin': 'Bolvadin’de şeker pancarı, patates, arpa ve buğday öndedir; haşhaş, vişne ve mısır da yetişir.',
+    'Bayat': 'Bayat’ta tarlanın çoğu buğday ve arpadır; patates, ayçiçeği, haşhaş, vişne ve mısır da üretilir.',
+    'Kemerkaya': 'Kemerkaya, Bolvadin ovasındadır. Buğday, arpa, şeker pancarı, patates, haşhaş ve mısır öne çıkar.',
+    'Avdan (Kemerkaya)': 'Avdan yaylası daha serin ve rüzgârlıdır. Ürünler Bolvadin ile aynıdır, mısır da ekilir; don daha erken gelir.'
   };
 
   function finite(value) {
@@ -200,6 +201,15 @@
       if (month === 6) return { id: 'gelisim', label: 'Boylanma' };
       if (month === 7) return { id: 'cicek', label: 'Çiçeklenme' };
       if (month === 8 || month === 9) return { id: 'hasat', label: 'Hasat dönemi' };
+      return { id: 'bos', label: 'Tarla boş' };
+    }
+    if (cropId === 'misir') {
+      if (month === 4) return { id: 'ekim', label: 'Ekim başlangıcı' };
+      if (month === 5) return { id: 'cikis', label: 'Çıkış' };
+      if (month === 6) return { id: 'gelisim', label: 'Vejetatif gelişme' };
+      if (month === 7) return { id: 'tepe', label: 'Tepe ve koçan püskülü' };
+      if (month === 8) return { id: 'dane', label: 'Dane dolumu' };
+      if (month === 9 || month === 10) return { id: 'hasat', label: 'Hasat dönemi' };
       return { id: 'bos', label: 'Tarla boş' };
     }
     if (cropId === 'visne') {
@@ -839,6 +849,44 @@
     return `Ayçiçeği için işleri yağış ve rüzgâra göre planlayın.`;
   }
 
+  function misirAdvice(stage, wx) {
+    if (stage.id === 'bos') {
+      if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
+        return `Mısır tarlada yok. 5 günlük yağış ${formatMm(wx.precip5d)}; kış yağışı mısır tarlasında nem bırakıyor.`;
+      }
+      return `Mısır tarlada yok. Kış yağışı az; mısır tarlasında nem düşük kalabilir.`;
+    }
+    if (stage.id === 'ekim' || stage.id === 'cikis') {
+      if (wx.min5d !== null && wx.min5d <= 0) return `Mısır çıkışında don fideyi yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan ekmeyin.`;
+      if (wx.wetSoil) return `Mısır ekiminde yağış toplamı ${formatMm(wx.accumMm)}. Çamurlu tarla çıkışı bozar; tava gelmeden ekmeyin.`;
+      return `Mısır ekim ve çıkış döneminde. Ilık toprak ve yeterli nem uygundur.`;
+    }
+    if (stage.id === 'gelisim') {
+      if (wx.drySpell) return `Mısır vejetatif gelişmede su ister. Yağış az; toprak nemini kontrol edin.`;
+      if (wx.windy) return `Mısır boylanırken rüzgâr ${Math.round(wx.maxWind || 0)} km/s; yatma olabilir.`;
+      if (wx.heat) return `Mısır gelişirken sıcaklık ${formatTemp(wx.max5d)}'ye çıkabilir; sıcak stresi büyümeyi yavaşlatır.`;
+      return `Mısır vejetatif gelişme döneminde. Yağış ve rüzgârı izleyin; henüz püskül yok.`;
+    }
+    if (stage.id === 'tepe') {
+      if (wx.drySpell) return `Mısır tepe ve koçan püskülü döneminde su ister. Yağış az; bu dönemde kuraklık dane tutumunu düşürür.`;
+      if (wx.heat) return `Mısır püskül döneminde. Sıcaklık ${formatTemp(wx.max5d)}'ye çıkabilir; aşırı sıcak döllenmeyi zorlaştırır.`;
+      if (wx.windy) return `Mısır püskül döneminde. Rüzgâr ${Math.round(wx.maxWind || 0)} km/s; bitki yatabilir.`;
+      return `Mısır tepe ve koçan püskülü döneminde. Yağış ve sıcaklığı izleyin.`;
+    }
+    if (stage.id === 'dane') {
+      if (wx.drySpell) return `Mısır dane dolumunda. Yağış az; su stresi daneyi küçültür.`;
+      if (wx.heat) return `Mısır dane dolumunda. Sıcaklık ${formatTemp(wx.max5d)}'ye çıkabilir; sıcak hava dolumu kısaltır.`;
+      if (wx.windy) return `Mısır dane dolumunda. Rüzgâr ${Math.round(wx.maxWind || 0)} km/s; yatma hasadı zorlaştırır.`;
+      return `Mısır dane dolumu döneminde. Yağış ve sıcaklığı izleyin.`;
+    }
+    if (stage.id === 'hasat') {
+      if (wx.precip48 >= 2 || wx.humid) return `Mısır hasadında yağış ve nem daneyi ıslatır. 48 saatte ${formatMm(wx.precip48)} yağış var; dane kuruyunca biçin.`;
+      if (wx.min5d !== null && wx.min5d <= 0) return `Mısır hasadında 5 günde en düşük ${formatTemp(wx.min5d)}. Geç hasatta don ve yüksek nem birlikte sorun olur.`;
+      return `Mısır hasat döneminde. Kuru hava ve düşük dane nemi hasat için uygundur.`;
+    }
+    return `Mısır için işleri yağış ve dona göre planlayın.`;
+  }
+
   function visneAdvice(stage, wx) {
     if (stage.id === 'dinlenme') {
       if (wx.max5d !== null && wx.max5d >= 15) return `Vişne kış dinlenmesinde. 5 günde ${formatTemp(wx.max5d)}'ye çıkabilir; uzun ılık dönem tomurcuğu erken uyandırır, ardından don risklidir.`;
@@ -875,13 +923,14 @@
     if (cropId === 'pancar') return pancarAdvice(stage, wx);
     if (cropId === 'patates') return patatesAdvice(stage, wx);
     if (cropId === 'aycicegi') return aycicegiAdvice(stage, wx);
+    if (cropId === 'misir') return misirAdvice(stage, wx);
     if (cropId === 'visne') return visneAdvice(stage, wx);
     return 'Bu ürün için hava durumunu izleyin.';
   }
 
   function cropTone(cropId, stage, wx) {
     if (cropId === 'visne' && (stage.id === 'cicek' || stage.id === 'tomurcuk') && wx.min5d !== null && wx.min5d <= 0) return 'alert';
-    if ((cropId === 'pancar' || cropId === 'patates' || cropId === 'aycicegi') && (stage.id === 'cikis' || stage.id === 'ekim' || stage.id === 'dikim') && wx.min5d !== null && wx.min5d <= 0) return 'alert';
+    if ((cropId === 'pancar' || cropId === 'patates' || cropId === 'aycicegi' || cropId === 'misir') && (stage.id === 'cikis' || stage.id === 'ekim' || stage.id === 'dikim') && wx.min5d !== null && wx.min5d <= 0) return 'alert';
     if (stage.id === 'hasat' && (wx.precip48 >= 2 || wx.wetSoil)) return 'warn';
     if (cropId === 'arpa' && stage.id === 'kis' && wx.min5d !== null && wx.min5d <= -8) return 'warn';
     if (cropId === 'bugday' && stage.id === 'kis' && wx.min5d !== null && wx.min5d <= -12) return 'warn';
@@ -892,7 +941,7 @@
   function cropFrostRisk(cropId, stageId, minTemp) {
     if (minTemp === null || minTemp === undefined || minTemp > 0) return false;
     if (cropId === 'visne' && (stageId === 'tomurcuk' || stageId === 'cicek' || stageId === 'meyve')) return true;
-    if ((cropId === 'pancar' || cropId === 'aycicegi') && (stageId === 'ekim' || stageId === 'cikis')) return true;
+    if ((cropId === 'pancar' || cropId === 'aycicegi' || cropId === 'misir') && (stageId === 'ekim' || stageId === 'cikis')) return true;
     if (cropId === 'patates' && (stageId === 'dikim' || stageId === 'cikis' || stageId === 'hasat')) return true;
     if ((cropId === 'bugday' || cropId === 'arpa') && (stageId === 'ekim' || stageId === 'kardes' || stageId === 'sapa' || stageId === 'basak')) return true;
     if (cropId === 'hashas' && (stageId === 'yazlik' || stageId === 'sapa' || stageId === 'cicek')) return true;
