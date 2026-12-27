@@ -2817,6 +2817,118 @@
           "wind": 12.0
         }
       }
+    },
+    {
+      "station": "Emirdağ",
+      "hour_key": "2026-12-28T01",
+      "obs_temp": 4.4,
+      "obs_wind": 13.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.5,
+          "wind": 3.8
+        },
+        "ecmwf_aifs025": {
+          "temp": 4.1,
+          "wind": 6.9
+        },
+        "icon_seamless": {
+          "temp": 3.4,
+          "wind": 3.6
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.4,
+          "wind": 3.2
+        },
+        "gfs_seamless": {
+          "temp": 5.5,
+          "wind": 4.6
+        }
+      }
+    },
+    {
+      "station": "Bolvadin",
+      "hour_key": "2026-12-28T01",
+      "obs_temp": 4.6,
+      "obs_wind": 35.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.2,
+          "wind": 4.0
+        },
+        "ecmwf_aifs025": {
+          "temp": 4.3,
+          "wind": 4.1
+        },
+        "icon_seamless": {
+          "temp": 4.7,
+          "wind": 6.5
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.1,
+          "wind": 4.3
+        },
+        "gfs_seamless": {
+          "temp": 5.5,
+          "wind": 13.9
+        }
+      }
+    },
+    {
+      "station": "Bayat",
+      "hour_key": "2026-12-28T01",
+      "obs_temp": 5.1,
+      "obs_wind": 19.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.9,
+          "wind": 2.3
+        },
+        "ecmwf_aifs025": {
+          "temp": 4.3,
+          "wind": 5.9
+        },
+        "icon_seamless": {
+          "temp": 3.5,
+          "wind": 4.0
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.8,
+          "wind": 9.6
+        },
+        "gfs_seamless": {
+          "temp": 4.8,
+          "wind": 4.3
+        }
+      }
+    },
+    {
+      "station": "Kemerkaya",
+      "hour_key": "2026-12-28T01",
+      "obs_temp": 3.0,
+      "obs_wind": null,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.4,
+          "wind": 2.3
+        },
+        "ecmwf_aifs025": {
+          "temp": 3.8,
+          "wind": 5.9
+        },
+        "icon_seamless": {
+          "temp": 3.5,
+          "wind": 3.8
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 2.5,
+          "wind": 6.0
+        },
+        "gfs_seamless": {
+          "temp": 4.0,
+          "wind": 7.9
+        }
+      }
     }
   ],
   "daily_forecasts": {
@@ -2878,6 +2990,36 @@
         "icon_seamless": 1.3,
         "meteofrance_arpege_europe": 3.0,
         "gfs_seamless": 2.9
+      }
+    },
+    "2026-12-28": {
+      "Emirdağ": {
+        "ecmwf_ifs025": 0.47,
+        "ecmwf_aifs025": 1.62,
+        "icon_seamless": 0.0,
+        "meteofrance_arpege_europe": 0.3,
+        "gfs_seamless": 0.6
+      },
+      "Bolvadin": {
+        "ecmwf_ifs025": 0.49,
+        "ecmwf_aifs025": 1.4,
+        "icon_seamless": 0.1,
+        "meteofrance_arpege_europe": 0.4,
+        "gfs_seamless": 0.8
+      },
+      "Bayat": {
+        "ecmwf_ifs025": 0.46,
+        "ecmwf_aifs025": 1.28,
+        "icon_seamless": 0.2,
+        "meteofrance_arpege_europe": 0.8,
+        "gfs_seamless": 1.1
+      },
+      "Kemerkaya": {
+        "ecmwf_ifs025": 0.46,
+        "ecmwf_aifs025": 1.28,
+        "icon_seamless": 0.5,
+        "meteofrance_arpege_europe": 1.0,
+        "gfs_seamless": 0.8
       }
     }
   },
@@ -2967,6 +3109,94 @@
         },
         "gfs_seamless": {
           "pred_mm": 0.0
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "station": "Emirdağ",
+      "actual_mm": 5.2,
+      "models": {
+        "ecmwf_ifs025": {
+          "pred_mm": 7.98
+        },
+        "ecmwf_aifs025": {
+          "pred_mm": 0.0
+        },
+        "icon_seamless": {
+          "pred_mm": 1.1
+        },
+        "meteofrance_arpege_europe": {
+          "pred_mm": 1.8
+        },
+        "gfs_seamless": {
+          "pred_mm": 1.8
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "station": "Bolvadin",
+      "actual_mm": 0.2,
+      "models": {
+        "ecmwf_ifs025": {
+          "pred_mm": 6.72
+        },
+        "ecmwf_aifs025": {
+          "pred_mm": 0.0
+        },
+        "icon_seamless": {
+          "pred_mm": 1.7
+        },
+        "meteofrance_arpege_europe": {
+          "pred_mm": 2.3
+        },
+        "gfs_seamless": {
+          "pred_mm": 2.4
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "station": "Bayat",
+      "actual_mm": 4.7,
+      "models": {
+        "ecmwf_ifs025": {
+          "pred_mm": 6.93
+        },
+        "ecmwf_aifs025": {
+          "pred_mm": 0.0
+        },
+        "icon_seamless": {
+          "pred_mm": 1.7
+        },
+        "meteofrance_arpege_europe": {
+          "pred_mm": 2.7
+        },
+        "gfs_seamless": {
+          "pred_mm": 2.1
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "station": "Kemerkaya",
+      "actual_mm": 3.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "pred_mm": 6.93
+        },
+        "ecmwf_aifs025": {
+          "pred_mm": 0.0
+        },
+        "icon_seamless": {
+          "pred_mm": 1.3
+        },
+        "meteofrance_arpege_europe": {
+          "pred_mm": 3.0
+        },
+        "gfs_seamless": {
+          "pred_mm": 2.9
         }
       }
     }
