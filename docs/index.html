@@ -1069,6 +1069,95 @@
       border: 1px solid rgba(105, 240, 174, 0.35);
     }
 
+    #agriCard .card-header {
+      margin-bottom: 8px;
+      align-items: flex-start;
+    }
+
+    .agri-summary {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #eef6ff;
+      margin: 0 0 10px;
+      overflow-wrap: anywhere;
+    }
+
+    #agriCard .detail-toggle {
+      margin-top: 0;
+    }
+
+    #agriPanel.detail-panel {
+      margin-top: 10px;
+    }
+
+    .agri-feels {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-sub);
+    }
+
+    .agri-region {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-sub);
+    }
+
+    .agri-crop {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .agri-crop-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .agri-crop-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .agri-crop-stage {
+      font-size: 11px;
+      font-weight: 700;
+      color: #b3e5fc;
+      text-align: right;
+    }
+
+    .agri-crop.warn {
+      border-color: rgba(255, 213, 79, 0.38);
+    }
+
+    .agri-crop.alert {
+      border-color: rgba(239, 83, 80, 0.45);
+    }
+
+    .agri-note {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-sub);
+    }
+
+    .agri-level.uygun,
+    .agri-level.gerekmez,
+    .agri-level.dusuk { background: rgba(105, 240, 174, 0.16); color: #b9f6ca; }
+    .agri-level.sinirli,
+    .agri-level.izleyin,
+    .agri-level.orta,
+    .agri-level.kar { background: rgba(255, 213, 79, 0.18); color: #ffe082; }
+    .agri-level.uygun-degil,
+    .agri-level.gerekli,
+    .agri-level.yuksek,
+    .agri-level.erteleyin,
+    .agri-level.kurak { background: rgba(239, 83, 80, 0.22); color: #ffcdd2; }
+
     .radar-tabs,
     .radar-product-row {
       display: flex;
@@ -1993,29 +2082,6 @@
       </div>
     </div>
 
-    <div class="glass-card" id="agriCard" style="display:none;">
-      <div class="card-header">
-        <span>🌡 Hissedilen & Tarım / Açık Hava</span>
-        <span id="agriStationBadge">İstasyon</span>
-      </div>
-      <div class="agri-grid">
-        <div class="agri-block">
-          <div class="agri-kicker">Hissedilen sıcaklık</div>
-          <div class="agri-text" id="agriFeelsText">Hesaplanıyor...</div>
-        </div>
-        <div class="agri-block">
-          <div class="agri-kicker">Zirai don riski (24–48s)</div>
-          <div class="agri-level yok" id="agriFrostLevel">—</div>
-          <div class="agri-text" id="agriFrostText">—</div>
-        </div>
-        <div class="agri-block">
-          <div class="agri-kicker">İlaçlama / açık hava penceresi (24s)</div>
-          <div class="agri-text" id="agriSprayText">—</div>
-          <div class="agri-windows" id="agriSprayWindows"></div>
-        </div>
-      </div>
-    </div>
-
     <div class="glass-card" id="synopticCard">
       <div class="card-header">
         <span>🧭 Sinoptik Değerlendirme</span>
@@ -2023,6 +2089,49 @@
       </div>
       <div class="synoptic-list" id="synopticList">
         <div class="syn-item">Sinoptik analiz yükleniyor...</div>
+      </div>
+    </div>
+
+    <div class="glass-card" id="agriCard" style="display:none;">
+      <div class="card-header">
+        <span>🌾 Tarım ve Hava</span>
+        <span id="agriStationBadge">İstasyon</span>
+      </div>
+      <div class="agri-summary" id="agriSummary">Tarım özeti yükleniyor...</div>
+      <button type="button" class="detail-toggle" id="agriToggle" aria-expanded="false" aria-controls="agriPanel">Tarımı Göster ▾</button>
+      <div class="detail-panel" id="agriPanel">
+        <div class="agri-grid">
+          <div class="agri-block">
+            <div class="agri-kicker">Zirai don riski (24–48s)</div>
+            <div class="agri-level yok" id="agriFrostLevel">—</div>
+            <div class="agri-text" id="agriFrostText">—</div>
+          </div>
+          <div class="agri-block">
+            <div class="agri-kicker">İlaçlama / açık hava penceresi (24s)</div>
+            <div class="agri-text" id="agriSprayText">—</div>
+            <div class="agri-windows" id="agriSprayWindows"></div>
+          </div>
+          <div class="agri-block">
+            <div class="agri-kicker">Tarla işi uygunluğu</div>
+            <div class="agri-level uygun" id="agriFieldLevel">—</div>
+            <div class="agri-text" id="agriFieldText">—</div>
+          </div>
+          <div class="agri-block">
+            <div class="agri-kicker">Sulama ihtiyacı</div>
+            <div class="agri-level gerekmez" id="agriIrrigLevel">—</div>
+            <div class="agri-text" id="agriIrrigText">—</div>
+          </div>
+          <div class="agri-block">
+            <div class="agri-kicker">Nem ve hastalık riski</div>
+            <div class="agri-level dusuk" id="agriMoistLevel">—</div>
+            <div class="agri-text" id="agriMoistText">—</div>
+          </div>
+        </div>
+        <div class="agri-feels" id="agriFeelsText"></div>
+        <div class="agri-kicker" style="margin-top:4px;">Bölge ürünleri ve hava etkisi</div>
+        <div class="agri-region" id="agriRegionNote"></div>
+        <div class="agri-grid" id="agriCropList"></div>
+        <div class="agri-note" id="agriDisclaimer"></div>
       </div>
     </div>
 
@@ -2105,6 +2214,7 @@
   <script src="./solar.js"></script>
   <script src="./weather_scene.js"></script>
   <script src="./forecast_now.js"></script>
+  <script src="./agri.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -2136,6 +2246,7 @@
     let synopticDetailsOpen = false;
     let synopticFallbackOpen = false;
     let scorecardOpen = false;
+    let agriOpen = false;
     let europeDetailsOpen = false;
     let europeSelectedDay = 0;
     let europeDayTouched = false;
@@ -2717,6 +2828,10 @@
       scorecardOpen = !scorecardOpen;
       applyScorecardCollapse();
     });
+    document.getElementById('agriToggle').addEventListener('click', () => {
+      agriOpen = !agriOpen;
+      applyAgriCollapse();
+    });
     document.getElementById('feelsToggle').addEventListener('click', () => {
       showFeelsLine = !showFeelsLine;
       document.getElementById('feelsToggle').classList.toggle('active', showFeelsLine);
@@ -3137,6 +3252,15 @@
       toggle.textContent = scorecardOpen ? 'Karneyi Gizle ▴' : 'Karneyi Göster ▾';
     }
 
+    function applyAgriCollapse() {
+      const panel = document.getElementById('agriPanel');
+      const toggle = document.getElementById('agriToggle');
+      if (!panel || !toggle) return;
+      panel.classList.toggle('open', agriOpen);
+      toggle.setAttribute('aria-expanded', agriOpen ? 'true' : 'false');
+      toggle.textContent = agriOpen ? 'Tarımı Gizle ▴' : 'Tarımı Göster ▾';
+    }
+
     function scorecardStatusLabel(scorecard, scope, models, ready) {
       const ranked = (models || []).slice().sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
       const top = ranked[0];
@@ -3388,9 +3512,20 @@
 
     function renderAgriCard(locData, liveEntry, displayFeels) {
       const card = document.getElementById('agriCard');
-      const agri = (locData && locData.agri_outdoor && locData.agri_outdoor.frost)
+      const hours = activeHourly(locData);
+      const report = (window.AfyonAgri && typeof AfyonAgri.buildReport === 'function')
+        ? AfyonAgri.buildReport({
+            station: selectedLoc,
+            locData,
+            liveEntry,
+            displayFeels,
+            hours,
+            nowParts: istanbulNowParts()
+          })
+        : null;
+      const agri = report || ((locData && locData.agri_outdoor && locData.agri_outdoor.frost)
         ? locData.agri_outdoor
-        : fallbackAgri(locData);
+        : fallbackAgri(locData));
       if (!agri) {
         card.style.display = 'none';
         return;
@@ -3398,12 +3533,16 @@
       card.style.display = 'block';
       const shortTitle = selectedLoc.includes('Avdan') ? 'AVDAN' : selectedLoc.toUpperCase();
       document.getElementById('agriStationBadge').textContent = shortTitle;
-      const feelsTxt = (displayFeels === null || displayFeels === undefined)
-        ? 'Hissedilen sıcaklık hesaplanamadı.'
-        : `Şu an hissedilen ${Number(displayFeels).toFixed(1)}°C. Saatlik şeritte gerçek ve hissedilen değer birlikte gösterilir.`;
-      document.getElementById('agriFeelsText').textContent = feelsTxt;
 
       const frost = agri.frost || {};
+      const spray = agri.spray || {};
+      const summaryEl = document.getElementById('agriSummary');
+      if (summaryEl) {
+        summaryEl.textContent = report
+          ? report.summary
+          : `${frost.level === 'yok' ? 'Zirai don yok' : 'Zirai don riski var'} · ${spray.suitable ? 'ilaçlama penceresi var' : 'ilaçlama uygun değil'}`;
+      }
+
       const level = frost.level || 'yok';
       const levelEl = document.getElementById('agriFrostLevel');
       levelEl.className = `agri-level ${level}`;
@@ -3413,7 +3552,6 @@
       levelEl.textContent = `${levelLabel}${minTxt}${winTxt}`;
       document.getElementById('agriFrostText').textContent = sanitizeSignedZeroText(frost.guidance || '');
 
-      const spray = agri.spray || {};
       document.getElementById('agriSprayText').textContent = spray.reason || '';
       const winEl = document.getElementById('agriSprayWindows');
       winEl.innerHTML = '';
@@ -3423,6 +3561,51 @@
         chip.textContent = win.label || `${win.start || ''}–${win.end || ''}`;
         winEl.appendChild(chip);
       });
+
+      if (report) {
+        const fieldEl = document.getElementById('agriFieldLevel');
+        fieldEl.className = `agri-level ${report.field.level}`;
+        fieldEl.textContent = report.field.label;
+        document.getElementById('agriFieldText').textContent = report.field.text;
+
+        const irrigEl = document.getElementById('agriIrrigLevel');
+        irrigEl.className = `agri-level ${report.irrigation.level}`;
+        irrigEl.textContent = report.irrigation.label;
+        document.getElementById('agriIrrigText').textContent = report.irrigation.text;
+
+        const moistEl = document.getElementById('agriMoistLevel');
+        moistEl.className = `agri-level ${report.moisture.level}`;
+        moistEl.textContent = report.moisture.label;
+        document.getElementById('agriMoistText').textContent = report.moisture.text;
+
+        document.getElementById('agriFeelsText').textContent = report.feelsLine || '';
+        document.getElementById('agriRegionNote').textContent = report.regionNote || '';
+        document.getElementById('agriDisclaimer').textContent = report.disclaimer || '';
+
+        const cropList = document.getElementById('agriCropList');
+        cropList.innerHTML = '';
+        (report.crops || []).forEach(crop => {
+          const row = document.createElement('div');
+          row.className = `agri-crop ${crop.tone || 'ok'}`;
+          const head = document.createElement('div');
+          head.className = 'agri-crop-head';
+          const name = document.createElement('div');
+          name.className = 'agri-crop-name';
+          name.textContent = crop.name;
+          const stage = document.createElement('div');
+          stage.className = 'agri-crop-stage';
+          stage.textContent = crop.stage;
+          head.appendChild(name);
+          head.appendChild(stage);
+          const advice = document.createElement('div');
+          advice.className = 'agri-text';
+          advice.textContent = crop.advice;
+          row.appendChild(head);
+          row.appendChild(advice);
+          cropList.appendChild(row);
+        });
+      }
+      applyAgriCollapse();
     }
 
     function phaseBarColor(phase) {
