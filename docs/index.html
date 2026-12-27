@@ -1856,11 +1856,15 @@
         <div class="radar-attr">Kaynak: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a> • Afyon Doppler Radar</div>
       </div>
       <div id="radarWindyPane" style="display:none;">
+        <div class="radar-product-row" id="windyLayerRow">
+          <button type="button" class="radar-chip active" id="windyLayerRain">Yağış Haritası</button>
+          <button type="button" class="radar-chip" id="windyLayerSatellite">Canlı Uydu</button>
+        </div>
         <div class="radar-map radar-windy-wrap" id="radarWindyWrap">
-          <iframe id="radarWindyFrame" title="Windy etkileşimli yağış radarı" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+          <iframe id="radarWindyFrame" title="Windy etkileşimli yağış ve uydu haritası" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
         </div>
         <div class="radar-fallback" id="radarWindyFallback" style="display:none;"></div>
-        <div class="radar-attr">Kaynak: <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> • seçili istasyon merkezli etkileşimli radar</div>
+        <div class="radar-attr">Kaynak: <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a> • seçili istasyon merkezli yağış ve canlı uydu haritası</div>
       </div>
     </div>
 
@@ -2586,6 +2590,8 @@
     document.getElementById('radarTabWindy').addEventListener('click', () => setRadarTab('windy'));
     document.getElementById('radarProductMax').addEventListener('click', () => setRadarProduct('afymax'));
     document.getElementById('radarProductComp').addEventListener('click', () => setRadarProduct('compmax'));
+    document.getElementById('windyLayerRain').addEventListener('click', () => setWindyLayer('rain'));
+    document.getElementById('windyLayerSatellite').addEventListener('click', () => setWindyLayer('satellite'));
 
     function synopticSeverity(value) {
       return ['info', 'warn', 'alert'].includes(value) ? value : 'info';
@@ -2723,9 +2729,22 @@
       return Number.isFinite(num) ? `${num.toFixed(0)} dam` : '—';
     }
 
-    function formatTempC(value) {
+    function roundCelsius(value, digits) {
       const num = Number(value);
+      if (!Number.isFinite(num)) return num;
+      const places = (digits === undefined || digits === null) ? 1 : digits;
+      const factor = Math.pow(10, places);
+      const rounded = Math.round(num * factor) / factor;
+      return rounded === 0 ? 0 : rounded;
+    }
+
+    function formatTempC(value) {
+      const num = roundCelsius(value, 1);
       return Number.isFinite(num) ? `${num.toFixed(1)}°C` : '—';
+    }
+
+    function sanitizeSignedZeroText(text) {
+      return String(text || '').replace(/-0\.0(?=°C|\b)/g, '0.0');
     }
 
     function europeAnchorRows(day, snapshotPoints) {
@@ -3073,6 +3092,7 @@
     let radarPlaying = false;
     let radarLoadToken = 0;
     let windyLoadedKey = '';
+    let windyLayer = 'rain';
     let showFeelsLine = true;
     let selectedModelDay = 0;
     let archiveOpen = false;
@@ -3135,9 +3155,10 @@
     }
 
     function frostGuidance(level, minTemp) {
-      if (level === 'kuvvetli') return `Kuvvetli zirai don bekleniyor (${minTemp}°C); açık alandaki ürünleri koruyun.`;
-      if (level === 'orta') return `Orta şiddette don riski var (${minTemp}°C); hassas bitkileri örtün.`;
-      if (level === 'hafif') return `Hafif don/kırağı riski var (${minTemp}°C); fide ve çiçekli ürünleri örtmek yeterli olabilir.`;
+      const tempTxt = formatTempC(minTemp).replace('°C', '');
+      if (level === 'kuvvetli') return `Kuvvetli zirai don bekleniyor (${tempTxt}°C); açık alandaki ürünleri koruyun.`;
+      if (level === 'orta') return `Orta şiddette don riski var (${tempTxt}°C); hassas bitkileri örtün.`;
+      if (level === 'hafif') return `Hafif don/kırağı riski var (${tempTxt}°C); fide ve çiçekli ürünleri örtmek yeterli olabilir.`;
       return 'Önümüzdeki 48 saatte zirai don beklenmiyor.';
     }
 
@@ -3147,7 +3168,7 @@
       const next48 = hours.slice(0, 48);
       let minHour = next48[0];
       next48.forEach(h => { if (Number(h.temp) < Number(minHour.temp)) minHour = h; });
-      const minTemp = Math.round(Number(minHour.temp) * 10) / 10;
+      const minTemp = roundCelsius(Number(minHour.temp), 1);
       const level = frostLevelFromMin(minTemp);
       const frostHours = next48.filter(h => Number(h.temp) <= 0);
       const timeWindow = frostHours.length
@@ -3231,10 +3252,10 @@
       const levelEl = document.getElementById('agriFrostLevel');
       levelEl.className = `agri-level ${level}`;
       const levelLabel = { yok: 'Yok', hafif: 'Hafif', orta: 'Orta', kuvvetli: 'Kuvvetli' }[level] || level;
-      const minTxt = (frost.min_temp === null || frost.min_temp === undefined) ? '' : ` • min ${frost.min_temp}°C`;
+      const minTxt = (frost.min_temp === null || frost.min_temp === undefined) ? '' : ` • min ${formatTempC(frost.min_temp)}`;
       const winTxt = frost.time_window ? ` • ${frost.time_window}` : '';
       levelEl.textContent = `${levelLabel}${minTxt}${winTxt}`;
-      document.getElementById('agriFrostText').textContent = frost.guidance || '';
+      document.getElementById('agriFrostText').textContent = sanitizeSignedZeroText(frost.guidance || '');
 
       const spray = agri.spray || {};
       document.getElementById('agriSprayText').textContent = spray.reason || '';
@@ -3618,9 +3639,28 @@
       });
     }
 
-    function windyEmbedUrl(lat, lon) {
-      return 'https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h&zoom=9&overlay=radar&product=radar&level=surface'
+    function windyEmbedUrl(lat, lon, layer) {
+      const overlay = layer === 'satellite' ? 'satellite' : 'rain';
+      const zoom = overlay === 'satellite' ? 6 : 8;
+      let url = 'https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km/h'
+        + `&zoom=${zoom}&overlay=${overlay}&level=surface`
         + `&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&marker=true`;
+      if (overlay === 'rain') url += '&product=ecmwf';
+      return url;
+    }
+
+    function setWindyLayer(layer) {
+      const next = layer === 'satellite' ? 'satellite' : 'rain';
+      const rainBtn = document.getElementById('windyLayerRain');
+      const satBtn = document.getElementById('windyLayerSatellite');
+      if (rainBtn) rainBtn.classList.toggle('active', next === 'rain');
+      if (satBtn) satBtn.classList.toggle('active', next === 'satellite');
+      if (windyLayer === next && radarTab === 'windy') {
+        loadWindyRadar(false);
+        return;
+      }
+      windyLayer = next;
+      if (radarTab === 'windy') loadWindyRadar(true);
     }
 
     function loadWindyRadar(force) {
@@ -3629,14 +3669,15 @@
       const wrap = document.getElementById('radarWindyWrap');
       if (!frame) return;
       const { lat, lon } = getStationLatLon(selectedLoc);
-      const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+      const overlay = windyLayer === 'satellite' ? 'satellite' : 'rain';
+      const key = `${lat.toFixed(4)},${lon.toFixed(4)},${overlay}`;
       if (!force && windyLoadedKey === key && frame.getAttribute('src')) return;
       try {
         if (fallback) fallback.style.display = 'none';
         if (wrap) wrap.style.display = 'block';
-        frame.src = windyEmbedUrl(lat, lon);
+        frame.src = windyEmbedUrl(lat, lon, overlay);
         windyLoadedKey = key;
-        document.getElementById('radarStatusBadge').textContent = 'Windy';
+        document.getElementById('radarStatusBadge').textContent = overlay === 'satellite' ? 'Canlı Uydu' : 'Yağış Haritası';
       } catch (err) {
         if (wrap) wrap.style.display = 'none';
         if (fallback) {
@@ -3660,6 +3701,10 @@
         loadWindyRadar(false);
       } else if (radarFrames.length) {
         document.getElementById('radarStatusBadge').textContent = radarProduct === 'compmax' ? 'Türkiye Kompozit' : 'Afyon MAX';
+      } else {
+        const fallback = document.getElementById('radarFallback');
+        const offline = fallback && fallback.style.display !== 'none' && fallback.textContent;
+        document.getElementById('radarStatusBadge').textContent = offline ? 'Çevrimdışı' : 'Yükleniyor';
       }
     }
 

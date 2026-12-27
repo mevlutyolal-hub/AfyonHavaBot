@@ -43,10 +43,10 @@ class HomeLayoutTests(unittest.TestCase):
         self.assertGreater(panel_idx, 0)
         self.assertNotIn('id="scorecardPanel" class="detail-panel open"', html)
 
-    def test_service_worker_cache_is_v16(self):
+    def test_service_worker_cache_is_v17(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v16", sw)
+        self.assertIn("afyonhava-v17", sw)
         self.assertNotIn("afyonhava-v15", sw)
 
 

@@ -15,6 +15,8 @@ from analyzer import (
     build_model_breakdown,
     compute_agri_outdoor,
     feels_like_temperature,
+    format_celsius,
+    round_celsius,
 )
 import main as weather_main
 import notifier
@@ -126,6 +128,23 @@ class AgriOutdoorTests(unittest.TestCase):
         now = TZ.localize(datetime(2026, 12, 26, 8, 0))
         agri = compute_agri_outdoor(hourly, now=now)
         self.assertEqual(agri["frost"]["level"], "yok")
+
+    def test_negative_zero_frost_guidance_uses_positive_zero(self):
+        self.assertEqual(round_celsius(-0.01), 0.0)
+        self.assertEqual(round_celsius(-0.0), 0.0)
+        self.assertEqual(format_celsius(-0.01), "0.0")
+        self.assertEqual(format_celsius(-0.0), "0.0")
+        self.assertNotEqual(repr(round_celsius(-0.01)), "-0.0")
+
+        hourly = _hourly_frame(temp=1.0, wind=5.0, humidity=70.0, gust=8.0)
+        hourly.loc[5, "temp"] = -0.01
+        now = TZ.localize(datetime(2026, 12, 26, 0, 10))
+        agri = compute_agri_outdoor(hourly, now=now)
+        self.assertEqual(agri["frost"]["min_temp"], 0.0)
+        self.assertEqual(repr(agri["frost"]["min_temp"]), "0.0")
+        self.assertIn("0.0°C", agri["frost"]["guidance"])
+        self.assertNotIn("-0.0°C", agri["frost"]["guidance"])
+        self.assertIn("Hafif don/kırağı riski var (0.0°C)", agri["frost"]["guidance"])
 
     def test_spray_window_detects_calm_daytime_hours(self):
         hourly = _hourly_frame(temp=12.0, precip=0.0, wind=8.0, gust=14.0, humidity=55.0)
