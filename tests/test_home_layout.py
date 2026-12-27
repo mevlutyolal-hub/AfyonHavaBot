@@ -13,8 +13,8 @@ CARD_MARKERS = [
     'id="dailyForecastCard"',
     'id="solarCard"',
     'id="radarCard"',
-    'id="agriCard"',
     'id="synopticCard"',
+    'id="agriCard"',
     'id="modelBreakdownCard"',
     'id="modelScorecardCard"',
     'id="precipArchiveCard"',
@@ -43,10 +43,32 @@ class HomeLayoutTests(unittest.TestCase):
         self.assertGreater(panel_idx, 0)
         self.assertNotIn('id="scorecardPanel" class="detail-panel open"', html)
 
-    def test_service_worker_cache_is_v26(self):
+    def test_agri_card_is_collapsible_and_starts_closed(self):
+        with open(INDEX_HTML, encoding="utf-8") as f:
+            html = f.read()
+        self.assertIn("Tarım ve Hava", html)
+        self.assertNotIn("Hissedilen & Tarım / Açık Hava", html)
+        self.assertIn('id="agriToggle"', html)
+        self.assertIn("Ayrıntıları Göster", html)
+        self.assertNotIn("Tarımı Göster", html)
+        self.assertIn('id="agriPanel"', html)
+        self.assertIn('id="agriSummary"', html)
+        self.assertIn("let agriOpen = false;", html)
+        self.assertIn("applyAgriCollapse", html)
+        self.assertIn('src="./agri.js"', html)
+        self.assertNotIn('id="agriPanel" class="detail-panel open"', html)
+        synoptic = html.find('id="synopticCard"')
+        agri = html.find('id="agriCard"')
+        models = html.find('id="modelBreakdownCard"')
+        self.assertGreater(agri, synoptic)
+        self.assertGreater(models, agri)
+
+    def test_service_worker_cache_is_v27(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v26", sw)
+        self.assertIn("afyonhava-v27", sw)
+        self.assertIn("./agri.js", sw)
+        self.assertNotIn("afyonhava-v26", sw)
         self.assertNotIn("afyonhava-v23", sw)
         self.assertNotIn("afyonhava-v22", sw)
         self.assertNotIn("afyonhava-v21", sw)

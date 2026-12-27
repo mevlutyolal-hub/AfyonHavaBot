@@ -217,7 +217,7 @@ class MoonCalculationTests(unittest.TestCase):
         self.assertGreater(radar, solar)
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v26", sw)
+        self.assertIn("afyonhava-v27", sw)
         self.assertIn("./solar.js", sw)
 
 
