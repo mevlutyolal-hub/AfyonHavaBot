@@ -9,6 +9,7 @@ from daily_rain_logger import (
 )
 from notifier import check_and_send_live_rain_alert
 from scraper_models import atomic_write_json
+from station_alerts import refresh_payload_alerts
 
 WEB_DATA_FILE = "docs/weather_data.json"
 STATIONS = ("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya")
@@ -164,6 +165,7 @@ def run_fast_mgm():
                 )
 
     data["live_mgm"] = live_map
+    refresh_payload_alerts(data, now)
     data["mgm_fetch"] = {
         "attempted_at": now.isoformat(),
         "updated": updated,

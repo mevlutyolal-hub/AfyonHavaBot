@@ -2012,6 +2012,7 @@
 
   <script src="./solar.js"></script>
   <script src="./weather_scene.js"></script>
+  <script src="./forecast_now.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -2033,6 +2034,7 @@
 
     let weatherData = null;
     let selectedLoc = 'Emirdağ';
+    let lastRenderedHourKey = '';
     let solarLive = true;
     let solarScrubMinutes = null;
     let solarPlaying = false;
@@ -2061,10 +2063,34 @@
       return new Date().getFullYear();
     }
 
+    function istanbulNowParts() {
+      if (window.AfyonForecastNow) return AfyonForecastNow.istanbulParts();
+      if (window.AfyonSolar) return AfyonSolar.istanbulParts();
+      const now = new Date();
+      return {
+        year: now.getFullYear(),
+        month: now.getMonth() + 1,
+        day: now.getDate(),
+        hour: now.getHours(),
+        minute: now.getMinutes(),
+        second: now.getSeconds()
+      };
+    }
+
+    function activeHourly(locData) {
+      const hours = (locData && locData.hourly_48h) || [];
+      if (!window.AfyonForecastNow) return hours;
+      return AfyonForecastNow.remainingHourly(hours, istanbulNowParts());
+    }
+
     function hourIsNight(hour, locName) {
       const Scene = window.AfyonWeatherScene;
       if (!Scene) return false;
-      const stamp = Scene.parseHourStamp(hour, weatherYearHint());
+      const nowParts = istanbulNowParts();
+      const stamp = (window.AfyonForecastNow)
+        ? AfyonForecastNow.resolveHourStamp(hour, nowParts)
+        : Scene.parseHourStamp(hour, weatherYearHint());
+      stamp.minutes = stamp.minutes != null ? stamp.minutes : ((stamp.hour || 0) * 60 + (stamp.minute || 0));
       const { lat, lon } = getStationLatLon(locName || selectedLoc);
       if (window.AfyonSolar) {
         const dayInfo = AfyonSolar.computeDay(lat, lon, stamp.year, stamp.month, stamp.day, 3);
@@ -2124,7 +2150,7 @@
     function currentConditionText(locData, liveEntry) {
       const code = String((liveEntry && liveEntry.hadise) || '').trim().toUpperCase();
       if (code && HADISE_TR[code]) return HADISE_TR[code];
-      const hour = (locData.hourly_48h || [])[0];
+      const hour = activeHourly(locData)[0];
       if (!hour) {
         const lines = ((locData.daily || [])[0] || {}).card_lines || [];
         return lines.join(' ➔ ') || '—';
@@ -2180,7 +2206,7 @@
     }
 
     function liveSceneInput(locData, liveEntry) {
-      const hour = ((locData && locData.hourly_48h) || [])[0] || {};
+      const hour = activeHourly(locData)[0] || {};
       const conditionText = currentConditionText(locData || {}, liveEntry);
       return {
         conditionText,
@@ -2517,40 +2543,13 @@
       const stack = document.getElementById('alertBannerStack');
       stack.innerHTML = '';
 
-      let alerts = Array.isArray(locData.alerts) ? [...locData.alerts] : [];
-
-      if (alerts.length === 0) {
-        const next3 = (locData.hourly_48h || []).slice(0, 3);
-        const rainH = next3.find(h => Number(h.precip) >= 0.15);
-        if (rainH) {
-          alerts.push({
-            level: rainH.phase === 'SNOW' ? 'snow' : 'rain',
-            icon: rainH.phase === 'SNOW' ? '❄️' : '🌧',
-            title: rainH.phase === 'SNOW' ? 'Kar Yağışı Yaklaşıyor' : 'Yağış Başlamak Üzere',
-            detail: `${rainH.time} itibarıyla yağış bekleniyor (~${rainH.precip} mm/sa).`
-          });
-        }
-
-        const next24 = (locData.hourly_48h || []).slice(0, 24);
-        if (next24.length > 0) {
-          const minObj = next24.reduce((a, b) => Number(b.temp) < Number(a.temp) ? b : a, next24[0]);
-          const minT = Number(minObj.temp);
-          if (minT <= -4.0) {
-            alerts.push({
-              level: 'frost',
-              icon: '🥶',
-              title: `Kuvvetli Don & Buzlanma (${minT.toFixed(1)}°C)`,
-              detail: `En düşük ${minObj.time} civarında ${minT.toFixed(1)}°C; yollarda gizli buzlanmaya dikkat.`
-            });
-          } else if (minT <= -1.0) {
-            alerts.push({
-              level: 'frost',
-              icon: '❄️',
-              title: `Gece Don & Ayaz Riski (${minT.toFixed(1)}°C)`,
-              detail: `${minObj.time} civarında sıcaklık ${minT.toFixed(1)}°C'ye inerek kırağı/buzlanma yapacak.`
-            });
-          }
-        }
+      const liveEntry = weatherData && weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null;
+      const hoursNow = activeHourly(locData);
+      let alerts = [];
+      if (window.AfyonForecastNow) {
+        alerts = AfyonForecastNow.buildStationAlerts(selectedLoc, hoursNow, liveEntry, istanbulNowParts());
+      } else if (Array.isArray(locData.alerts)) {
+        alerts = [...locData.alerts];
       }
 
       if (alerts.length === 0) {
@@ -3227,7 +3226,7 @@
     }
 
     function fallbackAgri(locData) {
-      const hours = locData.hourly_48h || [];
+      const hours = activeHourly(locData);
       if (!hours.length) return null;
       const next48 = hours.slice(0, 48);
       let minHour = next48[0];
@@ -3343,7 +3342,7 @@
     function renderChart48(locData) {
       const svg = document.getElementById('chart48');
       const tooltip = document.getElementById('chartTooltip');
-      const hours = (locData.hourly_48h || []).slice(0, 48);
+      const hours = activeHourly(locData).slice(0, 48);
       svg.innerHTML = '';
       tooltip.style.display = 'none';
       if (!hours.length) return;
@@ -4074,6 +4073,12 @@
           const locData = weatherData.locations[selectedLoc];
           const liveEntry = weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null;
           applyLiveWeatherBackground(locData, liveEntry);
+          const nowParts = istanbulNowParts();
+          const hourKey = `${nowParts.year}-${nowParts.month}-${nowParts.day}-${nowParts.hour}`;
+          if (hourKey !== lastRenderedHourKey) {
+            lastRenderedHourKey = hourKey;
+            renderLocation();
+          }
         }
       }, 30000);
     }
@@ -4082,7 +4087,12 @@
       if (!weatherData || !weatherData.locations[selectedLoc]) return;
       const locData = weatherData.locations[selectedLoc];
       const today = locData.daily[0];
-      const firstHour = locData.hourly_48h[0] || { temp: today.t_max, wind: today.max_wind, wind_dir: today.wind_dir_short, phase: 'NONE' };
+      const hoursNow = activeHourly(locData);
+      lastRenderedHourKey = (() => {
+        const nowParts = istanbulNowParts();
+        return `${nowParts.year}-${nowParts.month}-${nowParts.day}-${nowParts.hour}`;
+      })();
+      const firstHour = hoursNow[0] || (locData.hourly_48h || [])[(locData.hourly_48h || []).length - 1] || { temp: today.t_max, wind: today.max_wind, wind_dir: today.wind_dir_short, phase: 'NONE' };
 
       renderAlertsBanner(locData);
 
@@ -4155,7 +4165,7 @@
 
       const hStrip = document.getElementById('hourlyStrip');
       hStrip.innerHTML = '';
-      locData.hourly_48h.slice(0, 24).forEach((h, i) => {
+      hoursNow.slice(0, 24).forEach((h, i) => {
         const div = document.createElement('div');
         div.className = 'hour-item';
         const pTxt = h.precip >= 0.1 ? `${h.precip}mm` : '';
