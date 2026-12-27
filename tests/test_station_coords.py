@@ -81,7 +81,8 @@ class StationCoordinateTests(unittest.TestCase):
     def test_service_worker_cache_bumped(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v21", sw)
+        self.assertIn("afyonhava-v22", sw)
+        self.assertNotIn("afyonhava-v21", sw)
         self.assertNotIn("afyonhava-v20", sw)
         self.assertNotIn("afyonhava-v19", sw)
         self.assertNotIn("afyonhava-v18", sw)

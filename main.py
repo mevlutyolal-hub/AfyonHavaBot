@@ -35,6 +35,7 @@ from model_accuracy import (
     update_accuracy_pipeline,
 )
 from notifier import check_and_send_forecast_alerts, check_and_send_live_rain_alert, send_ntfy_push
+from station_alerts import build_station_alerts_from_hours
 
 STATE_FILE = "alert_state.json"
 WEB_DATA_FILE = "docs/weather_data.json"
@@ -328,88 +329,28 @@ def build_precip_archive(path=None, now=None, today_overlay=None):
 
     return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
 
-def build_station_alerts(loc, res, live_obs, now):
-    alerts = []
+def _hourly_alert_rows(df_h, now):
     now_naive = now.replace(tzinfo=None, minute=0, second=0, microsecond=0)
-    df_h = res["hourly"]
-    future_24h = df_h[df_h["time"] >= now_naive].iloc[:24]
-    if future_24h.empty:
-        return alerts
-
-    next_3h = future_24h.iloc[:3]
-    rain_rows = next_3h[next_3h["precip"] >= 0.15]
-    if not rain_rows.empty:
-        first_r = rain_rows.iloc[0]
-        ph = classify_hourly_phase(first_r)
-        h_str = first_r["time"].strftime("%H:%M")
-        amt = round(float(first_r["precip"]), 1)
-        if ph == "SNOW":
-            alerts.append({
-                "level": "snow",
-                "icon": "❄️",
-                "title": "Kar Yağışı Yaklaşıyor",
-                "detail": f"{h_str} itibarıyla kar bekleniyor (~{amt} mm/sa)."
-            })
-        elif ph == "MIX":
-            alerts.append({
-                "level": "snow",
-                "icon": "🌨",
-                "title": "Karla Karışık Yağmur",
-                "detail": f"{h_str} itibarıyla sulu kar/yağmur geçişi (~{amt} mm/sa)."
-            })
-        else:
-            alerts.append({
-                "level": "rain",
-                "icon": "🌧",
-                "title": "Yağış Başlamak Üzere",
-                "detail": f"{h_str} itibarıyla yağmur bekleniyor (~{amt} mm/sa)."
-            })
-
-    min_24h = round(float(future_24h["temp"].min()), 1)
-    min_row = future_24h.loc[future_24h["temp"].idxmin()]
-    min_time_str = min_row["time"].strftime("%H:%M")
-
-    if live_obs and live_obs.get("temp") is not None:
-        min_24h = min(min_24h, round(float(live_obs["temp"]), 1))
-
-    if min_24h <= -4.0:
-        alerts.append({
-            "level": "frost",
-            "icon": "🥶",
-            "title": f"Kuvvetli Don & Buzlanma ({min_24h}°C)",
-            "detail": f"En düşük {min_time_str} civarında {min_24h}°C; yollarda gizli buzlanmaya dikkat."
+    future_h = df_h[df_h["time"] >= now_naive]
+    rows = []
+    for _, row in future_h.iterrows():
+        w_name, w_short = deg_to_turkish_wind(row["wind_dir"])
+        rows.append({
+            "time": row["time"].strftime("%H:%M"),
+            "day": row["time"].strftime("%d.%m"),
+            "temp": round(float(row["temp"]), 1),
+            "precip": round(float(row["precip"]), 1),
+            "snow": round(float(row["snow"]), 1) if "snow" in row.index else 0.0,
+            "wind": round(float(row["wind"])),
+            "wind_dir": w_short,
+            "wind_dir_name": w_name,
+            "phase": classify_hourly_phase(row),
         })
-    elif min_24h <= -1.0:
-        alerts.append({
-            "level": "frost",
-            "icon": "❄️",
-            "title": f"Gece Don & Ayaz Riski ({min_24h}°C)",
-            "detail": f"{min_time_str} civarında sıcaklık {min_24h}°C'ye inerek kırağı/buzlanma yapacak."
-        })
+    return rows
 
-    max_w_24h = round(float(future_24h["wind"].max()))
-    if max_w_24h >= 30:
-        w_row = future_24h.loc[future_24h["wind"].idxmax()]
-        w_name, w_short = deg_to_turkish_wind(w_row["wind_dir"])
-        w_time = w_row["time"].strftime("%H:%M")
-        alerts.append({
-            "level": "wind",
-            "icon": "💨",
-            "title": f"Kuvvetli Rüzgar ({w_short} {max_w_24h} km/s)",
-            "detail": f"{w_time} civarında {w_name} yönünden sert hamleler bekleniyor."
-        })
 
-    mean_w_12h = float(future_24h.iloc[:12]["wind"].mean())
-    tot_p_12h = float(future_24h.iloc[:12]["precip"].sum())
-    if min_24h <= -1.0 and mean_w_12h <= 8.5 and tot_p_12h < 0.2 and loc in ("Bolvadin", "Emirdağ", "Bayat"):
-        alerts.append({
-            "level": "fog",
-            "icon": "🌫",
-            "title": "Sabah Pus, Sis & Yoğun Kırağı",
-            "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
-        })
-
-    return alerts
+def build_station_alerts(loc, res, live_obs, now):
+    return build_station_alerts_from_hours(loc, _hourly_alert_rows(res["hourly"], now), live_obs, now)
 
 def export_pwa_weather_json(
     now,

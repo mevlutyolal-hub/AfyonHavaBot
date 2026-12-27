@@ -22,6 +22,7 @@ on:
       - 'generate_icon.py'
       - 'europe_synoptic.py'
       - 'synoptic_ai.py'
+      - 'station_alerts.py'
 
 permissions:
   contents: write
