@@ -1153,6 +1153,102 @@
           "wind": 8.3
         }
       }
+    },
+    {
+      "station": "Emirdağ",
+      "hour_key": "2026-12-27T09",
+      "obs_temp": 4.2,
+      "obs_wind": 23.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 2.9,
+          "wind": 7.2
+        },
+        "icon_seamless": {
+          "temp": 3.3,
+          "wind": 7.5
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.4,
+          "wind": 10.3
+        },
+        "gfs_seamless": {
+          "temp": 3.7,
+          "wind": 9.5
+        }
+      }
+    },
+    {
+      "station": "Bolvadin",
+      "hour_key": "2026-12-27T09",
+      "obs_temp": 4.8,
+      "obs_wind": 19.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 4.0,
+          "wind": 14.1
+        },
+        "icon_seamless": {
+          "temp": 5.1,
+          "wind": 12.8
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.5,
+          "wind": 18.1
+        },
+        "gfs_seamless": {
+          "temp": 5.4,
+          "wind": 24.1
+        }
+      }
+    },
+    {
+      "station": "Bayat",
+      "hour_key": "2026-12-27T09",
+      "obs_temp": 3.4,
+      "obs_wind": 22.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 3.0,
+          "wind": 5.8
+        },
+        "icon_seamless": {
+          "temp": 3.8,
+          "wind": 7.9
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.5,
+          "wind": 8.3
+        },
+        "gfs_seamless": {
+          "temp": 3.5,
+          "wind": 10.2
+        }
+      }
+    },
+    {
+      "station": "Kemerkaya",
+      "hour_key": "2026-12-27T09",
+      "obs_temp": 2.3,
+      "obs_wind": null,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 2.5,
+          "wind": 5.8
+        },
+        "icon_seamless": {
+          "temp": 2.6,
+          "wind": 7.9
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 2.6,
+          "wind": 4.1
+        },
+        "gfs_seamless": {
+          "temp": 3.9,
+          "wind": 9.5
+        }
+      }
     }
   ],
   "daily_forecasts": {
