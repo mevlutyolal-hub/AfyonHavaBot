@@ -343,6 +343,23 @@ def feels_like_temperature(temp_c, humidity=None, wind_kmh=None, dew_point=None)
     return round(temp, 1)
 
 
+def round_celsius(value, digits=1):
+    """Round a Celsius value and collapse signed zeros such as -0.0 to 0.0."""
+    if value is None:
+        return None
+    rounded = round(float(value), digits)
+    if rounded == 0.0:
+        return 0.0
+    return rounded
+
+
+def format_celsius(value, digits=1):
+    rounded = round_celsius(value, digits)
+    if rounded is None:
+        return "—"
+    return f"{rounded:.{digits}f}"
+
+
 def _frost_level(min_temp):
     if min_temp is None:
         return "yok"
@@ -356,12 +373,13 @@ def _frost_level(min_temp):
 
 
 def _frost_guidance(level, min_temp):
+    temp_txt = format_celsius(min_temp)
     if level == "kuvvetli":
-        return f"Kuvvetli zirai don bekleniyor ({min_temp}°C); açık alandaki ürünleri ve sulama hatlarını koruyun."
+        return f"Kuvvetli zirai don bekleniyor ({temp_txt}°C); açık alandaki ürünleri ve sulama hatlarını koruyun."
     if level == "orta":
-        return f"Orta şiddette don riski var ({min_temp}°C); hassas bitkileri örtün ve sabah sulamasını erteleyin."
+        return f"Orta şiddette don riski var ({temp_txt}°C); hassas bitkileri örtün ve sabah sulamasını erteleyin."
     if level == "hafif":
-        return f"Hafif don/kırağı riski var ({min_temp}°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
+        return f"Hafif don/kırağı riski var ({temp_txt}°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
     return "Önümüzdeki 48 saatte zirai don beklenmiyor; tarla işleri için sıcaklık uygun görünüyor."
 
 
@@ -448,7 +466,7 @@ def compute_agri_outdoor(hourly_df, now=None):
     if temps.dropna().empty:
         return empty
     min_idx = temps.idxmin()
-    min_temp = round(float(temps.loc[min_idx]), 1)
+    min_temp = round_celsius(float(temps.loc[min_idx]), 1)
     min_time = next_48.loc[min_idx, "time"]
     frost_hours = next_48.loc[temps <= 0.0, "time"].tolist()
     if frost_hours:

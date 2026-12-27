@@ -157,10 +157,10 @@ class WeatherBackgroundUiContractTests(unittest.TestCase):
         self.assertIn("z-index: 0", canvas_css)
         self.assertIn("z-index: 1", html)
 
-    def test_service_worker_caches_scene_module_as_v16(self):
+    def test_service_worker_caches_scene_module_as_v17(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v16", sw)
+        self.assertIn("afyonhava-v17", sw)
         self.assertIn("./weather_scene.js", sw)
 
     def test_live_json_still_describes_emirdag_without_being_required_for_resolver(self):
