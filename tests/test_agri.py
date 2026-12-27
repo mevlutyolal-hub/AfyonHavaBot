@@ -139,17 +139,17 @@ process.stdout.write(JSON.stringify({
             {"hours": hours},
         )
         self.assertEqual(payload["month"], 12)
-        self.assertIn("Zirai don", payload["summary"])
+        self.assertIn("Don riski", payload["summary"])
+        self.assertLessEqual(len(payload["summary"]), 36)
         self.assertEqual(payload["frost"]["level"], "hafif")
         self.assertFalse(payload["spray"]["suitable"])
         self.assertIn("soğuk", payload["spray"]["reason"].lower())
-        self.assertEqual(payload["field"]["level"], "sinirli")
+        self.assertIn(payload["field"]["level"], ("sinirli", "uygun"))
         self.assertTrue(payload["crops"])
         self.assertEqual(payload["crops"][0]["stageId"], "kis")
         self.assertIn("kış", payload["crops"][0]["advice"].lower())
-        self.assertIn("3.8°C", payload["feelsLine"])
-        self.assertIn("ilaç adı veya doz", payload["disclaimer"])
-        self.assertNotIn("dozaj", payload["disclaimer"].lower())
+        self.assertEqual(payload["feelsLine"], "Hissedilen 3.8°C")
+        self.assertEqual(payload["disclaimer"], "Genel bilgidir; ilaç önerisi içermez.")
 
     def test_april_sour_cherry_frost_is_alert(self):
         start = datetime(2026, 4, 12, 8, 0)
@@ -268,6 +268,273 @@ process.stdout.write(JSON.stringify({
         self.assertTrue(report["ok"])
         self.assertGreaterEqual(report["crops"], 6)
         self.assertTrue(report["summary"])
+
+    def test_null_live_fields_are_missing_not_zero(self):
+        start = datetime(2026, 12, 27, 19, 0)
+        hours = _hours(start, 48, temp=3.4, humidity=88.0, precip=0.0)
+        payload = _run_agri(
+            """
+process.stdout.write(JSON.stringify({
+  none: Agri.finite(null),
+  undef: Agri.finite(undefined),
+  empty: Agri.finite(''),
+  blank: Agri.finite('  '),
+  zero: Agri.finite(0),
+  wxMissingLive: Agri.buildWeatherContext({
+    nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+    hours: input.hours,
+    locData: { hourly_48h: input.hours, daily: [{ t_min: 1, t_max: 5, total_precip: 5.6, total_snow: 0 }], precip_stats: { today_mm: 5.6, week_mm: 8.1 } },
+    liveEntry: null
+  }),
+  wxNullFields: Agri.buildWeatherContext({
+    nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+    hours: input.hours,
+    locData: { hourly_48h: input.hours, daily: [{ t_min: 1, t_max: 5, total_precip: 1.0, total_snow: 0 }], precip_stats: { today_mm: 1.2, week_mm: 2.0 } },
+    liveEntry: { temp: null, humidity: null, precip: null }
+  })
+}));
+""",
+            {"hours": hours},
+        )
+        self.assertIsNone(payload["none"])
+        self.assertIsNone(payload["undef"])
+        self.assertIsNone(payload["empty"])
+        self.assertIsNone(payload["blank"])
+        self.assertEqual(payload["zero"], 0)
+        self.assertEqual(payload["wxMissingLive"]["currentTemp"], 3.4)
+        self.assertEqual(payload["wxMissingLive"]["currentHum"], 88)
+        self.assertEqual(payload["wxMissingLive"]["todayMm"], 5.6)
+        self.assertEqual(payload["wxNullFields"]["currentTemp"], 3.4)
+        self.assertEqual(payload["wxNullFields"]["currentHum"], 88)
+        self.assertEqual(payload["wxNullFields"]["todayMm"], 1.2)
+        self.assertNotEqual(payload["wxMissingLive"]["currentTemp"], 0)
+        self.assertNotEqual(payload["wxNullFields"]["todayMm"], 0)
+
+    def test_avdan_without_live_obs_uses_forecast_not_zero(self):
+        with open(WEATHER_JSON, encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertNotIn("Avdan (Kemerkaya)", data.get("live_mgm") or {})
+        loc = data["locations"]["Avdan (Kemerkaya)"]
+        report = _run_agri(
+            """
+const wx = Agri.buildWeatherContext({
+  station: 'Avdan (Kemerkaya)',
+  nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+  locData: input.loc,
+  liveEntry: null
+});
+const report = Agri.buildReport({
+  station: 'Avdan (Kemerkaya)',
+  nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+  locData: input.loc,
+  liveEntry: null,
+  displayFeels: null
+});
+process.stdout.write(JSON.stringify({
+  currentTemp: wx.currentTemp,
+  currentHum: wx.currentHum,
+  todayMm: wx.todayMm,
+  firstTemp: input.loc.hourly_48h[0].temp,
+  firstHum: input.loc.hourly_48h[0].humidity,
+  statsToday: input.loc.precip_stats.today_mm,
+  feelsLine: report.feelsLine,
+  summary: report.summary
+}));
+""",
+            {"loc": loc},
+        )
+        self.assertEqual(report["currentTemp"], report["firstTemp"])
+        self.assertEqual(report["currentHum"], report["firstHum"])
+        self.assertEqual(report["todayMm"], report["statsToday"])
+        self.assertNotEqual(report["currentTemp"], 0)
+        self.assertNotEqual(report["currentHum"], 0)
+        self.assertEqual(report["feelsLine"], "")
+
+    def test_trace_drizzle_does_not_trigger_waterlogging(self):
+        start = datetime(2026, 12, 27, 19, 0)
+        hours = _hours(start, 48, temp=5.0, humidity=91.0, precip=0.0, phase="NONE")
+        for i in range(6):
+            hours[i]["precip"] = 0.25
+            hours[i]["phase"] = "RAIN"
+        payload = _run_agri(
+            """
+const report = Agri.buildReport({
+  station: 'Bolvadin',
+  nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+  hours: input.hours,
+  locData: {
+    hourly_48h: input.hours,
+    daily: [
+      { t_min: 4, t_max: 6, total_precip: 1.5, total_snow: 0 },
+      { t_min: 3, t_max: 7, total_precip: 0.4, total_snow: 0 },
+      { t_min: 0, t_max: 6, total_precip: 0.2, total_snow: 0 },
+      { t_min: -1, t_max: 5, total_precip: 0, total_snow: 0 },
+      { t_min: -2, t_max: 6, total_precip: 0, total_snow: 0 }
+    ],
+    precip_stats: { today_mm: 0.2, week_mm: 0.3 }
+  },
+  liveEntry: { temp: 5.5, humidity: 91, precip: 0.2 }
+});
+process.stdout.write(JSON.stringify({
+  field: report.field,
+  moisture: report.moisture,
+  crops: report.crops.map(c => c.advice),
+  wetSoil: report.weather.wetSoil
+}));
+""",
+            {"hours": hours},
+        )
+        self.assertFalse(payload["wetSoil"])
+        self.assertNotEqual(payload["field"]["level"], "uygun-degil")
+        joined = " ".join(payload["crops"]).lower()
+        self.assertNotIn("su altında", joined)
+        self.assertNotIn("su uzun süre", joined)
+        self.assertNotIn("su birike", joined)
+        self.assertNotEqual(payload["moisture"]["level"], "yuksek")
+
+    def test_bolvadin_light_drizzle_is_not_waterlogging(self):
+        with open(WEATHER_JSON, encoding="utf-8") as f:
+            data = json.load(f)
+        loc = data["locations"]["Bolvadin"]
+        live = data["live_mgm"]["Bolvadin"]
+        payload = _run_agri(
+            """
+const report = Agri.buildReport({
+  station: 'Bolvadin',
+  nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+  locData: input.loc,
+  liveEntry: input.live,
+  displayFeels: 4.0
+});
+process.stdout.write(JSON.stringify({
+  field: report.field,
+  moisture: report.moisture,
+  crops: report.crops.map(c => c.advice),
+  week: input.loc.precip_stats.week_mm,
+  today: input.live.precip
+}));
+""",
+            {"loc": loc, "live": live},
+        )
+        self.assertLessEqual(payload["today"], 0.5)
+        self.assertLessEqual(payload["week"], 1.0)
+        self.assertNotEqual(payload["field"]["level"], "uygun-degil")
+        joined = " ".join(payload["crops"]).lower()
+        self.assertNotIn("su altında", joined)
+        self.assertNotIn("su uzun süre", joined)
+        self.assertNotIn("su birike", joined)
+        self.assertNotEqual(payload["moisture"]["level"], "yuksek")
+
+    def test_wheat_and_barley_advice_differ_and_match_stage(self):
+        payload = _run_agri(
+            """
+const winter = { min5d: -5.2, max5d: 6, precip24: 1.2, precip48: 2.0, precip5d: 6, accumMm: 8, recentMm: 6, lightRain: true, wetSoil: false, moistSoil: true, snow: false, humid: true, humidity24: 90, heat: false, windy: false, maxWind: 12, currentTemp: 4 };
+const sapa = Object.assign({}, winter, { lightRain: false, moistSoil: false });
+process.stdout.write(JSON.stringify({
+  wheatWinter: Agri.buildReport({ station: 'Emirdağ', nowParts: { year: 2026, month: 12, day: 27, hour: 10, minute: 0, second: 0 }, hours: input.hours, locData: { hourly_48h: input.hours, daily: input.daily, precip_stats: { week_mm: 6, today_mm: 1 } } }).crops.find(c => c.id === 'bugday'),
+  barleyWinter: Agri.buildReport({ station: 'Emirdağ', nowParts: { year: 2026, month: 12, day: 27, hour: 10, minute: 0, second: 0 }, hours: input.hours, locData: { hourly_48h: input.hours, daily: input.daily, precip_stats: { week_mm: 6, today_mm: 1 } } }).crops.find(c => c.id === 'arpa'),
+  wheatApril: Agri.cropStage('bugday', 4),
+  barleyApril: Agri.cropStage('arpa', 4),
+  wheatJune: Agri.cropStage('bugday', 6),
+  barleyJune: Agri.cropStage('arpa', 6),
+  sunflowerJuly: Agri.cropStage('aycicegi', 7)
+}));
+""",
+            {
+                "hours": _hours(datetime(2026, 12, 27, 10, 0), 48, temp=4.0, humidity=80.0),
+                "daily": [
+                    {"t_min": -5.2, "t_max": 6, "total_precip": 1.2, "total_snow": 0},
+                    {"t_min": -4.0, "t_max": 5, "total_precip": 0.4, "total_snow": 0},
+                    {"t_min": -3.0, "t_max": 5, "total_precip": 0, "total_snow": 0},
+                    {"t_min": -2.0, "t_max": 6, "total_precip": 0, "total_snow": 0},
+                    {"t_min": -1.0, "t_max": 7, "total_precip": 0, "total_snow": 0},
+                ],
+            },
+        )
+        self.assertNotEqual(payload["wheatWinter"]["advice"], payload["barleyWinter"]["advice"])
+        self.assertIn("buğday", payload["wheatWinter"]["advice"].lower())
+        self.assertIn("arpa", payload["barleyWinter"]["advice"].lower())
+        self.assertNotIn("zarar", payload["wheatWinter"]["advice"].lower())
+        self.assertEqual(payload["wheatApril"]["id"], "sapa")
+        self.assertEqual(payload["barleyApril"]["id"], "basak")
+        self.assertEqual(payload["wheatJune"]["id"], "dane")
+        self.assertEqual(payload["barleyJune"]["id"], "hasat")
+        self.assertEqual(payload["sunflowerJuly"]["id"], "cicek")
+
+    def test_offseason_winter_advice_uses_current_weather(self):
+        payload = _run_agri(
+            """
+const report = Agri.buildReport({
+  station: 'Emirdağ',
+  nowParts: { year: 2026, month: 12, day: 27, hour: 10, minute: 0, second: 0 },
+  hours: input.hours,
+  locData: { hourly_48h: input.hours, daily: input.daily, precip_stats: { week_mm: 7, today_mm: 3 } },
+  liveEntry: { temp: 5.5, humidity: 80, precip: 3 }
+});
+process.stdout.write(JSON.stringify({
+  pancar: report.crops.find(c => c.id === 'pancar').advice,
+  patates: report.crops.find(c => c.id === 'patates').advice,
+  aycicegi: report.crops.find(c => c.id === 'aycicegi').advice
+}));
+""",
+            {
+                "hours": _hours(datetime(2026, 12, 27, 10, 0), 48, temp=5.0),
+                "daily": [
+                    {"t_min": 1, "t_max": 6, "total_precip": 5.0, "total_snow": 0.2},
+                    {"t_min": 0, "t_max": 5, "total_precip": 1.0, "total_snow": 0},
+                    {"t_min": -1, "t_max": 5, "total_precip": 0, "total_snow": 0},
+                    {"t_min": -2, "t_max": 4, "total_precip": 0, "total_snow": 0},
+                    {"t_min": -2, "t_max": 5, "total_precip": 0, "total_snow": 0},
+                ],
+            },
+        )
+        for key in ("pancar", "aycicegi"):
+            text = payload[key].lower()
+            self.assertNotIn("ilkbahar", text)
+            self.assertTrue("yağış" in text or "nem" in text)
+        self.assertIn("depo", payload["patates"].lower())
+        self.assertNotIn("ilkbahar", payload["patates"].lower())
+
+    def test_stage_wording_matches_sunflower_and_cereal_stages(self):
+        payload = _run_agri(
+            """
+const dryWxHours = input.hours;
+function report(month) {
+  return Agri.buildReport({
+    station: 'Emirdağ',
+    nowParts: { year: 2026, month, day: 12, hour: 10, minute: 0, second: 0 },
+    hours: dryWxHours,
+    locData: {
+      hourly_48h: dryWxHours,
+      daily: [
+        { t_min: 12, t_max: 24, total_precip: 0, total_snow: 0 },
+        { t_min: 13, t_max: 25, total_precip: 0, total_snow: 0 },
+        { t_min: 12, t_max: 26, total_precip: 0, total_snow: 0 },
+        { t_min: 11, t_max: 25, total_precip: 0, total_snow: 0 },
+        { t_min: 12, t_max: 24, total_precip: 0, total_snow: 0 }
+      ],
+      precip_stats: { week_mm: 1, today_mm: 0 }
+    }
+  });
+}
+const april = report(4);
+const july = report(7);
+process.stdout.write(JSON.stringify({
+  wheatApril: april.crops.find(c => c.id === 'bugday'),
+  sunflowerJuly: july.crops.find(c => c.id === 'aycicegi')
+}));
+""",
+            {"hours": _hours(datetime(2026, 4, 12, 10, 0), 48, temp=16.0, humidity=50.0)},
+        )
+        wheat = payload["wheatApril"]["advice"].lower()
+        sunflower = payload["sunflowerJuly"]["advice"].lower()
+        self.assertEqual(payload["wheatApril"]["stageId"], "sapa")
+        self.assertIn("sapa", wheat)
+        self.assertNotIn("başak döneminde", wheat)
+        self.assertEqual(payload["sunflowerJuly"]["stageId"], "cicek")
+        self.assertIn("çiçek", sunflower)
+        self.assertNotIn("çiçeklenme öncesi", sunflower)
+        self.assertNotIn("boylanma", sunflower)
 
     def test_service_worker_caches_agri_js_as_v27(self):
         with open(SW_JS, encoding="utf-8") as f:

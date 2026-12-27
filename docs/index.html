@@ -2098,7 +2098,7 @@
         <span id="agriStationBadge">İstasyon</span>
       </div>
       <div class="agri-summary" id="agriSummary">Tarım özeti yükleniyor...</div>
-      <button type="button" class="detail-toggle" id="agriToggle" aria-expanded="false" aria-controls="agriPanel">Tarımı Göster ▾</button>
+      <button type="button" class="detail-toggle" id="agriToggle" aria-expanded="false" aria-controls="agriPanel">Ayrıntıları Göster ▾</button>
       <div class="detail-panel" id="agriPanel">
         <div class="agri-grid">
           <div class="agri-block">
@@ -3258,7 +3258,7 @@
       if (!panel || !toggle) return;
       panel.classList.toggle('open', agriOpen);
       toggle.setAttribute('aria-expanded', agriOpen ? 'true' : 'false');
-      toggle.textContent = agriOpen ? 'Tarımı Gizle ▴' : 'Tarımı Göster ▾';
+      toggle.textContent = agriOpen ? 'Ayrıntıları Gizle ▴' : 'Ayrıntıları Göster ▾';
     }
 
     function scorecardStatusLabel(scorecard, scope, models, ready) {
