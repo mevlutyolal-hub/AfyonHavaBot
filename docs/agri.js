@@ -184,16 +184,16 @@
       if (month === 4) return { id: 'cikis', label: 'Ekim ve çıkış' };
       if (month === 5 || month === 6) return { id: 'yaprak', label: 'Yaprak gelişimi' };
       if (month === 7 || month === 8 || month === 9) return { id: 'kok', label: 'Kök gelişimi' };
-      if (month === 10 || month === 11) return { id: 'hasat', label: 'Hasat dönemi' };
-      return { id: 'bos', label: 'Tarla boş' };
+      if (month === 10 || month === 11 || month === 12) return { id: 'hasat', label: 'Hasat dönemi' };
+      return { id: 'sonrasi', label: 'Hasat sonrası' };
     }
     if (cropId === 'patates') {
       if (month === 4) return { id: 'dikim', label: 'Dikim dönemi' };
       if (month === 5) return { id: 'cikis', label: 'Çıkış' };
       if (month === 6 || month === 7) return { id: 'yumru', label: 'Yumru bağlama' };
       if (month === 8 || month === 9) return { id: 'hasat', label: 'Hasat dönemi' };
-      if (month === 10) return { id: 'hasat', label: 'Geç hasat / depolama' };
-      return { id: 'depo', label: 'Depolama dönemi' };
+      if (month === 10) return { id: 'hasat', label: 'Geç hasat' };
+      return { id: 'sonrasi', label: 'Hasat sonrası' };
     }
     if (cropId === 'aycicegi') {
       if (month === 4) return { id: 'ekim', label: 'Ekim başlangıcı' };
@@ -201,7 +201,7 @@
       if (month === 6) return { id: 'gelisim', label: 'Boylanma' };
       if (month === 7) return { id: 'cicek', label: 'Çiçeklenme' };
       if (month === 8 || month === 9) return { id: 'hasat', label: 'Hasat dönemi' };
-      return { id: 'bos', label: 'Tarla boş' };
+      return { id: 'sonrasi', label: 'Hasat sonrası' };
     }
     if (cropId === 'misir') {
       if (month === 4) return { id: 'ekim', label: 'Ekim başlangıcı' };
@@ -210,7 +210,8 @@
       if (month === 7) return { id: 'tepe', label: 'Tepe ve koçan püskülü' };
       if (month === 8) return { id: 'dane', label: 'Dane dolumu' };
       if (month === 9 || month === 10) return { id: 'hasat', label: 'Hasat dönemi' };
-      return { id: 'bos', label: 'Tarla boş' };
+      if (month === 11 || month === 12 || month === 1) return { id: 'gec', label: 'Geç hasat' };
+      return { id: 'hazirlik', label: 'Hasat sonrası' };
     }
     if (cropId === 'visne') {
       if (month === 12 || month === 1 || month === 2) return { id: 'dinlenme', label: 'Kış dinlenmesi' };
@@ -753,18 +754,18 @@
       if (wx.precip48 >= 1 || wx.humid) return `Haşhaş hasadında yağış ve nem kapsülü ıslatır. 48 saatte ${formatMm(wx.precip48)} yağış var; kuru havayı bekleyin.`;
       return `Haşhaş hasat döneminde. Kuru hava kapsül toplamaya uygundur.`;
     }
-    return `Haşhaş hasadı bitmiş olmalı. Tarla boş; kışlık ekim zamanı gelince toprak tavına bakılır.`;
+    return `Haşhaş hasadı genellikle tamamlanmıştır. Tarla hasat sonrası dönemde; kışlık ekim için toprak tavına bakılır.`;
   }
 
   function pancarAdvice(stage, wx) {
-    if (stage.id === 'bos') {
+    if (stage.id === 'sonrasi') {
       if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
-        return `Şeker pancarı hasadı bitmiş olmalı. 5 günlük yağış ${formatMm(wx.precip5d)}; kış yağışı boş tarlada nem biriktiriyor. Açıkta pancar yığını varsa dona karşı örtün.`;
+        return `Şeker pancarı hasadı genellikle tamamlanmıştır. 5 günlük yağış ${formatMm(wx.precip5d)}; hasat sonrası tarlada nem birikiyor. Açıkta pancar yığını varsa dona karşı örtün.`;
       }
       if (wx.min5d !== null && wx.min5d <= -4) {
-        return `Şeker pancarı tarlada yok. 5 günde en düşük ${formatTemp(wx.min5d)}; açıkta kalan pancar ve sulama hatları donmasın.`;
+        return `Şeker pancarı hasat sonrası dönemde. 5 günde en düşük ${formatTemp(wx.min5d)}; açıkta kalan pancar ve sulama hatları donmasın.`;
       }
-      return `Şeker pancarı tarlada yok. Kış yağışı az; boş tarlada nem düşük kalabilir.`;
+      return `Şeker pancarı hasadı genellikle tamamlanmıştır. Kış yağışı az; hasat sonrası tarlada nem düşük kalabilir.`;
     }
     if (stage.id === 'ekim' || stage.id === 'cikis') {
       if (wx.min5d !== null && wx.min5d <= 0) return `Şeker pancarı çıkışında don fideyi yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan ekmeyin.`;
@@ -790,14 +791,14 @@
   }
 
   function patatesAdvice(stage, wx) {
-    if (stage.id === 'depo') {
+    if (stage.id === 'sonrasi') {
       if (wx.min5d !== null && wx.min5d <= 0) {
-        return `Patates depoda. Dışarıda 5 günde en düşük ${formatTemp(wx.min5d)}; depoyu dondan koruyun, 4–7°C civarında tutun.`;
+        return `Patates hasadı genellikle tamamlanmıştır. Dışarıda 5 günde en düşük ${formatTemp(wx.min5d)}; ürün depodaysa depoyu dondan koruyun, 4–7°C civarında tutun.`;
       }
       if (wx.currentTemp !== null && wx.currentTemp >= 12) {
-        return `Patates depoda. Dışarıda ${formatTemp(wx.currentTemp)}; depo ısınmasın, serin ve havadar kalsın.`;
+        return `Patates hasat sonrası dönemde. Dışarıda ${formatTemp(wx.currentTemp)}; ürün depodaysa depo ısınmasın, serin ve havadar kalsın.`;
       }
-      return `Patates depoda. Dışarıda ${formatTemp(wx.currentTemp)}; depo serin, donmayacak ve havadar olsun.`;
+      return `Patates hasadı genellikle tamamlanmıştır. Dışarıda ${formatTemp(wx.currentTemp)}; ürün depodaysa depo serin, donmayacak ve havadar olsun.`;
     }
     if (stage.id === 'dikim' || stage.id === 'cikis') {
       if (wx.min5d !== null && wx.min5d <= 0) return `Patates çıkışında don genç sürgünü yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan dikmeyin.`;
@@ -819,11 +820,11 @@
   }
 
   function aycicegiAdvice(stage, wx) {
-    if (stage.id === 'bos') {
+    if (stage.id === 'sonrasi') {
       if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
-        return `Ayçiçeği tarlada yok. 5 günlük yağış ${formatMm(wx.precip5d)}; anızlı tarlada kış nemi birikiyor.`;
+        return `Ayçiçeği hasadı genellikle tamamlanmıştır. 5 günlük yağış ${formatMm(wx.precip5d)}; anızlı tarlada kış nemi birikiyor.`;
       }
-      return `Ayçiçeği tarlada yok. Kış yağışı az; anızlı tarlada nem düşük kalabilir.`;
+      return `Ayçiçeği hasat sonrası dönemde. Kış yağışı az; anızlı tarlada nem düşük kalabilir.`;
     }
     if (stage.id === 'ekim' || stage.id === 'cikis') {
       if (wx.min5d !== null && wx.min5d <= 0) return `Ayçiçeği çıkışında don fideyi yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan ekmeyin.`;
@@ -850,11 +851,26 @@
   }
 
   function misirAdvice(stage, wx) {
-    if (stage.id === 'bos') {
-      if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
-        return `Mısır tarlada yok. 5 günlük yağış ${formatMm(wx.precip5d)}; kış yağışı mısır tarlasında nem bırakıyor.`;
+    if (stage.id === 'gec') {
+      if (wx.snow || wx.precip48 >= 2 || wx.humid) {
+        return `Mısır geç hasat döneminde; bazı tarlalar hâlâ ayakta olabilir. Yağış veya kar koçanı ıslak tutar, dane nemi yüksek kalır. 48 saatte ${formatMm(wx.precip48)} yağış var; biçerdöver için zeminin tava gelmesini bekleyin.`;
       }
-      return `Mısır tarlada yok. Kış yağışı az; mısır tarlasında nem düşük kalabilir.`;
+      if (wx.min5d !== null && wx.min5d <= 0) {
+        return `Mısır geç hasat döneminde. 5 günde en düşük ${formatTemp(wx.min5d)}; tarlada kalan koçan donda ve nemde zarar görebilir.`;
+      }
+      if (wx.windy) {
+        return `Mısır geç hasat döneminde. Rüzgâr ${Math.round(wx.maxWind || 0)} km/s; ayakta kalan mısır yatabilir.`;
+      }
+      if (wx.wetSoil || wx.moistSoil) {
+        return `Mısır geç hasat döneminde. Yağış toplamı ${formatMm(wx.accumMm)}; zemin yumuşaksa biçerdöver tarlaya girmesin.`;
+      }
+      return `Mısır geç hasat döneminde; bazı tarlalarda hasat sürebilir. Dane nemini ve zeminin biçerdövere uygun olup olmadığını kontrol edin.`;
+    }
+    if (stage.id === 'hazirlik') {
+      if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
+        return `Mısır hasadı çoğunlukla tamamlanmıştır; tarlalar hazırlanıyor. 5 günlük yağış ${formatMm(wx.precip5d)}; tarlada nem birikiyor.`;
+      }
+      return `Mısır hasadı çoğunlukla tamamlanmıştır; tarlalar hazırlanıyor. Kış yağışı az; tarla nemi düşük kalabilir.`;
     }
     if (stage.id === 'ekim' || stage.id === 'cikis') {
       if (wx.min5d !== null && wx.min5d <= 0) return `Mısır çıkışında don fideyi yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan ekmeyin.`;
@@ -931,7 +947,7 @@
   function cropTone(cropId, stage, wx) {
     if (cropId === 'visne' && (stage.id === 'cicek' || stage.id === 'tomurcuk') && wx.min5d !== null && wx.min5d <= 0) return 'alert';
     if ((cropId === 'pancar' || cropId === 'patates' || cropId === 'aycicegi' || cropId === 'misir') && (stage.id === 'cikis' || stage.id === 'ekim' || stage.id === 'dikim') && wx.min5d !== null && wx.min5d <= 0) return 'alert';
-    if (stage.id === 'hasat' && (wx.precip48 >= 2 || wx.wetSoil)) return 'warn';
+    if ((stage.id === 'hasat' || stage.id === 'gec') && (wx.precip48 >= 2 || wx.wetSoil || wx.snow)) return 'warn';
     if (cropId === 'arpa' && stage.id === 'kis' && wx.min5d !== null && wx.min5d <= -8) return 'warn';
     if (cropId === 'bugday' && stage.id === 'kis' && wx.min5d !== null && wx.min5d <= -12) return 'warn';
     if (wx.wetSoil && (stage.id === 'ekim' || stage.id === 'dikim' || stage.id === 'hasat' || stage.id === 'kis')) return 'warn';
@@ -949,7 +965,7 @@
     if (cropId === 'bugday' && stageId === 'kis' && minTemp <= -12) return true;
     if (cropId === 'hashas' && (stageId === 'kis' || stageId === 'rozet') && minTemp <= -10) return true;
     if (cropId === 'visne' && stageId === 'dinlenme' && minTemp <= -15) return true;
-    if (cropId === 'patates' && stageId === 'depo' && minTemp <= -4) return true;
+    if (cropId === 'patates' && stageId === 'sonrasi' && minTemp <= -4) return true;
     return false;
   }
 
