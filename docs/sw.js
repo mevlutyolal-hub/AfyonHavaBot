@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afyonhava-v28';
+const CACHE_NAME = 'afyonhava-v29';
 const ASSETS = [
   './',
   './index.html',

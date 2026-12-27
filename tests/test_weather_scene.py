@@ -228,7 +228,8 @@ class WeatherBackgroundUiContractTests(unittest.TestCase):
     def test_service_worker_caches_scene_module_as_v23(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v28", sw)
+        self.assertIn("afyonhava-v29", sw)
+        self.assertNotIn("afyonhava-v28", sw)
         self.assertNotIn("afyonhava-v27", sw)
         self.assertNotIn("afyonhava-v26", sw)
         self.assertNotIn("afyonhava-v23", sw)

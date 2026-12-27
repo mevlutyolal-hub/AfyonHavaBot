@@ -63,11 +63,12 @@ class HomeLayoutTests(unittest.TestCase):
         self.assertGreater(agri, synoptic)
         self.assertGreater(models, agri)
 
-    def test_service_worker_cache_is_v28(self):
+    def test_service_worker_cache_is_v29(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v28", sw)
+        self.assertIn("afyonhava-v29", sw)
         self.assertIn("./agri.js", sw)
+        self.assertNotIn("afyonhava-v28", sw)
         self.assertNotIn("afyonhava-v27", sw)
         self.assertNotIn("afyonhava-v26", sw)
         self.assertNotIn("afyonhava-v23", sw)

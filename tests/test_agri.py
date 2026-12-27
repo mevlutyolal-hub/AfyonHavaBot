@@ -97,10 +97,11 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(payload["bugday"]["id"], "kis")
         self.assertEqual(payload["arpa"]["id"], "kis")
         self.assertEqual(payload["hashas"]["id"], "kis")
-        self.assertEqual(payload["pancar"]["id"], "bos")
-        self.assertEqual(payload["patates"]["id"], "depo")
-        self.assertEqual(payload["aycicegi"]["id"], "bos")
-        self.assertEqual(payload["misir"]["id"], "bos")
+        self.assertEqual(payload["pancar"]["id"], "gec")
+        self.assertEqual(payload["pancar"]["label"], "Geç hasat")
+        self.assertEqual(payload["patates"]["id"], "sonrasi")
+        self.assertEqual(payload["aycicegi"]["id"], "sonrasi")
+        self.assertEqual(payload["misir"]["id"], "gec")
         self.assertEqual(payload["visne"]["id"], "dinlenme")
         self.assertEqual(payload["visneApril"]["id"], "cicek")
         self.assertEqual(payload["bugdayJuly"]["id"], "hasat")
@@ -498,13 +499,17 @@ process.stdout.write(JSON.stringify({
                 ],
             },
         )
-        for key in ("pancar", "aycicegi"):
-            text = payload[key].lower()
-            self.assertTrue("yağış" in text or "nem" in text)
+        self.assertIn("sökülmemiş", payload["pancar"].lower())
+        self.assertNotIn("hasat döneminde", payload["pancar"].lower())
+        self.assertNotIn("tarlada yok", payload["pancar"].lower())
+        self.assertNotIn("tarla boş", payload["aycicegi"].lower())
+        self.assertNotIn("tarlada yok", payload["aycicegi"].lower())
         self.assertNotEqual(payload["pancar"], payload["aycicegi"])
         self.assertIn("pancar", payload["pancar"].lower())
         self.assertIn("ayçiçeği", payload["aycicegi"].lower())
-        self.assertIn("depo", payload["patates"].lower())
+        self.assertTrue("yağış" in payload["aycicegi"].lower() or "nem" in payload["aycicegi"].lower())
+        self.assertIn("hasadı", payload["patates"].lower())
+        self.assertNotIn("patates depoda", payload["patates"].lower())
         self.assertNotIn("ilkbahar", payload["patates"].lower())
 
     def test_stage_wording_matches_sunflower_and_cereal_stages(self):
@@ -665,6 +670,9 @@ process.stdout.write(JSON.stringify({
   august: Agri.cropStage('misir', 8),
   september: Agri.cropStage('misir', 9),
   december: Agri.cropStage('misir', 12),
+  january: Agri.cropStage('misir', 1),
+  february: Agri.cropStage('misir', 2),
+  november: Agri.cropStage('misir', 11),
   mayFrost: report(5, input.frostHours, input.frostDaily, { week_mm: 2, today_mm: 0 }),
   julyDry: report(7, input.dryHours, input.dryDaily, { week_mm: 1, today_mm: 0 }),
   augustHeat: report(8, input.heatHours, input.heatDaily, { week_mm: 10, today_mm: 0 }),
@@ -707,21 +715,30 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(payload["july"]["id"], "tepe")
         self.assertEqual(payload["august"]["id"], "dane")
         self.assertEqual(payload["september"]["id"], "hasat")
-        self.assertEqual(payload["december"]["id"], "bos")
+        self.assertEqual(payload["december"]["id"], "gec")
+        self.assertEqual(payload["february"]["id"], "hazirlik")
         self.assertIn("don", payload["mayFrost"]["advice"].lower())
         self.assertIn("su", payload["julyDry"]["advice"].lower())
         self.assertTrue("sıcak" in payload["augustHeat"]["advice"].lower() or "sicak" in payload["augustHeat"]["advice"].lower())
         self.assertIn("rüzgâr", payload["juneWind"]["advice"].lower())
         self.assertTrue("nem" in payload["septemberWet"]["advice"].lower() or "yağış" in payload["septemberWet"]["advice"].lower())
-        self.assertIn("tarlada yok", payload["decemberWet"]["advice"].lower())
-        self.assertNotEqual(payload["decemberWet"]["advice"], "")
+        self.assertEqual(payload["november"]["id"], "gec")
+        self.assertEqual(payload["january"]["id"], "gec")
+        december_advice = payload["decemberWet"]["advice"].lower()
+        self.assertNotIn("tarlada yok", december_advice)
+        self.assertNotIn("tarla boş", december_advice)
+        self.assertNotIn("bazı tarlalar", december_advice)
+        self.assertNotIn("yağış veya kar", december_advice)
+        self.assertIn("hasat edilmemiş mısır varsa", december_advice)
+        self.assertTrue("nem" in december_advice or "yağış" in december_advice or "kar" in december_advice)
         self.assertIn("mısır", payload["note"].lower())
 
-    def test_service_worker_caches_agri_js_as_v28(self):
+    def test_service_worker_caches_agri_js_as_v29(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v28", sw)
+        self.assertIn("afyonhava-v29", sw)
         self.assertIn("./agri.js", sw)
+        self.assertNotIn("afyonhava-v28", sw)
         self.assertNotIn("afyonhava-v27", sw)
         self.assertNotIn("afyonhava-v26", sw)
 

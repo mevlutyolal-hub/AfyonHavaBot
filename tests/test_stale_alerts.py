@@ -254,12 +254,13 @@ class FrontendForecastNowTests(unittest.TestCase):
         self.assertIn("activeHourly(locData).slice(0, 48)", html)
         self.assertNotIn("locData.hourly_48h.slice(0, 24)", html)
 
-    def test_service_worker_caches_forecast_now_as_v28(self):
+    def test_service_worker_caches_forecast_now_as_v29(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v28", sw)
+        self.assertIn("afyonhava-v29", sw)
         self.assertIn("./forecast_now.js", sw)
         self.assertIn("./agri.js", sw)
+        self.assertNotIn("afyonhava-v28", sw)
         self.assertNotIn("afyonhava-v27", sw)
         self.assertNotIn("afyonhava-v26", sw)
         self.assertNotIn("afyonhava-v23", sw)
