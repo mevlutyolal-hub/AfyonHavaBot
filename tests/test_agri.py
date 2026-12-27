@@ -139,7 +139,7 @@ process.stdout.write(JSON.stringify({
             {"hours": hours},
         )
         self.assertEqual(payload["month"], 12)
-        self.assertIn("Don riski", payload["summary"])
+        self.assertNotIn("Don bekleniyor", payload["summary"])
         self.assertLessEqual(len(payload["summary"]), 36)
         self.assertEqual(payload["frost"]["level"], "hafif")
         self.assertFalse(payload["spray"]["suitable"])
@@ -435,8 +435,10 @@ process.stdout.write(JSON.stringify({
   barleyWinter: Agri.buildReport({ station: 'Emirdağ', nowParts: { year: 2026, month: 12, day: 27, hour: 10, minute: 0, second: 0 }, hours: input.hours, locData: { hourly_48h: input.hours, daily: input.daily, precip_stats: { week_mm: 6, today_mm: 1 } } }).crops.find(c => c.id === 'arpa'),
   wheatApril: Agri.cropStage('bugday', 4),
   barleyApril: Agri.cropStage('arpa', 4),
+  barleyMay: Agri.cropStage('arpa', 5),
   wheatJune: Agri.cropStage('bugday', 6),
   barleyJune: Agri.cropStage('arpa', 6),
+  barleyJuly: Agri.cropStage('arpa', 7),
   sunflowerJuly: Agri.cropStage('aycicegi', 7)
 }));
 """,
@@ -456,9 +458,11 @@ process.stdout.write(JSON.stringify({
         self.assertIn("arpa", payload["barleyWinter"]["advice"].lower())
         self.assertNotIn("zarar", payload["wheatWinter"]["advice"].lower())
         self.assertEqual(payload["wheatApril"]["id"], "sapa")
-        self.assertEqual(payload["barleyApril"]["id"], "basak")
+        self.assertEqual(payload["barleyApril"]["id"], "sapa")
+        self.assertEqual(payload["barleyMay"]["id"], "basak")
         self.assertEqual(payload["wheatJune"]["id"], "dane")
-        self.assertEqual(payload["barleyJune"]["id"], "hasat")
+        self.assertEqual(payload["barleyJune"]["id"], "dane")
+        self.assertEqual(payload["barleyJuly"]["id"], "hasat")
         self.assertEqual(payload["sunflowerJuly"]["id"], "cicek")
 
     def test_offseason_winter_advice_uses_current_weather(self):
@@ -490,8 +494,10 @@ process.stdout.write(JSON.stringify({
         )
         for key in ("pancar", "aycicegi"):
             text = payload[key].lower()
-            self.assertNotIn("ilkbahar", text)
             self.assertTrue("yağış" in text or "nem" in text)
+        self.assertNotEqual(payload["pancar"], payload["aycicegi"])
+        self.assertIn("pancar", payload["pancar"].lower())
+        self.assertIn("ayçiçeği", payload["aycicegi"].lower())
         self.assertIn("depo", payload["patates"].lower())
         self.assertNotIn("ilkbahar", payload["patates"].lower())
 
@@ -535,6 +541,103 @@ process.stdout.write(JSON.stringify({
         self.assertIn("çiçek", sunflower)
         self.assertNotIn("çiçeklenme öncesi", sunflower)
         self.assertNotIn("boylanma", sunflower)
+
+    def test_later_five_day_frost_is_named_in_section_but_mild_winter_frost_does_not_dominate_summary(self):
+        start = datetime(2026, 12, 27, 19, 0)
+        hours = _hours(start, 48, temp=4.0, humidity=70.0)
+        payload = _run_agri(
+            """
+const report = Agri.buildReport({
+  station: 'Emirdağ',
+  nowParts: { year: 2026, month: 12, day: 27, hour: 19, minute: 0, second: 0 },
+  hours: input.hours,
+  locData: {
+    hourly_48h: input.hours,
+    daily: [
+      { date: '27.12 (Sun)', t_min: 3, t_max: 7, total_precip: 1.5, total_snow: 0 },
+      { date: '28.12 (Mon)', t_min: 2, t_max: 5, total_precip: 0.4, total_snow: 0 },
+      { date: '29.12 (Tue)', t_min: 1, t_max: 5, total_precip: 0, total_snow: 0 },
+      { date: '30.12 (Wed)', t_min: 0.4, t_max: 5, total_precip: 0, total_snow: 0 },
+      { date: '31.12 (Thu)', t_min: -2.0, t_max: 6, total_precip: 0, total_snow: 0 }
+    ],
+    precip_stats: { today_mm: 0.4, week_mm: 2.0 }
+  },
+  liveEntry: { temp: 5.0, humidity: 70, precip: 0.4 }
+});
+process.stdout.write(JSON.stringify({
+  summary: report.summary,
+  guidance: report.frost.guidance,
+  level: report.frost.level
+}));
+""",
+            {"hours": hours},
+        )
+        self.assertEqual(payload["level"], "yok")
+        self.assertIn("48 saatte don yok", payload["guidance"])
+        self.assertIn("31.12", payload["guidance"])
+        self.assertIn("-2.0°C", payload["guidance"])
+        self.assertNotIn("Don bekleniyor", payload["summary"])
+        self.assertNotIn("5 günde don", payload["summary"])
+
+    def test_sensitive_crop_frost_summary_names_the_day(self):
+        start = datetime(2026, 4, 12, 8, 0)
+        hours = _hours(start, 48, temp=6.0, humidity=70.0)
+        hours[16]["temp"] = -1.5
+        hours[16]["day"] = "12.04"
+        payload = _run_agri(
+            """
+const report = Agri.buildReport({
+  station: 'Bayat',
+  nowParts: { year: 2026, month: 4, day: 12, hour: 8, minute: 0, second: 0 },
+  hours: input.hours,
+  locData: {
+    hourly_48h: input.hours,
+    daily: [{ date: '12.04 (Sun)', t_min: -1.5, t_max: 8, total_precip: 0, total_snow: 0 }],
+    precip_stats: { week_mm: 2 }
+  }
+});
+process.stdout.write(JSON.stringify({ summary: report.summary, date: report.frost.date }));
+""",
+            {"hours": hours},
+        )
+        self.assertIn("Don bekleniyor:", payload["summary"])
+        self.assertIn("-1.5°C", payload["summary"])
+        self.assertIn("12.04", payload["summary"])
+
+    def test_october_poppy_sowing_does_not_wait_for_warm_soil(self):
+        payload = _run_agri(
+            """
+const report = Agri.buildReport({
+  station: 'Bolvadin',
+  nowParts: { year: 2026, month: 10, day: 8, hour: 10, minute: 0, second: 0 },
+  hours: input.hours,
+  locData: {
+    hourly_48h: input.hours,
+    daily: [{ date: '08.10 (Thu)', t_min: 4, t_max: 16, total_precip: 0, total_snow: 0 }],
+    precip_stats: { week_mm: 3, today_mm: 0 }
+  }
+});
+const hashas = report.crops.find(c => c.id === 'hashas');
+process.stdout.write(JSON.stringify(hashas));
+""",
+            {"hours": _hours(datetime(2026, 10, 8, 10, 0), 48, temp=12.0, humidity=55.0)},
+        )
+        self.assertEqual(payload["stageId"], "ekim")
+        text = payload["advice"].lower()
+        self.assertNotIn("toprak ısınmadan", text)
+        self.assertNotIn("toprak ısınınca", text)
+        self.assertIn("kışlık", text)
+
+    def test_awkward_phrases_are_gone(self):
+        with open(os.path.join(ROOT, "docs", "agri.js"), encoding="utf-8") as f:
+            src = f.read()
+        for phrase in (
+            "çiğnenmiş yerlere dikkat edin",
+            "geç don sapı yakabilir",
+            "tarla sınırlı",
+            "dane ıslanmadan biçin",
+        ):
+            self.assertNotIn(phrase, src)
 
     def test_service_worker_caches_agri_js_as_v27(self):
         with open(SW_JS, encoding="utf-8") as f:

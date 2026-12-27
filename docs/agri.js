@@ -157,10 +157,10 @@
     if (month === 10) return { id: 'ekim', label: 'Ekim ve çıkış' };
     if (month === 11) return { id: 'kardes', label: 'Çıkış ve kardeşlenme' };
     if (month === 12 || month === 1 || month === 2) return { id: 'kis', label: 'Kış dinlenmesi' };
-    if (month === 3) return { id: 'sapa', label: 'Sapa kalkma' };
-    if (month === 4 || month === 5) return { id: 'basak', label: 'Başaklanma ve çiçeklenme' };
-    if (month === 6) return { id: 'hasat', label: 'Hasat dönemi' };
-    if (month === 7) return { id: 'hasat', label: 'Geç hasat' };
+    if (month === 3 || month === 4) return { id: 'sapa', label: 'Sapa kalkma' };
+    if (month === 5) return { id: 'basak', label: 'Başaklanma ve çiçeklenme' };
+    if (month === 6) return { id: 'dane', label: 'Dane dolumu / hasat başlangıcı' };
+    if (month === 7) return { id: 'hasat', label: 'Hasat dönemi' };
     return { id: 'hazirlik', label: 'Tarla hazırlığı' };
   }
 
@@ -266,6 +266,31 @@
     return (daily || []).slice(0, days).reduce((sum, day) => sum + (finite(day.total_snow) || 0), 0);
   }
 
+  function dailyDateLabel(day) {
+    const raw = String((day && day.date) || '');
+    const match = raw.match(/(\d{1,2}\.\d{1,2})/);
+    return match ? match[1] : raw;
+  }
+
+  function upcomingDailyFrost(daily, nowParts, hours) {
+    const covered = {};
+    (hours || []).slice(0, 48).forEach(h => {
+      const label = String((h && h.day) || '');
+      const temp = finite(h && h.temp);
+      if (!label || temp === null) return;
+      if (covered[label] === undefined || temp < covered[label]) covered[label] = temp;
+    });
+    let best = null;
+    (daily || []).forEach(day => {
+      const min = finite(day && day.t_min);
+      const label = dailyDateLabel(day);
+      if (min === null || min > 0 || !label) return;
+      if (covered[label] !== undefined && covered[label] > 0) return;
+      if (!best || min < best.min) best = { date: label, min: round1(min) };
+    });
+    return best;
+  }
+
   function dailyMinMax(daily, days) {
     const rows = (daily || []).slice(0, days);
     const mins = rows.map(d => finite(d.t_min)).filter(v => v !== null);
@@ -306,8 +331,25 @@
       level,
       min_temp: minTemp,
       time_window: timeWindow,
+      date: stats.minHour && stats.minHour.day ? String(stats.minHour.day) : '',
+      later_date: null,
+      later_min: null,
       guidance: frostGuidance(level, minTemp)
     };
+  }
+
+  function enrichFrostWithDaily(frost, daily, nowParts, hours) {
+    const later = upcomingDailyFrost(daily, nowParts, hours);
+    if (!later) return frost;
+    const next = Object.assign({}, frost, { later_date: later.date, later_min: later.min });
+    if (frost.level === 'yok') {
+      next.guidance = `Önümüzdeki 48 saatte don yok. ${later.date}'de sıcaklığın ${formatTemp(later.min)}'ye düşmesi bekleniyor.`;
+      return next;
+    }
+    if (frost.min_temp !== null && later.min < frost.min_temp) {
+      next.guidance = `${frost.guidance} ${later.date}'de sıcaklık ${formatTemp(later.min)}'ye inebilir.`;
+    }
+    return next;
   }
 
   function buildSpray(hours) {
@@ -482,7 +524,7 @@
       return {
         level: 'sinirli',
         label: 'Sınırlı',
-        text: `Hafif yağış var; 24 saatte yaklaşık ${formatMm(wx.precip24)}. Tarla göllenmiş görünmüyor, yine de çiğnenmiş yerlere dikkat edin.`
+        text: `Hafif yağış var; 24 saatte yaklaşık ${formatMm(wx.precip24)}. Tarla göllenmiş görünmüyor, zemin biraz nemli olabilir.`
       };
     }
     return {
@@ -637,7 +679,7 @@
       return `${name} ekim ve kardeşlenme döneminde. Toprak tavındaysa işe devam edilebilir.`;
     }
     if (stage.id === 'sapa') {
-      if (wx.min5d !== null && wx.min5d <= 0) return `${name} sapa kalkma döneminde. 5 günde en düşük ${minTxt}; geç don sapı yakabilir.`;
+      if (wx.min5d !== null && wx.min5d <= 0) return `${name} sapa kalkma döneminde. 5 günde en düşük ${minTxt}; geç don saplara zarar verebilir.`;
       if (wx.humid && wx.precip48 >= 3) return `${name} sapa kalkma döneminde. Nem yüksek, 48 saatte ${formatMm(wx.precip48)} yağış var; yaprak hastalıklarına bakın.`;
       return `${name} sapa kalkma döneminde. Yağış ve sıcaklığı izleyin; henüz başaklanma yok.`;
     }
@@ -658,7 +700,7 @@
       if (wx.precip48 >= 2 || wx.moistSoil) {
         return isBarley
           ? `Arpa hasat döneminde. 48 saatte ${formatMm(wx.precip48)} yağış var; arpa buğdaydan erken olgunlaşır, biçimi kuru havada yapın.`
-          : `Buğday hasat döneminde. 48 saatte ${formatMm(wx.precip48)} yağış var; dane ıslanmadan biçin.`;
+          : `Buğday hasat döneminde. 48 saatte ${formatMm(wx.precip48)} yağış bekleniyor; yağış dinip dane kuruyunca biçin.`;
       }
       if (wx.humid) return `${name} hasadında nem yüksek. Dane rutubeti artar; öğleden sonra daha kuru saati seçin.`;
       return isBarley
@@ -677,13 +719,18 @@
       if (wx.lightRain) return `Haşhaş kışlık rozette. Hafif yağış var (${formatMm(wx.precip24)} / 24 saat). ${minTxt} civarı soğuk bu dönemde olağandır.`;
       return `Haşhaş kışlık rozette. 5 günde en düşük ${minTxt}. Tarlada su biriken yer olup olmadığına bakın.`;
     }
-    if (stage.id === 'ekim' || stage.id === 'yazlik') {
-      if (wx.wetSoil) return `Haşhaş ekim döneminde. Yağış toplamı ${formatMm(wx.accumMm)}; çamurlu tarlada ekmeyin, kaymak bağlar.`;
-      if (wx.min5d !== null && wx.min5d <= 0) return `Haşhaş çıkışında don genç bitkiye zarar verir. 5 günde en düşük ${minTxt}; toprak ısınmadan ekmeyin.`;
-      return `Haşhaş ekim döneminde. Toprak tavı ve ılıman hava çıkış için uygundur.`;
+    if (stage.id === 'ekim') {
+      if (wx.wetSoil) return `Haşhaş kışlık ekim döneminde. Yağış toplamı ${formatMm(wx.accumMm)}; çamurlu tarlada ekmeyin, kaymak bağlar.`;
+      if (wx.min5d !== null && wx.min5d <= -4) return `Haşhaş kışlık ekimde. 5 günde en düşük ${minTxt}; yeni çıkan fide bu soğukta zarar görebilir, çıkmış tarlayı kontrol edin.`;
+      return `Haşhaş kışlık ekim döneminde. Toprak tavındaysa ekim yapılabilir; amaç bitkinin kışa 4–6 yapraklı girmesidir.`;
+    }
+    if (stage.id === 'yazlik') {
+      if (wx.wetSoil) return `Haşhaş yazlık ekim döneminde. Yağış toplamı ${formatMm(wx.accumMm)}; çamurlu tarlada ekmeyin, kaymak bağlar.`;
+      if (wx.min5d !== null && wx.min5d <= 0) return `Haşhaş yazlık çıkışında don genç bitkiye zarar verir. 5 günde en düşük ${minTxt}; don riski varken ekimi bekletin.`;
+      return `Haşhaş yazlık ekim döneminde. Toprak tavı ve ılıman hava çıkış için uygundur.`;
     }
     if (stage.id === 'sapa') {
-      if (wx.min5d !== null && wx.min5d <= 0) return `Haşhaş sapa kalkma döneminde. 5 günde en düşük ${minTxt}; geç don sapı yakabilir.`;
+      if (wx.min5d !== null && wx.min5d <= 0) return `Haşhaş sapa kalkma döneminde. 5 günde en düşük ${minTxt}; geç don saplara zarar verebilir.`;
       return `Haşhaş sapa kalkma döneminde. Düzenli nem ister; henüz çiçeklenme yok.`;
     }
     if (stage.id === 'cicek') {
@@ -702,12 +749,12 @@
   function pancarAdvice(stage, wx) {
     if (stage.id === 'bos') {
       if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
-        return `Şeker pancarı tarlada yok. 5 günlük yağış ${formatMm(wx.precip5d)}; kış yağışı toprağın nemini artırıyor.`;
+        return `Şeker pancarı hasadı bitmiş olmalı. 5 günlük yağış ${formatMm(wx.precip5d)}; kış yağışı boş tarlada nem biriktiriyor. Açıkta pancar yığını varsa dona karşı örtün.`;
       }
       if (wx.min5d !== null && wx.min5d <= -4) {
         return `Şeker pancarı tarlada yok. 5 günde en düşük ${formatTemp(wx.min5d)}; açıkta kalan pancar ve sulama hatları donmasın.`;
       }
-      return `Şeker pancarı tarlada yok. Kış yağışı az; toprak nemi düşük kalabilir.`;
+      return `Şeker pancarı tarlada yok. Kış yağışı az; boş tarlada nem düşük kalabilir.`;
     }
     if (stage.id === 'ekim' || stage.id === 'cikis') {
       if (wx.min5d !== null && wx.min5d <= 0) return `Şeker pancarı çıkışında don fideyi yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan ekmeyin.`;
@@ -764,9 +811,9 @@
   function aycicegiAdvice(stage, wx) {
     if (stage.id === 'bos') {
       if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
-        return `Ayçiçeği tarlada yok. 5 günlük yağış ${formatMm(wx.precip5d)}; kış yağışı toprağın nemini artırıyor.`;
+        return `Ayçiçeği tarlada yok. 5 günlük yağış ${formatMm(wx.precip5d)}; anızlı tarlada kış nemi birikiyor.`;
       }
-      return `Ayçiçeği tarlada yok. Kış yağışı az; toprak nemi düşük kalabilir.`;
+      return `Ayçiçeği tarlada yok. Kış yağışı az; anızlı tarlada nem düşük kalabilir.`;
     }
     if (stage.id === 'ekim' || stage.id === 'cikis') {
       if (wx.min5d !== null && wx.min5d <= 0) return `Ayçiçeği çıkışında don fideyi yakar. 5 günde en düşük ${formatTemp(wx.min5d)}; toprak ısınmadan ekmeyin.`;
@@ -842,15 +889,46 @@
     return 'ok';
   }
 
-  function summaryLine(frost, spray, field, wx) {
-    if (frost.level !== 'yok' && frost.min_temp !== null) {
-      return `Don riski · min ${formatTemp(frost.min_temp)}`;
+  function cropFrostRisk(cropId, stageId, minTemp) {
+    if (minTemp === null || minTemp === undefined || minTemp > 0) return false;
+    if (cropId === 'visne' && (stageId === 'tomurcuk' || stageId === 'cicek' || stageId === 'meyve')) return true;
+    if ((cropId === 'pancar' || cropId === 'aycicegi') && (stageId === 'ekim' || stageId === 'cikis')) return true;
+    if (cropId === 'patates' && (stageId === 'dikim' || stageId === 'cikis' || stageId === 'hasat')) return true;
+    if ((cropId === 'bugday' || cropId === 'arpa') && (stageId === 'ekim' || stageId === 'kardes' || stageId === 'sapa' || stageId === 'basak')) return true;
+    if (cropId === 'hashas' && (stageId === 'yazlik' || stageId === 'sapa' || stageId === 'cicek')) return true;
+    if (cropId === 'arpa' && stageId === 'kis' && minTemp <= -8) return true;
+    if (cropId === 'bugday' && stageId === 'kis' && minTemp <= -12) return true;
+    if (cropId === 'hashas' && (stageId === 'kis' || stageId === 'rozet') && minTemp <= -10) return true;
+    if (cropId === 'visne' && stageId === 'dinlenme' && minTemp <= -15) return true;
+    if (cropId === 'patates' && stageId === 'depo' && minTemp <= -4) return true;
+    return false;
+  }
+
+  function frostHeadline(frost, wx, crops) {
+    let minTemp = null;
+    let date = '';
+    if (frost && frost.level !== 'yok' && frost.min_temp !== null) {
+      minTemp = frost.min_temp;
+      date = frost.date || '';
+    } else if (frost && frost.later_min !== null && frost.later_min !== undefined) {
+      minTemp = frost.later_min;
+      date = frost.later_date || '';
+    } else if (wx && wx.min5d !== null && wx.min5d <= 0) {
+      minTemp = wx.min5d;
     }
-    if (wx && wx.min5d !== null && wx.min5d <= 0) {
-      return `5 günde don · min ${formatTemp(wx.min5d)}`;
-    }
+    if (minTemp === null) return null;
+    const atRisk = (crops || []).some(crop => cropFrostRisk(crop.id, crop.stageId, minTemp));
+    const mild = minTemp > -4;
+    if (mild && !atRisk) return null;
+    if (date) return `Don bekleniyor: ${date} (${formatTemp(minTemp)})`;
+    return `Don bekleniyor (${formatTemp(minTemp)})`;
+  }
+
+  function summaryLine(frost, spray, field, wx, crops) {
+    const frostBit = frostHeadline(frost, wx, crops);
+    if (frostBit) return frostBit;
     if (field.level === 'uygun-degil') return 'Tarla işi uygun değil';
-    if (field.level === 'sinirli' && wx && wx.lightRain && !wx.moistSoil) return 'Hafif yağış · tarla sınırlı';
+    if (field.level === 'sinirli' && wx && wx.lightRain && !wx.moistSoil) return 'Hafif yağış var';
     if (field.level === 'sinirli') return 'Tarla işi sınırlı';
     if (!spray.suitable) return 'İlaçlama uygun değil';
     return 'Tarla işi uygun';
@@ -865,7 +943,7 @@
     if (!hours.length && !(locData.daily && locData.daily.length)) return null;
 
     const wx = buildWeatherContext({ locData, liveEntry, nowParts, hours });
-    const frost = buildFrost(hours);
+    const frost = enrichFrostWithDaily(buildFrost(hours), locData.daily || [], nowParts, hours);
     const spray = buildSpray(hours);
     const field = fieldWork(wx);
     const irrigation = irrigationNeed(wx);
@@ -887,7 +965,7 @@
     return {
       station,
       month: nowParts.month,
-      summary: summaryLine(frost, spray, field, wx),
+      summary: summaryLine(frost, spray, field, wx, crops),
       frost,
       spray,
       field,
