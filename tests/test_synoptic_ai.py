@@ -147,6 +147,11 @@ class GeminiClientTests(unittest.TestCase):
             self.assertNotIn("key=", url)
             self.assertEqual(kwargs["headers"]["x-goog-api-key"], SECRET)
             self.assertEqual(kwargs["timeout"], ai.REQUEST_TIMEOUT)
+            gen = kwargs["json"]["generationConfig"]
+            self.assertEqual(gen["maxOutputTokens"], ai.MAX_OUTPUT_TOKENS)
+            self.assertGreaterEqual(gen["maxOutputTokens"], 8192)
+            self.assertEqual(gen["responseMimeType"], "application/json")
+            self.assertEqual(gen["thinkingConfig"]["thinkingLevel"], "MINIMAL")
             self.assertTrue(out_stations["Emirdağ"]["ai_assisted"])
             self.assertTrue(out_europe["ai_assisted"])
             self.assertIn("nötr", out_europe["headline"])
@@ -165,9 +170,20 @@ class GeminiClientTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             cache_path = os.path.join(tmp, "cache.json")
             with patch.dict(os.environ, {"GEMINI_API_KEY": SECRET}, clear=False):
-                ai.enhance_synoptic_texts(stations, europe, now=now, cache_path=cache_path, session=session)
-                ai.enhance_synoptic_texts(stations, europe, now=now, cache_path=cache_path, session=session)
+                first_stations, first_europe = ai.enhance_synoptic_texts(
+                    stations, europe, now=now, cache_path=cache_path, session=session
+                )
+                second_stations, second_europe = ai.enhance_synoptic_texts(
+                    stations, europe, now=now, cache_path=cache_path, session=session
+                )
         self.assertEqual(session.post.call_count, 1)
+        self.assertEqual(first_europe["headline"], second_europe["headline"])
+        self.assertEqual(
+            first_stations["Emirdağ"]["items"][0]["html"],
+            second_stations["Emirdağ"]["items"][0]["html"],
+        )
+        self.assertNotIn("&amp;#x27;", second_europe.get("afyon_rain_signal") or "")
+        self.assertNotIn("&amp;quot;", json.dumps(second_stations, ensure_ascii=False))
 
     def test_day_rollover_and_changed_pills_invalidate_cache(self):
         stations = {"Emirdağ": _station_report(), "Bolvadin": _station_report("Bolvadin özeti 27.12.")}
@@ -266,6 +282,7 @@ class GeminiClientTests(unittest.TestCase):
                 )
         logged = " ".join(str(call) for call in printer.call_args_list)
         self.assertNotIn(SECRET, logged)
+        self.assertIn("Neden:", logged)
 
     def test_invented_european_low_is_rejected_when_days_have_none(self):
         stations = {"Emirdağ": _station_report()}
@@ -282,7 +299,158 @@ class GeminiClientTests(unittest.TestCase):
                 "afyon_rain_signal": europe["afyon_rain_signal"],
             },
         }
-        self.assertIsNone(ai.validate_ai_payload(payload, stations, europe))
+        cleaned, reasons = ai.validate_ai_payload(payload, stations, europe)
+        self.assertIsNotNone(cleaned)
+        self.assertFalse((cleaned.get("europe") or {}).get("headline"))
+        self.assertTrue(any("alçak" in reason for reason in reasons))
+
+
+def _load_live_fixture():
+    path = os.path.join(os.path.dirname(__file__), "..", "docs", "weather_data.json")
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    stations = {}
+    for loc, block in (data.get("locations") or {}).items():
+        stations[loc] = block.get("synoptic") or {}
+    return stations, data.get("europe_synoptic") or {}
+
+
+def _rule_payload(stations, europe):
+    payload = {"stations": {}, "europe": None}
+    for loc, report in stations.items():
+        payload["stations"][loc] = {
+            "summary": report.get("summary"),
+            "items": {item.get("key"): item.get("html") for item in (report.get("items") or [])},
+        }
+    if europe:
+        payload["europe"] = {
+            "headline": europe.get("headline"),
+            "east_block_status": europe.get("east_block_status"),
+            "afyon_rain_signal": europe.get("afyon_rain_signal"),
+        }
+    return payload
+
+
+class RealDataHardeningTests(unittest.TestCase):
+    def test_live_rule_texts_pass_validation_and_keep_emphasis(self):
+        stations, europe = _load_live_fixture()
+        self.assertGreaterEqual(len(stations), 5)
+        precip = next(item for item in stations["Emirdağ"]["items"] if item["key"] == "precip")
+        self.assertGreater(ai._plain_len(precip["html"]), 520)
+
+        cleaned, reasons = ai.validate_ai_payload(_rule_payload(stations, europe), stations, europe)
+        self.assertIsNotNone(cleaned, reasons)
+        self.assertEqual(reasons, [])
+        self.assertIn("<b>", cleaned["stations"]["Emirdağ"]["items"]["precip"])
+        self.assertEqual(
+            ai._plain_len(cleaned["stations"]["Emirdağ"]["items"]["precip"]),
+            ai._plain_len(precip["html"]),
+        )
+
+        prompt = ai.build_grounding_prompt(stations, europe, "2026-12-27")
+        self.assertIn("max_chars", prompt)
+        self.assertIn(str(ai.ITEM_LEN_CAP), prompt)
+        self.assertIn("<b>", prompt)
+
+    def test_partial_field_fallback_keeps_valid_ai_text(self):
+        stations, europe = _load_live_fixture()
+        payload = _rule_payload(stations, europe)
+        payload["stations"]["Emirdağ"]["items"]["precip"] = "02.01 tarihinde 99.9 mm uydurma yağış."
+        payload["europe"]["headline"] = "Avrupa'da basınç şimdilik nötr, Afyon yağışlı."
+        cleaned, reasons = ai.validate_ai_payload(payload, stations, europe)
+        self.assertTrue(any("Emirdağ.precip" in reason for reason in reasons))
+        self.assertNotIn("precip", cleaned["stations"]["Emirdağ"]["items"])
+        self.assertIn("wind", cleaned["stations"]["Emirdağ"]["items"])
+
+        out_stations, out_europe = ai.apply_ai_payload(stations, europe, cleaned)
+        original_precip = next(item["html"] for item in stations["Emirdağ"]["items"] if item["key"] == "precip")
+        new_precip = next(item["html"] for item in out_stations["Emirdağ"]["items"] if item["key"] == "precip")
+        self.assertEqual(new_precip, original_precip)
+        self.assertTrue(out_stations["Emirdağ"]["ai_assisted"])
+        self.assertEqual(out_europe["headline"], payload["europe"]["headline"])
+        self.assertTrue(out_europe["ai_assisted"])
+
+    def test_cache_reuse_does_not_double_escape_apostrophes(self):
+        stations = {"Emirdağ": _station_report("Afyon'da 27.12 yağış var.")}
+        europe = _europe_block()
+        payload = {
+            "stations": {
+                "Emirdağ": {
+                    "summary": "Afyon'da 27.12 yağış var.",
+                    "items": {
+                        "wind": "Rüzgar 27.12 günü sakin.",
+                        "temp": "Sıcaklık 27.12 günü ılıman.",
+                        "pressure": "Basınç 27.12 günü dengeli.",
+                        "humidity": "Nem 27.12 günü normal.",
+                        "frost": "Don 27.12 için belirgin değil.",
+                        "precip": "Yağış 27.12 günü 1.2 mm.",
+                    },
+                }
+            },
+            "europe": {
+                "headline": europe["headline"],
+                "east_block_status": europe["east_block_status"],
+                "afyon_rain_signal": "Afyon'da Bugün Paz 5.7 mm yağış görünüyor.",
+            },
+        }
+        session = Mock()
+        session.post.return_value = _gemini_response(payload)
+        now = TZ.localize(datetime(2026, 12, 27, 12, 0))
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = os.path.join(tmp, "cache.json")
+            with patch.dict(os.environ, {"GEMINI_API_KEY": SECRET}, clear=False):
+                first_stations, first_europe = ai.enhance_synoptic_texts(
+                    stations, europe, now=now, cache_path=cache_path, session=session
+                )
+                second_stations, second_europe = ai.enhance_synoptic_texts(
+                    stations, europe, now=now, cache_path=cache_path, session=session
+                )
+        self.assertEqual(session.post.call_count, 1)
+        self.assertEqual(first_europe["afyon_rain_signal"], second_europe["afyon_rain_signal"])
+        self.assertIn("Afyon'da", second_europe["afyon_rain_signal"])
+        self.assertNotIn("&amp;", second_europe["afyon_rain_signal"])
+        self.assertEqual(first_stations["Emirdağ"]["summary"], second_stations["Emirdağ"]["summary"])
+
+    def test_plain_ai_items_regain_bold_dates_and_values(self):
+        restored = ai.restore_emphasis("27.12 (Paz) günü 5.6 mm yağış ve 25 km/s rüzgar var.")
+        self.assertIn("<b>27.12 (Paz)</b>", restored)
+        self.assertIn("<b>5.6 mm</b>", restored)
+        self.assertIn("<b>25 km/s</b>", restored)
+
+    def test_truncated_response_is_logged_and_falls_back(self):
+        stations = {"Emirdağ": _station_report(), "Bolvadin": _station_report("Bolvadin özeti 27.12.")}
+        europe = _europe_block()
+        session = Mock()
+        truncated = Mock()
+        truncated.status_code = 200
+        truncated.json.return_value = {
+            "candidates": [{
+                "finishReason": "MAX_TOKENS",
+                "content": {"parts": [{"text": '{"stations":'}]},
+            }]
+        }
+        session.post.return_value = truncated
+        with patch.dict(os.environ, {"GEMINI_API_KEY": SECRET}, clear=False):
+            with patch("builtins.print") as printer:
+                out_stations, out_europe = ai.enhance_synoptic_texts(
+                    stations,
+                    europe,
+                    now=TZ.localize(datetime(2026, 12, 27, 12, 0)),
+                    session=session,
+                    cache_path=os.path.join(tempfile.gettempdir(), "no-cache-trunc.json"),
+                )
+        logged = " ".join(str(call) for call in printer.call_args_list)
+        self.assertIn("MAX_TOKENS", logged)
+        self.assertNotIn(SECRET, logged)
+        self.assertEqual(out_europe["headline"], europe["headline"])
+        self.assertFalse(out_stations["Emirdağ"].get("ai_assisted"))
+
+    def test_flash_fallback_uses_low_thinking_not_minimal(self):
+        self.assertEqual(ai.thinking_level_for("gemini-3.5-flash-lite"), "MINIMAL")
+        self.assertEqual(ai.thinking_level_for("gemini-3.8-flash"), "LOW")
+        config = ai.generation_config_for("gemini-3.8-flash")
+        self.assertEqual(config["thinkingConfig"]["thinkingLevel"], "LOW")
+        self.assertEqual(config["maxOutputTokens"], 16384)
 
 
 class WorkflowSecretTests(unittest.TestCase):
