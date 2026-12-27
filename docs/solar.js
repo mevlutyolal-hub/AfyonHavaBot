@@ -671,21 +671,34 @@
     return events;
   }
 
+  const moonDayEventCache = Object.create(null);
+  const moonEventWindowCache = Object.create(null);
+
+  function moonCacheKey(lat, lon, year, month, day, tzHours, heightM) {
+    return [lat, lon, year, month, day, tzHours, heightM || 0].join('|');
+  }
+
   function moonDayEvents(lat, lon, year, month, day, tzHours, heightM) {
     const tz = tzHours == null ? TZ_TRT : tzHours;
-    return {
+    const key = moonCacheKey(lat, lon, year, month, day, tz, heightM);
+    if (moonDayEventCache[key]) return moonDayEventCache[key];
+    const result = {
       year,
       month,
       day,
       rises: findMoonCrossings(lat, lon, year, month, day, true, tz, heightM),
       sets: findMoonCrossings(lat, lon, year, month, day, false, tz, heightM)
     };
+    moonDayEventCache[key] = result;
+    return result;
   }
 
   function collectMoonEvents(lat, lon, year, month, day, tzHours, heightM) {
     const tz = tzHours == null ? TZ_TRT : tzHours;
+    const key = moonCacheKey(lat, lon, year, month, day, tz, heightM);
+    if (moonEventWindowCache[key]) return moonEventWindowCache[key];
     const events = [];
-    for (let offset = -1; offset <= 1; offset++) {
+    for (let offset = -2; offset <= 2; offset++) {
       const date = shiftDate(year, month, day, offset);
       const dayEvents = moonDayEvents(lat, lon, date.year, date.month, date.day, tz, heightM);
       dayEvents.rises.forEach(mins => {
@@ -696,6 +709,7 @@
       });
     }
     events.sort((a, b) => a.abs - b.abs);
+    moonEventWindowCache[key] = events;
     return events;
   }
 
@@ -709,33 +723,50 @@
     return clock;
   }
 
+  function moonPassEvents(events, aboveHorizon, nowAbs) {
+    let rise = null;
+    let set = null;
+    if (aboveHorizon) {
+      for (let i = events.length - 1; i >= 0; i--) {
+        if (events[i].kind === 'rise' && events[i].abs <= nowAbs + 0.2) {
+          rise = events[i];
+          break;
+        }
+      }
+      for (let i = 0; i < events.length; i++) {
+        if (events[i].kind === 'set' && events[i].abs >= nowAbs - 0.2) {
+          set = events[i];
+          break;
+        }
+      }
+    } else {
+      for (let i = 0; i < events.length; i++) {
+        if (events[i].kind === 'rise' && events[i].abs >= nowAbs - 0.2) {
+          rise = events[i];
+          break;
+        }
+      }
+      if (rise) {
+        for (let i = 0; i < events.length; i++) {
+          if (events[i].kind === 'set' && events[i].abs + 0.2 >= rise.abs) {
+            set = events[i];
+            break;
+          }
+        }
+      }
+    }
+    return { rise, set };
+  }
+
   function moonCycleAt(lat, lon, year, month, day, localMinutes, tzHours, heightM) {
     const tz = tzHours == null ? TZ_TRT : tzHours;
     const pos = moonPositionAtLocal(lat, lon, year, month, day, localMinutes, tz, heightM);
     const today = moonDayEvents(lat, lon, year, month, day, tz, heightM);
     const events = collectMoonEvents(lat, lon, year, month, day, tz, heightM);
     const nowAbs = localMinutes;
-
-    function pickDayEvent(kind) {
-      const todayEvents = events.filter(ev => ev.kind === kind && ev.dayOffset === 0);
-      if (todayEvents.length) return todayEvents[0];
-      const future = events.find(ev => ev.kind === kind && ev.abs >= nowAbs - 0.2);
-      if (future) return future;
-      for (let i = events.length - 1; i >= 0; i--) {
-        if (events[i].kind === kind) return events[i];
-      }
-      return null;
-    }
-
-    const rise = pickDayEvent('rise');
-    const set = pickDayEvent('set');
-
-    let nextRise = null;
-    let nextSet = null;
-    for (let i = 0; i < events.length; i++) {
-      if (!nextRise && events[i].kind === 'rise' && events[i].abs >= nowAbs - 0.2) nextRise = events[i];
-      if (!nextSet && events[i].kind === 'set' && events[i].abs >= nowAbs - 0.2) nextSet = events[i];
-    }
+    const pass = moonPassEvents(events, pos.aboveHorizon, nowAbs);
+    const rise = pass.rise;
+    const set = pass.set;
 
     const notes = [];
     if (!today.rises.length) notes.push('Bugün ay doğumu yok');
@@ -743,12 +774,16 @@
     if (!pos.aboveHorizon) notes.push('Ay şu an ufuk altında');
 
     let remain;
-    if (pos.aboveHorizon && nextSet) {
-      remain = { label: 'Batıma ' + formatDuration(nextSet.abs - nowAbs), kind: 'up' };
-    } else if (!pos.aboveHorizon && nextRise) {
-      remain = { label: 'Doğuma ' + formatDuration(nextRise.abs - nowAbs), kind: 'down' };
+    if (pos.aboveHorizon && set) {
+      remain = { label: 'Batıma ' + formatDuration(set.abs - nowAbs), kind: 'up', tile: 'set' };
+    } else if (!pos.aboveHorizon && rise) {
+      remain = { label: 'Doğuma ' + formatDuration(rise.abs - nowAbs), kind: 'down', tile: 'rise' };
     } else {
-      remain = { label: pos.aboveHorizon ? 'Ay gökyüzünde' : 'Ay ufuk altında', kind: pos.aboveHorizon ? 'up' : 'down' };
+      remain = {
+        label: pos.aboveHorizon ? 'Ay gökyüzünde' : 'Ay ufuk altında',
+        kind: pos.aboveHorizon ? 'up' : 'down',
+        tile: pos.aboveHorizon ? 'set' : 'rise'
+      };
     }
 
     return {
@@ -766,7 +801,7 @@
 
   function formatIllumination(pct) {
     if (!Number.isFinite(pct)) return '—';
-    return Math.round(pct) + '%';
+    return '%' + Math.round(pct);
   }
 
   return {
@@ -796,6 +831,7 @@
     moonStateUTC,
     moonPositionAtLocal,
     moonDayEvents,
+    collectMoonEvents,
     moonCycleAt,
     moonPhaseNameTR,
     formatMoonEvent,

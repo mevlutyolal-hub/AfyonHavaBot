@@ -41,7 +41,9 @@ function pack(lat, lon, year, month, day, minutes) {
     az: cycle.position.azimuth,
     above: cycle.aboveHorizon,
     remain: cycle.remain.label,
-    waxing: cycle.position.waxing
+    remainTile: cycle.remain.tile,
+    waxing: cycle.position.waxing,
+    illumText: S.formatIllumination(cycle.position.illuminationPct)
   };
 }
 const payload = {
@@ -51,6 +53,8 @@ const payload = {
   afyonDec29: pack(%s, %s, 2026, 12, 29, 12 * 60),
   afyonDec30: pack(%s, %s, 2026, 12, 30, 60),
   emirdagDec27: pack(%s, %s, 2026, 12, 27, 18 * 60 + 25),
+  emirdagDec27morn: pack(%s, %s, 2026, 12, 27, 8 * 60),
+  cacheSame: S.moonDayEvents(%s, %s, 2026, 12, 27, 3) === S.moonDayEvents(%s, %s, 2026, 12, 27, 3),
   transitIllum: S.moonPositionAtLocal(%s, %s, 2026, 12, 27, 3 * 60 + 54, 3).illuminationPct,
   transitElev: S.moonPositionAtLocal(%s, %s, 2026, 12, 27, 3 * 60 + 54, 3).elevation,
   fullIllum: S.moonPositionAtLocal(%s, %s, 2026, 12, 24, 4 * 60 + 28, 3).illuminationPct,
@@ -76,6 +80,9 @@ process.stdout.write(JSON.stringify(payload));
         AFYON_LAT, AFYON_LON,
         AFYON_LAT, AFYON_LON,
         AFYON_LAT, AFYON_LON,
+        EMIRDAG_LAT, EMIRDAG_LON,
+        EMIRDAG_LAT, EMIRDAG_LON,
+        EMIRDAG_LAT, EMIRDAG_LON,
         EMIRDAG_LAT, EMIRDAG_LON,
         AFYON_LAT, AFYON_LON,
         AFYON_LAT, AFYON_LON,
@@ -116,20 +123,36 @@ class MoonCalculationTests(unittest.TestCase):
         self.assertMinutesClose(day["rises"], "21:56")
         self.assertMinutesClose(day["sets"], "10:56")
         self.assertEqual(day["riseText"], day["rises"][0])
-        self.assertEqual(day["setText"], day["sets"][0])
+        self.assertTrue(day["setText"].endswith(" yarın"))
         self.assertEqual(day["phase"], "Küçülen Şişkin Ay")
         self.assertFalse(day["waxing"])
         self.assertAlmostEqual(day["illum"], 82.2, delta=1.5)
+        self.assertEqual(day["illumText"], "%82")
         self.assertAlmostEqual(day["elev"], -32.4, delta=0.6)
         self.assertAlmostEqual(day["az"], 35.0, delta=2.0)
         self.assertFalse(day["above"])
         self.assertIn("ufuk altında", " ".join(day["notes"]))
         self.assertTrue(day["remain"].startswith("Doğuma "))
+        self.assertEqual(day["remainTile"], "rise")
 
     def test_emirdag_27_dec_2026_matches_usno(self):
         day = self.data["emirdagDec27"]
         self.assertMinutesClose(day["rises"], "21:53")
         self.assertMinutesClose(day["sets"], "10:54")
+        self.assertEqual(day["riseText"], "21:53")
+        self.assertEqual(day["setText"], "11:23 yarın")
+
+    def test_coherent_pass_when_moon_is_up_or_down(self):
+        evening = self.data["emirdagDec27"]
+        morning = self.data["emirdagDec27morn"]
+        self.assertFalse(evening["above"])
+        self.assertEqual(evening["riseText"], "21:53")
+        self.assertEqual(evening["setText"], "11:23 yarın")
+        self.assertTrue(morning["above"])
+        self.assertEqual(morning["riseText"], "20:37 dün")
+        self.assertEqual(morning["setText"], "10:54")
+        self.assertEqual(morning["remainTile"], "set")
+        self.assertTrue(self.data["cacheSame"])
 
     def test_lunar_noon_illumination_matches_timeanddate(self):
         self.assertAlmostEqual(self.data["transitIllum"], 87.3, delta=1.5)
@@ -146,6 +169,7 @@ class MoonCalculationTests(unittest.TestCase):
         self.assertEqual(no_rise["rises"], [])
         self.assertMinutesClose(no_rise["sets"], "11:51")
         self.assertEqual(no_rise["riseText"], "00:15 yarın")
+        self.assertEqual(no_rise["setText"], "12:15 yarın")
         self.assertIn("Bugün ay doğumu yok", no_rise["notes"])
         self.assertFalse(no_rise["above"])
 
@@ -185,7 +209,9 @@ class MoonCalculationTests(unittest.TestCase):
         with open(INDEX_HTML, encoding="utf-8") as f:
             html = f.read()
         self.assertIn('id="solarCard"', html)
+        self.assertIn('id="moonPhaseIcon"', html)
         self.assertNotIn('id="moonCard"', html)
+        self.assertNotIn('id="moonSkyState"', html)
         solar = html.find('id="solarCard"')
         radar = html.find('id="radarCard"')
         self.assertGreater(radar, solar)

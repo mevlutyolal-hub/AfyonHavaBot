@@ -1799,6 +1799,24 @@
       color: #c5d4ee;
     }
 
+    .moon-phase-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .moon-phase-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .moon-phase-copy {
+      min-width: 0;
+    }
+
     @media (max-width: 390px) {
       .solar-value { font-size: 14px; }
       .solar-controls { gap: 6px; }
@@ -1913,24 +1931,29 @@
       <div class="solar-moon-head">Ay Durumu</div>
       <div class="solar-metrics moon">
         <div class="solar-metric">
-          <div class="solar-kicker">Ay Doğumu / Batımı</div>
-          <div class="solar-value" id="moonRiseSet">--:--  /  --:--</div>
-          <div class="solar-sub" id="moonRiseSetNote">—</div>
+          <div class="solar-kicker">Ay Doğumu</div>
+          <div class="solar-value" id="moonRise">--:--</div>
+          <div class="solar-sub" id="moonRiseNote">—</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Ay Batımı</div>
+          <div class="solar-value" id="moonSet">--:--</div>
+          <div class="solar-sub" id="moonSetNote">—</div>
         </div>
         <div class="solar-metric">
           <div class="solar-kicker">Ay Evresi</div>
-          <div class="solar-value" id="moonPhaseName">—</div>
-          <div class="solar-sub" id="moonIllumination">Aydınlanma —</div>
+          <div class="moon-phase-line">
+            <svg class="moon-phase-icon" id="moonPhaseIcon" viewBox="0 0 28 28" aria-hidden="true"></svg>
+            <div class="moon-phase-copy">
+              <div class="solar-value" id="moonPhaseName">—</div>
+              <div class="solar-sub" id="moonIllumination">Aydınlanma —</div>
+            </div>
+          </div>
         </div>
         <div class="solar-metric">
           <div class="solar-kicker">Ay Yüksekliği</div>
           <div class="solar-value" id="moonElevNow">—</div>
           <div class="solar-sub" id="moonAzimuth">—</div>
-        </div>
-        <div class="solar-metric">
-          <div class="solar-kicker">Ay Gökyüzü</div>
-          <div class="solar-value" id="moonSkyState">—</div>
-          <div class="solar-sub" id="moonRemain">—</div>
         </div>
       </div>
     </div>
@@ -2109,6 +2132,7 @@
     let solarPlaying = false;
     let solarPlayRaf = 0;
     let solarPlayStartedAt = 0;
+    let solarPathCache = { key: '', sunElev: null, moonElev: null, moonPeak: 18 };
     let synopticDetailsOpen = false;
     let synopticFallbackOpen = false;
     let scorecardOpen = false;
@@ -4041,28 +4065,43 @@
       return candidates[0];
     }
 
+    function solarPathCacheKey(lat, lon, parts) {
+      return [lat, lon, parts.year, parts.month, parts.day].join('|');
+    }
+
+    function cachedSkyElevations(lat, lon, parts) {
+      const key = solarPathCacheKey(lat, lon, parts);
+      if (solarPathCache.key === key && solarPathCache.sunElev && solarPathCache.moonElev) {
+        return solarPathCache;
+      }
+      const sunElev = [];
+      const moonElev = [];
+      let moonPeak = 18;
+      for (let i = 0; i <= 180; i++) {
+        const m = (i / 180) * 1439;
+        sunElev.push(AfyonSolar.positionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3).elevation);
+        const moonElevation = AfyonSolar.moonPositionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3).elevation;
+        moonElev.push(moonElevation);
+        if (moonElevation > moonPeak) moonPeak = moonElevation;
+      }
+      solarPathCache = { key, sunElev, moonElev, moonPeak };
+      return solarPathCache;
+    }
+
     function renderSolarSvg(bundle, lat, lon, parts, minutes, pos, moonPos) {
       const svg = document.getElementById('solarSvg');
       if (!svg || !window.AfyonSolar) return;
       const today = bundle.today;
-      const moonSamplesRaw = [];
-      let moonPeak = 18;
-      for (let i = 0; i <= 180; i++) {
-        const m = (i / 180) * 1439;
-        const mp = AfyonSolar.moonPositionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3);
-        moonSamplesRaw.push({ m, elev: mp.elevation });
-        if (mp.elevation > moonPeak) moonPeak = mp.elevation;
-      }
-      const peakElev = Math.max(today.noonElevation || 18, moonPeak, 18);
+      const pathCache = cachedSkyElevations(lat, lon, parts);
+      const peakElev = Math.max(today.noonElevation || 18, pathCache.moonPeak, 18);
       const samples = [];
       const moonSamples = [];
       for (let i = 0; i <= 180; i++) {
         const m = (i / 180) * 1439;
-        const p = AfyonSolar.positionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3);
-        const xy = solarPoint(m, p.elevation, peakElev);
-        samples.push({ m, elev: p.elevation, x: xy.x, y: xy.y });
-        const moonXY = solarPoint(m, moonSamplesRaw[i].elev, peakElev);
-        moonSamples.push({ m, elev: moonSamplesRaw[i].elev, x: moonXY.x, y: moonXY.y });
+        const xy = solarPoint(m, pathCache.sunElev[i], peakElev);
+        samples.push({ m, elev: pathCache.sunElev[i], x: xy.x, y: xy.y });
+        const moonXY = solarPoint(m, pathCache.moonElev[i], peakElev);
+        moonSamples.push({ m, elev: pathCache.moonElev[i], x: moonXY.x, y: moonXY.y });
       }
       const nightSegs = solarSegments(samples, p => p.elev < 0);
       const daySegs = solarSegments(samples, p => p.elev >= 0);
@@ -4163,23 +4202,28 @@
       document.getElementById('solarAzimuth').textContent = AfyonSolar.formatAzimuth(pos.azimuth);
       document.getElementById('solarRemain').textContent = remain.label;
 
-      document.getElementById('moonRiseSet').textContent =
-        `${moonCycle.riseText}  /  ${moonCycle.setText}`;
-      const moonNotes = moonCycle.notes.filter(note => note.indexOf('Bugün') === 0);
-      document.getElementById('moonRiseSetNote').textContent = moonNotes.length
-        ? moonNotes.join(' · ')
-        : 'Günün ay saatleri';
+      document.getElementById('moonRise').textContent = moonCycle.riseText;
+      document.getElementById('moonSet').textContent = moonCycle.setText;
+      const riseNote = [];
+      const setNote = [];
+      if (!moonCycle.today.rises.length) riseNote.push('Bugün doğuş yok');
+      if (!moonCycle.today.sets.length) setNote.push('Bugün batış yok');
+      if (moonCycle.remain.tile === 'rise') riseNote.push(moonCycle.remain.label);
+      if (moonCycle.remain.tile === 'set') setNote.push(moonCycle.remain.label);
+      if (!moonCycle.aboveHorizon) riseNote.push('Ufuk altında');
+      document.getElementById('moonRiseNote').textContent = riseNote.join(' · ') || 'Bu geçiş';
+      document.getElementById('moonSetNote').textContent = setNote.join(' · ') || 'Bu geçiş';
       document.getElementById('moonPhaseName').textContent = moonPos.phaseName;
       document.getElementById('moonIllumination').textContent =
         `Aydınlanma ${AfyonSolar.formatIllumination(moonPos.illuminationPct)}`;
+      const phaseIcon = document.getElementById('moonPhaseIcon');
+      if (phaseIcon) {
+        phaseIcon.innerHTML = moonPhaseMarkup(14, 14, 12, moonPos.illumination, moonPos.waxing, false);
+      }
       const moonElevEl = document.getElementById('moonElevNow');
       moonElevEl.textContent = AfyonSolar.formatElevation(moonPos.elevation);
       moonElevEl.classList.toggle('solar-status-below', moonPos.elevation < 0);
       document.getElementById('moonAzimuth').textContent = AfyonSolar.formatAzimuth(moonPos.azimuth);
-      const moonSkyEl = document.getElementById('moonSkyState');
-      moonSkyEl.textContent = moonCycle.aboveHorizon ? 'Ufuk üstünde' : 'Ufuk altında';
-      moonSkyEl.classList.toggle('solar-status-below', !moonCycle.aboveHorizon);
-      document.getElementById('moonRemain').textContent = moonCycle.remain.label;
 
       renderSolarSvg(bundle, lat, lon, nowParts, minutes, pos, moonPos);
     }
