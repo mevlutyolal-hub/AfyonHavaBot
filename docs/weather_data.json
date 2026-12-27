@@ -1,18 +1,18 @@
 {
-  "updated_at": "27.12.2026 23:55",
-  "updated_iso": "2026-12-27T23:55:41.829314+03:00",
-  "mgm_updated_at": "27.12.2026 23:55",
-  "mgm_updated_iso": "2026-12-27T23:55:41.829314+03:00",
+  "updated_at": "28.12.2026 00:03",
+  "updated_iso": "2026-12-28T00:03:33.401284+03:00",
+  "mgm_updated_at": "28.12.2026 00:03",
+  "mgm_updated_iso": "2026-12-28T00:03:33.401284+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (<b>6–13 km/s</b>) ve değişken yönlü. <b>27.12</b> (Paz) günü zaman zaman <b>25 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en ılıman günü <b>27.12</b> (Paz) (<b>6.7°C</b>), en soğuk noktası ise <b>31.12</b> (Per) (<b>-2.1°C</b>). Modeller <b>27.12</b> (Paz) sıcaklığında birkaç derecelik fark gösteriyor. <b>31.12</b> (Per) günü gece ile gündüz arasında <b>8.8°C</b> fark oluşuyor; sabahlar serin geçecek.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1019.5 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>904.1 hPa</b>. Beş gün içinde deniz seviyesi basıncı önce <b>28.12</b> (Pzt) günü <b>1012.6 hPa</b>&#x27;ya inip ardından <b>30.12</b> (Çar) günü <b>1026.6 hPa</b>&#x27;ya çıkıyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>27.12</b> (Paz) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>28.12</b> (Pzt), <b>29.12</b> (Sal) ve <b>30.12</b> (Çar) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>29.12</b> (Sal) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>30.12</b> (Çar) ve <b>31.12</b> (Per) geceleri don bekleniyor. En düşük sıcaklık <b>31.12</b> (Per) gecesi <b>-2.1°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>27.12</b> (Paz) günü yaklaşık <b>5.9 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; yağış miktarında modeller <b>0.7–10.4 mm</b> aralığında ayrışıyor. <b>28.12</b> (Pzt) günü yaklaşık <b>0.8 mm</b> yağış bekleniyor; AIFS yağış beklerken ICON kuru kalıyor (<b>0.1–1.6 mm</b>). <b>29.12</b> (Sal) günü yaklaşık <b>1.3 mm</b> yağış bekleniyor; yükseklerde ayrışma: Emirdağ <b>980 m</b> yağmur, Bolvadin <b>1015 m</b> yağmur, Bayat <b>1060 m</b> yağmur, Kemerkaya <b>1150 m</b> yağmur, Avdan <b>1350 m</b> sulu kar. Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": 4.9,
-      "precip": 5.2,
-      "wind_kmh": 12,
-      "wind_dir": "GB",
-      "humidity": 99,
-      "obs_clock": "23:54",
-      "obs_iso": "2026-12-27T23:54:00+03:00",
+      "temp": 4.8,
+      "precip": 0.0,
+      "wind_kmh": 0,
+      "wind_dir": "K",
+      "humidity": 98,
+      "obs_clock": "23:59",
+      "obs_iso": "2026-12-27T23:59:00+03:00",
       "obs_date": "27.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -23,12 +23,12 @@
     },
     "Bolvadin": {
       "temp": 4.7,
-      "precip": 0.2,
-      "wind_kmh": 51,
+      "precip": 0.0,
+      "wind_kmh": 36,
       "wind_dir": "D",
       "humidity": 90,
-      "obs_clock": "23:53",
-      "obs_iso": "2026-12-27T23:53:00+03:00",
+      "obs_clock": "23:58",
+      "obs_iso": "2026-12-27T23:58:00+03:00",
       "obs_date": "27.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -38,13 +38,13 @@
       "pred_wind_dir": "D"
     },
     "Bayat": {
-      "temp": 5.5,
-      "precip": 4.7,
-      "wind_kmh": 26,
+      "temp": 5.4,
+      "precip": 0.0,
+      "wind_kmh": 31,
       "wind_dir": "G",
       "humidity": 85,
-      "obs_clock": "23:54",
-      "obs_iso": "2026-12-27T23:54:00+03:00",
+      "obs_clock": "23:59",
+      "obs_iso": "2026-12-27T23:59:00+03:00",
       "obs_date": "27.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "G"
     },
     "Kemerkaya": {
-      "temp": 4.7,
-      "precip": 3.0,
+      "temp": 4.9,
+      "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "23:54",
-      "obs_iso": "2026-12-27T23:54:00+03:00",
+      "obs_clock": "23:59",
+      "obs_iso": "2026-12-27T23:59:00+03:00",
       "obs_date": "27.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -868,19 +868,14 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 5.2,
+        "today_mm": 0.0,
         "today_forecast_mm": 5.9,
-        "week_mm": 8.4,
-        "week_rainy_days": 5,
+        "week_mm": 8.2,
+        "week_rainy_days": 4,
         "month_mm": 50.7,
         "month_rainy_days": 18,
         "month_name": "12/2026",
         "last_7_days": [
-          {
-            "date": "21.12",
-            "mm": 0.2,
-            "is_today": false
-          },
           {
             "date": "22.12",
             "mm": 0.0,
@@ -909,6 +904,11 @@
           {
             "date": "27.12",
             "mm": 5.2,
+            "is_today": false
+          },
+          {
+            "date": "28.12",
+            "mm": 0.0,
             "is_today": true
           }
         ],
@@ -1348,10 +1348,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-11-28",
-            "mm": 0.0
-          },
-          {
             "date": "2026-11-29",
             "mm": 0.0
           },
@@ -1466,6 +1462,10 @@
           {
             "date": "2026-12-27",
             "mm": 5.2
+          },
+          {
+            "date": "2026-12-28",
+            "mm": 0.0
           }
         ]
       }
@@ -2238,7 +2238,7 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 0.2,
+        "today_mm": 0.0,
         "today_forecast_mm": 5.6,
         "week_mm": 0.3,
         "week_rainy_days": 1,
@@ -2246,11 +2246,6 @@
         "month_rainy_days": 9,
         "month_name": "12/2026",
         "last_7_days": [
-          {
-            "date": "21.12",
-            "mm": 0.0,
-            "is_today": false
-          },
           {
             "date": "22.12",
             "mm": 0.0,
@@ -2279,6 +2274,11 @@
           {
             "date": "27.12",
             "mm": 0.2,
+            "is_today": false
+          },
+          {
+            "date": "28.12",
+            "mm": 0.0,
             "is_today": true
           }
         ],
@@ -2730,10 +2730,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-11-28",
-            "mm": 0.0
-          },
-          {
             "date": "2026-11-29",
             "mm": 0.0
           },
@@ -2848,6 +2844,10 @@
           {
             "date": "2026-12-27",
             "mm": 0.2
+          },
+          {
+            "date": "2026-12-28",
+            "mm": 0.0
           }
         ]
       }
@@ -3620,19 +3620,14 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 4.7,
+        "today_mm": 0.0,
         "today_forecast_mm": 5.6,
-        "week_mm": 7.3,
+        "week_mm": 7.2,
         "week_rainy_days": 4,
         "month_mm": 47.0,
         "month_rainy_days": 14,
         "month_name": "12/2026",
         "last_7_days": [
-          {
-            "date": "21.12",
-            "mm": 0.1,
-            "is_today": false
-          },
           {
             "date": "22.12",
             "mm": 0.8,
@@ -3661,6 +3656,11 @@
           {
             "date": "27.12",
             "mm": 4.7,
+            "is_today": false
+          },
+          {
+            "date": "28.12",
+            "mm": 0.0,
             "is_today": true
           }
         ],
@@ -4117,10 +4117,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-11-28",
-            "mm": 0.0
-          },
-          {
             "date": "2026-11-29",
             "mm": 0.0
           },
@@ -4235,6 +4231,10 @@
           {
             "date": "2026-12-27",
             "mm": 4.7
+          },
+          {
+            "date": "2026-12-28",
+            "mm": 0.0
           }
         ]
       }
@@ -5007,7 +5007,7 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 3.0,
+        "today_mm": 0.0,
         "today_forecast_mm": 5.4,
         "week_mm": 4.6,
         "week_rainy_days": 2,
@@ -5015,11 +5015,6 @@
         "month_rainy_days": 10,
         "month_name": "12/2026",
         "last_7_days": [
-          {
-            "date": "21.12",
-            "mm": 0.0,
-            "is_today": false
-          },
           {
             "date": "22.12",
             "mm": 0.0,
@@ -5048,6 +5043,11 @@
           {
             "date": "27.12",
             "mm": 3.0,
+            "is_today": false
+          },
+          {
+            "date": "28.12",
+            "mm": 0.0,
             "is_today": true
           }
         ],
@@ -5483,10 +5483,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-11-28",
-            "mm": 0.0
-          },
-          {
             "date": "2026-11-29",
             "mm": 0.0
           },
@@ -5601,6 +5597,10 @@
           {
             "date": "2026-12-27",
             "mm": 3.0
+          },
+          {
+            "date": "2026-12-28",
+            "mm": 0.0
           }
         ]
       }
@@ -7914,7 +7914,7 @@
     "ai_assisted": true
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-27T23:55:41.829314+03:00",
+    "attempted_at": "2026-12-28T00:03:33.401284+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
