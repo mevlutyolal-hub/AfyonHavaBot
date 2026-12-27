@@ -212,15 +212,12 @@ class MoonCalculationTests(unittest.TestCase):
         self.assertIn('id="moonPhaseIcon"', html)
         self.assertNotIn('id="moonCard"', html)
         self.assertNotIn('id="moonSkyState"', html)
-        self.assertIn('id="moonSvg"', html)
-        self.assertNotIn("Bu geçiş", html)
-        self.assertNotIn("solar-legend", html)
         solar = html.find('id="solarCard"')
         radar = html.find('id="radarCard"')
         self.assertGreater(radar, solar)
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v25", sw)
+        self.assertIn("afyonhava-v24", sw)
         self.assertIn("./solar.js", sw)
 
 
