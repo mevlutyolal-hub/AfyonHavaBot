@@ -205,7 +205,7 @@ class RadarAndUiContractTests(unittest.TestCase):
     def test_service_worker_never_caches_mgm_radar(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v27", sw)
+        self.assertIn("afyonhava-v28", sw)
         self.assertIn("www.mgm.gov.tr", sw)
         self.assertIn("FTPDATA/uzal/radar", sw)
         self.assertIn("cache: 'no-store'", sw)
