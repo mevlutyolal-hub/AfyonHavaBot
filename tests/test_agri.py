@@ -97,7 +97,8 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(payload["bugday"]["id"], "kis")
         self.assertEqual(payload["arpa"]["id"], "kis")
         self.assertEqual(payload["hashas"]["id"], "kis")
-        self.assertEqual(payload["pancar"]["id"], "hasat")
+        self.assertEqual(payload["pancar"]["id"], "gec")
+        self.assertEqual(payload["pancar"]["label"], "Geç hasat")
         self.assertEqual(payload["patates"]["id"], "sonrasi")
         self.assertEqual(payload["aycicegi"]["id"], "sonrasi")
         self.assertEqual(payload["misir"]["id"], "gec")
@@ -498,7 +499,8 @@ process.stdout.write(JSON.stringify({
                 ],
             },
         )
-        self.assertIn("hasat", payload["pancar"].lower())
+        self.assertIn("sökülmemiş", payload["pancar"].lower())
+        self.assertNotIn("hasat döneminde", payload["pancar"].lower())
         self.assertNotIn("tarlada yok", payload["pancar"].lower())
         self.assertNotIn("tarla boş", payload["aycicegi"].lower())
         self.assertNotIn("tarlada yok", payload["aycicegi"].lower())
@@ -725,8 +727,10 @@ process.stdout.write(JSON.stringify({
         december_advice = payload["decemberWet"]["advice"].lower()
         self.assertNotIn("tarlada yok", december_advice)
         self.assertNotIn("tarla boş", december_advice)
-        self.assertTrue("geç hasat" in december_advice or "tarlada" in december_advice)
-        self.assertTrue("nem" in december_advice or "yağış" in december_advice or "biçerdöver" in december_advice)
+        self.assertNotIn("bazı tarlalar", december_advice)
+        self.assertNotIn("yağış veya kar", december_advice)
+        self.assertIn("hasat edilmemiş mısır varsa", december_advice)
+        self.assertTrue("nem" in december_advice or "yağış" in december_advice or "kar" in december_advice)
         self.assertIn("mısır", payload["note"].lower())
 
     def test_service_worker_caches_agri_js_as_v29(self):

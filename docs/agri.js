@@ -184,7 +184,8 @@
       if (month === 4) return { id: 'cikis', label: 'Ekim ve çıkış' };
       if (month === 5 || month === 6) return { id: 'yaprak', label: 'Yaprak gelişimi' };
       if (month === 7 || month === 8 || month === 9) return { id: 'kok', label: 'Kök gelişimi' };
-      if (month === 10 || month === 11 || month === 12) return { id: 'hasat', label: 'Hasat dönemi' };
+      if (month === 10 || month === 11) return { id: 'hasat', label: 'Hasat dönemi' };
+      if (month === 12) return { id: 'gec', label: 'Geç hasat' };
       return { id: 'sonrasi', label: 'Hasat sonrası' };
     }
     if (cropId === 'patates') {
@@ -754,7 +755,7 @@
       if (wx.precip48 >= 1 || wx.humid) return `Haşhaş hasadında yağış ve nem kapsülü ıslatır. 48 saatte ${formatMm(wx.precip48)} yağış var; kuru havayı bekleyin.`;
       return `Haşhaş hasat döneminde. Kuru hava kapsül toplamaya uygundur.`;
     }
-    return `Haşhaş hasadı genellikle tamamlanmıştır. Tarla hasat sonrası dönemde; kışlık ekim için toprak tavına bakılır.`;
+    return `Haşhaş hasadı genellikle tamamlanmıştır. Kışlık ekim zamanı gelince toprak tavına bakılır.`;
   }
 
   function pancarAdvice(stage, wx) {
@@ -781,6 +782,15 @@
       if (wx.drySpell) return `Şeker pancarı kök döneminde su ister. 5 günde ${formatMm(wx.precip5d)} yağış var; gerekirse sulayın.`;
       if (wx.heat) return `Şeker pancarı sıcakta yaprak pörsütür. Sıcaklık ${formatTemp(wx.max5d)}'ye çıkabilir; sulamayı serin saate alın.`;
       return `Şeker pancarı kök gelişiminde. Yağış ${formatMm(wx.precip5d)} / 5 gün; nemi izleyin.`;
+    }
+    if (stage.id === 'gec') {
+      if (wx.wetSoil || wx.moistSoil || wx.precip48 >= 2) {
+        return `Tarlada hâlâ sökülmemiş şeker pancarı varsa, 48 saatte ${formatMm(wx.precip48)} yağış ve ıslak zemin sökümü zorlaştırır. Toprak tava gelince devam edin.`;
+      }
+      if (wx.min5d !== null && wx.min5d <= 0) {
+        return `Tarlada hâlâ sökülmemiş şeker pancarı varsa, 5 günde en düşük ${formatTemp(wx.min5d)}. Donmadan önce sökün veya üstünü örtün.`;
+      }
+      return `Tarlada hâlâ sökülmemiş şeker pancarı varsa, 5 günde en düşük ${formatTemp(wx.min5d)} ve 48 saatte ${formatMm(wx.precip48)} yağış görünüyor. Söküm için zemin ve don durumuna bakın.`;
     }
     if (stage.id === 'hasat') {
       if (wx.wetSoil || wx.precip48 >= 4) return `Şeker pancarı hasadında tarla ıslak. 48 saatte ${formatMm(wx.precip48)} yağış var; sökümü toprak tava gelince yapın.`;
@@ -852,19 +862,25 @@
 
   function misirAdvice(stage, wx) {
     if (stage.id === 'gec') {
-      if (wx.snow || wx.precip48 >= 2 || wx.humid) {
-        return `Mısır geç hasat döneminde; bazı tarlalar hâlâ ayakta olabilir. Yağış veya kar koçanı ıslak tutar, dane nemi yüksek kalır. 48 saatte ${formatMm(wx.precip48)} yağış var; biçerdöver için zeminin tava gelmesini bekleyin.`;
+      const remain = 'Tarlada hâlâ hasat edilmemiş mısır varsa';
+      const ground = (wx.wetSoil || wx.moistSoil) ? ' Zemin ıslaksa biçerdöver için toprağın oturmasını bekleyin.' : '';
+      if (wx.snow) {
+        return `${remain}, kar koçanı ıslak tutar ve dane nemi yüksek kalır.${ground || ' Kar sonrası yatmış saplara da bakın.'}`;
+      }
+      if (wx.precip48 >= 1) {
+        return `${remain}, 48 saatte ${formatMm(wx.precip48)} yağış koçanı ıslak tutar ve dane nemini yükseltir.${ground}`;
+      }
+      if (wx.humid) {
+        const hum = wx.humidity24 !== null ? `%${Math.round(wx.humidity24)}` : 'yüksek';
+        return `${remain}, nem ${hum}; yağış az olsa da koçan geç kurur.${ground}`;
       }
       if (wx.min5d !== null && wx.min5d <= 0) {
-        return `Mısır geç hasat döneminde. 5 günde en düşük ${formatTemp(wx.min5d)}; tarlada kalan koçan donda ve nemde zarar görebilir.`;
+        return `${remain}, 5 günde en düşük ${formatTemp(wx.min5d)}. Donmuş koçan ve sap hasadı zorlaştırabilir.`;
       }
       if (wx.windy) {
-        return `Mısır geç hasat döneminde. Rüzgâr ${Math.round(wx.maxWind || 0)} km/s; ayakta kalan mısır yatabilir.`;
+        return `${remain}, rüzgâr ${Math.round(wx.maxWind || 0)} km/s ile sapları yatırabilir. Dane nemini kontrol edin.`;
       }
-      if (wx.wetSoil || wx.moistSoil) {
-        return `Mısır geç hasat döneminde. Yağış toplamı ${formatMm(wx.accumMm)}; zemin yumuşaksa biçerdöver tarlaya girmesin.`;
-      }
-      return `Mısır geç hasat döneminde; bazı tarlalarda hasat sürebilir. Dane nemini ve zeminin biçerdövere uygun olup olmadığını kontrol edin.`;
+      return `${remain}, dane nemini kontrol edin. Zemin kuruysa biçerdöver çalışabilir.`;
     }
     if (stage.id === 'hazirlik') {
       if (wx.snow || wx.precip5d >= 3 || wx.recentMm >= 5) {
