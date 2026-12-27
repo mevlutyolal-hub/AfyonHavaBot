@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afyonhava-v19';
+const CACHE_NAME = 'afyonhava-v20';
 const ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,9 @@ const NETWORK_ONLY_HOSTS = [
 function isNetworkOnly(url) {
   if (!url) return false;
   if (url.includes('weather_data.json') || url.includes('api.github.com') || url.includes('raw.githubusercontent.com')) {
+    return true;
+  }
+  if (url.includes('FTPDATA/uzal/radar') || url.includes('/radar/')) {
     return true;
   }
   return NETWORK_ONLY_HOSTS.some(host => url.includes(host));

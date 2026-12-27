@@ -595,8 +595,15 @@ def build_model_scorecard(now=None, path=None, window_days=None):
         }
         station_ready[station] = ready
 
-    overall_temp_n = max((overall_metrics[m]["temp_n"] for m in MODELS), default=0)
-    overall_precip_n = max((overall_metrics[m]["precip_n"] for m in MODELS), default=0)
+    # Header progress is per-model, not the sum/max across 4 stations.
+    station_temp_counts = []
+    for station_block in by_station.values():
+        for item in station_block.get("models") or []:
+            station_temp_counts.append(int(item.get("temp_n") or 0))
+    overall_temp_n = min(station_temp_counts) if station_temp_counts else min(
+        (overall_metrics[m]["temp_n"] for m in MODELS), default=0
+    )
+    overall_precip_n = min((overall_metrics[m]["precip_n"] for m in MODELS), default=0)
 
     return {
         "updated_at": now.strftime("%d.%m.%Y %H:%M"),
