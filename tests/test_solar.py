@@ -93,7 +93,19 @@ class SolarUiContractTests(unittest.TestCase):
         with open(INDEX_HTML, encoding="utf-8") as f:
             html = f.read()
         self.assertIn('id="solarCard"', html)
-        self.assertIn("☀️ Güneş & Gün Işığı", html)
+        self.assertIn("☀️ Güneş & Ay", html)
+        self.assertIn('id="moonRise"', html)
+        self.assertIn('id="moonSet"', html)
+        self.assertIn('id="moonPhaseName"', html)
+        self.assertIn('id="moonPhaseIcon"', html)
+        self.assertIn('id="moonIllumination"', html)
+        self.assertIn('id="moonElevNow"', html)
+        self.assertIn("Ay Doğumu", html)
+        self.assertIn("Ay Batımı", html)
+        self.assertNotIn("Ay Gökyüzü", html)
+        self.assertIn("moonCycleAt", html)
+        self.assertIn("moonPhaseMarkup", html)
+        self.assertIn("cachedSkyElevations", html)
         self.assertIn('src="./solar.js"', html)
         self.assertIn('id="solarScrubber"', html)
         self.assertIn('type="range"', html)
@@ -123,8 +135,9 @@ class SolarUiContractTests(unittest.TestCase):
     def test_service_worker_caches_solar_js(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v22", sw)
+        self.assertIn("afyonhava-v23", sw)
         self.assertIn("./solar.js", sw)
+        self.assertNotIn("afyonhava-v22", sw)
 
 
 if __name__ == "__main__":
