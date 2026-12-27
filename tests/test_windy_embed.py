@@ -32,15 +32,15 @@ eval(extract('sanitizeSignedZeroText'));
 eval(extract('frostGuidance'));
 eval(extract('windyEmbedUrl'));
 
-const rainUrl = windyEmbedUrl(39.0197, 31.15, 'rain');
 const defaultUrl = windyEmbedUrl(39.0197, 31.15);
-const satUrl = windyEmbedUrl(38.7111, 31.0486, 'satellite');
+const otherStationUrl = windyEmbedUrl(38.7111, 31.0486);
 const payload = {
-  rainUrl,
   defaultUrl,
-  satUrl,
-  rainHasRadar: rainUrl.includes('overlay=radar') || defaultUrl.includes('overlay=radar'),
-  satHasRadar: satUrl.includes('overlay=radar'),
+  otherStationUrl,
+  hasRadar: defaultUrl.includes('overlay=radar') && otherStationUrl.includes('overlay=radar'),
+  hasRain: defaultUrl.includes('overlay=rain') || otherStationUrl.includes('overlay=rain'),
+  hasSatellite: defaultUrl.includes('overlay=satellite') || otherStationUrl.includes('overlay=satellite'),
+  hasForecastToggle: html.includes('Yağış Haritası') || html.includes('Canlı Uydu') || html.includes('windyLayer'),
   minusHundredth: formatTempC(-0.01),
   minusZero: formatTempC(-0.0),
   frostMinusHundredth: frostGuidance('hafif', -0.01),
@@ -62,24 +62,34 @@ class WindyEmbedAndFrostFormatTests(unittest.TestCase):
         )
         cls.payload = json.loads(result.stdout)
 
-    def test_windy_default_url_uses_rain_overlay(self):
-        rain_url = self.payload["rainUrl"]
+    def test_windy_embed_uses_radar_overlay(self):
         default_url = self.payload["defaultUrl"]
-        self.assertIn("overlay=rain", rain_url)
-        self.assertIn("overlay=rain", default_url)
-        self.assertIn("product=ecmwf", rain_url)
-        self.assertIn("zoom=8", rain_url)
-        self.assertNotIn("overlay=radar", rain_url)
-        self.assertNotIn("overlay=satellite", rain_url)
-        self.assertFalse(self.payload["rainHasRadar"])
+        other_url = self.payload["otherStationUrl"]
+        self.assertIn("overlay=radar", default_url)
+        self.assertIn("overlay=radar", other_url)
+        self.assertIn("product=radar", default_url)
+        self.assertIn("zoom=9", default_url)
+        self.assertIn("lat=39.0197", default_url)
+        self.assertIn("lon=31.15", default_url)
+        self.assertIn("lat=38.7111", other_url)
+        self.assertTrue(self.payload["hasRadar"])
+        self.assertFalse(self.payload["hasRain"])
+        self.assertFalse(self.payload["hasSatellite"])
+        self.assertNotIn("overlay=rain", default_url)
+        self.assertNotIn("overlay=satellite", default_url)
+        self.assertNotIn("product=ecmwf", default_url)
 
-    def test_windy_satellite_url_uses_satellite_overlay(self):
-        sat_url = self.payload["satUrl"]
-        self.assertIn("overlay=satellite", sat_url)
-        self.assertIn("zoom=6", sat_url)
-        self.assertNotIn("overlay=radar", sat_url)
-        self.assertNotIn("overlay=rain", sat_url)
-        self.assertFalse(self.payload["satHasRadar"])
+    def test_windy_tab_has_no_rain_or_satellite_forecast_toggle(self):
+        with open(INDEX_HTML, encoding="utf-8") as f:
+            html = f.read()
+        self.assertFalse(self.payload["hasForecastToggle"])
+        self.assertNotIn("Yağış Haritası", html)
+        self.assertNotIn("Canlı Uydu", html)
+        self.assertNotIn("windyLayerRain", html)
+        self.assertNotIn("windyLayerSatellite", html)
+        self.assertNotIn("setWindyLayer", html)
+        self.assertIn("Etkileşimli Harita", html)
+        self.assertIn("MGM Afyon Radarı", html)
 
     def test_js_negative_zero_formats_as_positive_zero(self):
         self.assertEqual(self.payload["minusHundredth"], "0.0°C")
