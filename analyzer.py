@@ -173,7 +173,18 @@ def is_southerly(deg):
     d = deg % 360
     return 135 <= d <= 245
 
-def get_weather_icon(precip, snow, temp, is_mixed=False):
+RAIN_PRECIP_ICONS = {"🌦", "🌦️", "🌧", "🌧️", "🌨", "🌨️", "❄️", "❄", "🌩"}
+
+
+def dry_sky_icon(temp):
+    if temp is not None and float(temp) <= 2:
+        return "🥶"
+    return "⛅"
+
+
+def get_weather_icon(precip, snow, temp, is_mixed=False, dry=False):
+    if dry:
+        return dry_sky_icon(temp)
     if is_mixed:
         return "🌨"
     if snow >= 0.2 and precip <= snow * 1.5:
@@ -741,7 +752,19 @@ def analyze_location(df):
         tot_p = round(group["precip"].sum(), 1)
         tot_s = round(group["snow"].sum(), 1)
         card_lines, card_type = build_card_phase_lines(group)
-        icon = get_weather_icon(tot_p, tot_s, group["temp"].min(), is_mixed=(card_type == "MIX"))
+        if card_type == "DRY" and (tot_p >= 0.1 or tot_s >= 0.1):
+            card_lines = [f"Hafif yağış {tot_p}mm"]
+            card_type = "RAIN"
+        dry_day = card_type == "DRY" or card_lines == ["Yağışsız"]
+        icon = get_weather_icon(
+            tot_p,
+            tot_s,
+            group["temp"].min(),
+            is_mixed=(card_type == "MIX"),
+            dry=dry_day,
+        )
+        if dry_day and icon in RAIN_PRECIP_ICONS:
+            icon = dry_sky_icon(group["temp"].min())
         _, dom_w_short = deg_to_turkish_wind(circular_mean_deg(group["wind_dir"]))
 
         rain_hours_in_day = group[group["precip"] >= 0.1]
@@ -1476,29 +1499,48 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
     if dip_notable:
         dip_word = "belirgin bir düşüş" if (start_msl - min_msl_r) >= 8.0 or min_msl_r <= 1005 else "hafif bir gerileme"
         dip_txt = (
-            f"<b>{msl_min_day['label']}</b> günü <b>{min_msl_r} hPa</b>'ya {dip_word} var"
+            f"<b>{msl_min_day['label']}</b> günü deniz seviyesi basıncı <b>{min_msl_r} hPa</b>'ya geriliyor ({dip_word})"
         )
         peak_txt = (
             f"<b>{msl_max_day['label']}</b> günü <b>{max_msl_r} hPa</b>'ya toparlanıyor"
         )
         if peak_notable and max_idx < min_idx:
-            p_html += f" {peak_txt}; ardından {dip_txt}."
+            p_html += f" Önce {peak_txt}; ardından {dip_txt}."
         elif peak_notable:
-            p_html += f" {dip_txt}; ardından {peak_txt}."
+            p_html += f" Önce {dip_txt}; ardından {peak_txt}."
         else:
             p_html += f" {dip_txt}."
     elif abs(p_info["dp_msl"]) >= 3.0:
-        p_html += " " + p_info["text"].split(".")[0] + "."
         if peak_notable and min_idx != max_idx:
             earlier, later = (
                 (msl_max_day, msl_min_day) if max_idx < min_idx else (msl_min_day, msl_max_day)
             )
             earlier_val = round(earlier["pressure_msl"], 1)
             later_val = round(later["pressure_msl"], 1)
-            p_html += (
-                f" Önce <b>{earlier['label']}</b> günü <b>{earlier_val} hPa</b>, "
-                f"ardından <b>{later['label']}</b> günü <b>{later_val} hPa</b>."
-            )
+            if later_val >= earlier_val:
+                p_html += (
+                    f" Beş gün içinde deniz seviyesi basıncı önce <b>{earlier['label']}</b> günü "
+                    f"<b>{earlier_val} hPa</b>'ya inip ardından <b>{later['label']}</b> günü "
+                    f"<b>{later_val} hPa</b>'ya çıkıyor."
+                )
+            else:
+                p_html += (
+                    f" Beş gün içinde deniz seviyesi basıncı önce <b>{earlier['label']}</b> günü "
+                    f"<b>{earlier_val} hPa</b>'ya çıkıp ardından <b>{later['label']}</b> günü "
+                    f"<b>{later_val} hPa</b>'ya iniyor."
+                )
+        else:
+            end_msl = round(float(days_stats[-1]["pressure_msl"]), 1)
+            if p_info["dp_msl"] <= -3.0:
+                p_html += (
+                    f" Beş günde deniz seviyesi basıncı <b>{start_msl} hPa</b>'dan "
+                    f"<b>{end_msl} hPa</b>'ya iniyor."
+                )
+            else:
+                p_html += (
+                    f" Beş günde deniz seviyesi basıncı <b>{start_msl} hPa</b>'dan "
+                    f"<b>{end_msl} hPa</b>'ya çıkıyor."
+                )
     else:
         p_html += " Önümüzdeki günlerde basınçta sert bir kırılma görünmüyor."
         if peak_notable and min_idx != max_idx:
@@ -1508,8 +1550,8 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
             earlier_val = round(earlier["pressure_msl"], 1)
             later_val = round(later["pressure_msl"], 1)
             p_html += (
-                f" <b>{earlier['label']}</b> günü <b>{earlier_val} hPa</b>, "
-                f"<b>{later['label']}</b> günü <b>{later_val} hPa</b>."
+                f" Önce <b>{earlier['label']}</b> günü <b>{earlier_val} hPa</b>, "
+                f"ardından <b>{later['label']}</b> günü <b>{later_val} hPa</b> görülüyor."
             )
 
     p_sev = "warn" if (deep_low or sharp_pressure_drop) else "info"
@@ -1681,31 +1723,41 @@ def generate_synoptic_report(all_results, loc_name="Emirdağ"):
         mixed_snowline = mixed
 
         rainy_labels = {d["label"] for d in rainy_days}
-        day_bits = []
+        day_sentences = []
         for d in days_stats:
             if d["label"] not in rainy_labels and d["label"] not in div_by_day:
                 continue
+            clauses = []
             if d["label"] in rainy_labels:
-                bit = f"<b>{d['label']}</b> (~{d['precip']} mm)"
+                clause = f"<b>{d['label']}</b> günü yaklaşık <b>{d['precip']} mm</b> yağış bekleniyor"
                 if d["label"] in snow_labels:
                     phase = _phase_at_station(d, station_elev)
                     if phase == "kar":
-                        bit += ", kar"
+                        clause += ", bu yağış kar şeklinde"
                     elif phase == "sulu kar":
-                        bit += ", sulu kar"
+                        clause += ", bu yağış sulu kar şeklinde"
                     else:
-                        bit += ", kar/sulu kar"
+                        clause += ", yer yer kar veya sulu kar görülebilir"
                 if mixed and d["label"] == crit_day["label"]:
-                    bit += f"; yükseklerde ayrışma: {cmp_txt.replace('Rakım kuşağı: ', '').rstrip('.')}"
-            else:
-                bit = f"<b>{d['label']}</b>"
+                    clause += f"; yükseklerde ayrışma: {cmp_txt.replace('Rakım kuşağı: ', '').rstrip('.')}"
+                clauses.append(clause)
             if d["label"] in div_by_day:
-                note_line = _plain_precip_divergence([div_by_day[d["label"]]])[0]
-                bit += f"; {note_line}"
-            day_bits.append(bit)
-        rain_html = f"{join_tr(day_bits)} yağış geçişleri bekleniyor."
+                note_line = _plain_precip_divergence([div_by_day[d["label"]]])[0].rstrip(".")
+                day_token = f"<b>{d['label']}</b>"
+                if clauses and note_line.startswith(day_token):
+                    note_line = note_line[len(day_token):].lstrip(" :")
+                    if note_line.startswith("için "):
+                        note_line = note_line[5:]
+                    clauses.append(note_line)
+                else:
+                    clauses.append(note_line)
+            sentence = "; ".join(c for c in clauses if c)
+            day_sentences.append(_as_sentence(sentence))
+        rain_html = " ".join(day_sentences)
         if max_daily_precip < 10 and not station_snow:
-            rain_html = rain_html.replace("yağış geçişleri", "hafif yağmur geçişleri")
+            rain_html += " Hafif yağmur geçişleri bekleniyor."
+        else:
+            rain_html += " Yağış geçişleri bekleniyor."
 
         if unique_phases == {"yağmur"}:
             rain_html += " Yağış bu rakımda yağmur şeklinde."

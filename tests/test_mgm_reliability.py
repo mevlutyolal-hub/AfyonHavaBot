@@ -40,6 +40,12 @@ class NormalizePrecipTests(unittest.TestCase):
         val = _normalize_mgm_precip("Bayat", 0.8, "A", peaks, "2026-12-26", "2026-12-25", now=now)
         self.assertEqual(val, 0.0)
 
+    def test_pre_reset_leftover_until_0900_tsi_is_filtered(self):
+        now = TZ.localize(datetime(2026, 12, 26, 8, 40))
+        peaks = {"2026-12-25": {"Bayat": 0.8}}
+        val = _normalize_mgm_precip("Bayat", 0.8, "A", peaks, "2026-12-26", "2026-12-25", now=now)
+        self.assertEqual(val, 0.0)
+
 
 class FastUpdatePreserveTests(unittest.TestCase):
     def test_failed_fetch_keeps_previous_live_values(self):

@@ -58,9 +58,9 @@ def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, 
     1. MGM'nin gece yarısı sıfırlamadığı eski gün yağış artıklarını filtreler.
     2. Yağış hadisesi yokken tek seferde >= 3.0 mm oluşan sensör sıçramalarını reddeder.
 
-    Artık gün filtresi yalnızca sabah erken saatlerde uygulanır. Gün içinde
-    bugünkü toplam dünün toplamına eşit diye yağışı sıfırlamak, öğleden sonra
-    gerçek ölçümleri yok ediyordu.
+    Artık gün filtresi MGM'nin 06:00 UTC / 09:00 TSİ günlük sıfırlamasına kadar
+    uygulanır. Öğleden sonra bugünkü toplam dünün toplamına eşit diye yağışı
+    sıfırlamak, gerçek ölçümleri yok ediyordu.
     """
     if raw_val <= 0:
         return 0.0
@@ -69,7 +69,7 @@ def _normalize_mgm_precip(loc_name, raw_val, event_code, peaks_dict, today_key, 
     y_val = peaks_dict.get(yesterday_key, {}).get(loc_name)
     curr_peak = peaks_dict.get(today_key, {}).get(loc_name, 0.0)
     hour = now.hour if now is not None else 12
-    leftover_window = hour < 4
+    leftover_window = hour < 9
 
     if leftover_window and y_val is not None and y_val > 0:
         if abs(raw_val - y_val) < 0.05 and ev not in PRECIP_EVENT_CODES and curr_peak <= 0:
@@ -275,7 +275,12 @@ def update_daily_mgm_checkpoint():
 
     for loc, val in live_data.items():
         prev_val = peaks[today_key].get(loc, 0.0)
-        peaks[today_key][loc] = max(prev_val, val)
+        # After the 09:00 TSİ MGM reset, a sharp drop is a new observing day,
+        # not a sensor glitch. Keep the live total instead of yesterday's peak.
+        if now.hour >= 9 and prev_val > 0 and val + 0.15 < prev_val:
+            peaks[today_key][loc] = val
+        else:
+            peaks[today_key][loc] = max(prev_val, val)
 
     recent_keys = sorted(peaks.keys())[-10:]
     peaks = {k: peaks[k] for k in recent_keys}

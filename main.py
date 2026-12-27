@@ -127,8 +127,10 @@ def compute_precip_stats(now, all_results, live_map):
 
     for loc in LOCATIONS.keys():
         if loc in live_map and live_map[loc].get("precip") is not None:
+            # Live MGM "Bugünkü Yağış" is the source of truth for BUGÜN.
+            # Do not inflate it with a pre-reset daily peak.
             live_v = round(float(live_map[loc]["precip"]), 1)
-            history[loc][today_str] = max(history[loc].get(today_str, 0.0), live_v)
+            history[loc][today_str] = live_v
         elif today_str not in history[loc]:
             daily_list = all_results.get(loc, {}).get("daily", [])
             today_pred = round(float(daily_list[0]["total_precip"]), 1) if daily_list else 0.0
@@ -189,51 +191,31 @@ def _empty_precip_archive():
         for loc in LOCATIONS.keys()
     }
 
-def build_precip_archive(path=None, now=None):
-    """Read yagis_arsivi.csv and export compact monthly/top/recent rain history."""
-    archive_path = path or ARCHIVE_FILE
-    result = _empty_precip_archive()
-    if not archive_path or not os.path.exists(archive_path):
-        return result
-    try:
-        if os.path.getsize(archive_path) == 0:
-            return result
-        df = pd.read_csv(archive_path)
-    except Exception:
-        return result
-    if df is None or df.empty or "Tarih" not in df.columns or "Istasyon" not in df.columns:
-        return result
-
-    val_col = "Gerceklesen_mm" if "Gerceklesen_mm" in df.columns else (
-        "Toplam_Yagis_mm" if "Toplam_Yagis_mm" in df.columns else None
-    )
-    if not val_col:
-        return result
-
-    try:
-        df = df.drop_duplicates(subset=["Tarih", "Istasyon"], keep="last")
-    except Exception:
-        return result
-
-    history = {loc: {} for loc in LOCATIONS.keys()}
-    for _, row in df.iterrows():
-        loc = str(row.get("Istasyon", "")).strip()
-        t_raw = str(row.get("Tarih", "")).strip()
-        if loc not in history:
+def _apply_today_overlay(history, now, today_overlay):
+    if not today_overlay:
+        return history
+    today_str = now.strftime("%Y-%m-%d")
+    for loc in LOCATIONS.keys():
+        overlay = today_overlay.get(loc)
+        today_mm = None
+        if isinstance(overlay, dict):
+            today_mm = overlay.get("today_mm")
+        elif overlay is not None:
+            today_mm = overlay
+        if today_mm is None:
             continue
         try:
-            dt = datetime.strptime(t_raw, "%d.%m.%Y")
-            iso_d = dt.strftime("%Y-%m-%d")
-            raw_val = row.get(val_col)
-            if raw_val is None or (isinstance(raw_val, float) and pd.isna(raw_val)) or str(raw_val).strip() == "":
-                continue
-            val = round(float(raw_val), 1)
-            history[loc][iso_d] = val
-        except Exception:
+            history[loc][today_str] = round(float(today_mm), 1)
+        except (TypeError, ValueError):
             continue
+    return history
 
+
+def _finalize_precip_archive(history, now=None, today_overlay=None):
+    result = _empty_precip_archive()
     tz = pytz.timezone("Europe/Istanbul")
     now = now or datetime.now(tz)
+    history = _apply_today_overlay(history, now, today_overlay)
     month_keys = []
     cursor = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     for _ in range(12):
@@ -284,6 +266,65 @@ def build_precip_archive(path=None, now=None):
             "recent_days": recent_days,
         }
     return result
+
+
+def build_precip_archive(path=None, now=None, today_overlay=None):
+    """Read yagis_arsivi.csv and export compact monthly/top/recent rain history."""
+    archive_path = path or ARCHIVE_FILE
+    history = {loc: {} for loc in LOCATIONS.keys()}
+    tz = pytz.timezone("Europe/Istanbul")
+    now = now or datetime.now(tz)
+    if not archive_path or not os.path.exists(archive_path):
+        if not today_overlay:
+            return _empty_precip_archive()
+        return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
+    try:
+        if os.path.getsize(archive_path) == 0:
+            if not today_overlay:
+                return _empty_precip_archive()
+            return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
+        df = pd.read_csv(archive_path)
+    except Exception:
+        if not today_overlay:
+            return _empty_precip_archive()
+        return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
+    if df is None or df.empty or "Tarih" not in df.columns or "Istasyon" not in df.columns:
+        if not today_overlay:
+            return _empty_precip_archive()
+        return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
+
+    val_col = "Gerceklesen_mm" if "Gerceklesen_mm" in df.columns else (
+        "Toplam_Yagis_mm" if "Toplam_Yagis_mm" in df.columns else None
+    )
+    if not val_col:
+        if not today_overlay:
+            return _empty_precip_archive()
+        return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
+
+    try:
+        df = df.drop_duplicates(subset=["Tarih", "Istasyon"], keep="last")
+    except Exception:
+        if not today_overlay:
+            return _empty_precip_archive()
+        return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
+
+    for _, row in df.iterrows():
+        loc = str(row.get("Istasyon", "")).strip()
+        t_raw = str(row.get("Tarih", "")).strip()
+        if loc not in history:
+            continue
+        try:
+            dt = datetime.strptime(t_raw, "%d.%m.%Y")
+            iso_d = dt.strftime("%Y-%m-%d")
+            raw_val = row.get(val_col)
+            if raw_val is None or (isinstance(raw_val, float) and pd.isna(raw_val)) or str(raw_val).strip() == "":
+                continue
+            val = round(float(raw_val), 1)
+            history[loc][iso_d] = val
+        except Exception:
+            continue
+
+    return _finalize_precip_archive(history, now=now, today_overlay=today_overlay)
 
 def build_station_alerts(loc, res, live_obs, now):
     alerts = []
@@ -570,7 +611,7 @@ def run():
         previous_live=previous_live
     )
     precip_stats = compute_precip_stats(now, all_results, live_map)
-    precip_archive = build_precip_archive(now=now)
+    precip_archive = build_precip_archive(now=now, today_overlay=precip_stats)
 
     model_scorecard = None
     try:

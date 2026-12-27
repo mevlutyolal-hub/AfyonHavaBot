@@ -1516,10 +1516,19 @@
       white-space: nowrap;
     }
 
+    .eu-table th.eu-day,
+    .eu-table td.eu-day {
+      white-space: nowrap;
+    }
+
     @media (max-width: 420px) {
       .eu-table th,
       .eu-table td {
         white-space: normal;
+      }
+      .eu-table th.eu-day,
+      .eu-table td.eu-day {
+        white-space: nowrap;
       }
     }
 
@@ -1871,9 +1880,9 @@
         <div class="radar-controls" id="radarControls" style="display:none;">
           <button type="button" class="radar-btn" id="radarPlayBtn">Oynat</button>
           <input class="radar-slider" id="radarSlider" type="range" min="1" max="15" value="15" />
-          <span class="radar-time" id="radarTimeBadge">Kare 15/15 — En Güncel</span>
+          <span class="radar-time" id="radarTimeBadge">Kare 15/15</span>
         </div>
-        <div class="radar-attr">Kaynak: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a> • Afyon Doppler Radar</div>
+        <div class="radar-attr">Kaynak: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a> • Afyon Doppler Radar • Görselin üzerindeki UTC saatini kontrol edin</div>
       </div>
       <div id="radarWindyPane" style="display:none;">
         <div class="radar-map radar-windy-wrap" id="radarWindyWrap">
@@ -2071,6 +2080,17 @@
       if (ph === 'RAIN') return '🌧';
       if (temp <= 1) return '🥶';
       return isNight ? '🌙' : '⛅';
+    }
+
+    function dailyForecastIcon(day) {
+      const lines = (day && Array.isArray(day.card_lines)) ? day.card_lines : [];
+      const dry = (day && day.card_type === 'DRY') || (lines.length === 1 && lines[0] === 'Yağışsız');
+      const icon = (day && day.icon) ? String(day.icon) : '⛅';
+      const rainIcons = ['🌦', '🌦️', '🌧', '🌧️', '🌨', '🌨️', '❄️', '❄', '🌩'];
+      if (dry && rainIcons.indexOf(icon) !== -1) {
+        return Number(day.t_min) <= 2 ? '🥶' : '⛅';
+      }
+      return icon;
     }
 
     const HADISE_TR = {
@@ -2586,7 +2606,10 @@
     document.getElementById('archiveToggle').addEventListener('click', () => {
       archiveOpen = !archiveOpen;
       if (weatherData && weatherData.locations[selectedLoc]) {
-        renderRainArchive(weatherData.locations[selectedLoc].precip_archive);
+        renderRainArchive(
+          weatherData.locations[selectedLoc].precip_archive,
+          reconcilePrecipStats(weatherData.locations[selectedLoc].precip_stats, weatherData.live_mgm ? weatherData.live_mgm[selectedLoc] : null)
+        );
       }
     });
     document.getElementById('scorecardToggle').addEventListener('click', () => {
@@ -2935,7 +2958,7 @@
         const euCell = `${formatHpa(day.eu_msl).replace(' hPa','')} / ${formatDam(day.eu_z500).replace(' dam','')}`;
         const trCell = `${formatHpa(day.tr_msl).replace(' hPa','')} / ${formatDam(day.tr_z500).replace(' dam','')}`;
         return `<tr class="${europeDayTouched && idx === europeSelectedDay ? 'selected' : ''}">
-          <td>${day.day_label || day.date || ''}${day.is_early_trend ? ' *' : ''}</td>
+          <td class="eu-day">${day.day_label || day.date || ''}${day.is_early_trend ? ' *' : ''}</td>
           <td>${day.eu_pill || '—'} ${euCell}</td>
           <td>${day.tr_pill || '—'} ${trCell}</td>
           <td>${formatTempC(day.tr_t850)}</td>
@@ -2946,7 +2969,7 @@
         <table class="eu-table">
           <thead>
             <tr>
-              <th>Gün</th><th>Avrupa</th><th>Afyon</th><th>850</th><th>mm</th>
+              <th class="eu-day">Gün</th><th>Avrupa</th><th>Afyon</th><th>850</th><th>mm</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -3006,16 +3029,19 @@
     function scorecardStatusLabel(scorecard, scope, models, ready) {
       const ranked = (models || []).slice().sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
       const top = ranked[0];
-      if (ready && top && (top.label || top.id)) return top.label || top.id;
-      const progress = (scorecard && scorecard.progress) || {};
-      const sampleN = Number(progress.temp_n);
-      const sampleTarget = Number(progress.temp_target || scorecard.min_temp_samples || 24);
-      if (Number.isFinite(sampleN) && sampleTarget > 0) return `${sampleN}/${sampleTarget} ölçüm`;
+      if (ready) return 'Hazır';
+      const minTemp = Number((scorecard && scorecard.min_temp_samples) || 24);
+      const counts = (models || [])
+        .map(model => Number(model && model.temp_n))
+        .filter(n => Number.isFinite(n) && n >= 0);
+      if (counts.length && minTemp > 0) {
+        const sampleN = Math.min.apply(null, counts);
+        return `${sampleN}/${minTemp} ölçüm`;
+      }
       if (top && Number(top.temp_n) >= 0) {
-        const minTemp = Number((scorecard && scorecard.min_temp_samples) || 24);
         return `${Number(top.temp_n)}/${minTemp} ölçüm`;
       }
-      return ready ? 'Önerilen ağırlık hazır' : 'Veri birikiyor';
+      return 'Veri birikiyor';
     }
 
     function renderModelScorecard(scorecard) {
@@ -3462,13 +3488,50 @@
       `;
     }
 
-    function renderRainArchive(archive) {
+    function currentMonthKey(stats) {
+      const raw = stats && stats.month_name ? String(stats.month_name) : '';
+      const match = raw.match(/^(\d{2})\/(\d{4})$/);
+      if (match) return `${match[2]}-${match[1]}`;
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function reconcilePrecipStats(stats, liveEntry) {
+      if (!stats || stats.today_mm === undefined) return stats;
+      const next = Object.assign({}, stats, {
+        last_7_days: Array.isArray(stats.last_7_days) ? stats.last_7_days.map(item => Object.assign({}, item)) : []
+      });
+      if (!liveEntry || liveEntry.precip === null || liveEntry.precip === undefined) return next;
+      const liveMm = Math.round(Number(liveEntry.precip) * 10) / 10;
+      if (!Number.isFinite(liveMm)) return next;
+      const oldToday = Math.round(Number(next.today_mm || 0) * 10) / 10;
+      const diff = Math.round((liveMm - oldToday) * 10) / 10;
+      next.today_mm = liveMm;
+      if (diff !== 0) {
+        next.week_mm = Math.round((Number(next.week_mm || 0) + diff) * 10) / 10;
+        next.month_mm = Math.round((Number(next.month_mm || 0) + diff) * 10) / 10;
+        if (next.last_7_days.length) {
+          const last = next.last_7_days[next.last_7_days.length - 1];
+          last.mm = liveMm;
+          last.is_today = true;
+        }
+      }
+      return next;
+    }
+
+    function renderRainArchive(archive, stats) {
       const toggle = document.getElementById('archiveToggle');
       const panel = document.getElementById('archivePanel');
       const monthBars = document.getElementById('monthBars');
       const topList = document.getElementById('topRainList');
-      const months = (archive && Array.isArray(archive.monthly_totals)) ? archive.monthly_totals : [];
+      const months = (archive && Array.isArray(archive.monthly_totals)) ? archive.monthly_totals.map(item => Object.assign({}, item)) : [];
       const tops = (archive && Array.isArray(archive.top_rainy_days)) ? archive.top_rainy_days : [];
+      const monthKey = currentMonthKey(stats);
+      if (stats && stats.month_mm !== undefined) {
+        const current = months.find(item => item.month === monthKey);
+        if (current) current.total_mm = Number(stats.month_mm);
+        else months.push({ month: monthKey, label: monthKey, total_mm: Number(stats.month_mm) });
+      }
       if (!months.length && !tops.length) {
         toggle.style.display = 'none';
         panel.classList.remove('open');
@@ -3485,7 +3548,7 @@
         const col = document.createElement('div');
         col.className = 'w-bar-col';
         col.innerHTML = `
-          <div class="w-bar-mm">${val > 0 ? val.toFixed(0) : '0'}</div>
+          <div class="w-bar-mm">${val > 0 ? val.toFixed(1) : '0'}</div>
           <div class="w-bar-fill ${val <= 0 ? 'zero' : ''}" style="height:${hPct}%;"></div>
           <div class="w-bar-day">${(m.label || m.month || '').split(' ')[0]}</div>
         `;
@@ -3531,6 +3594,10 @@
       return Math.floor(Date.now() / 300000);
     }
 
+    function radarFrameUrl(product, frameNo) {
+      return `${mgmRadarFrameUrl(product, frameNo)}&_=${Date.now()}`;
+    }
+
     function mgmRadarFolder(product) {
       return product === 'compmax' ? 'comp' : 'afy';
     }
@@ -3571,7 +3638,7 @@
     }
 
     function frameIndicator(frameNo, total) {
-      if (frameNo >= total) return `Kare ${frameNo}/${total} — En Güncel`;
+      if (frameNo >= total) return `Kare ${frameNo}/${total} • UTC saati görselde`;
       return `Kare ${frameNo}/${total}`;
     }
 
@@ -3586,7 +3653,7 @@
       const frame = radarFrames[radarIndex];
       if (img && frame) {
         img.alt = radarProduct === 'compmax' ? 'MGM Türkiye kompozit yağış radarı' : 'MGM Afyon yağış radarı';
-        img.src = frame.url;
+        img.src = radarFrameUrl(radarProduct, frame.no);
       }
       const badge = document.getElementById('radarTimeBadge');
       if (badge) badge.textContent = frameIndicator(next, total);
@@ -3634,16 +3701,29 @@
 
       const frames = [];
       for (let n = 1; n <= MGM_FRAME_COUNT; n += 1) {
-        frames.push({ no: n, url: mgmRadarFrameUrl(product, n) });
+        frames.push({ no: n, url: radarFrameUrl(product, n) });
       }
 
-      const latestOk = await probeRadarImage(frames[frames.length - 1].url);
+      let latestNo = MGM_FRAME_COUNT;
+      let latestOk = await probeRadarImage(radarFrameUrl(product, latestNo));
+      if (!latestOk) {
+        const zeroOk = await probeRadarImage(radarFrameUrl(product, 0));
+        if (zeroOk) {
+          latestNo = 0;
+          latestOk = true;
+          frames.length = 0;
+          for (let n = 0; n < MGM_FRAME_COUNT; n += 1) {
+            frames.push({ no: n, url: radarFrameUrl(product, n) });
+          }
+        }
+      }
       if (token !== radarLoadToken) return;
       if (!latestOk) {
         radarFrames = [];
         setRadarFallback('MGM radar görüntüsü şu an alınamadı. Bağlantı yoksa veya MGM geçici olarak kapalıysa bu not görünür. Resmi sayfadan da kontrol edebilirsiniz.');
         return;
       }
+      frames.forEach(frame => { frame.url = radarFrameUrl(product, frame.no); });
 
       radarFrames = frames;
       clearRadarFallback();
@@ -3654,7 +3734,7 @@
       frames.forEach(frame => {
         const preload = new Image();
         preload.referrerPolicy = 'no-referrer';
-        preload.src = frame.url;
+        preload.src = radarFrameUrl(product, frame.no);
       });
     }
 
@@ -4085,12 +4165,13 @@
         const widthPct = Math.max(12, ((d.t_max - d.t_min) / span) * 100);
         const badges = d.card_lines.map(l => `<span class="phase-badge">${l}</span>`).join(' ➔ ');
         const windBadge = renderWindBadge(d.wind_dir_short, d.max_wind);
+        const dayIcon = dailyForecastIcon(d);
 
         const row = document.createElement('div');
         row.className = 'daily-row';
         row.innerHTML = `
           <div class="day-name">${idx === 0 ? 'Bugün' : trDate(d.date)}</div>
-          <div class="day-icon">${d.icon}</div>
+          <div class="day-icon">${dayIcon}</div>
           <div class="day-right">
             <div class="temp-bar-wrap">
               <div class="t-min">${d.t_min}°</div>
@@ -4112,8 +4193,9 @@
       renderSolarCard();
       renderChart48(locData);
       renderModelBreakdown(locData);
-      renderPrecipArchive(locData.precip_stats);
-      renderRainArchive(locData.precip_archive);
+      const reconciledStats = reconcilePrecipStats(locData.precip_stats, liveEntry);
+      renderPrecipArchive(reconciledStats);
+      renderRainArchive(locData.precip_archive, reconciledStats);
       renderModelScorecard(weatherData.model_scorecard);
       renderLocationSynoptic(locData);
       renderEuropeSynoptic(weatherData.europe_synoptic);
