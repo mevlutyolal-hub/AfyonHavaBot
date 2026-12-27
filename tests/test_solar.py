@@ -106,6 +106,11 @@ class SolarUiContractTests(unittest.TestCase):
         self.assertIn("moonCycleAt", html)
         self.assertIn("moonPhaseMarkup", html)
         self.assertIn("cachedSkyElevations", html)
+        self.assertIn('id="moonSvg"', html)
+        self.assertIn("Güneşin gün içindeki gökyüzü yayı", html)
+        self.assertIn("renderMoonSvg", html)
+        self.assertNotIn("solar-legend", html)
+        self.assertNotIn("Bu geçiş", html)
         self.assertIn('src="./solar.js"', html)
         self.assertIn('id="solarScrubber"', html)
         self.assertIn('type="range"', html)
@@ -135,8 +140,9 @@ class SolarUiContractTests(unittest.TestCase):
     def test_service_worker_caches_solar_js(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v24", sw)
+        self.assertIn("afyonhava-v25", sw)
         self.assertIn("./solar.js", sw)
+        self.assertNotIn("afyonhava-v24", sw)
         self.assertNotIn("afyonhava-v23", sw)
         self.assertNotIn("afyonhava-v22", sw)
 
