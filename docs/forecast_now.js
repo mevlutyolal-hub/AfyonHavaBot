@@ -10,7 +10,8 @@
   }
   root.AfyonForecastNow = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const PRECIP_WET_MM = 0.15;
+  const PRECIP_WET_MM = 0.1;
+  const LIVE_OBS_MAX_AGE_MS = 45 * 60 * 1000;
   const FOG_STATIONS = ['Bolvadin', 'Emirdağ', 'Bayat'];
   const LIVE_RAIN_HADISE = { HY: 1, HHY: 1, Y: 1, KY: 1, SY: 1, HSY: 1, GSY: 1 };
   const LIVE_SNOW_HADISE = { K: 1, HK: 1 };
@@ -104,6 +105,30 @@
     return (hours || []).filter(hour => stampValue(resolveHourStamp(hour, now)) >= cutoff);
   }
 
+  function partsToUtcMs(parts) {
+    if (!parts) return Date.now();
+    return Date.UTC(
+      parts.year,
+      (parts.month || 1) - 1,
+      parts.day || 1,
+      (parts.hour || 0) - 3,
+      parts.minute || 0,
+      parts.second || 0
+    );
+  }
+
+  function liveObsIsFresh(liveObs, nowParts) {
+    if (!liveObs) return false;
+    const hadise = String(liveObs.hadise || '').trim();
+    if (!hadise) return false;
+    if (!liveObs.obs_iso) return true;
+    const obsMs = Date.parse(liveObs.obs_iso);
+    if (!Number.isFinite(obsMs)) return true;
+    const nowMs = nowParts ? partsToUtcMs(nowParts) : Date.now();
+    const age = nowMs - obsMs;
+    return age >= (-5 * 60 * 1000) && age <= LIVE_OBS_MAX_AGE_MS;
+  }
+
   function livePrecipKind(liveObs) {
     const code = String((liveObs && liveObs.hadise) || '').trim().toUpperCase();
     if (LIVE_SNOW_HADISE[code]) return 'SNOW';
@@ -156,6 +181,39 @@
     return { level, icon, title, detail };
   }
 
+  function forecastPossibleAlert(hours) {
+    const wet = (hours || []).slice(0, 6).filter(hourIsWet);
+    if (!wet.length) return null;
+    const kind = hourPrecipKind(wet[0]) || 'RAIN';
+    const maxPrecip = Math.max.apply(null, wet.map(hour => finite(hour.precip) || 0));
+    const light = maxPrecip < 1;
+    if (kind === 'SNOW') {
+      const noun = light ? 'hafif kar' : 'kar';
+      return {
+        level: 'snow',
+        icon: '❄️',
+        title: 'Kar Beklentisi',
+        detail: `Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde ${noun} bekliyor.`
+      };
+    }
+    if (kind === 'MIX') {
+      const noun = light ? 'hafif sulu kar' : 'sulu kar';
+      return {
+        level: 'snow',
+        icon: '🌨',
+        title: 'Sulu Kar Beklentisi',
+        detail: `Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde ${noun} bekliyor.`
+      };
+    }
+    const noun = light ? 'hafif yağmur' : 'yağmur';
+    return {
+      level: 'rain',
+      icon: '🌧',
+      title: 'Yağış Beklentisi',
+      detail: `Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde ${noun} bekliyor.`
+    };
+  }
+
   function upcomingAlert(hour) {
     const kind = hourPrecipKind(hour) || 'RAIN';
     const hStr = hour.time || '';
@@ -197,12 +255,17 @@
     return null;
   }
 
-  function buildPrecipAlert(hours, liveObs) {
+  function buildPrecipAlert(hours, liveObs, nowParts) {
     const remaining = hours || [];
-    const liveKind = livePrecipKind(liveObs);
+    const liveFresh = liveObsIsFresh(liveObs, nowParts);
+    const liveKind = liveFresh ? livePrecipKind(liveObs) : null;
     const currentKind = remaining.length ? hourPrecipKind(remaining[0]) : null;
-    if (liveKind || currentKind) {
-      return ongoingAlert(liveKind || currentKind, precipEndHour(remaining, true));
+    if (liveFresh) {
+      if (liveKind) return ongoingAlert(liveKind, precipEndHour(remaining, true));
+      return forecastPossibleAlert(remaining);
+    }
+    if (currentKind) {
+      return ongoingAlert(currentKind, precipEndHour(remaining, true));
     }
     const next3 = remaining.slice(0, 3);
     for (let i = 0; i < next3.length; i += 1) {
@@ -215,7 +278,7 @@
     const remaining = remainingHourly(hours, nowParts);
     const alerts = [];
     const future24 = remaining.slice(0, 24);
-    const precipAlert = buildPrecipAlert(future24.length ? future24 : remaining, liveObs);
+    const precipAlert = buildPrecipAlert(future24.length ? future24 : remaining, liveObs, nowParts);
     if (!future24.length) {
       if (precipAlert) alerts.push(precipAlert);
       return alerts;
@@ -300,6 +363,7 @@
     istanbulParts,
     resolveHourStamp,
     remainingHourly,
+    liveObsIsFresh,
     livePrecipKind,
     hourPrecipKind,
     hourIsWet,

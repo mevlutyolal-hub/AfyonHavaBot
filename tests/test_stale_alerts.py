@@ -120,9 +120,21 @@ class StationAlertLogicTests(unittest.TestCase):
         ]
         now = TZ.localize(datetime(2026, 12, 27, 18, 14))
         alerts = build_station_alerts_from_hours("Emirdağ", hours, {"hadise": "CB", "temp": 7.0}, now)
+        self.assertEqual(alerts[0]["title"], "Yağış Beklentisi")
+        self.assertIn("modeller önümüzdeki saatlerde", alerts[0]["detail"])
+        self.assertNotIn("17:00", alerts[0]["detail"])
+        self.assertNotIn("18:00", alerts[0]["detail"])
+        self.assertNotIn("Sürüyor", alerts[0]["title"])
+
+    def test_upcoming_rain_without_live_obs_keeps_future_hour(self):
+        hours = [
+            _hour("18:00", "27.12", precip=0.0, phase="NONE"),
+            _hour("19:00", "27.12", precip=0.4, phase="RAIN"),
+        ]
+        now = TZ.localize(datetime(2026, 12, 27, 18, 14))
+        alerts = build_station_alerts_from_hours("Emirdağ", hours, None, now)
         self.assertEqual(alerts[0]["title"], "Yağış Başlamak Üzere")
         self.assertIn("19:00", alerts[0]["detail"])
-        self.assertNotIn("17:00", alerts[0]["detail"])
 
     def test_current_forecast_hour_rain_is_ongoing_without_live_obs(self):
         now = TZ.localize(datetime(2026, 12, 27, 18, 14))
@@ -178,6 +190,58 @@ class StationAlertLogicTests(unittest.TestCase):
         self.assertEqual(alerts[0]["title"], "Yağış Sürüyor")
         self.assertNotIn("17:00", alerts[0]["detail"])
 
+    def _bolvadin_hours(self):
+        return [
+            _hour("18:00", "27.12", temp=6.0, precip=0.4, phase="RAIN"),
+            _hour("19:00", "27.12", temp=5.7, precip=0.3, phase="RAIN"),
+            _hour("20:00", "27.12", temp=5.5, precip=0.3, phase="RAIN"),
+            _hour("21:00", "27.12", temp=5.2, precip=0.2, phase="RAIN"),
+            _hour("22:00", "27.12", temp=4.9, precip=0.1, phase="NONE"),
+            _hour("23:00", "27.12", temp=4.6, precip=0.1, phase="RAIN"),
+            _hour("00:00", "28.12", temp=4.4, precip=0.1, phase="NONE"),
+            _hour("01:00", "28.12", temp=4.1, precip=0.0, phase="NONE"),
+        ]
+
+    def test_bolvadin_fresh_clear_obs_does_not_claim_ongoing_rain(self):
+        now = TZ.localize(datetime(2026, 12, 27, 19, 3))
+        live = {
+            "hadise": "A",
+            "temp": 6.4,
+            "precip": 0.2,
+            "obs_iso": "2026-12-27T18:58:00+03:00",
+            "obs_clock": "18:58",
+        }
+        alerts = build_station_alerts_from_hours("Bolvadin", self._bolvadin_hours(), live, now)
+        self.assertTrue(alerts)
+        rain = alerts[0]
+        self.assertEqual(rain["title"], "Yağış Beklentisi")
+        self.assertEqual(
+            rain["detail"],
+            "Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde hafif yağmur bekliyor.",
+        )
+        self.assertNotIn("Sürüyor", rain["title"])
+        self.assertNotIn("devam ediyor", rain["detail"])
+        self.assertNotIn("19:00", rain["detail"])
+        self.assertNotIn("22:00", rain["detail"])
+
+    def test_stale_clear_obs_falls_back_to_forecast_ongoing(self):
+        now = TZ.localize(datetime(2026, 12, 27, 19, 3))
+        live = {
+            "hadise": "A",
+            "temp": 6.4,
+            "obs_iso": "2026-12-27T17:00:00+03:00",
+        }
+        alerts = build_station_alerts_from_hours("Bolvadin", self._bolvadin_hours(), live, now)
+        self.assertEqual(alerts[0]["title"], "Yağış Sürüyor")
+        self.assertIn("01:00", alerts[0]["detail"])
+        self.assertNotIn("22:00", alerts[0]["detail"])
+
+    def test_avdan_without_live_sensor_keeps_forecast_ongoing(self):
+        now = TZ.localize(datetime(2026, 12, 27, 19, 3))
+        alerts = build_station_alerts_from_hours("Avdan (Kemerkaya)", self._bolvadin_hours(), None, now)
+        self.assertEqual(alerts[0]["title"], "Yağış Sürüyor")
+        self.assertIn("01:00", alerts[0]["detail"])
+
 
 class FrontendForecastNowTests(unittest.TestCase):
     def test_index_uses_current_hour_helpers(self):
@@ -190,11 +254,12 @@ class FrontendForecastNowTests(unittest.TestCase):
         self.assertIn("activeHourly(locData).slice(0, 48)", html)
         self.assertNotIn("locData.hourly_48h.slice(0, 24)", html)
 
-    def test_service_worker_caches_forecast_now_as_v23(self):
+    def test_service_worker_caches_forecast_now_as_v24(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v23", sw)
+        self.assertIn("afyonhava-v24", sw)
         self.assertIn("./forecast_now.js", sw)
+        self.assertNotIn("afyonhava-v23", sw)
         self.assertNotIn("afyonhava-v22", sw)
         self.assertNotIn("afyonhava-v21", sw)
 
@@ -230,8 +295,9 @@ process.stdout.write(JSON.stringify({
         self.assertIn("22:00", data["detail"])
         self.assertNotIn("17:00", data["detail"])
         self.assertEqual(data["midnight"], ["01.01 00:00", "01.01 01:00"])
-        self.assertEqual(data["upcomingTitle"], "Yağış Başlamak Üzere")
-        self.assertIn("19:00", data["upcomingDetail"])
+        self.assertEqual(data["upcomingTitle"], "Yağış Beklentisi")
+        self.assertIn("hafif yağmur", data["upcomingDetail"])
+        self.assertNotIn("19:00", data["upcomingDetail"])
 
     def test_live_json_emirdag_banner_does_not_announce_a_past_hour(self):
         with open(WEATHER_JSON, encoding="utf-8") as f:
@@ -247,6 +313,38 @@ process.stdout.write(JSON.stringify({
         alerts = build_station_alerts_from_hours("Emirdağ", loc["hourly_48h"], live, now)
         for alert in alerts:
             self.assertNotIn("17:00 itibarıyla", alert.get("detail") or "")
+
+    def test_js_bolvadin_clear_obs_uses_forecast_possibility(self):
+        hours = [
+            {"time": "19:00", "day": "27.12", "precip": 0.3, "phase": "RAIN", "temp": 5.7, "wind": 14, "wind_dir": "D"},
+            {"time": "20:00", "day": "27.12", "precip": 0.3, "phase": "RAIN", "temp": 5.5, "wind": 14, "wind_dir": "D"},
+            {"time": "21:00", "day": "27.12", "precip": 0.2, "phase": "RAIN", "temp": 5.2, "wind": 14, "wind_dir": "D"},
+            {"time": "22:00", "day": "27.12", "precip": 0.1, "phase": "NONE", "temp": 4.9, "wind": 13, "wind_dir": "D"},
+            {"time": "23:00", "day": "27.12", "precip": 0.1, "phase": "RAIN", "temp": 4.6, "wind": 12, "wind_dir": "D"},
+            {"time": "00:00", "day": "28.12", "precip": 0.1, "phase": "NONE", "temp": 4.4, "wind": 10, "wind_dir": "D"},
+            {"time": "01:00", "day": "28.12", "precip": 0.0, "phase": "NONE", "temp": 4.1, "wind": 7, "wind_dir": "D"},
+        ]
+        script = r"""
+const Forecast = require(%s);
+const hours = %s;
+const now = { year: 2026, month: 12, day: 27, hour: 19, minute: 3, second: 0 };
+const live = { hadise: 'A', temp: 6.4, precip: 0.2, obs_iso: '2026-12-27T18:58:00+03:00' };
+const alerts = Forecast.buildStationAlerts('Bolvadin', hours, live, now);
+const raining = Forecast.buildStationAlerts('Bolvadin', hours, { hadise: 'Y', obs_iso: '2026-12-27T18:58:00+03:00' }, now);
+process.stdout.write(JSON.stringify({
+  title: alerts[0] && alerts[0].title,
+  detail: alerts[0] && alerts[0].detail,
+  rainTitle: raining[0] && raining[0].title,
+  rainDetail: raining[0] && raining[0].detail
+}));
+""" % (json.dumps(FORECAST_JS), json.dumps(hours))
+        data = _node_eval(script)
+        self.assertEqual(data["title"], "Yağış Beklentisi")
+        self.assertIn("hafif yağmur", data["detail"])
+        self.assertNotIn("devam ediyor", data["detail"])
+        self.assertEqual(data["rainTitle"], "Yağış Sürüyor")
+        self.assertIn("01:00", data["rainDetail"])
+        self.assertNotIn("22:00", data["rainDetail"])
 
 
 if __name__ == "__main__":

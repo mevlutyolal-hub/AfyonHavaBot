@@ -1,8 +1,9 @@
 """Time-aware station alerts from hourly forecast rows and live MGM observations."""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
-PRECIP_WET_MM = 0.15
+PRECIP_WET_MM = 0.1
+LIVE_OBS_MAX_AGE = timedelta(minutes=45)
 FOG_STATIONS = ("Bolvadin", "Emirdağ", "Bayat")
 
 LIVE_RAIN_HADISE = {"HY", "HHY", "Y", "KY", "SY", "HSY", "GSY"}
@@ -77,6 +78,28 @@ def remaining_hourly_entries(hours, now):
     return remaining
 
 
+def live_obs_is_fresh(live_obs, now=None):
+    if not live_obs:
+        return False
+    hadise = str(live_obs.get("hadise") or "").strip()
+    if not hadise:
+        return False
+    iso = live_obs.get("obs_iso")
+    if not iso or now is None:
+        return True
+    try:
+        obs_dt = datetime.fromisoformat(str(iso))
+    except ValueError:
+        return True
+    now_dt = now
+    if obs_dt.tzinfo is None and getattr(now_dt, "tzinfo", None) is not None:
+        obs_dt = now_dt.tzinfo.localize(obs_dt) if hasattr(now_dt.tzinfo, "localize") else obs_dt.replace(tzinfo=now_dt.tzinfo)
+    elif obs_dt.tzinfo is not None and getattr(now_dt, "tzinfo", None) is None:
+        now_dt = obs_dt.tzinfo.localize(now_dt) if hasattr(obs_dt.tzinfo, "localize") else now_dt.replace(tzinfo=obs_dt.tzinfo)
+    age = now_dt - obs_dt
+    return timedelta(minutes=-5) <= age <= LIVE_OBS_MAX_AGE
+
+
 def live_precip_kind(live_obs):
     code = str((live_obs or {}).get("hadise") or "").strip().upper()
     if code in LIVE_SNOW_HADISE:
@@ -132,6 +155,38 @@ def _ongoing_alert(kind, end_hour):
     return {"level": level, "icon": icon, "title": title, "detail": detail}
 
 
+def _forecast_possible_alert(hours):
+    wet = [hour for hour in (hours or [])[:6] if hour_is_wet(hour)]
+    if not wet:
+        return None
+    kind = hour_precip_kind(wet[0]) or "RAIN"
+    max_precip = max((_finite(hour.get("precip")) or 0.0) for hour in wet)
+    light = max_precip < 1.0
+    if kind == "SNOW":
+        noun = "hafif kar" if light else "kar"
+        return {
+            "level": "snow",
+            "icon": "❄️",
+            "title": "Kar Beklentisi",
+            "detail": f"Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde {noun} bekliyor.",
+        }
+    if kind == "MIX":
+        noun = "hafif sulu kar" if light else "sulu kar"
+        return {
+            "level": "snow",
+            "icon": "🌨",
+            "title": "Sulu Kar Beklentisi",
+            "detail": f"Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde {noun} bekliyor.",
+        }
+    noun = "hafif yağmur" if light else "yağmur"
+    return {
+        "level": "rain",
+        "icon": "🌧",
+        "title": "Yağış Beklentisi",
+        "detail": f"Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde {noun} bekliyor.",
+    }
+
+
 def _upcoming_alert(hour):
     kind = hour_precip_kind(hour) or "RAIN"
     h_str = hour.get("time") or ""
@@ -173,13 +228,19 @@ def precip_end_hour(hours, currently_wet):
     return None
 
 
-def build_precip_alert(hours, live_obs):
+def build_precip_alert(hours, live_obs, now=None):
     remaining = list(hours or [])
-    live_kind = live_precip_kind(live_obs)
+    live_fresh = live_obs_is_fresh(live_obs, now)
+    live_kind = live_precip_kind(live_obs) if live_fresh else None
     current_kind = hour_precip_kind(remaining[0]) if remaining else None
-    if live_kind or current_kind:
-        kind = live_kind or current_kind
-        return _ongoing_alert(kind, precip_end_hour(remaining, True))
+
+    if live_fresh:
+        if live_kind:
+            return _ongoing_alert(live_kind, precip_end_hour(remaining, True))
+        return _forecast_possible_alert(remaining)
+
+    if current_kind:
+        return _ongoing_alert(current_kind, precip_end_hour(remaining, True))
 
     for hour in remaining[:3]:
         if hour_is_wet(hour):
@@ -192,12 +253,12 @@ def build_station_alerts_from_hours(loc, hours, live_obs, now):
     alerts = []
     future_24h = remaining[:24]
     if not future_24h:
-        precip_alert = build_precip_alert([], live_obs)
+        precip_alert = build_precip_alert([], live_obs, now)
         if precip_alert:
             alerts.append(precip_alert)
         return alerts
 
-    precip_alert = build_precip_alert(future_24h, live_obs)
+    precip_alert = build_precip_alert(future_24h, live_obs, now)
     if precip_alert:
         alerts.append(precip_alert)
 
