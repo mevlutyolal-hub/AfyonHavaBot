@@ -78,6 +78,26 @@
       --text-sub: rgba(220, 235, 255, 0.78);
     }
 
+    body[data-wx-tod="day"] {
+      --glass: rgba(15, 28, 45, 0.36);
+      --border: rgba(255, 255, 255, 0.30);
+      --text-sub: rgba(236, 244, 255, 0.90);
+    }
+
+    body[data-wx-tod="twilight"] {
+      --glass: rgba(15, 28, 45, 0.30);
+      --border: rgba(255, 255, 255, 0.26);
+    }
+
+    body[data-wx-tod="day"] .hero-city,
+    body[data-wx-tod="day"] .hero-temp,
+    body[data-wx-tod="day"] .hero-cond,
+    body[data-wx-tod="day"] .hero-minmax,
+    body[data-wx-tod="day"] .hero-elev,
+    body[data-wx-tod="day"] .app-title {
+      text-shadow: 0 1px 10px rgba(8, 20, 36, 0.42), 0 0 1px rgba(8, 20, 36, 0.50);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -2252,7 +2272,7 @@
             rx: 70 + rand() * 90,
             ry: 18 + rand() * 22,
             speed: 0.08 + rand() * 0.12,
-            alpha: scene.timeOfDay === 'day' ? 0.08 : 0.06
+            alpha: scene.timeOfDay === 'day' ? 0.18 : 0.06
           });
         }
       }
@@ -2341,8 +2361,11 @@
             }
             if (p.x > w + 8) p.x = -8;
           }
-          ctx.strokeStyle = `rgba(196, 220, 240, ${p.alpha})`;
-          ctx.lineWidth = scene.kind === 'drizzle' ? 1 : 1.25;
+          const rainDay = scene.timeOfDay === 'day';
+          ctx.strokeStyle = rainDay
+            ? `rgba(248, 252, 255, ${Math.min(0.92, p.alpha + 0.34)})`
+            : `rgba(196, 220, 240, ${p.alpha})`;
+          ctx.lineWidth = scene.kind === 'drizzle' ? (rainDay ? 1.2 : 1) : (rainDay ? 1.45 : 1.25);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p.x + p.len * angle, p.y + p.len);
@@ -2357,7 +2380,10 @@
               p.x = Math.random() * w;
             }
           }
-          ctx.fillStyle = `rgba(236, 244, 255, ${p.alpha})`;
+          const snowDay = scene.timeOfDay === 'day';
+          ctx.fillStyle = snowDay
+            ? `rgba(255, 255, 255, ${Math.min(0.96, p.alpha + 0.24)})`
+            : `rgba(236, 244, 255, ${p.alpha})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
