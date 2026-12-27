@@ -32,35 +32,35 @@
 
   const PALETTES = {
     'drizzle-night': { top: '#0b1524', mid: '#15263c', bot: '#0a121c', theme: '#0b1524' },
-    'drizzle-twilight': { top: '#101c2e', mid: '#1c3148', bot: '#121820', theme: '#101c2e' },
-    'drizzle-day': { top: '#1a3348', mid: '#2a4a62', bot: '#152838', theme: '#1a3348' },
+    'drizzle-twilight': { top: '#3d5368', mid: '#547089', bot: '#6a849a', theme: '#3d5368' },
+    'drizzle-day': { top: '#475f78', mid: '#5f7892', bot: '#7b93ab', theme: '#475f78' },
     'rain-night': { top: '#0a1422', mid: '#132338', bot: '#091018', theme: '#0a1422' },
-    'rain-twilight': { top: '#0f1c2c', mid: '#1a3046', bot: '#10161e', theme: '#0f1c2c' },
-    'rain-day': { top: '#173044', mid: '#27485e', bot: '#132636', theme: '#173044' },
+    'rain-twilight': { top: '#3a4e64', mid: '#51687e', bot: '#678096', theme: '#3a4e64' },
+    'rain-day': { top: '#475f78', mid: '#5f7892', bot: '#7b93ab', theme: '#475f78' },
     'heavy-rain-night': { top: '#08111c', mid: '#101e30', bot: '#070d14', theme: '#08111c' },
-    'heavy-rain-twilight': { top: '#0c1826', mid: '#16283c', bot: '#0d141c', theme: '#0c1826' },
-    'heavy-rain-day': { top: '#142838', mid: '#223e54', bot: '#101e2c', theme: '#142838' },
+    'heavy-rain-twilight': { top: '#334658', mid: '#475c70', bot: '#5c7388', theme: '#334658' },
+    'heavy-rain-day': { top: '#3b4e63', mid: '#4e6379', bot: '#657b90', theme: '#3b4e63' },
     'snow-night': { top: '#10182c', mid: '#1c2d4a', bot: '#0d1524', theme: '#10182c' },
-    'snow-twilight': { top: '#162238', mid: '#2a3d5c', bot: '#141c2c', theme: '#162238' },
-    'snow-day': { top: '#1c3a58', mid: '#2d5274', bot: '#163044', theme: '#1c3a58' },
+    'snow-twilight': { top: '#4e6478', mid: '#6a8196', bot: '#879caf', theme: '#4e6478' },
+    'snow-day': { top: '#62798f', mid: '#7e94a8', bot: '#9fb2c2', theme: '#62798f' },
     'sleet-night': { top: '#0e1728', mid: '#1a2c46', bot: '#0c1420', theme: '#0e1728' },
-    'sleet-twilight': { top: '#142033', mid: '#263a56', bot: '#121a28', theme: '#142033' },
-    'sleet-day': { top: '#1a3652', mid: '#2b4e6e', bot: '#152c42', theme: '#1a3652' },
+    'sleet-twilight': { top: '#4a6074', mid: '#667d92', bot: '#8398ab', theme: '#4a6074' },
+    'sleet-day': { top: '#62798f', mid: '#7e94a8', bot: '#9fb2c2', theme: '#62798f' },
     'storm-night': { top: '#070b16', mid: '#12182c', bot: '#060910', theme: '#070b16' },
-    'storm-twilight': { top: '#0c1020', mid: '#1a1e34', bot: '#0a0e18', theme: '#0c1020' },
-    'storm-day': { top: '#12182c', mid: '#222844', bot: '#101424', theme: '#12182c' },
+    'storm-twilight': { top: '#314454', mid: '#45596c', bot: '#5a7084', theme: '#314454' },
+    'storm-day': { top: '#3b4e63', mid: '#4e6379', bot: '#657b90', theme: '#3b4e63' },
     'fog-night': { top: '#141c28', mid: '#243040', bot: '#121820', theme: '#141c28' },
-    'fog-twilight': { top: '#1a2432', mid: '#2c3a4a', bot: '#161e28', theme: '#1a2432' },
-    'fog-day': { top: '#2a3c4e', mid: '#3d5366', bot: '#243444', theme: '#2a3c4e' },
+    'fog-twilight': { top: '#52687c', mid: '#6e8498', bot: '#8b9eaf', theme: '#52687c' },
+    'fog-day': { top: '#62798f', mid: '#7e94a8', bot: '#9fb2c2', theme: '#62798f' },
     'cloudy-night': { top: '#0e1626', mid: '#1a2740', bot: '#0c121c', theme: '#0e1626' },
-    'cloudy-twilight': { top: '#142033', mid: '#24344c', bot: '#121820', theme: '#142033' },
-    'cloudy-day': { top: '#24384c', mid: '#355068', bot: '#1c2e40', theme: '#24384c' },
+    'cloudy-twilight': { top: '#465c70', mid: '#5e758a', bot: '#7890a4', theme: '#465c70' },
+    'cloudy-day': { top: '#556c82', mid: '#6e859b', bot: '#8ea2b5', theme: '#556c82' },
     'partly-cloudy-night': { top: '#08101f', mid: '#12203a', bot: '#070d18', theme: '#08101f' },
-    'partly-cloudy-twilight': { top: '#12182c', mid: '#3a2a3c', bot: '#1c2430', theme: '#12182c' },
-    'partly-cloudy-day': { top: '#0f3a6c', mid: '#1d5a96', bot: '#12345c', theme: '#0f3a6c' },
+    'partly-cloudy-twilight': { top: '#3a5f8c', mid: '#c48462', bot: '#6d7f96', theme: '#3a5f8c' },
+    'partly-cloudy-day': { top: '#3f78b2', mid: '#5e92c4', bot: '#83aecf', theme: '#3f78b2' },
     'clear-night': { top: '#050914', mid: '#0c1730', bot: '#070c18', theme: '#050914' },
-    'clear-twilight': { top: '#0e1630', mid: '#3a2a42', bot: '#241c28', theme: '#0e1630' },
-    'clear-day': { top: '#0e3a70', mid: '#1c5aa0', bot: '#12345e', theme: '#0e3a70' }
+    'clear-twilight': { top: '#3d5f92', mid: '#d08962', bot: '#7a6a78', theme: '#3d5f92' },
+    'clear-day': { top: '#2d74c4', mid: '#4a95dc', bot: '#76b5eb', theme: '#2d74c4' }
   };
 
   const SUN_ICONS = ['☀️', '🌞', '🌤️', '⛅', '🌥️', '🌤', '⛅'];
@@ -79,9 +79,23 @@
 
   function timeOfDayFromElevation(elevation) {
     const elev = Number(elevation);
-    if (!Number.isFinite(elev) || elev < -4) return 'night';
-    if (elev <= 6) return 'twilight';
+    if (!Number.isFinite(elev) || elev < -3) return 'night';
+    if (elev <= 3) return 'twilight';
     return 'day';
+  }
+
+  function hexLuminance(hex) {
+    const value = String(hex || '').replace('#', '');
+    if (value.length !== 6) return 0;
+    const r = parseInt(value.slice(0, 2), 16);
+    const g = parseInt(value.slice(2, 4), 16);
+    const b = parseInt(value.slice(4, 6), 16);
+    return r * 0.2126 + g * 0.7152 + b * 0.0722;
+  }
+
+  function paletteLuminance(palette) {
+    const src = palette || {};
+    return (hexLuminance(src.top) + hexLuminance(src.mid) + hexLuminance(src.bot)) / 3;
   }
 
   function kindFromWmo(code) {
@@ -264,6 +278,8 @@
     PALETTES,
     foldTr,
     timeOfDayFromElevation,
+    hexLuminance,
+    paletteLuminance,
     kindFromWmo,
     kindFromText,
     kindFromHadise,

@@ -47,6 +47,24 @@ const wmoSnow = Scene.kindFromWmo(73);
 const twilight = Scene.timeOfDayFromElevation(2);
 const day = Scene.timeOfDayFromElevation(6.1);
 const nightTod = Scene.timeOfDayFromElevation(-4.1);
+const horizonDay = Scene.timeOfDayFromElevation(3.1);
+const justAboveHorizon = Scene.timeOfDayFromElevation(0.2);
+const deepNight = Scene.timeOfDayFromElevation(-3.1);
+
+const bolvadinLat = 38.7111, bolvadinLon = 31.0486;
+const bolvadinMinutes = 8 * 60 + 46;
+const bolvadinSun = Solar.computeDay(bolvadinLat, bolvadinLon, 2026, 12, 27, 3);
+const bolvadinPos = Solar.positionAtLocal(bolvadinLat, bolvadinLon, 2026, 12, 27, bolvadinMinutes, 3);
+const bolvadinMorning = Scene.resolveWeatherScene({
+  conditionText: 'Hafif yağmurlu',
+  elevation: bolvadinPos.elevation
+});
+const rainDay = Scene.resolveWeatherScene({ conditionText: 'Yağmurlu', elevation: 18 });
+const cloudyDay = Scene.resolveWeatherScene({ conditionText: 'Çok bulutlu', elevation: 18 });
+const snowNight = Scene.resolveWeatherScene({ conditionText: 'Karlı', hadise: 'K', elevation: -16 });
+const rainNight = Scene.resolveWeatherScene({ conditionText: 'Yağmurlu', elevation: -16 });
+const cloudyNight = Scene.resolveWeatherScene({ conditionText: 'Çok bulutlu', elevation: -16 });
+const clearNight = Scene.resolveWeatherScene({ hadise: 'A', conditionText: 'Açık', elevation: -16 });
 
 const lat = 39.0197, lon = 31.15;
 const hours = ['00:00', '01:00', '02:00', '03:00', '12:00'].map(time => {
@@ -65,17 +83,36 @@ const nightClear = Scene.hourlyWeatherIcon({ phase: 'NONE', temp: 4, humidity: 5
 const nightCloudy = Scene.hourlyWeatherIcon({ phase: 'NONE', temp: 4, humidity: 90, isNight: true });
 const dayClear = Scene.hourlyWeatherIcon({ phase: 'NONE', temp: 8, humidity: 50, isNight: false });
 
+function lum(scene) {
+  return Scene.paletteLuminance(scene.palette);
+}
+
 process.stdout.write(JSON.stringify({
   night, textRain, snowDay, clearDay, fog, storm, wmoSnow, twilight, day, nightTod,
+  horizonDay, justAboveHorizon, deepNight,
   hours, nightClear, nightCloudy, dayClear,
   drizzleCount: night.particleCount,
-  palettesDark: [night, snowDay, clearDay].every(s => {
-    const hex = s.palette.top.replace('#','');
-    const r = parseInt(hex.slice(0,2), 16);
-    const g = parseInt(hex.slice(2,4), 16);
-    const b = parseInt(hex.slice(4,6), 16);
-    return (r * 0.2126 + g * 0.7152 + b * 0.0722) < 90;
-  })
+  bolvadin: {
+    sunrise: Solar.formatHM(bolvadinSun.sunriseLocal),
+    sunriseMin: bolvadinSun.sunriseLocal,
+    elevation: bolvadinPos.elevation,
+    scene: bolvadinMorning
+  },
+  nightPalettesDark: [night, snowNight, rainNight, cloudyNight, clearNight].every(s => lum(s) < 40),
+  dayVsNight: {
+    rain: { day: lum(rainDay), night: lum(rainNight) },
+    cloudy: { day: lum(cloudyDay), night: lum(cloudyNight) },
+    clear: { day: lum(clearDay), night: lum(clearNight) },
+    snow: { day: lum(snowDay), night: lum(snowNight) },
+    drizzleMorning: { day: lum(bolvadinMorning), night: lum(night) }
+  },
+  dayPaletteTops: {
+    rain: rainDay.palette.top,
+    cloudy: cloudyDay.palette.top,
+    clear: clearDay.palette.top,
+    snow: snowDay.palette.top,
+    drizzle: bolvadinMorning.palette.top
+  }
 }));
 """ % (json.dumps(SCENE_JS), json.dumps(SOLAR_JS))
     return node_eval(script)
@@ -98,8 +135,27 @@ class WeatherSceneResolverTests(unittest.TestCase):
 
     def test_time_of_day_thresholds_follow_solar_elevation(self):
         self.assertEqual(self.data["nightTod"], "night")
+        self.assertEqual(self.data["deepNight"], "night")
         self.assertEqual(self.data["twilight"], "twilight")
+        self.assertEqual(self.data["justAboveHorizon"], "twilight")
+        self.assertEqual(self.data["horizonDay"], "day")
         self.assertEqual(self.data["day"], "day")
+
+    def test_bolvadin_27_dec_0846_istanbul_is_daytime_drizzle(self):
+        morning = self.data["bolvadin"]
+        rise_h, rise_m = map(int, morning["sunrise"].split(":"))
+        rise_total = rise_h * 60 + rise_m
+        self.assertGreaterEqual(rise_total, 8 * 60 + 5)
+        self.assertLessEqual(rise_total, 8 * 60 + 20)
+        self.assertGreater(morning["elevation"], 3)
+        self.assertLess(morning["elevation"], 8)
+        scene = morning["scene"]
+        self.assertEqual(scene["kind"], "drizzle")
+        self.assertEqual(scene["timeOfDay"], "day")
+        self.assertEqual(scene["effect"], "rain")
+        self.assertEqual(scene["palette"]["top"], "#475f78")
+        self.assertNotEqual(scene["timeOfDay"], "night")
+        self.assertNotEqual(scene["timeOfDay"], "twilight")
 
     def test_snow_fog_storm_and_wmo_mapping(self):
         self.assertEqual(self.data["snowDay"]["kind"], "snow")
@@ -110,8 +166,17 @@ class WeatherSceneResolverTests(unittest.TestCase):
         self.assertEqual(self.data["storm"]["kind"], "storm")
         self.assertEqual(self.data["wmoSnow"], "snow")
 
-    def test_palettes_stay_dark_enough_for_white_glass(self):
-        self.assertTrue(self.data["palettesDark"])
+    def test_night_palettes_stay_dark_and_day_palettes_are_brighter(self):
+        self.assertTrue(self.data["nightPalettesDark"])
+        for kind, pair in self.data["dayVsNight"].items():
+            self.assertGreater(pair["day"], pair["night"] + 40, kind)
+            self.assertGreater(pair["day"], 70, kind)
+        tops = self.data["dayPaletteTops"]
+        self.assertEqual(tops["clear"], "#2d74c4")
+        self.assertEqual(tops["cloudy"], "#556c82")
+        self.assertEqual(tops["rain"], "#475f78")
+        self.assertEqual(tops["snow"], "#62798f")
+        self.assertEqual(tops["drizzle"], "#475f78")
 
 
 class NightHourlyIconTests(unittest.TestCase):
@@ -156,11 +221,15 @@ class WeatherBackgroundUiContractTests(unittest.TestCase):
         self.assertIn("pointer-events: none", canvas_css)
         self.assertIn("z-index: 0", canvas_css)
         self.assertIn("z-index: 1", html)
+        self.assertIn('body[data-wx-tod="day"]', html)
+        self.assertIn("rgba(15, 28, 45, 0.36)", html)
+        self.assertIn("text-shadow:", html)
 
-    def test_service_worker_caches_scene_module_as_v17(self):
+    def test_service_worker_caches_scene_module_as_v18(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v17", sw)
+        self.assertIn("afyonhava-v18", sw)
+        self.assertNotIn("afyonhava-v17", sw)
         self.assertIn("./weather_scene.js", sw)
 
     def test_live_json_still_describes_emirdag_without_being_required_for_resolver(self):
