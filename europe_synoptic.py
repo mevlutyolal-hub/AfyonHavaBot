@@ -53,6 +53,15 @@ ANCHORS = (
 )
 
 TR_WEEKDAYS = ("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
+TR_WEEKDAYS_LONG = (
+    "Pazartesi",
+    "Salı",
+    "Çarşamba",
+    "Perşembe",
+    "Cuma",
+    "Cumartesi",
+    "Pazar",
+)
 
 DIPOLE_BLOCKING = "Avrupa'da alçak, Türkiye'de yüksek basınç blokajı"
 DIPOLE_CORRIDOR = "Avrupa'da yüksek basınç, Türkiye'ye koridor açık"
@@ -425,7 +434,7 @@ def _east_block_status(days, arrival_idx):
     if today >= MSL_EAST_WALL_HPA and (arrival_idx is None or later >= MSL_EAST_WEAK_HPA):
         return (
             f"Doğu/Rusya üzerinde {today:.0f} hPa yüksek basınç duvarı duruyor; "
-            "blokaj henüz kırılmış görünmüyor."
+            "doğu kapısı henüz zayıflamış görünmüyor."
         )
     if arrival_idx is not None and later < today - 1.5:
         return (
@@ -435,11 +444,11 @@ def _east_block_status(days, arrival_idx):
     if peak >= MSL_EAST_WALL_HPA:
         return (
             f"Doğu/Rusya yüksek basıncı zaman zaman {peak:.0f} hPa duvarına çıkıyor; "
-            "blokaj aralıklı güçleniyor."
+            "doğu sırtı aralıklı güçleniyor."
         )
     if today < MSL_EAST_WEAK_HPA:
         return f"Doğu/Rusya yüksek basıncı zayıf ({today:.0f} hPa); doğu kapısı açık."
-    return f"Doğu/Rusya basıncı {today:.0f} hPa; blokaj orta kuvvette."
+    return f"Doğu/Rusya basıncı {today:.0f} hPa; doğu sırtı orta kuvvette."
 
 
 def _afyon_rain_signal(days, arrival_idx):
@@ -506,49 +515,164 @@ def _arrival_window(days, arrival_idx):
     }
 
 
-def _headline(days, regime, arrival_idx):
-    today_state = classify_dipole(days[0])["dipole_state"] if days else DIPOLE_NEUTRAL
-    if regime == "approaching" and arrival_idx is not None:
+def _day_pills(day):
+    eu = system_pill(
+        _anchor(day, "europe", "z500_dam"),
+        _anchor(day, "europe", "msl_hpa"),
+    )
+    tr = system_pill(
+        _anchor(day, "afyon", "z500_dam"),
+        _anchor(day, "afyon", "msl_hpa"),
+    )
+    precip = _finite(_anchor(day, "afyon", "precip_mm")) or 0.0
+    return eu, tr, precip
+
+
+def _spoken_when(day, idx):
+    if idx == 0:
+        return "Bugün"
+    date_obj = datetime.strptime(day["date"], "%Y-%m-%d")
+    return f"{TR_WEEKDAYS_LONG[date_obj.weekday()]} günü"
+
+
+def _ddmm(day):
+    return datetime.strptime(day["date"], "%Y-%m-%d").strftime("%d.%m")
+
+
+def _today_sentence(eu_pill, tr_pill, precip):
+    rainy = precip >= 0.2
+    eu_txt = {
+        "NÖTR": "Avrupa'da basınç şimdilik nötr",
+        "AB": "Avrupa alçak basıncın etkisinde",
+        "YB": "Avrupa'da yüksek basınç hakim",
+    }.get(eu_pill, "Avrupa'da basınç şimdilik nötr")
+    if tr_pill == "AB":
+        tr_txt = "Afyon ise alçak basıncın etkisinde"
+        if rainy:
+            tr_txt += " ve yağışlı"
+    elif tr_pill == "YB":
+        tr_txt = "Afyon ise yüksek basınç altında"
+        if rainy:
+            tr_txt += ", yer yer yağış var"
+    else:
+        tr_txt = "Afyon'da basınç nötr"
+        if rainy:
+            tr_txt += " ve yağışlı"
+    return f"{eu_txt}, {tr_txt}."
+
+
+def _placement_clause(when, place, pill):
+    if pill == "YB":
+        return f"{when} {place} yüksek basınç yerleşiyor"
+    if pill == "AB":
+        return f"{when} {place} alçak basınç yerleşiyor"
+    return f"{when} {place} basınç nötrleşiyor"
+
+
+def _transition_sentence(days, pills):
+    if len(pills) < 2:
+        return ""
+    eu0, tr0, _ = pills[0]
+    eu_idx = next((idx for idx in range(1, len(pills)) if pills[idx][0] != eu0), None)
+    tr_idx = next((idx for idx in range(1, len(pills)) if pills[idx][1] != tr0), None)
+    if eu_idx is None and tr_idx is None:
+        return ""
+
+    clauses = []
+    if eu_idx is not None and tr_idx is not None and eu_idx == tr_idx:
+        when = _spoken_when(days[eu_idx], eu_idx)
+        eu_pill = pills[eu_idx][0]
+        tr_pill = pills[tr_idx][1]
+        if eu_pill == tr_pill:
+            clauses.append(_placement_clause(when, "Avrupa ve Afyon'a", eu_pill))
+        else:
+            clauses.append(_placement_clause(when, "Avrupa'ya", eu_pill))
+            clauses.append(_placement_clause("aynı gün", "Afyon'a", tr_pill))
+    else:
+        ordered = []
+        if eu_idx is not None:
+            ordered.append((eu_idx, "Avrupa'ya", pills[eu_idx][0]))
+        if tr_idx is not None:
+            ordered.append((tr_idx, "Afyon'a", pills[tr_idx][1]))
+        ordered.sort(key=lambda item: item[0])
+        same_target = (
+            len(ordered) == 2
+            and ordered[0][2] == ordered[1][2]
+            and ordered[0][2] in ("YB", "AB")
+        )
+        if same_target:
+            first_when = _spoken_when(days[ordered[0][0]], ordered[0][0])
+            second_when = _spoken_when(days[ordered[1][0]], ordered[1][0])
+            target = "yüksek basınç" if ordered[0][2] == "YB" else "alçak basınç"
+            return (
+                f"{first_when} {ordered[0][1]}, {second_when} {ordered[1][1]} "
+                f"{target} yerleşiyor."
+            )
+        for idx, place, pill in ordered:
+            clauses.append(_placement_clause(_spoken_when(days[idx], idx), place, pill))
+
+    if not clauses:
+        return ""
+    text = clauses[0][0].upper() + clauses[0][1:]
+    for extra in clauses[1:]:
+        text += f"; {extra}"
+    return text + "."
+
+
+def _europe_low_sentence(days, pills, arrival_idx):
+    first_ab = next((idx for idx, (eu, _, _) in enumerate(pills) if eu == "AB"), None)
+    if first_ab is None:
+        return ""
+    if arrival_idx is not None:
         day = days[arrival_idx]
+        when = day.get("day_label") or _ddmm(day)
         if day.get("is_early_trend"):
             return (
-                f"Avrupa'daki alçak basınç şu an doğu bloğuna takılı; {day['day_label']} "
-                "civarında erken eğilim olarak Türkiye'ye doğru kayma sinyali veriyor."
-            )
-        if today_state == DIPOLE_BLOCKING:
-            return (
-                f"Avrupa'daki alçak basınç şu an Rusya yüksek basıncına takılı; {day['day_label']} "
-                "blokaj zayıflayıp sistemin Türkiye'ye doğru kayması bekleniyor."
+                f"Avrupa'daki alçak basınç {when} civarında erken eğilim olarak "
+                "Türkiye'ye doğru kayma sinyali veriyor."
             )
         return (
-            f"Avrupa oluğu Balkanlar'a kayıyor; {day['day_label']} "
-            "Türkiye'ye yağış ve soğuma getirme ihtimali var."
+            f"Avrupa'daki alçak basıncın {when} civarında Türkiye'ye kayması bekleniyor."
         )
-    if regime == "corridor_open":
-        return "Avrupa üzerine yüksek basınç yerleşiyor; soğuk ve yağışlı koridor Türkiye'ye açılıyor."
-    if regime == "blocking":
-        return (
-            "Önümüzdeki 10 günde Avrupa'daki alçak basıncın Türkiye'ye ulaşması "
-            "beklenmiyor; yüksek basınç hakim."
-        )
-    if today_state == DIPOLE_CORRIDOR:
-        return "Avrupa üzerine yüksek basınç yerleşiyor; soğuk ve yağışlı koridor Türkiye'ye açılıyor."
+    if first_ab == 0 and pills[0][1] == "AB":
+        return "Alçak basınç şu an hem Avrupa'da hem Afyon çevresinde etkili."
+    if first_ab == 0:
+        return "Avrupa'daki alçak basıncın Türkiye'ye ulaşması beklenmiyor."
     return (
-        "Önümüzdeki 10 günde Avrupa–Türkiye hattı geçiş halinde; "
-        "belirgin bir doğuya kayma veya kalıcı blokaj yok."
+        f"{_ddmm(days[first_ab])} itibarıyla Avrupa'da oluşan alçak basıncın "
+        "Türkiye'ye ulaşması beklenmiyor."
     )
+
+
+def _headline(days, regime, arrival_idx):
+    if not days:
+        return "Avrupa–Türkiye sinoptik özeti hazırlanamadı."
+    pills = [_day_pills(day) for day in days]
+    sentences = [_today_sentence(*pills[0])]
+    transition = _transition_sentence(days, pills)
+    if transition:
+        sentences.append(transition)
+    low_sentence = _europe_low_sentence(days, pills, arrival_idx)
+    if low_sentence:
+        sentences.append(low_sentence)
+    elif regime == "corridor_open" and pills[0][0] == "YB" and pills[0][1] == "AB":
+        sentences.append("Soğuk ve yağışlı koridor Türkiye'ye açık.")
+    elif len(sentences) == 1:
+        sentences.append(
+            "Önümüzdeki günlerde Avrupa–Türkiye hattında belirgin bir sistem kayması görünmüyor."
+        )
+    return " ".join(sentences)
 
 
 def _regime_for_window(days, arrival_idx):
     if arrival_idx is not None:
         return "approaching"
-    states = [classify_dipole(day)["dipole_state"] for day in days]
-    blocking_n = sum(1 for state in states if state == DIPOLE_BLOCKING)
-    corridor_n = sum(1 for state in states if state == DIPOLE_CORRIDOR)
-    today = states[0] if states else DIPOLE_NEUTRAL
-    if today == DIPOLE_BLOCKING or blocking_n >= max(3, corridor_n + 1):
+    if not days:
+        return "neutral"
+    eu_pill, tr_pill, _ = _day_pills(days[0])
+    if eu_pill == "AB" and tr_pill == "YB":
         return "blocking"
-    if today == DIPOLE_CORRIDOR or corridor_n >= max(3, blocking_n + 1):
+    if eu_pill == "YB" and tr_pill == "AB":
         return "corridor_open"
     return "neutral"
 

@@ -21,6 +21,7 @@ on:
       - 'notifier.py'
       - 'generate_icon.py'
       - 'europe_synoptic.py'
+      - 'synoptic_ai.py'
 
 permissions:
   contents: write
@@ -51,6 +52,8 @@ jobs:
       - name: Hava Tahmin Botunu Calistir ve Kaydet
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           FORCE_MIDNIGHT: ${{ github.event.inputs.force_midnight || 'false' }}
         run: |
           set -euo pipefail
@@ -59,6 +62,9 @@ jobs:
 
           commit_and_push() {
             git add docs/weather_data.json docs/icon.png docs/icon-512.png alert_state.json daily_mgm_peak.json *.csv forecast_log.json previous_forecast.json model_accuracy_log.json
+            if [ -f synoptic_ai_cache.json ]; then
+              git add synoptic_ai_cache.json
+            fi
             if git diff --quiet && git diff --staged --quiet; then
               echo "Kaydedilecek tahmin değişikliği yok."
               return 0

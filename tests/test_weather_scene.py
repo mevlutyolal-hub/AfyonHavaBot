@@ -225,10 +225,11 @@ class WeatherBackgroundUiContractTests(unittest.TestCase):
         self.assertIn("rgba(15, 28, 45, 0.36)", html)
         self.assertIn("text-shadow:", html)
 
-    def test_service_worker_caches_scene_module_as_v20(self):
+    def test_service_worker_caches_scene_module_as_v21(self):
         with open(SW_JS, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v20", sw)
+        self.assertIn("afyonhava-v21", sw)
+        self.assertNotIn("afyonhava-v20", sw)
         self.assertNotIn("afyonhava-v19", sw)
         self.assertNotIn("afyonhava-v18", sw)
         self.assertNotIn("afyonhava-v17", sw)

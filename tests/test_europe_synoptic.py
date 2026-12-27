@@ -166,7 +166,7 @@ class DipoleClassificationTests(unittest.TestCase):
         report = eu.analyze_daily_window(_corridor_window())
         self.assertEqual(report["regime_badge"]["severity"], "corridor_open")
         self.assertEqual(report["regime_badge"]["label"], "Koridor Açık")
-        self.assertIn("koridor Türkiye'ye açılıyor", report["headline"])
+        self.assertIn("koridor Türkiye'ye açık", report["headline"])
         self.assertIn("yüksek basınç", report["headline"])
         self.assertIsNone(report["arrival_window"])
         self.assertGreaterEqual(report["days"][0]["tr_precip"], 1.5)
@@ -186,7 +186,7 @@ class EastwardProgressionTests(unittest.TestCase):
         self.assertEqual(report["arrival_window"]["confidence"], "Orta-Yüksek (1–6. gün)")
         self.assertTrue(report["days"][4]["is_arrival"])
         self.assertFalse(report["days"][4]["is_early_trend"])
-        self.assertIn("Türkiye'ye doğru kayması", report["headline"])
+        self.assertIn("Türkiye'ye kayması bekleniyor", report["headline"])
         self.assertIn("zayıflıyor", report["east_block_status"])
         self.assertIn("mm", report["afyon_rain_signal"])
 
@@ -204,6 +204,7 @@ class EastwardProgressionTests(unittest.TestCase):
         self.assertTrue(report["days"][6]["is_early_trend"])
         self.assertFalse(report["days"][5]["is_early_trend"])
         self.assertIn("erken eğilim", report["headline"])
+        self.assertIn("Türkiye'ye doğru kayma", report["headline"])
 
 
 class AggregationAndFetchTests(unittest.TestCase):
@@ -374,9 +375,63 @@ class FallbackAndExportTests(unittest.TestCase):
         sw_path = os.path.join(os.path.dirname(__file__), "..", "docs", "sw.js")
         with open(sw_path, encoding="utf-8") as f:
             sw = f.read()
-        self.assertIn("afyonhava-v20", sw)
+        self.assertIn("afyonhava-v21", sw)
         self.assertIn("Teknik Detayları Göster", html)
         self.assertIn("Detaylı Analizi Göster", html)
+        self.assertIn("europeAiNote", html)
+        self.assertIn("Yapay zeka destekli özet", html)
+
+
+def _days_from_weather_json():
+    path = os.path.join(os.path.dirname(__file__), "..", "docs", "weather_data.json")
+    with open(path, encoding="utf-8") as handle:
+        payload = json.load(handle)
+    block = payload.get("europe_synoptic") or {}
+    days = []
+    for item in block.get("days") or []:
+        days.append(
+            {
+                "date": item["date"],
+                "day_index": item["day_index"],
+                "day_label": item["day_label"],
+                "is_early_trend": item["is_early_trend"],
+                "anchors": {
+                    "azores": _anchor_block(item.get("azores_z500") or 570.0, item.get("azores_msl") or 1020.0),
+                    "europe": _anchor_block(item["eu_z500"], item["eu_msl"]),
+                    "balkans": _anchor_block(item["balkans_z500"], item["balkans_msl"]),
+                    "afyon": _anchor_block(
+                        item["tr_z500"],
+                        item["tr_msl"],
+                        t850_min=item.get("tr_t850_min") if item.get("tr_t850_min") is not None else 4.0,
+                        t850_mean=item.get("tr_t850") if item.get("tr_t850") is not None else 6.0,
+                        precip=item.get("tr_precip") or 0.0,
+                    ),
+                    "east": _anchor_block(item.get("east_z500") or 560.0, item.get("east_msl") or 1020.0),
+                },
+            }
+        )
+    return days
+
+
+class ChronologicalHeadlineTests(unittest.TestCase):
+    def test_current_window_describes_today_then_later_european_low(self):
+        days = _days_from_weather_json()
+        self.assertGreaterEqual(len(days), 4)
+        report = eu.analyze_daily_window(days)
+        headline = report["headline"]
+        self.assertEqual(report["days"][0]["eu_pill"], "NÖTR")
+        self.assertEqual(report["days"][0]["tr_pill"], "AB")
+        self.assertNotEqual(report["regime_badge"]["label"], "YB Blokajı")
+        self.assertIn("Avrupa'da basınç şimdilik nötr", headline)
+        self.assertIn("Afyon ise alçak basıncın etkisinde", headline)
+        self.assertIn("yağışlı", headline)
+        self.assertNotIn("yüksek basınç hakim", headline.split(".")[0])
+        first_low = next(day for day in report["days"] if day["eu_pill"] == "AB")
+        self.assertIn(first_low["date"][8:10] + "." + first_low["date"][5:7], headline)
+        self.assertIn("Türkiye'ye ulaşması beklenmiyor", headline)
+        self.assertLess(headline.find("nötr"), headline.find("yüksek basınç"))
+        if report["arrival_window"] is None:
+            self.assertNotIn("ulaşması bekleniyor", headline)
 
 
 def weather_main_hourly():

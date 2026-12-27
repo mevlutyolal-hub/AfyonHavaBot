@@ -91,6 +91,48 @@ class FastUpdatePreserveTests(unittest.TestCase):
         self.assertEqual(saved["updated_at"], "26.12.2026 19:15")
         self.assertEqual(saved["mgm_fetch"]["failed"], ["Emirdağ", "Bolvadin", "Bayat", "Kemerkaya"])
 
+    def test_fast_update_preserves_synoptic_ai_cache_and_europe_block(self):
+        previous = {
+            "updated_at": "26.12.2026 19:15",
+            "europe_synoptic": {"headline": "kural", "days": [{"date": "2026-12-26"}]},
+            "locations": {
+                "Emirdağ": {
+                    "synoptic": {"summary": "özet", "ai_assisted": True, "items": []},
+                    "precip_stats": {"today_mm": 2.2, "week_mm": 2.2, "month_mm": 2.2, "last_7_days": [{"mm": 2.2}]},
+                }
+            },
+            "live_mgm": {},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = os.path.join(tmp, "docs")
+            os.makedirs(docs)
+            path = os.path.join(docs, "weather_data.json")
+            cache_path = os.path.join(tmp, "synoptic_ai_cache.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(previous, f)
+            with open(cache_path, "w", encoding="utf-8") as f:
+                json.dump({"forecast_date": "2026-12-26", "fingerprint": "abc"}, f)
+
+            cwd = os.getcwd()
+            os.chdir(tmp)
+            try:
+                with patch.object(mgm_fast_update, "WEB_DATA_FILE", "docs/weather_data.json"), \
+                     patch.object(mgm_fast_update, "update_daily_mgm_checkpoint", lambda: None), \
+                     patch.object(mgm_fast_update, "fetch_station_instant_obs", lambda loc: None), \
+                     patch.object(mgm_fast_update, "check_and_send_live_rain_alert", lambda *a, **k: None):
+                    mgm_fast_update.run_fast_mgm()
+            finally:
+                os.chdir(cwd)
+
+            with open(path, encoding="utf-8") as f:
+                saved = json.load(f)
+            with open(cache_path, encoding="utf-8") as f:
+                cache = json.load(f)
+
+        self.assertEqual(saved["europe_synoptic"]["headline"], "kural")
+        self.assertTrue(saved["locations"]["Emirdağ"]["synoptic"]["ai_assisted"])
+        self.assertEqual(cache["fingerprint"], "abc")
+
 
 class ReliabilityFixTests(unittest.TestCase):
     def test_turkish_ntfy_title_is_rfc2047(self):
