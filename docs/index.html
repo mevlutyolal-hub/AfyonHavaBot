@@ -1758,10 +1758,52 @@
       .solar-orb-pulse { animation: none; }
     }
 
+    .solar-legend {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(226, 238, 255, 0.86);
+    }
+
+    .solar-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .solar-legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .solar-legend .sun-dot { background: #ffd54f; }
+    .solar-legend .moon-dot { background: #d7e3f7; }
+
+    .solar-moon-head {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #e8f1ff;
+    }
+
+    .solar-metrics.moon {
+      margin-top: 8px;
+    }
+
+    .solar-status-below {
+      color: #c5d4ee;
+    }
+
     @media (max-width: 390px) {
       .solar-value { font-size: 14px; }
       .solar-controls { gap: 6px; }
       .solar-btn { padding: 6px 9px; font-size: 11.5px; }
+      .solar-moon-head { font-size: 11.5px; }
     }
   </style>
 </head>
@@ -1827,11 +1869,15 @@
 
     <div class="glass-card" id="solarCard">
       <div class="card-header">
-        <span>☀️ Güneş & Gün Işığı</span>
+        <span>☀️ Güneş & Ay</span>
         <span id="solarStationBadge">Emirdağ</span>
       </div>
       <div class="solar-sky" id="solarSky">
-        <svg class="solar-svg" id="solarSvg" viewBox="0 0 480 236" role="img" aria-label="Güneşin gün içindeki gökyüzü yayı"></svg>
+        <svg class="solar-svg" id="solarSvg" viewBox="0 0 480 236" role="img" aria-label="Güneş ve Ay'ın gün içindeki gökyüzü yayı"></svg>
+      </div>
+      <div class="solar-legend" aria-hidden="true">
+        <span><i class="sun-dot"></i>Güneş</span>
+        <span><i class="moon-dot"></i>Ay</span>
       </div>
       <div class="solar-controls">
         <button type="button" class="solar-btn" id="solarPlayBtn">Oynat</button>
@@ -1862,6 +1908,29 @@
           <div class="solar-kicker">Azimut & Kalan Süre</div>
           <div class="solar-value" id="solarAzimuth">—</div>
           <div class="solar-sub" id="solarRemain">—</div>
+        </div>
+      </div>
+      <div class="solar-moon-head">Ay Durumu</div>
+      <div class="solar-metrics moon">
+        <div class="solar-metric">
+          <div class="solar-kicker">Ay Doğumu / Batımı</div>
+          <div class="solar-value" id="moonRiseSet">--:--  /  --:--</div>
+          <div class="solar-sub" id="moonRiseSetNote">—</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Ay Evresi</div>
+          <div class="solar-value" id="moonPhaseName">—</div>
+          <div class="solar-sub" id="moonIllumination">Aydınlanma —</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Ay Yüksekliği</div>
+          <div class="solar-value" id="moonElevNow">—</div>
+          <div class="solar-sub" id="moonAzimuth">—</div>
+        </div>
+        <div class="solar-metric">
+          <div class="solar-kicker">Ay Gökyüzü</div>
+          <div class="solar-value" id="moonSkyState">—</div>
+          <div class="solar-sub" id="moonRemain">—</div>
         </div>
       </div>
     </div>
@@ -3906,30 +3975,111 @@
       return solarScrubMinutes;
     }
 
-    function renderSolarSvg(bundle, lat, lon, parts, minutes, pos) {
+    function moonPhaseMarkup(cx, cy, r, illumination, waxing, dim) {
+      const illum = Math.max(0, Math.min(1, illumination));
+      const lit = dim ? '#c5d0e4' : '#eef3fb';
+      const dark = dim ? '#243044' : '#1a2436';
+      const stroke = dim ? 'rgba(210,222,240,0.55)' : 'rgba(255,255,255,0.78)';
+      const opacity = dim ? '0.78' : '1';
+      if (illum <= 0.02) {
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${dark}" stroke="${stroke}" stroke-width="1.1" opacity="${opacity}"/>`;
+      }
+      if (illum >= 0.98) {
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${lit}" stroke="${stroke}" stroke-width="1.1" opacity="${opacity}"/>`;
+      }
+      const rx = Math.max(0.4, Math.abs(1 - 2 * illum) * r);
+      const limbSweep = waxing ? 1 : 0;
+      const termSweep = waxing ? (illum > 0.5 ? 1 : 0) : (illum > 0.5 ? 0 : 1);
+      const path = `M ${cx.toFixed(1)} ${(cy - r).toFixed(1)} A ${r} ${r} 0 0 ${limbSweep} ${cx.toFixed(1)} ${(cy + r).toFixed(1)} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${cx.toFixed(1)} ${(cy - r).toFixed(1)} Z`;
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${dark}" stroke="${stroke}" stroke-width="1.1" opacity="${opacity}"/>
+        <path d="${path}" fill="${lit}" opacity="${opacity}"/>`;
+    }
+
+    function skyCalloutBox(point) {
+      return {
+        left: point.x - 34,
+        right: point.x + 34,
+        top: point.y - 13,
+        bottom: point.y + 6
+      };
+    }
+
+    function skyBoxesOverlap(a, b, pad) {
+      const gap = pad == null ? 5 : pad;
+      return !(a.right + gap < b.left || a.left - gap > b.right || a.bottom + gap < b.top || a.top - gap > b.bottom);
+    }
+
+    function placeSkyCallout(xy, occupied, above, preferLeft) {
+      const side = preferLeft || (above ? xy.x > 300 : xy.x > 240) ? -1 : 1;
+      const baseY = above
+        ? Math.min(136, Math.max(28, xy.y + 4))
+        : Math.min(214, Math.max(176, xy.y + 5));
+      const candidates = [];
+      [side, -side].forEach(dir => {
+        [54, 72, 36].forEach(dist => {
+          [0, -18, 18, -32, 32].forEach(dy => {
+            candidates.push({
+              x: Math.min(438, Math.max(42, xy.x + dir * dist)),
+              y: Math.min(220, Math.max(22, baseY + dy))
+            });
+          });
+        });
+      });
+      const blockers = (occupied || []).map(skyCalloutBox);
+      blockers.push({
+        left: xy.x - 12,
+        right: xy.x + 12,
+        top: xy.y - 12,
+        bottom: xy.y + 12
+      });
+      for (let i = 0; i < candidates.length; i++) {
+        const box = skyCalloutBox(candidates[i]);
+        if (blockers.every(other => !skyBoxesOverlap(box, other))) {
+          return candidates[i];
+        }
+      }
+      return candidates[0];
+    }
+
+    function renderSolarSvg(bundle, lat, lon, parts, minutes, pos, moonPos) {
       const svg = document.getElementById('solarSvg');
       if (!svg || !window.AfyonSolar) return;
       const today = bundle.today;
-      const peakElev = Math.max(today.noonElevation || 18, 18);
+      const moonSamplesRaw = [];
+      let moonPeak = 18;
+      for (let i = 0; i <= 180; i++) {
+        const m = (i / 180) * 1439;
+        const mp = AfyonSolar.moonPositionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3);
+        moonSamplesRaw.push({ m, elev: mp.elevation });
+        if (mp.elevation > moonPeak) moonPeak = mp.elevation;
+      }
+      const peakElev = Math.max(today.noonElevation || 18, moonPeak, 18);
       const samples = [];
+      const moonSamples = [];
       for (let i = 0; i <= 180; i++) {
         const m = (i / 180) * 1439;
         const p = AfyonSolar.positionAtLocal(lat, lon, parts.year, parts.month, parts.day, m, 3);
         const xy = solarPoint(m, p.elevation, peakElev);
         samples.push({ m, elev: p.elevation, x: xy.x, y: xy.y });
+        const moonXY = solarPoint(m, moonSamplesRaw[i].elev, peakElev);
+        moonSamples.push({ m, elev: moonSamplesRaw[i].elev, x: moonXY.x, y: moonXY.y });
       }
       const nightSegs = solarSegments(samples, p => p.elev < 0);
       const daySegs = solarSegments(samples, p => p.elev >= 0);
       const elapsedSegs = solarSegments(samples, p => p.elev >= 0 && p.m <= minutes + 0.5);
+      const moonNightSegs = solarSegments(moonSamples, p => p.elev < 0);
+      const moonDaySegs = solarSegments(moonSamples, p => p.elev >= 0);
+      const moonElapsedSegs = solarSegments(moonSamples, p => p.elev >= 0 && p.m <= minutes + 0.5);
       const sunXY = solarPoint(minutes, pos.elevation, peakElev);
+      const moonXY = solarPoint(minutes, moonPos.elevation, peakElev);
       const stops = solarSkyStops(pos.elevation);
       const noonXY = solarPoint(today.noonLocal, today.noonElevation, peakElev);
       const above = pos.elevation >= 0;
+      const moonAbove = moonPos.elevation >= 0;
       const elevLabel = pos.elevation.toFixed(1) + '°';
-      const calloutX = Math.min(438, Math.max(42, sunXY.x + ((above ? sunXY.x > 300 : sunXY.x > 240) ? -54 : 54)));
-      const calloutY = above
-        ? Math.min(136, Math.max(28, sunXY.y + 4))
-        : Math.min(214, Math.max(176, sunXY.y + 5));
+      const moonElevLabel = moonPos.elevation.toFixed(1) + '°';
+      const sunCallout = placeSkyCallout(sunXY, [moonXY], above, false);
+      const moonCallout = placeSkyCallout(moonXY, [sunXY, sunCallout], moonAbove, true);
 
       svg.innerHTML = `
         <defs>
@@ -3945,6 +4095,9 @@
           </radialGradient>
         </defs>
         <rect x="0" y="0" width="480" height="236" fill="url(#solarSkyGrad)"/>
+        <path d="${solarSegmentsD(moonNightSegs)}" fill="none" stroke="rgba(214,226,245,0.28)" stroke-width="1.8" stroke-dasharray="4 6"/>
+        <path d="${solarSegmentsD(moonDaySegs)}" fill="none" stroke="rgba(214,226,245,0.42)" stroke-width="2.4"/>
+        <path d="${solarSegmentsD(moonElapsedSegs)}" fill="none" stroke="#d7e3f7" stroke-width="2.6" stroke-linecap="round"/>
         <path d="${solarSegmentsD(nightSegs)}" fill="none" stroke="rgba(186,210,255,0.42)" stroke-width="2" stroke-dasharray="5 6"/>
         <path d="${solarSegmentsD(daySegs)}" fill="none" stroke="rgba(255, 213, 79, 0.40)" stroke-width="3"/>
         <path d="${solarSegmentsD(elapsedSegs)}" fill="none" stroke="#ffd54f" stroke-width="3.4" stroke-linecap="round"/>
@@ -3953,12 +4106,16 @@
         <text x="${noonXY.x}" y="${Math.max(16, noonXY.y - 18)}" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-size="11" font-weight="700">Öğle ${AfyonSolar.formatHM(today.noonLocal)}</text>
         <text x="444" y="168" text-anchor="end" fill="rgba(255,255,255,0.86)" font-size="11" font-weight="700">Batış ${AfyonSolar.formatHM(today.sunsetLocal)}</text>
         ${above ? `<line x1="${sunXY.x.toFixed(1)}" y1="${sunXY.y.toFixed(1)}" x2="${sunXY.x.toFixed(1)}" y2="148" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="3 4"/>` : ''}
+        ${moonAbove ? `<line x1="${moonXY.x.toFixed(1)}" y1="${moonXY.y.toFixed(1)}" x2="${moonXY.x.toFixed(1)}" y2="148" stroke="rgba(214,226,245,0.45)" stroke-width="1.1" stroke-dasharray="2 4"/>` : ''}
         ${above
           ? `<circle class="solar-orb-pulse" cx="${sunXY.x.toFixed(1)}" cy="${sunXY.y.toFixed(1)}" r="18" fill="url(#solarHalo)"/>
              <circle cx="${sunXY.x.toFixed(1)}" cy="${sunXY.y.toFixed(1)}" r="8.5" fill="#ffe082" stroke="#fff8e1" stroke-width="1.4"/>`
           : `<circle cx="${sunXY.x.toFixed(1)}" cy="${sunXY.y.toFixed(1)}" r="7" fill="#9eb6d9" stroke="rgba(220,232,255,0.7)" stroke-width="1.2" opacity="0.85"/>`}
-        <rect x="${(calloutX - 22).toFixed(1)}" y="${(calloutY - 12).toFixed(1)}" width="44" height="16" rx="8" fill="rgba(8,18,36,0.55)"/>
-        <text x="${calloutX.toFixed(1)}" y="${(calloutY).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${elevLabel}</text>
+        ${moonPhaseMarkup(moonXY.x, moonXY.y, moonAbove ? 8.2 : 7.2, moonPos.illumination, moonPos.waxing, !moonAbove)}
+        <rect x="${(sunCallout.x - 22).toFixed(1)}" y="${(sunCallout.y - 12).toFixed(1)}" width="44" height="16" rx="8" fill="rgba(8,18,36,0.55)"/>
+        <text x="${sunCallout.x.toFixed(1)}" y="${(sunCallout.y).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${elevLabel}</text>
+        <rect x="${(moonCallout.x - 32).toFixed(1)}" y="${(moonCallout.y - 12).toFixed(1)}" width="64" height="16" rx="8" fill="rgba(8,18,36,0.55)"/>
+        <text x="${moonCallout.x.toFixed(1)}" y="${(moonCallout.y).toFixed(1)}" text-anchor="middle" fill="#e8eef8" font-size="11" font-weight="800">Ay ${moonElevLabel}</text>
       `;
     }
 
@@ -3972,6 +4129,8 @@
       const minutes = currentSolarMinutes();
       const bundle = AfyonSolar.dayBundle(lat, lon, nowParts.year, nowParts.month, nowParts.day, 3);
       const pos = AfyonSolar.positionAtLocal(lat, lon, nowParts.year, nowParts.month, nowParts.day, minutes, 3);
+      const moonCycle = AfyonSolar.moonCycleAt(lat, lon, nowParts.year, nowParts.month, nowParts.day, minutes, 3);
+      const moonPos = moonCycle.position;
       const remain = AfyonSolar.remainingDaylight(bundle, minutes);
       const delta = AfyonSolar.formatDelta(bundle.deltaSeconds);
       const clock = AfyonSolar.formatHM(minutes);
@@ -4004,7 +4163,25 @@
       document.getElementById('solarAzimuth').textContent = AfyonSolar.formatAzimuth(pos.azimuth);
       document.getElementById('solarRemain').textContent = remain.label;
 
-      renderSolarSvg(bundle, lat, lon, nowParts, minutes, pos);
+      document.getElementById('moonRiseSet').textContent =
+        `${moonCycle.riseText}  /  ${moonCycle.setText}`;
+      const moonNotes = moonCycle.notes.filter(note => note.indexOf('Bugün') === 0);
+      document.getElementById('moonRiseSetNote').textContent = moonNotes.length
+        ? moonNotes.join(' · ')
+        : 'Günün ay saatleri';
+      document.getElementById('moonPhaseName').textContent = moonPos.phaseName;
+      document.getElementById('moonIllumination').textContent =
+        `Aydınlanma ${AfyonSolar.formatIllumination(moonPos.illuminationPct)}`;
+      const moonElevEl = document.getElementById('moonElevNow');
+      moonElevEl.textContent = AfyonSolar.formatElevation(moonPos.elevation);
+      moonElevEl.classList.toggle('solar-status-below', moonPos.elevation < 0);
+      document.getElementById('moonAzimuth').textContent = AfyonSolar.formatAzimuth(moonPos.azimuth);
+      const moonSkyEl = document.getElementById('moonSkyState');
+      moonSkyEl.textContent = moonCycle.aboveHorizon ? 'Ufuk üstünde' : 'Ufuk altında';
+      moonSkyEl.classList.toggle('solar-status-below', !moonCycle.aboveHorizon);
+      document.getElementById('moonRemain').textContent = moonCycle.remain.label;
+
+      renderSolarSvg(bundle, lat, lon, nowParts, minutes, pos, moonPos);
     }
 
     function setSolarScrub(minutes, fromLive) {

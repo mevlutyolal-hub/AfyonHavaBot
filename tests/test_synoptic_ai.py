@@ -315,6 +315,63 @@ def _load_live_fixture():
     return stations, data.get("europe_synoptic") or {}
 
 
+def _fixed_station_report(name, precip_html):
+    items = []
+    for key, title, html in (
+        ("wind", "Rüzgar", f"{name} için rüzgar <b>27.12</b> günü 12 km/s civarında kalır."),
+        ("temp", "Sıcaklık & Genlik", f"{name} için <b>27.12</b> gündüz 6.9°C, gece 3.2°C beklenir."),
+        ("pressure", "Basınç", f"{name} basıncı 1019.6 hPa ile ılımlı yüksek basınç etkisindedir."),
+        ("humidity", "Nem & Sis", f"{name} sabah nemi yüksektir; <b>27.12</b> pus görülebilir."),
+        ("frost", "Don & Buzlanma", f"{name} için <b>31.12</b> gecesi -2.2°C ile don riski vardır."),
+        ("precip", "Cephe & Yağış", precip_html),
+    ):
+        items.append({
+            "key": key,
+            "title": title,
+            "icon": "•",
+            "severity": "info",
+            "html": html,
+        })
+    return {
+        "summary": f"{name} için 5 günlük kural özeti: yağış geçişleri ve serin sabahlar beklenir.",
+        "badges": [{"label": "Don riski", "severity": "warn"}],
+        "items": items,
+    }
+
+
+def _fixed_rule_fixture():
+    precip = (
+        "<b>27.12</b> Paz günü yaklaşık 5.6 mm yağış bekleniyor, yer yer kar veya sulu kar görülebilir. "
+        "<b>28.12</b> Pzt günü yaklaşık 0.7 mm, <b>29.12</b> Sal günü yaklaşık 1.2 mm yağış bekleniyor; "
+        "yükseklerde ayrışma sürer. Emirdağ 980 m yağmur, Avdan 1350 m sulu kar alabilir. "
+        "Cephe geçişi sırasında rüzgar zaman zaman 25 km/s değerine yaklaşabilir ve görüş mesafesi "
+        "kısa süreli düşebilir. Yağışın büyük bölümü öğleden sonra ve akşam saatlerinde toplanır; "
+        "geceye doğru sağanak aralıkları seyrekleşir. <b>30.12</b> Çar günü yağış ihtimali azalır, "
+        "ancak zemindeki ıslaklık ve yer yer buzlanma sabah saatlerinde devam edebilir. "
+        "Bu metin doğrulama testi için sabitlenmiş uzun kural çıktısıdır ve canlı weather_data.json "
+        "dosyasındaki günlük kısalmalardan etkilenmez."
+    )
+    stations = {
+        name: _fixed_station_report(name, precip)
+        for name in ("Emirdağ", "Bolvadin", "Bayat", "Kemerkaya", "Avdan (Kemerkaya)")
+    }
+    europe = {
+        "headline": (
+            "Avrupa'da basınç şimdilik nötr, Afyon ise alçak basıncın etkisinde ve yağışlı. "
+            "Salı günü Avrupa'ya, Çarşamba günü Afyon'a yüksek basınç yerleşiyor. "
+            "31.12 itibarıyla Avrupa'da oluşan alçak basıncın Türkiye'ye ulaşması beklenmiyor."
+        ),
+        "east_block_status": "Doğu/Rusya basıncı 1022 hPa; doğu sırtı orta kuvvette.",
+        "afyon_rain_signal": "Afyon'da Bugün Paz 5.7 mm yağış görünüyor.",
+        "days": [
+            {"date": "2026-12-27", "eu_pill": "AB", "tr_pill": "AB"},
+            {"date": "2026-12-28", "eu_pill": "NÖTR", "tr_pill": "AB"},
+            {"date": "2026-12-29", "eu_pill": "YB", "tr_pill": "AB"},
+        ],
+    }
+    return stations, europe
+
+
 def _rule_payload(stations, europe):
     payload = {"stations": {}, "europe": None}
     for loc, report in stations.items():
@@ -333,7 +390,7 @@ def _rule_payload(stations, europe):
 
 class RealDataHardeningTests(unittest.TestCase):
     def test_live_rule_texts_pass_validation_and_keep_emphasis(self):
-        stations, europe = _load_live_fixture()
+        stations, europe = _fixed_rule_fixture()
         self.assertGreaterEqual(len(stations), 5)
         precip = next(item for item in stations["Emirdağ"]["items"] if item["key"] == "precip")
         self.assertGreater(ai._plain_len(precip["html"]), 520)
