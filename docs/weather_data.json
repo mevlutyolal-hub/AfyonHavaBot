@@ -1,8 +1,8 @@
 {
-  "updated_at": "28.12.2026 09:55",
-  "updated_iso": "2026-12-28T09:55:32.258620+03:00",
-  "mgm_updated_at": "28.12.2026 09:55",
-  "mgm_updated_iso": "2026-12-28T09:55:32.258620+03:00",
+  "updated_at": "28.12.2026 09:57",
+  "updated_iso": "2026-12-28T09:57:04.133575+03:00",
+  "mgm_updated_at": "28.12.2026 09:57",
+  "mgm_updated_iso": "2026-12-28T09:57:04.133575+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki günlerde hafif yağış geçişleri bekleniyor. 31.12 Perşembe gecesi sıcaklık düşerek don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar hafif ve orta kuvvette esiyor; <b>28.12 Pzt</b> günü rüzgar hamleleri <b>23 km/s</b> seviyesine ulaşabilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk gece <b>31.12 Per</b> günü <b>-1.9°C</b> olurken, en ılıman gün <b>01.01 Cum</b> günü <b>8.7°C</b> olarak ölçülüyor.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesi basıncı <b>28.12 Pzt</b> günü <b>1012.4 hPa</b> değerine inip, <b>30.12 Çar</b> günü <b>1026.4 hPa</b> seviyesine çıkıyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde nem artarken, <b>28.12 Pzt</b>, <b>29.12 Sal</b> ve <b>30.12 Çar</b> sabahları pus ve kırağı görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>30.12 Çar</b>, <b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri don bekleniyor; en düşük sıcaklık <b>-1.9°C</b>.\n🌧 <b>Cephe & Yağış:</b> <b>28.12 Pzt</b> günü yaklaşık <b>0.7 mm</b> ve <b>29.12 Sal</b> günü yaklaşık <b>1.6 mm</b> yağmur geçişleri bekleniyor.",
   "live_mgm": {
     "Emirdağ": {
@@ -19,8 +19,7 @@
       "pred_temp": 3.0,
       "pred_precip": 0.7,
       "pred_wind": 4,
-      "pred_wind_dir": "B",
-      "feels_like": 1.7
+      "pred_wind_dir": "B"
     },
     "Bolvadin": {
       "temp": 5.1,
@@ -36,8 +35,7 @@
       "pred_temp": 2.5,
       "pred_precip": 0.5,
       "pred_wind": 4,
-      "pred_wind_dir": "KB",
-      "feels_like": 5.1
+      "pred_wind_dir": "KB"
     },
     "Bayat": {
       "temp": 4.4,
@@ -53,8 +51,7 @@
       "pred_temp": 3.0,
       "pred_precip": 1.0,
       "pred_wind": 4,
-      "pred_wind_dir": "GB",
-      "feels_like": 2.4
+      "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
       "temp": 2.8,
@@ -70,8 +67,7 @@
       "pred_temp": 2.9,
       "pred_precip": 1.4,
       "pred_wind": 4,
-      "pred_wind_dir": "GB",
-      "feels_like": 2.8
+      "pred_wind_dir": "GB"
     }
   },
   "station_coords": {
@@ -1321,7 +1317,7 @@
           {
             "month": "2026-12",
             "label": "Ara 2026",
-            "total_mm": 51.1,
+            "total_mm": 51.3,
             "rainy_days": 19
           }
         ],
@@ -7882,5 +7878,17 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
+  },
+  "mgm_fetch": {
+    "attempted_at": "2026-12-28T09:57:04.133575+03:00",
+    "updated": [
+      "Emirdağ",
+      "Bolvadin",
+      "Bayat",
+      "Kemerkaya"
+    ],
+    "failed": [],
+    "unchanged": [],
+    "ok_count": 4
   }
 }
