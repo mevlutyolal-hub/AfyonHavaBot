@@ -1,73 +1,77 @@
 {
-  "updated_at": "29.12.2026 17:34",
-  "updated_iso": "2026-12-29T17:34:21.626202+03:00",
-  "mgm_updated_at": "29.12.2026 17:34",
-  "mgm_updated_iso": "2026-12-29T17:34:21.626202+03:00",
+  "updated_at": "29.12.2026 17:41",
+  "updated_iso": "2026-12-29T17:41:58.072409+03:00",
+  "mgm_updated_at": "29.12.2026 17:41",
+  "mgm_updated_iso": "2026-12-29T17:41:58.072409+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (6–14 km/s) ve değişken yönlü. <b>29.12 (Sal)</b> günü zaman zaman <b>26 km/s</b>'ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemde modeller 31.12 (Per) sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12 (Per)</b> (<b>-2.0°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>9.7°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller 01.01 (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller 02.01 (Cmt) sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>02.01 (Cmt)</b> (<b>9.9°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1022.6 hPa</b>; yüksek basınç etkisi belirgin. 980 m rakımda yüzey basıncı <b>906.8 hPa</b>. Önümüzdeki günlerde basınçta sert bir kırılma görünmüyor. Önce <b>29.12 (Sal)</b> günü <b>1018.1 hPa</b>, ardından <b>30.12 (Çar)</b> günü <b>1026.5 hPa</b> görülüyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>29.12 (Sal)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum 30.12 (Çar) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası 29.12 (Sal) ve 02.01 (Cmt) sabahı da 0°C civarına inerek yer yer kırağı yapabilir. 30.12 (Çar), 31.12 (Per) ve 01.01 (Cum) geceleri don bekleniyor. En düşük sıcaklık <b>-2.0°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>29.12 (Sal)</b> günü yaklaşık <b>1.9 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; yükseklerde ayrışma: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m sulu kar, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar. Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": 2.6,
+      "temp": 2.4,
       "precip": 2.4,
-      "wind_kmh": 31,
+      "wind_kmh": 38,
       "wind_dir": "KB",
       "humidity": 89,
-      "obs_clock": "17:29",
-      "obs_iso": "2026-12-29T17:29:00+03:00",
+      "obs_clock": "17:39",
+      "obs_iso": "2026-12-29T17:39:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17752,
-      "hadise": "HHY",
-      "pred_temp": 4.4,
+      "hadise": "K",
+      "pred_temp": 3.4,
       "pred_precip": 1.9,
-      "pred_wind": 13,
-      "pred_wind_dir": "KB"
+      "pred_wind": 14,
+      "pred_wind_dir": "KB",
+      "feels_like": -4.0
     },
     "Bolvadin": {
-      "temp": 3.7,
+      "temp": 3.5,
       "precip": 0.0,
-      "wind_kmh": 19,
+      "wind_kmh": 36,
       "wind_dir": "KB",
       "humidity": 83,
-      "obs_clock": "17:28",
-      "obs_iso": "2026-12-29T17:28:00+03:00",
+      "obs_clock": "17:38",
+      "obs_iso": "2026-12-29T17:38:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17796,
       "hadise": "A",
-      "pred_temp": 5.2,
+      "pred_temp": 4.7,
       "pred_precip": 0.8,
-      "pred_wind": 15,
-      "pred_wind_dir": "KB"
+      "pred_wind": 14,
+      "pred_wind_dir": "KB",
+      "feels_like": -2.4
     },
     "Bayat": {
-      "temp": 2.6,
+      "temp": 2.2,
       "precip": 0.5,
-      "wind_kmh": 43,
-      "wind_dir": "D",
+      "wind_kmh": 22,
+      "wind_dir": "K",
       "humidity": 86,
-      "obs_clock": "17:29",
-      "obs_iso": "2026-12-29T17:29:00+03:00",
+      "obs_clock": "17:39",
+      "obs_iso": "2026-12-29T17:39:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17753,
       "hadise": "HHY",
-      "pred_temp": 4.4,
+      "pred_temp": 3.6,
       "pred_precip": 1.3,
       "pred_wind": 13,
-      "pred_wind_dir": "KB"
+      "pred_wind_dir": "KB",
+      "feels_like": -2.7
     },
     "Kemerkaya": {
-      "temp": 0.3,
+      "temp": 0.1,
       "precip": 2.6,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "17:29",
-      "obs_iso": "2026-12-29T17:29:00+03:00",
+      "obs_clock": "17:39",
+      "obs_iso": "2026-12-29T17:39:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 18749,
       "hadise": "HHY",
-      "pred_temp": 3.6,
+      "pred_temp": 2.9,
       "pred_precip": 1.8,
       "pred_wind": 13,
-      "pred_wind_dir": "KB"
+      "pred_wind_dir": "KB",
+      "feels_like": 0.1
     }
   },
   "station_coords": {
@@ -102,9 +106,8 @@
       "elevation": 980,
       "lat": 39.0197,
       "lon": 31.15,
-      "consensus_pct": 96,
+      "consensus_pct": 97,
       "rainy_hours": [
-        "16:00 (💧 0.1 mm)",
         "17:00 (💧 0.1 mm)",
         "18:00 (💧 0.2 mm)"
       ],
@@ -196,20 +199,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "16:00",
-          "day": "29.12",
-          "temp": 4.4,
-          "precip": 0.1,
-          "snow": 0.0,
-          "wind": 13,
-          "wind_dir": "KB",
-          "phase": "RAIN",
-          "feels_like": 1.2,
-          "humidity": 71,
-          "dew_point": -0.4,
-          "gust": 23
-        },
         {
           "time": "17:00",
           "day": "29.12",
@@ -867,6 +856,20 @@
           "humidity": 56,
           "dew_point": -2.1,
           "gust": 14
+        },
+        {
+          "time": "16:00",
+          "day": "31.12",
+          "temp": 5.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "D",
+          "phase": "NONE",
+          "feels_like": 4.7,
+          "humidity": 59,
+          "dew_point": -1.7,
+          "gust": 13
         }
       ],
       "precip_stats": {
@@ -973,7 +976,7 @@
             "html": "<b>29.12 (Sal)</b> günü yaklaşık <b>1.9 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; yükseklerde ayrışma: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m sulu kar, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar. Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 96,
+        "consensus_pct": 97,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -1011,10 +1014,10 @@
       },
       "alerts": [
         {
-          "level": "rain",
-          "icon": "🌧",
-          "title": "Yağış Sürüyor",
-          "detail": "Yağmur devam ediyor; 20:00 civarında kesilmesi bekleniyor."
+          "level": "snow",
+          "icon": "❄️",
+          "title": "Kar Yağışı Sürüyor",
+          "detail": "Kar devam ediyor; 20:00 civarında kesilmesi bekleniyor."
         },
         {
           "level": "frost",
@@ -1023,7 +1026,7 @@
           "detail": "04:00 civarında sıcaklık -1.0°C'ye inerek kırağı/buzlanma yapacak."
         }
       ],
-      "feels_like": -4.1,
+      "feels_like": -4.0,
       "agri_outdoor": {
         "frost": {
           "level": "orta",
@@ -1325,7 +1328,7 @@
           {
             "month": "2026-12",
             "label": "Ara 2026",
-            "total_mm": 53.7,
+            "total_mm": 53.5,
             "rainy_days": 20
           }
         ],
@@ -1569,20 +1572,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "16:00",
-          "day": "29.12",
-          "temp": 5.2,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 15,
-          "wind_dir": "KB",
-          "phase": "NONE",
-          "feels_like": 2.0,
-          "humidity": 62,
-          "dew_point": -1.4,
-          "gust": 30
-        },
         {
           "time": "17:00",
           "day": "29.12",
@@ -2240,6 +2229,20 @@
           "humidity": 50,
           "dew_point": -3.4,
           "gust": 12
+        },
+        {
+          "time": "16:00",
+          "day": "31.12",
+          "temp": 5.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "GD",
+          "phase": "NONE",
+          "feels_like": 5.2,
+          "humidity": 52,
+          "dew_point": -3.4,
+          "gust": 11
         }
       ],
       "precip_stats": {
@@ -2403,7 +2406,7 @@
           "detail": "06:00 civarında sıcaklık -1.6°C'ye inerek kırağı/buzlanma yapacak."
         }
       ],
-      "feels_like": 0.4,
+      "feels_like": -2.4,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
@@ -2866,7 +2869,7 @@
       "elevation": 1060,
       "lat": 38.9831,
       "lon": 30.925,
-      "consensus_pct": 97,
+      "consensus_pct": 98,
       "rainy_hours": [
         "17:00 (💧 0.1 mm)",
         "18:00 (🌨KKY 0.2 mm)"
@@ -2960,20 +2963,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "16:00",
-          "day": "29.12",
-          "temp": 4.4,
-          "precip": 0.1,
-          "snow": 0.0,
-          "wind": 13,
-          "wind_dir": "KB",
-          "phase": "NONE",
-          "feels_like": 1.5,
-          "humidity": 67,
-          "dew_point": -1.3,
-          "gust": 24
-        },
         {
           "time": "17:00",
           "day": "29.12",
@@ -3631,6 +3620,20 @@
           "humidity": 45,
           "dew_point": -3.8,
           "gust": 12
+        },
+        {
+          "time": "16:00",
+          "day": "31.12",
+          "temp": 6.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE",
+          "feels_like": 6.9,
+          "humidity": 48,
+          "dew_point": -3.4,
+          "gust": 11
         }
       ],
       "precip_stats": {
@@ -3733,7 +3736,7 @@
             "html": "<b>29.12 (Sal)</b> günü yaklaşık <b>1.3 mm</b> yağış bekleniyor; yükseklerde ayrışma: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m sulu kar, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar; IFS ve AIFS yağış beklerken ARPEGE kuru kalıyor (0.2–2.1 mm). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 97,
+        "consensus_pct": 98,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -3788,7 +3791,7 @@
           "detail": "04:00 civarında sıcaklık -1.2°C'ye inerek kırağı/buzlanma yapacak."
         }
       ],
-      "feels_like": -0.8,
+      "feels_like": -2.7,
       "agri_outdoor": {
         "frost": {
           "level": "orta",
@@ -4244,9 +4247,8 @@
       "elevation": 1150,
       "lat": 38.8898,
       "lon": 31.0643,
-      "consensus_pct": 97,
+      "consensus_pct": 98,
       "rainy_hours": [
-        "16:00 (💧 0.1 mm)",
         "17:00 (💧 0.2 mm)",
         "18:00 (💧 0.2 mm)"
       ],
@@ -4338,20 +4340,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "16:00",
-          "day": "29.12",
-          "temp": 3.6,
-          "precip": 0.1,
-          "snow": 0.0,
-          "wind": 13,
-          "wind_dir": "KB",
-          "phase": "RAIN",
-          "feels_like": 0.4,
-          "humidity": 71,
-          "dew_point": -1.4,
-          "gust": 25
-        },
         {
           "time": "17:00",
           "day": "29.12",
@@ -5009,6 +4997,20 @@
           "humidity": 47,
           "dew_point": -3.9,
           "gust": 11
+        },
+        {
+          "time": "16:00",
+          "day": "31.12",
+          "temp": 6.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 6.2,
+          "humidity": 50,
+          "dew_point": -3.5,
+          "gust": 10
         }
       ],
       "precip_stats": {
@@ -5115,7 +5117,7 @@
             "html": "<b>29.12 (Sal)</b> günü yaklaşık <b>1.8 mm</b> yağış bekleniyor, bu yağış sulu kar şeklinde; yükseklerde ayrışma: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m sulu kar, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar. Yağış geçişleri bekleniyor."
           }
         ],
-        "consensus_pct": 97,
+        "consensus_pct": 98,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -5158,7 +5160,7 @@
           "detail": "04:00 civarında sıcaklık -1.7°C'ye inerek kırağı/buzlanma yapacak."
         }
       ],
-      "feels_like": 1.0,
+      "feels_like": 0.1,
       "agri_outdoor": {
         "frost": {
           "level": "orta",
@@ -5482,8 +5484,8 @@
             "mm": 2.8
           },
           {
-            "date": "2026-12-01",
-            "mm": 2.5
+            "date": "2026-12-29",
+            "mm": 2.6
           }
         ],
         "recent_days": [
@@ -5614,7 +5616,7 @@
       "elevation": 1350,
       "lat": 38.8612,
       "lon": 31.072,
-      "consensus_pct": 96,
+      "consensus_pct": 97,
       "rainy_hours": [
         "18:00 (🌨KKY 0.2 mm)",
         "19:00 (❄️ 0.1 mm)"
@@ -5709,20 +5711,6 @@
         }
       ],
       "hourly_48h": [
-        {
-          "time": "16:00",
-          "day": "29.12",
-          "temp": 2.5,
-          "precip": 0.1,
-          "snow": 0.0,
-          "wind": 13,
-          "wind_dir": "KB",
-          "phase": "NONE",
-          "feels_like": -1.1,
-          "humidity": 69,
-          "dew_point": -2.7,
-          "gust": 28
-        },
         {
           "time": "17:00",
           "day": "29.12",
@@ -6380,6 +6368,20 @@
           "humidity": 49,
           "dew_point": -5.1,
           "gust": 11
+        },
+        {
+          "time": "16:00",
+          "day": "31.12",
+          "temp": 4.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "GD",
+          "phase": "NONE",
+          "feels_like": 4.3,
+          "humidity": 52,
+          "dew_point": -4.6,
+          "gust": 10
         }
       ],
       "precip_stats": {
@@ -6486,7 +6488,7 @@
             "html": "<b>29.12 (Sal)</b> günü yaklaşık <b>1.5 mm</b> yağış bekleniyor, bu yağış sulu kar şeklinde; yükseklerde ayrışma: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m sulu kar, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar. Yağış geçişleri bekleniyor."
           }
         ],
-        "consensus_pct": 96,
+        "consensus_pct": 97,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -6536,7 +6538,7 @@
           "detail": "05:00 civarında sıcaklık -3.3°C'ye inerek kırağı/buzlanma yapacak."
         }
       ],
-      "feels_like": -1.1,
+      "feels_like": -1.8,
       "agri_outdoor": {
         "frost": {
           "level": "orta",
@@ -6990,8 +6992,8 @@
     }
   },
   "model_scorecard": {
-    "updated_at": "29.12.2026 16:46",
-    "updated_iso": "2026-12-29T16:46:07.984418+03:00",
+    "updated_at": "29.12.2026 17:41",
+    "updated_iso": "2026-12-29T17:41:58.072409+03:00",
     "window_days": 30,
     "retention_days": 90,
     "ready_for_weighting": true,
@@ -6999,7 +7001,7 @@
     "min_precip_days": 5,
     "status": "Hazır",
     "progress": {
-      "temp_n": 54,
+      "temp_n": 55,
       "temp_target": 24,
       "precip_n": 12,
       "precip_target": 5
@@ -7030,18 +7032,18 @@
       "ready_for_weighting": true,
       "models": [
         {
-          "temp_mae": 0.8,
-          "temp_bias": 0.19,
-          "temp_n": 268,
+          "temp_mae": 0.81,
+          "temp_bias": 0.21,
+          "temp_n": 272,
           "precip_mae": 1.2,
           "precip_bias": -0.43,
           "rain_hit_rate": 75.0,
           "precip_n": 12,
-          "wind_mae": 8.92,
-          "wind_n": 201,
-          "composite_score": 0.4899,
-          "accuracy_pct": 49.0,
-          "suggested_weight_pct": 21.0,
+          "wind_mae": 8.98,
+          "wind_n": 204,
+          "composite_score": 0.4881,
+          "accuracy_pct": 48.8,
+          "suggested_weight_pct": 20.9,
           "status": "Hazır",
           "ready": true,
           "id": "gfs_seamless",
@@ -7049,17 +7051,17 @@
           "rank": 1
         },
         {
-          "temp_mae": 0.91,
-          "temp_bias": -0.64,
-          "temp_n": 268,
+          "temp_mae": 0.92,
+          "temp_bias": -0.6,
+          "temp_n": 272,
           "precip_mae": 1.12,
           "precip_bias": -0.48,
           "rain_hit_rate": 83.3,
           "precip_n": 12,
-          "wind_mae": 9.0,
-          "wind_n": 201,
-          "composite_score": 0.4851,
-          "accuracy_pct": 48.5,
+          "wind_mae": 9.11,
+          "wind_n": 204,
+          "composite_score": 0.4832,
+          "accuracy_pct": 48.3,
           "suggested_weight_pct": 20.8,
           "status": "Hazır",
           "ready": true,
@@ -7068,17 +7070,17 @@
           "rank": 2
         },
         {
-          "temp_mae": 0.84,
-          "temp_bias": -0.23,
-          "temp_n": 268,
+          "temp_mae": 0.85,
+          "temp_bias": -0.2,
+          "temp_n": 272,
           "precip_mae": 1.28,
           "precip_bias": -0.97,
           "rain_hit_rate": 66.7,
           "precip_n": 12,
-          "wind_mae": 9.81,
-          "wind_n": 201,
-          "composite_score": 0.4696,
-          "accuracy_pct": 47.0,
+          "wind_mae": 9.92,
+          "wind_n": 204,
+          "composite_score": 0.4677,
+          "accuracy_pct": 46.8,
           "suggested_weight_pct": 20.1,
           "status": "Hazır",
           "ready": true,
@@ -7088,17 +7090,17 @@
         },
         {
           "temp_mae": 0.89,
-          "temp_bias": -0.46,
-          "temp_n": 268,
+          "temp_bias": -0.43,
+          "temp_n": 272,
           "precip_mae": 1.59,
           "precip_bias": 1.44,
           "rain_hit_rate": 83.3,
           "precip_n": 12,
-          "wind_mae": 9.88,
-          "wind_n": 201,
-          "composite_score": 0.4566,
-          "accuracy_pct": 45.7,
-          "suggested_weight_pct": 19.5,
+          "wind_mae": 10.04,
+          "wind_n": 204,
+          "composite_score": 0.456,
+          "accuracy_pct": 45.6,
+          "suggested_weight_pct": 19.6,
           "status": "Hazır",
           "ready": true,
           "id": "ecmwf_ifs025",
@@ -7106,17 +7108,17 @@
           "rank": 4
         },
         {
-          "temp_mae": 0.76,
-          "temp_bias": -0.29,
-          "temp_n": 216,
+          "temp_mae": 0.78,
+          "temp_bias": -0.25,
+          "temp_n": 220,
           "precip_mae": 1.85,
           "precip_bias": -1.1,
           "rain_hit_rate": 33.3,
           "precip_n": 12,
-          "wind_mae": 10.24,
-          "wind_n": 162,
-          "composite_score": 0.4358,
-          "accuracy_pct": 43.6,
+          "wind_mae": 10.4,
+          "wind_n": 165,
+          "composite_score": 0.4321,
+          "accuracy_pct": 43.2,
           "suggested_weight_pct": 18.6,
           "status": "Hazır",
           "ready": true,
@@ -7132,17 +7134,17 @@
         "models": [
           {
             "temp_mae": 0.79,
-            "temp_bias": -0.64,
-            "temp_n": 67,
+            "temp_bias": -0.63,
+            "temp_n": 68,
             "precip_mae": 1.13,
             "precip_bias": 1.04,
             "rain_hit_rate": 100.0,
             "precip_n": 3,
-            "wind_mae": 8.36,
-            "wind_n": 67,
-            "composite_score": 0.517,
-            "accuracy_pct": 51.7,
-            "suggested_weight_pct": 22.0,
+            "wind_mae": 8.63,
+            "wind_n": 68,
+            "composite_score": 0.5158,
+            "accuracy_pct": 51.6,
+            "suggested_weight_pct": 22.1,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7150,17 +7152,17 @@
             "rank": 1
           },
           {
-            "temp_mae": 0.66,
-            "temp_bias": -0.46,
-            "temp_n": 67,
+            "temp_mae": 0.67,
+            "temp_bias": -0.43,
+            "temp_n": 68,
             "precip_mae": 1.9,
             "precip_bias": -1.9,
             "rain_hit_rate": 100.0,
             "precip_n": 3,
-            "wind_mae": 7.52,
-            "wind_n": 67,
-            "composite_score": 0.4992,
-            "accuracy_pct": 49.9,
+            "wind_mae": 7.76,
+            "wind_n": 68,
+            "composite_score": 0.4962,
+            "accuracy_pct": 49.6,
             "suggested_weight_pct": 21.3,
             "status": "Hazır",
             "ready": true,
@@ -7170,15 +7172,15 @@
           },
           {
             "temp_mae": 0.85,
-            "temp_bias": -0.19,
-            "temp_n": 67,
+            "temp_bias": -0.17,
+            "temp_n": 68,
             "precip_mae": 1.83,
             "precip_bias": -1.83,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 7.85,
-            "wind_n": 67,
-            "composite_score": 0.4511,
+            "wind_mae": 7.97,
+            "wind_n": 68,
+            "composite_score": 0.4506,
             "accuracy_pct": 45.1,
             "suggested_weight_pct": 19.3,
             "status": "Hazır",
@@ -7188,17 +7190,17 @@
             "rank": 3
           },
           {
-            "temp_mae": 0.8,
-            "temp_bias": -0.34,
-            "temp_n": 67,
+            "temp_mae": 0.81,
+            "temp_bias": -0.32,
+            "temp_n": 68,
             "precip_mae": 2.17,
             "precip_bias": -2.17,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 8.46,
-            "wind_n": 67,
-            "composite_score": 0.4445,
-            "accuracy_pct": 44.5,
+            "wind_mae": 8.69,
+            "wind_n": 68,
+            "composite_score": 0.442,
+            "accuracy_pct": 44.2,
             "suggested_weight_pct": 19.0,
             "status": "Hazır",
             "ready": true,
@@ -7207,18 +7209,18 @@
             "rank": 4
           },
           {
-            "temp_mae": 0.74,
-            "temp_bias": -0.69,
-            "temp_n": 54,
+            "temp_mae": 0.75,
+            "temp_bias": -0.65,
+            "temp_n": 55,
             "precip_mae": 2.81,
             "precip_bias": -2.13,
             "rain_hit_rate": 33.3,
             "precip_n": 3,
-            "wind_mae": 7.22,
-            "wind_n": 54,
-            "composite_score": 0.4305,
-            "accuracy_pct": 43.0,
-            "suggested_weight_pct": 18.4,
+            "wind_mae": 7.53,
+            "wind_n": 55,
+            "composite_score": 0.4273,
+            "accuracy_pct": 42.7,
+            "suggested_weight_pct": 18.3,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7232,15 +7234,15 @@
         "models": [
           {
             "temp_mae": 0.73,
-            "temp_bias": -0.58,
-            "temp_n": 54,
+            "temp_bias": -0.55,
+            "temp_n": 55,
             "precip_mae": 0.47,
             "precip_bias": 0.33,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 13.48,
-            "wind_n": 54,
-            "composite_score": 0.5473,
+            "wind_mae": 13.69,
+            "wind_n": 55,
+            "composite_score": 0.5468,
             "accuracy_pct": 54.7,
             "suggested_weight_pct": 22.2,
             "status": "Hazır",
@@ -7250,17 +7252,17 @@
             "rank": 1
           },
           {
-            "temp_mae": 0.74,
-            "temp_bias": 0.23,
-            "temp_n": 67,
+            "temp_mae": 0.75,
+            "temp_bias": 0.25,
+            "temp_n": 68,
             "precip_mae": 0.93,
             "precip_bias": 0.93,
             "rain_hit_rate": 100.0,
             "precip_n": 3,
-            "wind_mae": 8.0,
-            "wind_n": 67,
-            "composite_score": 0.5437,
-            "accuracy_pct": 54.4,
+            "wind_mae": 8.1,
+            "wind_n": 68,
+            "composite_score": 0.5416,
+            "accuracy_pct": 54.2,
             "suggested_weight_pct": 22.1,
             "status": "Hazır",
             "ready": true,
@@ -7270,15 +7272,15 @@
           },
           {
             "temp_mae": 0.9,
-            "temp_bias": -0.63,
-            "temp_n": 67,
+            "temp_bias": -0.6,
+            "temp_n": 68,
             "precip_mae": 0.53,
             "precip_bias": 0.47,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 9.71,
-            "wind_n": 67,
-            "composite_score": 0.5254,
+            "wind_mae": 9.87,
+            "wind_n": 68,
+            "composite_score": 0.5248,
             "accuracy_pct": 52.5,
             "suggested_weight_pct": 21.4,
             "status": "Hazır",
@@ -7289,15 +7291,15 @@
           },
           {
             "temp_mae": 1.52,
-            "temp_bias": -1.42,
-            "temp_n": 67,
+            "temp_bias": -1.37,
+            "temp_n": 68,
             "precip_mae": 0.77,
             "precip_bias": 0.77,
             "rain_hit_rate": 100.0,
             "precip_n": 3,
-            "wind_mae": 8.86,
-            "wind_n": 67,
-            "composite_score": 0.4673,
+            "wind_mae": 9.03,
+            "wind_n": 68,
+            "composite_score": 0.4666,
             "accuracy_pct": 46.7,
             "suggested_weight_pct": 19.0,
             "status": "Hazır",
@@ -7307,16 +7309,16 @@
             "rank": 4
           },
           {
-            "temp_mae": 1.24,
-            "temp_bias": -1.24,
-            "temp_n": 67,
+            "temp_mae": 1.23,
+            "temp_bias": -1.21,
+            "temp_n": 68,
             "precip_mae": 2.55,
             "precip_bias": 2.55,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 9.45,
-            "wind_n": 67,
-            "composite_score": 0.3758,
+            "wind_mae": 9.66,
+            "wind_n": 68,
+            "composite_score": 0.376,
             "accuracy_pct": 37.6,
             "suggested_weight_pct": 15.3,
             "status": "Hazır",
@@ -7332,14 +7334,14 @@
         "models": [
           {
             "temp_mae": 0.62,
-            "temp_bias": -0.31,
-            "temp_n": 67,
+            "temp_bias": -0.29,
+            "temp_n": 68,
             "precip_mae": 1.07,
             "precip_bias": 1.07,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 11.82,
-            "wind_n": 67,
+            "wind_mae": 11.83,
+            "wind_n": 68,
             "composite_score": 0.5129,
             "accuracy_pct": 51.3,
             "suggested_weight_pct": 21.7,
@@ -7350,17 +7352,17 @@
             "rank": 1
           },
           {
-            "temp_mae": 0.73,
-            "temp_bias": 0.01,
-            "temp_n": 67,
+            "temp_mae": 0.74,
+            "temp_bias": 0.03,
+            "temp_n": 68,
             "precip_mae": 1.3,
             "precip_bias": -0.43,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 10.92,
-            "wind_n": 67,
-            "composite_score": 0.4818,
-            "accuracy_pct": 48.2,
+            "wind_mae": 10.88,
+            "wind_n": 68,
+            "composite_score": 0.4803,
+            "accuracy_pct": 48.0,
             "suggested_weight_pct": 20.5,
             "status": "Hazır",
             "ready": true,
@@ -7369,17 +7371,17 @@
             "rank": 2
           },
           {
-            "temp_mae": 0.72,
-            "temp_bias": -0.56,
-            "temp_n": 67,
+            "temp_mae": 0.73,
+            "temp_bias": -0.52,
+            "temp_n": 68,
             "precip_mae": 1.17,
             "precip_bias": -0.63,
             "rain_hit_rate": 33.3,
             "precip_n": 3,
-            "wind_mae": 10.63,
-            "wind_n": 67,
-            "composite_score": 0.468,
-            "accuracy_pct": 46.8,
+            "wind_mae": 10.54,
+            "wind_n": 68,
+            "composite_score": 0.4666,
+            "accuracy_pct": 46.7,
             "suggested_weight_pct": 19.9,
             "status": "Hazır",
             "ready": true,
@@ -7389,17 +7391,17 @@
           },
           {
             "temp_mae": 0.88,
-            "temp_bias": -0.6,
-            "temp_n": 67,
+            "temp_bias": -0.57,
+            "temp_n": 68,
             "precip_mae": 1.27,
             "precip_bias": -1.13,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
-            "wind_mae": 11.25,
-            "wind_n": 67,
-            "composite_score": 0.4594,
-            "accuracy_pct": 45.9,
-            "suggested_weight_pct": 19.5,
+            "wind_mae": 11.19,
+            "wind_n": 68,
+            "composite_score": 0.4596,
+            "accuracy_pct": 46.0,
+            "suggested_weight_pct": 19.6,
             "status": "Hazır",
             "ready": true,
             "id": "icon_seamless",
@@ -7407,18 +7409,18 @@
             "rank": 4
           },
           {
-            "temp_mae": 0.63,
-            "temp_bias": -0.25,
-            "temp_n": 54,
+            "temp_mae": 0.65,
+            "temp_bias": -0.21,
+            "temp_n": 55,
             "precip_mae": 2.26,
             "precip_bias": -1.41,
             "rain_hit_rate": 0.0,
             "precip_n": 3,
-            "wind_mae": 10.01,
-            "wind_n": 54,
-            "composite_score": 0.4324,
-            "accuracy_pct": 43.2,
-            "suggested_weight_pct": 18.4,
+            "wind_mae": 9.99,
+            "wind_n": 55,
+            "composite_score": 0.4288,
+            "accuracy_pct": 42.9,
+            "suggested_weight_pct": 18.3,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7431,17 +7433,17 @@
         "ready_for_weighting": true,
         "models": [
           {
-            "temp_mae": 0.73,
-            "temp_bias": -0.11,
-            "temp_n": 67,
+            "temp_mae": 0.75,
+            "temp_bias": -0.08,
+            "temp_n": 68,
             "precip_mae": 0.63,
             "precip_bias": -0.17,
             "rain_hit_rate": 100.0,
             "precip_n": 3,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5926,
-            "accuracy_pct": 59.3,
+            "composite_score": 0.5888,
+            "accuracy_pct": 58.9,
             "suggested_weight_pct": 24.0,
             "status": "Hazır",
             "ready": true,
@@ -7450,18 +7452,18 @@
             "rank": 1
           },
           {
-            "temp_mae": 0.88,
-            "temp_bias": 0.71,
-            "temp_n": 67,
+            "temp_mae": 0.91,
+            "temp_bias": 0.74,
+            "temp_n": 68,
             "precip_mae": 0.73,
             "precip_bias": -0.4,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5152,
-            "accuracy_pct": 51.5,
-            "suggested_weight_pct": 20.8,
+            "composite_score": 0.5103,
+            "accuracy_pct": 51.0,
+            "suggested_weight_pct": 20.9,
             "status": "Hazır",
             "ready": true,
             "id": "gfs_seamless",
@@ -7469,17 +7471,17 @@
             "rank": 2
           },
           {
-            "temp_mae": 0.77,
-            "temp_bias": 0.66,
-            "temp_n": 67,
+            "temp_mae": 0.79,
+            "temp_bias": 0.69,
+            "temp_n": 68,
             "precip_mae": 1.17,
             "precip_bias": -1.03,
             "rain_hit_rate": 66.7,
             "precip_n": 3,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.4937,
-            "accuracy_pct": 49.4,
+            "composite_score": 0.4899,
+            "accuracy_pct": 49.0,
             "suggested_weight_pct": 20.0,
             "status": "Hazır",
             "ready": true,
@@ -7488,17 +7490,17 @@
             "rank": 3
           },
           {
-            "temp_mae": 0.9,
-            "temp_bias": 0.35,
-            "temp_n": 67,
+            "temp_mae": 0.93,
+            "temp_bias": 0.39,
+            "temp_n": 68,
             "precip_mae": 1.62,
             "precip_bias": 1.11,
             "rain_hit_rate": 100.0,
             "precip_n": 3,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.4668,
-            "accuracy_pct": 46.7,
+            "composite_score": 0.4619,
+            "accuracy_pct": 46.2,
             "suggested_weight_pct": 18.9,
             "status": "Hazır",
             "ready": true,
@@ -7507,18 +7509,18 @@
             "rank": 4
           },
           {
-            "temp_mae": 0.94,
-            "temp_bias": 0.37,
-            "temp_n": 54,
+            "temp_mae": 0.99,
+            "temp_bias": 0.42,
+            "temp_n": 55,
             "precip_mae": 1.86,
             "precip_bias": -1.21,
             "rain_hit_rate": 33.3,
             "precip_n": 3,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.404,
-            "accuracy_pct": 40.4,
-            "suggested_weight_pct": 16.3,
+            "composite_score": 0.3964,
+            "accuracy_pct": 39.6,
+            "suggested_weight_pct": 16.2,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7927,17 +7929,5 @@
     ],
     "source": "Open-Meteo",
     "unit_z500": "dam"
-  },
-  "mgm_fetch": {
-    "attempted_at": "2026-12-29T17:34:21.626202+03:00",
-    "updated": [
-      "Emirdağ",
-      "Bolvadin",
-      "Bayat",
-      "Kemerkaya"
-    ],
-    "failed": [],
-    "unchanged": [],
-    "ok_count": 4
   }
 }
