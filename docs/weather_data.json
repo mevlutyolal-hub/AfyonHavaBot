@@ -1,18 +1,18 @@
 {
-  "updated_at": "29.12.2026 16:32",
-  "updated_iso": "2026-12-29T16:32:16.444345+03:00",
-  "mgm_updated_at": "29.12.2026 16:32",
-  "mgm_updated_iso": "2026-12-29T16:32:16.444345+03:00",
+  "updated_at": "29.12.2026 16:39",
+  "updated_iso": "2026-12-29T16:39:55.012618+03:00",
+  "mgm_updated_at": "29.12.2026 16:39",
+  "mgm_updated_iso": "2026-12-29T16:39:55.012618+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (6–14 km/s) ve değişken yönlü. <b>02.01</b> (Cmt) günü zaman zaman 26 km/s&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemde modeller <b>31.12</b> (Per) sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12</b> (Per) (-2.1°C). <b>01.01</b> (Cum) günü gece ile gündüz arasında 9.7°C fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01</b> (Cmt) sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>02.01</b> (Cmt) (9.9°C).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama 1022.7 hPa; yüksek basınç etkisi belirgin. 980 m rakımda yüzey basıncı 906.8 hPa. Beş gün içinde deniz seviyesi basıncı önce <b>29.12</b> (Sal) günü 1018.1 hPa&#x27;ya inip ardından <b>30.12</b> (Çar) günü 1026.5 hPa&#x27;ya çıkıyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>29.12</b> (Sal) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>30.12</b> (Çar) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>29.12</b> (Sal) ve <b>02.01</b> (Cmt) sabahı da 0°C civarına inerek yer yer kırağı yapabilir. <b>30.12</b> (Çar), <b>31.12</b> (Per) ve <b>01.01</b> (Cum) geceleri don bekleniyor. En düşük sıcaklık -2.1°C. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>29.12</b> (Sal) günü yaklaşık 1.8 mm yağış bekleniyor, yer yer kar veya sulu kar görülebilir; yükseklerde ayrışma: Emirdağ 980 m yağmur, Bolvadin 1015 m sulu kar, Bayat 1060 m yağmur, Kemerkaya 1150 m sulu kar, Avdan 1350 m sulu kar. Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": 3.4,
+      "temp": 3.2,
       "precip": 1.6,
-      "wind_kmh": 44,
-      "wind_dir": "KB",
-      "humidity": 87,
-      "obs_clock": "16:29",
-      "obs_iso": "2026-12-29T16:29:00+03:00",
+      "wind_kmh": 47,
+      "wind_dir": "K",
+      "humidity": 88,
+      "obs_clock": "16:34",
+      "obs_iso": "2026-12-29T16:34:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -22,13 +22,13 @@
       "pred_wind_dir": "KB"
     },
     "Bolvadin": {
-      "temp": 5.7,
+      "temp": 5.6,
       "precip": 0.0,
-      "wind_kmh": 12,
+      "wind_kmh": 27,
       "wind_dir": "B",
-      "humidity": 67,
-      "obs_clock": "16:28",
-      "obs_iso": "2026-12-29T16:28:00+03:00",
+      "humidity": 66,
+      "obs_clock": "16:33",
+      "obs_iso": "2026-12-29T16:33:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -39,12 +39,12 @@
     },
     "Bayat": {
       "temp": 3.0,
-      "precip": 0.0,
-      "wind_kmh": 49,
-      "wind_dir": "KB",
-      "humidity": 79,
-      "obs_clock": "16:29",
-      "obs_iso": "2026-12-29T16:29:00+03:00",
+      "precip": 0.1,
+      "wind_kmh": 19,
+      "wind_dir": "K",
+      "humidity": 82,
+      "obs_clock": "16:34",
+      "obs_iso": "2026-12-29T16:34:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "KB"
     },
     "Kemerkaya": {
-      "temp": 1.8,
+      "temp": 1.2,
       "precip": 2.2,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "16:29",
-      "obs_iso": "2026-12-29T16:29:00+03:00",
+      "obs_clock": "16:34",
+      "obs_iso": "2026-12-29T16:34:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -3629,11 +3629,11 @@
         }
       ],
       "precip_stats": {
-        "today_mm": 0.0,
+        "today_mm": 0.1,
         "today_forecast_mm": 1.4,
-        "week_mm": 6.4,
+        "week_mm": 6.5,
         "week_rainy_days": 3,
-        "month_mm": 47.0,
+        "month_mm": 47.1,
         "month_rainy_days": 14,
         "month_name": "12/2026",
         "last_7_days": [
@@ -3669,7 +3669,7 @@
           },
           {
             "date": "29.12",
-            "mm": 0.0,
+            "mm": 0.1,
             "is_today": true
           }
         ],
@@ -4086,7 +4086,7 @@
           {
             "month": "2026-12",
             "label": "Ara 2026",
-            "total_mm": 47.0,
+            "total_mm": 47.1,
             "rainy_days": 14
           }
         ],
@@ -4231,7 +4231,7 @@
           },
           {
             "date": "2026-12-29",
-            "mm": 0.0
+            "mm": 0.1
           }
         ]
       }
@@ -7928,7 +7928,7 @@
     "ai_assisted": true
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-29T16:32:16.444345+03:00",
+    "attempted_at": "2026-12-29T16:39:55.012618+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
