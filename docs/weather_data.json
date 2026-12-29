@@ -1,8 +1,8 @@
 {
-  "updated_at": "29.12.2026 07:45",
-  "updated_iso": "2026-12-29T07:45:43.242399+03:00",
-  "mgm_updated_at": "29.12.2026 07:45",
-  "mgm_updated_iso": "2026-12-29T07:45:43.242399+03:00",
+  "updated_at": "29.12.2026 07:47",
+  "updated_iso": "2026-12-29T07:47:07.771842+03:00",
+  "mgm_updated_at": "29.12.2026 07:47",
+  "mgm_updated_iso": "2026-12-29T07:47:07.771842+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (6–14 km/s) ve değişken yönlü. <b>29.12 (Sal)</b> günü zaman zaman <b>25 km/s</b>'ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemde modeller 31.12 (Per) sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12 (Per)</b> (<b>-2.0°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>9.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller 01.01 (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller 02.01 (Cmt) sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>02.01 (Cmt)</b> (<b>10.0°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1022.8 hPa</b>; yüksek basınç etkisi belirgin. 980 m rakımda yüzey basıncı <b>906.9 hPa</b>. Beş gün içinde deniz seviyesi basıncı önce <b>29.12 (Sal)</b> günü <b>1018.2 hPa</b>'ya inip ardından <b>30.12 (Çar)</b> günü <b>1026.6 hPa</b>'ya çıkıyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>29.12 (Sal)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum 30.12 (Çar) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası 02.01 (Cmt) sabahı da 0°C civarına inerek yer yer kırağı yapabilir. 29.12 (Sal), 30.12 (Çar), 31.12 (Per) ve 01.01 (Cum) geceleri don bekleniyor. En düşük sıcaklık <b>-2.0°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>29.12 (Sal)</b> günü yaklaşık <b>1.9 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; yükseklerde ayrışma: <b>Emirdağ</b> 980 m yağmur, <b>Bolvadin</b> 1015 m sulu kar, <b>Bayat</b> 1060 m yağmur, <b>Kemerkaya</b> 1150 m sulu kar, <b>Avdan</b> 1350 m sulu kar. Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
@@ -19,8 +19,7 @@
       "pred_temp": 2.1,
       "pred_precip": 1.9,
       "pred_wind": 3,
-      "pred_wind_dir": "K",
-      "feels_like": -1.1
+      "pred_wind_dir": "K"
     },
     "Bolvadin": {
       "temp": 3.1,
@@ -36,8 +35,7 @@
       "pred_temp": 2.5,
       "pred_precip": 0.9,
       "pred_wind": 4,
-      "pred_wind_dir": "B",
-      "feels_like": 3.1
+      "pred_wind_dir": "B"
     },
     "Bayat": {
       "temp": 3.2,
@@ -53,8 +51,7 @@
       "pred_temp": 2.5,
       "pred_precip": 1.2,
       "pred_wind": 4,
-      "pred_wind_dir": "B",
-      "feels_like": 0.1
+      "pred_wind_dir": "B"
     },
     "Kemerkaya": {
       "temp": 1.5,
@@ -70,8 +67,7 @@
       "pred_temp": 2.1,
       "pred_precip": 1.7,
       "pred_wind": 4,
-      "pred_wind_dir": "B",
-      "feels_like": 1.5
+      "pred_wind_dir": "B"
     }
   },
   "station_coords": {
@@ -1335,7 +1331,7 @@
           {
             "month": "2026-12",
             "label": "Ara 2026",
-            "total_mm": 51.3,
+            "total_mm": 51.5,
             "rainy_days": 20
           }
         ],
@@ -7962,5 +7958,17 @@
     ],
     "source": "Open-Meteo",
     "unit_z500": "dam"
+  },
+  "mgm_fetch": {
+    "attempted_at": "2026-12-29T07:47:07.771842+03:00",
+    "updated": [
+      "Emirdağ",
+      "Bolvadin",
+      "Bayat",
+      "Kemerkaya"
+    ],
+    "failed": [],
+    "unchanged": [],
+    "ok_count": 4
   }
 }
