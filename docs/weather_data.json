@@ -1,18 +1,18 @@
 {
-  "updated_at": "29.12.2026 19:53",
-  "updated_iso": "2026-12-29T19:53:59.513730+03:00",
-  "mgm_updated_at": "29.12.2026 19:53",
-  "mgm_updated_iso": "2026-12-29T19:53:59.513730+03:00",
+  "updated_at": "29.12.2026 20:01",
+  "updated_iso": "2026-12-29T20:01:52.476344+03:00",
+  "mgm_updated_at": "29.12.2026 20:01",
+  "mgm_updated_iso": "2026-12-29T20:01:52.476344+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da 5 gün boyunca yağış geçişleri, kar veya sulu kar görülebilir. 31.12 Perşembe gecesi hafif don bekleniyor.\n🌬 <b>Rüzgar:</b> Rüzgar hafif-orta kuvvette (6–15 km/s) seyrediyor; hamleler <b>02.01 Cmt</b> günü 30 km/s&#x27;yi bulabilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 Per</b> günü <b>-2.0°C</b>, en ılıman gün ise <b>02.01 Cmt</b> günü <b>9.8°C</b>.\n🧭 <b>Basınç (980 m):</b> Basınç ortalama 1022.6 hPa olup yüksek basınç etkilidir; <b>29.12 Sal</b> günü 1018.1 hPa, <b>30.12 Çar</b> günü 1026.5 hPa ölçülüyor.\n💧 <b>Nem & Sis:</b> Sabahları nem artarken <b>29.12 Sal</b> ve <b>30.12 Çar</b> sabahı ova tabanında pus ve kırağı görülebilir.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>29.12 Sal</b> ve <b>02.01 Cmt</b> sabahı kırağı yapabilir; <b>30.12 Çar</b>, <b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri don ve gizli buzlanma bekleniyor.\n🌧 <b>Cephe & Yağış:</b> <b>29.12 Sal</b> günü yaklaşık <b>1.9 mm</b> yağış, yer yer kar veya sulu kar bekleniyor.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": 1.7,
+      "temp": 1.6,
       "precip": 2.4,
-      "wind_kmh": 16,
-      "wind_dir": "B",
+      "wind_kmh": 0,
+      "wind_dir": "G",
       "humidity": 86,
-      "obs_clock": "19:49",
-      "obs_iso": "2026-12-29T19:49:00+03:00",
+      "obs_clock": "19:59",
+      "obs_iso": "2026-12-29T19:59:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -24,11 +24,11 @@
     "Bolvadin": {
       "temp": 1.7,
       "precip": 0.0,
-      "wind_kmh": 25,
+      "wind_kmh": 31,
       "wind_dir": "KB",
-      "humidity": 87,
-      "obs_clock": "19:48",
-      "obs_iso": "2026-12-29T19:48:00+03:00",
+      "humidity": 86,
+      "obs_clock": "19:58",
+      "obs_iso": "2026-12-29T19:58:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -40,11 +40,11 @@
     "Bayat": {
       "temp": 1.6,
       "precip": 0.5,
-      "wind_kmh": 36,
+      "wind_kmh": 31,
       "wind_dir": "KB",
-      "humidity": 86,
-      "obs_clock": "19:49",
-      "obs_iso": "2026-12-29T19:49:00+03:00",
+      "humidity": 82,
+      "obs_clock": "19:59",
+      "obs_iso": "2026-12-29T19:59:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "K"
     },
     "Kemerkaya": {
-      "temp": -0.2,
+      "temp": -0.3,
       "precip": 2.7,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "19:49",
-      "obs_iso": "2026-12-29T19:49:00+03:00",
+      "obs_clock": "19:59",
+      "obs_iso": "2026-12-29T19:59:00+03:00",
       "obs_date": "29.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -1008,16 +1008,16 @@
       },
       "alerts": [
         {
-          "level": "rain",
-          "icon": "🌧",
-          "title": "Yağış Beklentisi",
-          "detail": "Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde hafif yağmur bekliyor."
-        },
-        {
           "level": "frost",
           "icon": "❄️",
           "title": "Gece Don & Ayaz Riski (-1.0°C)",
           "detail": "04:00 civarında sıcaklık -1.0°C'ye inerek kırağı/buzlanma yapacak."
+        },
+        {
+          "level": "fog",
+          "icon": "🌫",
+          "title": "Sabah Pus, Sis & Yoğun Kırağı",
+          "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
         }
       ],
       "feels_like": -3.5,
@@ -5158,12 +5158,6 @@
       },
       "alerts": [
         {
-          "level": "rain",
-          "icon": "🌧",
-          "title": "Yağış Beklentisi",
-          "detail": "Canlı gözlem yağış göstermiyor; modeller önümüzdeki saatlerde hafif yağmur bekliyor."
-        },
-        {
           "level": "frost",
           "icon": "❄️",
           "title": "Gece Don & Ayaz Riski (-1.8°C)",
@@ -6533,12 +6527,6 @@
         "ai_assisted": true
       },
       "alerts": [
-        {
-          "level": "snow",
-          "icon": "❄️",
-          "title": "Kar Yağışı Sürüyor",
-          "detail": "Kar devam ediyor; 20:00 civarında kesilmesi bekleniyor."
-        },
         {
           "level": "frost",
           "icon": "❄️",
@@ -7940,7 +7928,7 @@
     "ai_assisted": true
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-29T19:53:59.513730+03:00",
+    "attempted_at": "2026-12-29T20:01:52.476344+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
