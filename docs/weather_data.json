@@ -1,18 +1,18 @@
 {
-  "updated_at": "30.12.2026 06:20",
-  "updated_iso": "2026-12-30T06:20:45.705652+03:00",
-  "mgm_updated_at": "30.12.2026 06:20",
-  "mgm_updated_iso": "2026-12-30T06:20:45.705652+03:00",
+  "updated_at": "30.12.2026 06:27",
+  "updated_iso": "2026-12-30T06:27:10.494773+03:00",
+  "mgm_updated_at": "30.12.2026 06:27",
+  "mgm_updated_iso": "2026-12-30T06:27:10.494773+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve değişken yönlü. <b>02.01 (Cmt)</b> günü zaman zaman <b>26 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemde en soğuk nokta <b>31.12 (Per)</b> (<b>-2.1°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>9.5°C</b> fark oluşuyor; sabahlar serin geçecek. En ılıman gün <b>03.01 (Paz)</b> (<b>10.1°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1022.7 hPa</b>; yüksek basınç etkisi belirgin. <b>980 m</b> rakımda yüzey basıncı <b>907.0 hPa</b>. Önce <b>30.12 (Çar)</b> günü <b>1026.4 hPa</b>&#x27;ya toparlanıyor; ardından <b>03.01 (Paz)</b> günü deniz seviyesi basıncı <b>1019.5 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>30.12 (Çar)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01 (Cmt)</b> ve <b>03.01 (Paz)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>30.12 (Çar)</b>, <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.1°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu.",
   "live_mgm": {
     "Emirdağ": {
       "temp": 1.0,
       "precip": 0.0,
-      "wind_kmh": 0,
-      "wind_dir": "K",
-      "humidity": 83,
-      "obs_clock": "06:19",
-      "obs_iso": "2026-12-30T06:19:00+03:00",
+      "wind_kmh": 3,
+      "wind_dir": "G",
+      "humidity": 84,
+      "obs_clock": "06:24",
+      "obs_iso": "2026-12-30T06:24:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -23,13 +23,13 @@
       "feels_like": 1.0
     },
     "Bolvadin": {
-      "temp": 0.4,
+      "temp": 0.6,
       "precip": 0.0,
-      "wind_kmh": 6,
+      "wind_kmh": 13,
       "wind_dir": "KB",
-      "humidity": 83,
-      "obs_clock": "06:18",
-      "obs_iso": "2026-12-30T06:18:00+03:00",
+      "humidity": 82,
+      "obs_clock": "06:23",
+      "obs_iso": "2026-12-30T06:23:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -37,16 +37,16 @@
       "pred_precip": 0.0,
       "pred_wind": 6,
       "pred_wind_dir": "B",
-      "feels_like": -1.6
+      "feels_like": -3.3
     },
     "Bayat": {
       "temp": 0.7,
       "precip": 0.0,
       "wind_kmh": 0,
       "wind_dir": "K",
-      "humidity": 81,
-      "obs_clock": "06:19",
-      "obs_iso": "2026-12-30T06:19:00+03:00",
+      "humidity": 82,
+      "obs_clock": "06:24",
+      "obs_iso": "2026-12-30T06:24:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -62,8 +62,8 @@
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "06:19",
-      "obs_iso": "2026-12-30T06:19:00+03:00",
+      "obs_clock": "06:24",
+      "obs_iso": "2026-12-30T06:24:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -2411,7 +2411,7 @@
           "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
         }
       ],
-      "feels_like": -1.6,
+      "feels_like": -3.3,
       "agri_outdoor": {
         "frost": {
           "level": "orta",
@@ -6984,8 +6984,8 @@
     }
   },
   "model_scorecard": {
-    "updated_at": "30.12.2026 06:20",
-    "updated_iso": "2026-12-30T06:20:45.705652+03:00",
+    "updated_at": "30.12.2026 06:27",
+    "updated_iso": "2026-12-30T06:27:10.494773+03:00",
     "window_days": 30,
     "retention_days": 90,
     "ready_for_weighting": true,
