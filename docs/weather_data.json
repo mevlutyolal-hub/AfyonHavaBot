@@ -1,18 +1,18 @@
 {
-  "updated_at": "31.12.2026 01:34",
-  "updated_iso": "2026-12-31T01:34:01.853072+03:00",
-  "mgm_updated_at": "31.12.2026 01:34",
-  "mgm_updated_iso": "2026-12-31T01:34:01.853072+03:00",
+  "updated_at": "31.12.2026 01:41",
+  "updated_iso": "2026-12-31T01:41:57.331507+03:00",
+  "mgm_updated_at": "31.12.2026 01:41",
+  "mgm_updated_iso": "2026-12-31T01:41:57.331507+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da 31.12 Perşembe gecesi hafif don bekleniyor; genel olarak sakin hava ve ara ara hafif yağış geçişleri görülecek.\n🌬 <b>Rüzgar:</b> Rüzgar hafif-orta kuvvette (<b>6–14 km/s</b>) ve değişken yönlü. <b>02.01 Cmt</b> günü <b>28 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 Per</b> günü <b>-1.8°C</b>. En ılıman gün <b>02.01 Cmt</b> günü <b>10.4°C</b>.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesi basıncı ortalama <b>1020.1 hPa</b>. <b>31.12 Per</b> günü <b>1025.4 hPa</b>&#x27;ya çıkıp, <b>04.01 Pzt</b> günü <b>1014.8 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabahları nem doygunluğa yaklaşıyor; <b>02.01 Cmt</b> ve <b>03.01 Paz</b> sabahı pus ve kırağı görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri don bekleniyor. En düşük sıcaklık <b>-1.8°C</b>.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 Pzt</b> günü yaklaşık <b>0.4 mm</b> hafif yağmur geçişleri bekleniyor.",
   "live_mgm": {
     "Emirdağ": {
       "temp": -1.1,
       "precip": 0.0,
-      "wind_kmh": 4,
-      "wind_dir": "G",
-      "humidity": 86,
-      "obs_clock": "01:32",
-      "obs_iso": "2026-12-31T01:32:00+03:00",
+      "wind_kmh": 5,
+      "wind_dir": "KB",
+      "humidity": 85,
+      "obs_clock": "01:38",
+      "obs_iso": "2026-12-31T01:38:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -22,13 +22,13 @@
       "pred_wind_dir": "G"
     },
     "Bolvadin": {
-      "temp": -2.7,
+      "temp": -2.9,
       "precip": 0.0,
       "wind_kmh": 0,
       "wind_dir": "K",
       "humidity": 85,
-      "obs_clock": "01:31",
-      "obs_iso": "2026-12-31T01:31:00+03:00",
+      "obs_clock": "01:37",
+      "obs_iso": "2026-12-31T01:37:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -38,13 +38,13 @@
       "pred_wind_dir": "KD"
     },
     "Bayat": {
-      "temp": -3.8,
+      "temp": -3.7,
       "precip": 0.0,
-      "wind_kmh": 10,
-      "wind_dir": "B",
-      "humidity": 90,
-      "obs_clock": "01:32",
-      "obs_iso": "2026-12-31T01:32:00+03:00",
+      "wind_kmh": 26,
+      "wind_dir": "GB",
+      "humidity": 91,
+      "obs_clock": "01:38",
+      "obs_iso": "2026-12-31T01:38:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": -1.5,
+      "temp": -1.7,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "01:32",
-      "obs_iso": "2026-12-31T01:32:00+03:00",
+      "obs_clock": "01:38",
+      "obs_iso": "2026-12-31T01:38:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -2389,8 +2389,8 @@
         {
           "level": "frost",
           "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-2.7°C)",
-          "detail": "07:00 civarında sıcaklık -2.7°C'ye inerek kırağı/buzlanma yapacak."
+          "title": "Gece Don & Ayaz Riski (-2.9°C)",
+          "detail": "07:00 civarında sıcaklık -2.9°C'ye inerek kırağı/buzlanma yapacak."
         },
         {
           "level": "fog",
@@ -3772,8 +3772,8 @@
         {
           "level": "frost",
           "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-3.8°C)",
-          "detail": "06:00 civarında sıcaklık -3.8°C'ye inerek kırağı/buzlanma yapacak."
+          "title": "Gece Don & Ayaz Riski (-3.7°C)",
+          "detail": "06:00 civarında sıcaklık -3.7°C'ye inerek kırağı/buzlanma yapacak."
         },
         {
           "level": "fog",
@@ -7962,7 +7962,7 @@
     "ai_assisted": true
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-31T01:34:01.853072+03:00",
+    "attempted_at": "2026-12-31T01:41:57.331507+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
