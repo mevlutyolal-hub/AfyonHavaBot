@@ -1,18 +1,18 @@
 {
-  "updated_at": "30.12.2026 23:55",
-  "updated_iso": "2026-12-30T23:55:23.418498+03:00",
-  "mgm_updated_at": "30.12.2026 23:55",
-  "mgm_updated_iso": "2026-12-30T23:55:23.418498+03:00",
+  "updated_at": "31.12.2026 00:02",
+  "updated_iso": "2026-12-31T00:02:58.505030+03:00",
+  "mgm_updated_at": "31.12.2026 00:02",
+  "mgm_updated_iso": "2026-12-31T00:02:58.505030+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (6–14 km/s) ve değişken yönlü. <b>02.01 (Cmt)</b> günü zaman zaman <b>27 km/s</b>'ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemde modeller 31.12 (Per) sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12 (Per)</b> (<b>-1.8°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>10.5°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller 01.01 (Cum) sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>02.01 (Cmt)</b> (<b>10.3°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1022.4 hPa</b>; yüksek basınç etkisi belirgin. 980 m rakımda yüzey basıncı <b>906.8 hPa</b>. Önce <b>30.12 (Çar)</b> günü <b>1026.1 hPa</b>'ya toparlanıyor; ardından <b>03.01 (Paz)</b> günü deniz seviyesi basıncı <b>1019.0 hPa</b>'ya geriliyor (hafif bir gerileme).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>30.12 (Çar)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum 02.01 (Cmt) ve 03.01 (Paz) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası 02.01 (Cmt) ve 03.01 (Paz) sabahı da 0°C civarına inerek yer yer kırağı yapabilir. 30.12 (Çar), 31.12 (Per) ve 01.01 (Cum) geceleri don bekleniyor. En düşük sıcaklık <b>-1.8°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n☀️ <b>Cephe & Yağış:</b> Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu.",
   "live_mgm": {
     "Emirdağ": {
       "temp": -1.1,
       "precip": 0.0,
-      "wind_kmh": 0,
-      "wind_dir": "K",
+      "wind_kmh": 4,
+      "wind_dir": "KB",
       "humidity": 84,
-      "obs_clock": "23:53",
-      "obs_iso": "2026-12-30T23:53:00+03:00",
+      "obs_clock": "23:59",
+      "obs_iso": "2026-12-30T23:59:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -24,11 +24,11 @@
     "Bolvadin": {
       "temp": -1.9,
       "precip": 0.0,
-      "wind_kmh": 12,
+      "wind_kmh": 10,
       "wind_dir": "KB",
       "humidity": 84,
-      "obs_clock": "23:52",
-      "obs_iso": "2026-12-30T23:52:00+03:00",
+      "obs_clock": "23:58",
+      "obs_iso": "2026-12-30T23:58:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 17796,
       "hadise": "A",
@@ -38,13 +38,13 @@
       "pred_wind_dir": "KD"
     },
     "Bayat": {
-      "temp": -3.0,
+      "temp": -2.9,
       "precip": 0.0,
-      "wind_kmh": 32,
+      "wind_kmh": 23,
       "wind_dir": "GB",
       "humidity": 89,
-      "obs_clock": "23:53",
-      "obs_iso": "2026-12-30T23:53:00+03:00",
+      "obs_clock": "23:59",
+      "obs_iso": "2026-12-30T23:59:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": -0.9,
+      "temp": -1.2,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
-      "humidity": 97,
-      "obs_clock": "23:53",
-      "obs_iso": "2026-12-30T23:53:00+03:00",
+      "humidity": 99,
+      "obs_clock": "23:59",
+      "obs_iso": "2026-12-30T23:59:00+03:00",
       "obs_date": "30.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -868,17 +868,12 @@
       "precip_stats": {
         "today_mm": 0.0,
         "today_forecast_mm": 0.0,
-        "week_mm": 10.8,
-        "week_rainy_days": 5,
+        "week_mm": 10.6,
+        "week_rainy_days": 4,
         "month_mm": 53.7,
         "month_rainy_days": 20,
         "month_name": "12/2026",
         "last_7_days": [
-          {
-            "date": "24.12",
-            "mm": 0.2,
-            "is_today": false
-          },
           {
             "date": "25.12",
             "mm": 0.0,
@@ -906,6 +901,11 @@
           },
           {
             "date": "30.12",
+            "mm": 0.0,
+            "is_today": false
+          },
+          {
+            "date": "31.12",
             "mm": 0.0,
             "is_today": true
           }
@@ -1345,10 +1345,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-12-01",
-            "mm": 0.0
-          },
-          {
             "date": "2026-12-02",
             "mm": 0.0
           },
@@ -1462,6 +1458,10 @@
           },
           {
             "date": "2026-12-30",
+            "mm": 0.0
+          },
+          {
+            "date": "2026-12-31",
             "mm": 0.0
           }
         ]
@@ -2244,11 +2244,6 @@
         "month_name": "12/2026",
         "last_7_days": [
           {
-            "date": "24.12",
-            "mm": 0.0,
-            "is_today": false
-          },
-          {
             "date": "25.12",
             "mm": 0.1,
             "is_today": false
@@ -2275,6 +2270,11 @@
           },
           {
             "date": "30.12",
+            "mm": 0.0,
+            "is_today": false
+          },
+          {
+            "date": "31.12",
             "mm": 0.0,
             "is_today": true
           }
@@ -2721,10 +2721,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-12-01",
-            "mm": 0.0
-          },
-          {
             "date": "2026-12-02",
             "mm": 0.0
           },
@@ -2838,6 +2834,10 @@
           },
           {
             "date": "2026-12-30",
+            "mm": 0.0
+          },
+          {
+            "date": "2026-12-31",
             "mm": 0.0
           }
         ]
@@ -3620,11 +3620,6 @@
         "month_name": "12/2026",
         "last_7_days": [
           {
-            "date": "24.12",
-            "mm": 0.0,
-            "is_today": false
-          },
-          {
             "date": "25.12",
             "mm": 0.8,
             "is_today": false
@@ -3651,6 +3646,11 @@
           },
           {
             "date": "30.12",
+            "mm": 0.0,
+            "is_today": false
+          },
+          {
+            "date": "31.12",
             "mm": 0.0,
             "is_today": true
           }
@@ -3743,8 +3743,8 @@
         {
           "level": "frost",
           "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-3.0°C)",
-          "detail": "07:00 civarında sıcaklık -3.0°C'ye inerek kırağı/buzlanma yapacak."
+          "title": "Gece Don & Ayaz Riski (-2.9°C)",
+          "detail": "07:00 civarında sıcaklık -2.9°C'ye inerek kırağı/buzlanma yapacak."
         },
         {
           "level": "fog",
@@ -4090,10 +4090,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-12-01",
-            "mm": 1.0
-          },
-          {
             "date": "2026-12-02",
             "mm": 1.0
           },
@@ -4207,6 +4203,10 @@
           },
           {
             "date": "2026-12-30",
+            "mm": 0.0
+          },
+          {
+            "date": "2026-12-31",
             "mm": 0.0
           }
         ]
@@ -4989,11 +4989,6 @@
         "month_name": "12/2026",
         "last_7_days": [
           {
-            "date": "24.12",
-            "mm": 0.0,
-            "is_today": false
-          },
-          {
             "date": "25.12",
             "mm": 0.0,
             "is_today": false
@@ -5020,6 +5015,11 @@
           },
           {
             "date": "30.12",
+            "mm": 0.0,
+            "is_today": false
+          },
+          {
+            "date": "31.12",
             "mm": 0.0,
             "is_today": true
           }
@@ -5467,10 +5467,6 @@
         ],
         "recent_days": [
           {
-            "date": "2026-12-01",
-            "mm": 2.5
-          },
-          {
             "date": "2026-12-02",
             "mm": 1.5
           },
@@ -5584,6 +5580,10 @@
           },
           {
             "date": "2026-12-30",
+            "mm": 0.0
+          },
+          {
+            "date": "2026-12-31",
             "mm": 0.0
           }
         ]
@@ -7907,7 +7907,7 @@
     "unit_z500": "dam"
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-30T23:55:23.418498+03:00",
+    "attempted_at": "2026-12-31T00:02:58.505030+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
