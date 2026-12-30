@@ -1,6 +1,6 @@
 {
   "forecast_date": "2026-12-30",
-  "fingerprint": "df5ab3ca43f22472bde27d69f1ac880c21b7223c3fb6e7159dbfb92fcb5d8b0f",
+  "fingerprint": "ea6440e79782c559db93f3dbdfc27296c7d461fef4caac08e98d17029f78ecd8",
   "model": "gemini-3.5-flash-lite",
   "payload": {
     "stations": {
@@ -61,9 +61,9 @@
       }
     },
     "europe": {
-      "headline": "Avrupa'da yüksek basınç hakim, Afyon ise yüksek basınç altında. Perşembe günü AB'ye alçak basınç yerleşiyor; Pazartesi günü Afyon'a basınç nötrleşiyor. Avrupa'daki AB 06.01 Çar civarında erken eğilim olarak Türkiye'ye doğru kayma sinyali veriyor.",
-      "east_block_status": "Doğu yüksek basıncı 1021 hPa'dan 1018 hPa civarına geriliyor; duvar zayıflıyor.",
-      "afyon_rain_signal": "06.01 Çar civarında Afyon'da 3.4 mm yağış bekleniyor; 850 hPa sıcaklığı 0.7°C. 10 günlük toplam yaklaşık 5.0 mm."
+      "headline": "Avrupa'da yüksek basınç hakim, Afyon ise yüksek basınç altında. Perşembe günü AB'ye geçiliyor; Pazar günü Afyon'a basınç nötrleşiyor. Avrupa'daki AB 06.01 Çar civarında erken eğilim olarak Türkiye'ye doğru kayma sinyali veriyor.",
+      "east_block_status": "Doğu/Rusya yüksek basıncı zaman zaman 1028 hPa duvarına çıkıyor; doğu sırtı aralıklı güçleniyor.",
+      "afyon_rain_signal": "06.01 Çar civarında Afyon'da 5.0 mm yağış bekleniyor; 850 hPa sıcaklığı 0.9°C. 10 günlük toplam yaklaşık 6.7 mm."
     }
   }
 }
