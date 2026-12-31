@@ -1,69 +1,69 @@
 {
   "forecast_date": "2026-12-31",
-  "fingerprint": "923c44bb8e132a27d9db6596cf5a52c66ec28d4e5cda50a3efe3807991881f98",
-  "model": "gemini-3.5-flash-lite",
+  "fingerprint": "ab5eac0baedbdd48a6a95fec13f7ddd26a32667fde0adaf0c9a55c8fcd0bedbe",
+  "model": "gemini-3.8-flash",
   "payload": {
     "stations": {
       "Emirdağ": {
-        "summary": "Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; hava genel olarak sakin geçecek.",
         "items": {
-          "wind": "Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (6–13 km/s) ve değişken yönlü. <b>02.01 (Cmt)</b> günü zaman zaman 26 km/s&#x27;ye kadar esebilir.",
-          "temp": "5 günlük dönemde modeller <b>31.12 (Per)</b> sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12 (Per)</b> (<b>-2.1°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>10.1°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>02.01 (Cmt)</b> (<b>10.1°C</b>). Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.3 hPa</b>; yüksek basınç etkisi belirgin. 980 m rakımda yüzey basıncı <b>905.1 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.4 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü deniz seviyesi basıncı <b>1015.1 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).",
-          "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.",
-          "frost": "Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.1°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.",
-          "precip": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+          "wind": "Rüzgar genellikle hafif-orta kuvvette (<b>6–13 km/s</b>) ve değişken yönlü esecek. <b>02.01 Cmt</b> günü zaman zaman <b>25 km/s</b> hıza ulaşabilir.",
+          "temp": "Modeller <b>31.12 Per</b> sıcaklığında farklılık gösteriyor; en soğuk an <b>-2.2°C</b> ölçülecek. <b>01.01 Cum</b> günü gece-gündüz farkı <b>10.0°C</b> olacak. En ılıman gün ise <b>03.01 Paz</b> (<b>10.1°C</b>). <b>04.01 Pzt</b> tahminlerinde de model farkları bulunuyor.",
+          "pressure": "Ortalama basınç <b>1020.5 hPa</b> ile yüksek basınç hakim. <b>31.12 Per</b> günü <b>1025.5 hPa</b> seviyesine çıktıktan sonra, <b>04.01 Pzt</b> günü <b>1015.8 hPa</b> değerine belirgin bir düşüş gösterecek.",
+          "humidity": "Sabah saatlerinde nem doygunluğa yaklaşıyor. <b>02.01 Cmt</b>, <b>03.01 Paz</b> ve <b>04.01 Pzt</b> sabahları ova tabanında pus ve kırağı görülebilir.",
+          "frost": "<b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri en düşük <b>-2.2°C</b> ile don bekleniyor. <b>02.01 Cmt</b>, <b>03.01 Paz</b> ve <b>04.01 Pzt</b> sabahları çiğ noktasının <b>0°C</b> civarına inmesiyle kırağı ve gizli buzlanma riski var.",
+          "precip": "Önümüzdeki 5 gün boyunca kayda değer bir yağış beklenmiyor; hava açık ve az bulutlu."
         }
       },
       "Bolvadin": {
-        "summary": "Bolvadin'de önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklığın sıfırın altına inmesiyle hafif don görülebilir; genel olarak sakin bir hava hakim.",
         "items": {
-          "wind": "Rüzgar önümüzdeki günlerde genellikle hafif (6–11 km/s) ve değişken yönlü. <b>04.01 (Pzt)</b> günü zaman zaman 24 km/s&#x27;ye kadar esebilir.",
-          "temp": "5 günlük dönemin en soğuk noktası <b>31.12 (Per)</b> (<b>-2.2°C</b>), en ılıman günü ise <b>01.01 (Cum)</b> (<b>9.9°C</b>). Modeller <b>31.12 (Per)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>01.01 (Cum)</b> gündüz <b>3.7°C</b> ısınma var. <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>10.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.9 hPa</b>; yüksek basınç etkisi belirgin. 1015 m rakımda yüzey basıncı <b>901.9 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.9 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü deniz seviyesi basıncı <b>1015.5 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).",
-          "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.",
-          "frost": "Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.2°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.",
-          "precip": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+          "wind": "Rüzgar hafif kuvvette (<b>6–12 km/s</b>) ve doğulu yönlerden esecek. <b>04.01 Pzt</b> günü zaman zaman <b>24 km/s</b> hıza çıkabilir.",
+          "temp": "En soğuk an <b>31.12 Per</b> (<b>-2.4°C</b>). <b>01.01 Cum</b> günü gündüz <b>3.7°C</b> ısınma yaşanırken gece-gündüz farkı <b>10.8°C</b> olacak. En ılıman gün <b>03.01 Paz</b> (<b>10.0°C</b>).",
+          "pressure": "Ortalama basınç <b>1021.1 hPa</b> ile yüksek basınç etkili. <b>31.12 Per</b> günü <b>1025.9 hPa</b> ölçülürken, <b>04.01 Pzt</b> günü belirgin bir düşüşle <b>1016.1 hPa</b> seviyesine gerileyecek.",
+          "humidity": "Sabah saatlerinde yüksek nem bekleniyor. <b>02.01 Cmt</b>, <b>03.01 Paz</b> ve <b>04.01 Pzt</b> sabahları Akarçay sulak alanında sis ve kırağı görülebilir.",
+          "frost": "<b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri don bekleniyor; en düşük sıcaklık <b>-2.4°C</b>. <b>02.01 Cmt</b>, <b>03.01 Paz</b> ve <b>04.01 Pzt</b> sabahları kırağı ve gizli buzlanmaya dikkat edilmeli.",
+          "precip": "Önümüzdeki 5 gün kayda değer bir yağış beklenmiyor; hava genel olarak açık ve az bulutlu."
         }
       },
       "Bayat": {
-        "summary": "Bayat'ta önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi hafif don görülebilir; genel olarak sakin hava hakim.",
         "items": {
-          "wind": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (7–22 km/s) <b>01.01 (Cum)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>22 km/s</b>. Hamleler <b>02.01 (Cmt)</b> günü <b>43 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "5 günlük dönemde modeller <b>31.12 (Per)</b> sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12 (Per)</b> (<b>-2.4°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>10.2°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>03.01 (Paz)</b> (<b>9.9°C</b>). Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.2 hPa</b>; yüksek basınç etkisi belirgin. 1060 m rakımda yüzey basıncı <b>896.7 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü deniz seviyesi basıncı <b>1015.0 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).",
-          "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>31.12 (Per)</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir.",
-          "frost": "<b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.4°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.",
-          "precip": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+          "wind": "Rüzgar hafif-orta kuvvette (<b>7–22 km/s</b>). <b>01.01 Cum</b> itibarıyla lodos etkili olurken, <b>02.01 Cmt</b> günü rüzgar <b>22 km/s</b>, hamleler <b>43 km/s</b> seviyesine çıkabilir.",
+          "temp": "En soğuk zaman <b>31.12 Per</b> (<b>-2.4°C</b>). <b>01.01 Cum</b> günü gece ile gündüz arasında <b>10.3°C</b> fark olacak. En ılıman gün ise <b>03.01 Paz</b> (<b>9.9°C</b>).",
+          "pressure": "Yüksek basınç etkisinde ortalama değer <b>1020.4 hPa</b>. <b>31.12 Per</b> günü <b>1025.2 hPa</b> ölçüldükten sonra <b>04.01 Pzt</b> günü <b>1015.6 hPa</b> seviyesine belirgin bir düşüş yaşanacak.",
+          "humidity": "Nem sabah saatlerinde doygunluğa yaklaşıyor. <b>31.12 Per</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir.",
+          "frost": "<b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri don riski var; en düşük sıcaklık <b>-2.4°C</b>. Gece ve sabah saatlerinde gizli buzlanmaya dikkat edilmeli.",
+          "precip": "Önümüzdeki 5 günlük süreçte kayda değer bir yağış beklenmiyor; gökyüzü açık veya az bulutlu."
         }
       },
       "Kemerkaya": {
-        "summary": "Kemerkaya'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Kemerkaya'da 5 gün boyunca yağış beklenmiyor. 31.12 Perşembe gecesi hafif don riski bulunuyor; genel olarak sakin bir hava öngörülüyor.",
         "items": {
-          "wind": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (8–22 km/s); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>22 km/s</b>. Hamleler <b>02.01 (Cmt)</b> günü <b>44 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "5 günlük dönemde <b>31.12 (Per)</b> günü gece ile gündüz arasında <b>9.1°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>31.12 (Per)</b> sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>31.12 (Per)</b> (<b>-2.4°C</b>). Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>03.01 (Paz)</b> (<b>9.1°C</b>). Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.1 hPa</b>; yüksek basınç etkisi belirgin. 1150 m rakımda yüzey basıncı <b>886.8 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.0 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü deniz seviyesi basıncı <b>1014.9 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).",
-          "humidity": "Ortalama nem %70 (en yüksek %88); yoğun sis beklenmiyor.",
-          "frost": "Çiğ noktası <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.4°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.",
-          "precip": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+          "wind": "Rüzgar hafif-orta kuvvette (<b>8–22 km/s</b>) ve güneyli yönlerden esecek. <b>02.01 Cmt</b> günü rüzgar <b>22 km/s</b>, hamleler ise <b>44 km/s</b> hızına ulaşabilir.",
+          "temp": "En soğuk an <b>31.12 Per</b> (<b>-2.3°C</b>). <b>01.01 Cum</b> günü sıcaklık farkı <b>9.2°C</b> olacak. En ılıman gün <b>03.01 Paz</b> (<b>9.2°C</b>) olarak öngörülüyor.",
+          "pressure": "Ortalama basınç <b>1020.3 hPa</b>. <b>31.12 Per</b> günü <b>1025.1 hPa</b> olan deniz seviyesi basıncı, <b>04.01 Pzt</b> günü <b>1015.5 hPa</b> değerine belirgin şekilde gerileyecek.",
+          "humidity": "Ortalama nem <b>%71</b>, en yüksek nem <b>%89</b> civarında seyredecek; yoğun sis beklenmiyor.",
+          "frost": "<b>31.12 Per</b> ve <b>01.01 Cum</b> geceleri en düşük <b>-2.3°C</b> ile don bekleniyor. <b>04.01 Pzt</b> sabahı çiğ noktasının <b>0°C</b> civarına inmesiyle yer yer kırağı ve buzlanma oluşabilir.",
+          "precip": "Önümüzdeki 5 gün boyunca kayda değer bir yağış beklenmiyor; hava açık veya az bulutlu."
         }
       },
       "Avdan (Kemerkaya)": {
-        "summary": "Avdan'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.",
         "items": {
-          "wind": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (5–16 km/s); hakim yön Güneydoğu (Keşişleme). Hamleler <b>02.01 (Cmt)</b> günü <b>30 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "5 günlük dönemin en soğuk noktası <b>31.12 (Per)</b> (<b>-3.6°C</b>), en ılıman günü ise <b>01.01 (Cum)</b> (<b>7.6°C</b>). Modeller <b>31.12 (Per)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>9.4°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.6 hPa</b>; yüksek basınç etkisi belirgin. 1350 m rakımda yüzey basıncı <b>865.2 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.4 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü deniz seviyesi basıncı <b>1015.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).",
-          "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.",
-          "frost": "<b>31.12 (Per)</b>, <b>01.01 (Cum)</b>, <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-3.6°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.",
-          "precip": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+          "wind": "Güneydoğulu rüzgarlar genellikle hafif-orta kuvvette (<b>6–15 km/s</b>) esecek. <b>02.01 Cmt</b> günü hız zaman zaman <b>29 km/s</b> seviyesine ulaşabilir.",
+          "temp": "En düşük sıcaklık <b>31.12 Per</b> günü <b>-3.8°C</b>. <b>01.01 Cum</b> günü gece-gündüz farkı <b>9.4°C</b>. En ılıman gün ise <b>03.01 Paz</b> (<b>7.7°C</b>). Modeller gün bazında derecelik farklar göstermektedir.",
+          "pressure": "Ortalama basınç <b>1020.8 hPa</b>. <b>31.12 Per</b> günü <b>1025.4 hPa</b> seviyesinden sonra <b>04.01 Pzt</b> günü <b>1016.0 hPa</b> değerine doğru belirgin bir düşüş gerçekleşecek.",
+          "humidity": "<b>02.01 Cmt</b>, <b>03.01 Paz</b> ve <b>04.01 Pzt</b> sabahları yüksek yaylada yer yer sis ve kırağı görülebilir.",
+          "frost": "<b>31.12 Per</b>, <b>01.01 Cum</b>, <b>03.01 Paz</b> ve <b>04.01 Pzt</b> geceleri don bekleniyor. En düşük sıcaklık <b>-3.8°C</b>. <b>02.01 Cmt</b> sabahı da kırağı ve gizli buzlanma riski var.",
+          "precip": "Önümüzdeki 5 günde belirgin bir yağış beklenmiyor; hava çoğunlukla açık ve az bulutlu."
         }
       }
     },
     "europe": {
-      "headline": "Avrupa AB'nin etkisinde, Afyon ise yüksek basınç altında. Pazar günü Afyon'a basınç nötrleşiyor; Perşembe günü Avrupa'ya basınç nötrleşiyor. Avrupa'daki alçak basıncın 05.01 Sal civarında Türkiye'ye kayması bekleniyor.",
-      "east_block_status": "Doğu/Rusya üzerinde 1028 hPa yüksek basınç duvarı duruyor; doğu kapısı henüz zayıflamış görünmüyor.",
-      "afyon_rain_signal": "05.01 Sal civarında Afyon'da 2.8 mm yağış bekleniyor; 850 hPa sıcaklığı 2.9°C. 10 günlük toplam yaklaşık 27.1 mm."
+      "headline": "Bugün Perşembe'den Salı'ya kadar Avrupa alçak basınç, Afyon ise yüksek ve nötr basınç etkisinde. Pazar günü Afyon'da basınç nötrleşirken, Perşembe günü Avrupa'ya yüksek basınç yerleşiyor. Avrupa'daki alçak basıncın 05.01 Sal civarında Türkiye'ye kayması bekleniyor.",
+      "east_block_status": "Doğu ve Rusya üzerindeki 1028 hPa yüksek basınç seti varlığını koruyor; doğu kapısı henüz zayıflamış değil.",
+      "afyon_rain_signal": "05.01 Sal civarında 850 hPa sıcaklığı 3.2°C iken Afyon'da 2.2 mm yağış bekleniyor. 10 günlük toplam beklenti yaklaşık 21.2 mm."
     }
   }
 }
