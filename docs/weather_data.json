@@ -1,8 +1,8 @@
 {
-  "updated_at": "31.12.2026 23:57",
-  "updated_iso": "2026-12-31T23:57:54.106244+03:00",
-  "mgm_updated_at": "31.12.2026 23:57",
-  "mgm_updated_iso": "2026-12-31T23:57:54.106244+03:00",
+  "updated_at": "31.12.2026 23:58",
+  "updated_iso": "2026-12-31T23:58:56.017473+03:00",
+  "mgm_updated_at": "31.12.2026 23:58",
+  "mgm_updated_iso": "2026-12-31T23:58:56.017473+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01 (Cmt)</b> günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-2.2°C</b>). <b>01.01 (Cum)</b> gündüz <b>3.0°C</b> ısınma var. En ılıman gün <b>03.01 (Paz)</b> (<b>10.2°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.3 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.9 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.2°C</b>.\n☀️ <b>Cephe & Yağış:</b> Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu.",
   "live_mgm": {
     "Emirdağ": {
@@ -19,7 +19,8 @@
       "pred_temp": -0.1,
       "pred_precip": 0.0,
       "pred_wind": 3,
-      "pred_wind_dir": "G"
+      "pred_wind_dir": "G",
+      "feels_like": -0.8
     },
     "Bolvadin": {
       "temp": -0.5,
@@ -35,7 +36,8 @@
       "pred_temp": 0.7,
       "pred_precip": 0.0,
       "pred_wind": 5,
-      "pred_wind_dir": "D"
+      "pred_wind_dir": "D",
+      "feels_like": -4.4
     },
     "Bayat": {
       "temp": -1.7,
@@ -51,7 +53,8 @@
       "pred_temp": 0.1,
       "pred_precip": 0.0,
       "pred_wind": 7,
-      "pred_wind_dir": "GB"
+      "pred_wind_dir": "GB",
+      "feels_like": -7.8
     },
     "Kemerkaya": {
       "temp": 0.0,
@@ -67,7 +70,8 @@
       "pred_temp": 0.3,
       "pred_precip": 0.0,
       "pred_wind": 8,
-      "pred_wind_dir": "G"
+      "pred_wind_dir": "G",
+      "feels_like": 0.0
     }
   },
   "station_coords": {
@@ -1016,7 +1020,7 @@
           "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
         }
       ],
-      "feels_like": -2.4,
+      "feels_like": -0.8,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
@@ -1325,7 +1329,7 @@
           {
             "month": "2026-12",
             "label": "Ara 2026",
-            "total_mm": 53.9,
+            "total_mm": 53.7,
             "rainy_days": 21
           }
         ],
@@ -2387,7 +2391,7 @@
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": -1.3,
+      "feels_like": -4.4,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
@@ -3757,7 +3761,7 @@
           "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
         }
       ],
-      "feels_like": -6.4,
+      "feels_like": -7.8,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
@@ -5114,7 +5118,7 @@
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": 1.1,
+      "feels_like": 0.0,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
@@ -6952,8 +6956,8 @@
     }
   },
   "model_scorecard": {
-    "updated_at": "31.12.2026 23:03",
-    "updated_iso": "2026-12-31T23:03:18.204808+03:00",
+    "updated_at": "31.12.2026 23:58",
+    "updated_iso": "2026-12-31T23:58:56.017473+03:00",
     "window_days": 30,
     "retention_days": 90,
     "ready_for_weighting": true,
@@ -7890,17 +7894,5 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
-  },
-  "mgm_fetch": {
-    "attempted_at": "2026-12-31T23:57:54.106244+03:00",
-    "updated": [
-      "Emirdağ",
-      "Bolvadin",
-      "Bayat",
-      "Kemerkaya"
-    ],
-    "failed": [],
-    "unchanged": [],
-    "ok_count": 4
   }
 }
