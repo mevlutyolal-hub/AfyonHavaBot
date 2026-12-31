@@ -1,18 +1,18 @@
 {
-  "updated_at": "31.12.2026 08:27",
-  "updated_iso": "2026-12-31T08:27:52.097630+03:00",
-  "mgm_updated_at": "31.12.2026 08:27",
-  "mgm_updated_iso": "2026-12-31T08:27:52.097630+03:00",
+  "updated_at": "31.12.2026 08:35",
+  "updated_iso": "2026-12-31T08:35:31.205689+03:00",
+  "mgm_updated_at": "31.12.2026 08:35",
+  "mgm_updated_iso": "2026-12-31T08:35:31.205689+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12</b> km/s) ve Güney (Kıble) yönlü. <b>02.01</b> (Cmt) günü zaman zaman <b>24</b> km/s&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12</b> (Per) <b>-2.1°C</b>. <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.2°C</b> fark oluşuyor; en ılıman gün <b>02.01</b> (Cmt) <b>10.1°C</b>.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.1</b> hPa; önce <b>31.12</b> (Per) günü <b>1025.5</b> hPa&#x27;ya toparlanıyor, ardından <b>04.01</b> (Pzt) günü <b>1014.7</b> hPa&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) ve <b>03.01</b> (Paz) sabahı ova tabanında pus ve kırağı görülebilir.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı <b>0°C</b> civarına iniyor. <b>31.12</b> (Per) ve <b>01.01</b> (Cum) geceleri don bekleniyor. En düşük sıcaklık <b>-2.1°C</b>.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.5</b> mm hafif yağmur geçişleri bekleniyor.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -4.1,
+      "temp": -4.0,
       "precip": 0.0,
       "wind_kmh": 0,
       "wind_dir": "K",
       "humidity": 92,
-      "obs_clock": "08:26",
-      "obs_iso": "2026-12-31T08:26:00+03:00",
+      "obs_clock": "08:32",
+      "obs_iso": "2026-12-31T08:32:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 17752,
       "hadise": "AB",
@@ -24,27 +24,27 @@
     "Bolvadin": {
       "temp": -4.5,
       "precip": 0.0,
-      "wind_kmh": 5,
-      "wind_dir": "K",
+      "wind_kmh": 9,
+      "wind_dir": "KB",
       "humidity": 88,
-      "obs_clock": "08:25",
-      "obs_iso": "2026-12-31T08:25:00+03:00",
+      "obs_clock": "08:31",
+      "obs_iso": "2026-12-31T08:31:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 17796,
-      "hadise": "PUS",
+      "hadise": "A",
       "pred_temp": -2.0,
       "pred_precip": 0.0,
       "pred_wind": 2,
       "pred_wind_dir": "KD"
     },
     "Bayat": {
-      "temp": -4.7,
+      "temp": -4.9,
       "precip": 0.0,
-      "wind_kmh": 21,
-      "wind_dir": "GB",
-      "humidity": 91,
-      "obs_clock": "08:26",
-      "obs_iso": "2026-12-31T08:26:00+03:00",
+      "wind_kmh": 19,
+      "wind_dir": "B",
+      "humidity": 90,
+      "obs_clock": "08:32",
+      "obs_iso": "2026-12-31T08:32:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 17753,
       "hadise": "A",
@@ -59,8 +59,8 @@
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 100,
-      "obs_clock": "08:26",
-      "obs_iso": "2026-12-31T08:26:00+03:00",
+      "obs_clock": "08:32",
+      "obs_iso": "2026-12-31T08:32:00+03:00",
       "obs_date": "31.12.2026",
       "ist_no": 18749,
       "hadise": "AB",
@@ -1013,8 +1013,8 @@
         {
           "level": "frost",
           "icon": "🥶",
-          "title": "Kuvvetli Don & Buzlanma (-4.1°C)",
-          "detail": "En düşük 08:00 civarında -4.1°C; yollarda gizli buzlanmaya dikkat."
+          "title": "Kuvvetli Don & Buzlanma (-4.0°C)",
+          "detail": "En düşük 08:00 civarında -4.0°C; yollarda gizli buzlanmaya dikkat."
         },
         {
           "level": "fog",
@@ -3788,8 +3788,8 @@
         {
           "level": "frost",
           "icon": "🥶",
-          "title": "Kuvvetli Don & Buzlanma (-4.7°C)",
-          "detail": "En düşük 08:00 civarında -4.7°C; yollarda gizli buzlanmaya dikkat."
+          "title": "Kuvvetli Don & Buzlanma (-4.9°C)",
+          "detail": "En düşük 08:00 civarında -4.9°C; yollarda gizli buzlanmaya dikkat."
         },
         {
           "level": "fog",
@@ -7969,7 +7969,7 @@
     "ai_assisted": true
   },
   "mgm_fetch": {
-    "attempted_at": "2026-12-31T08:27:52.097630+03:00",
+    "attempted_at": "2026-12-31T08:35:31.205689+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
