@@ -1,57 +1,60 @@
 {
-  "updated_at": "01.01.2027 00:51",
-  "updated_iso": "2027-01-01T00:51:05.952735+03:00",
-  "mgm_updated_at": "01.01.2027 00:51",
-  "mgm_updated_iso": "2027-01-01T00:51:05.952735+03:00",
-  "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01 (Cmt)</b> günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-2.2°C</b>). <b>01.01 (Cum)</b> gündüz <b>3.0°C</b> ısınma var. En ılıman gün <b>03.01 (Paz)</b> (<b>10.2°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.3 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.9 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.2°C</b>.\n☀️ <b>Cephe & Yağış:</b> Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu.",
+  "updated_at": "01.01.2027 00:54",
+  "updated_iso": "2027-01-01T00:54:29.126032+03:00",
+  "mgm_updated_at": "01.01.2027 00:54",
+  "mgm_updated_iso": "2027-01-01T00:54:29.126032+03:00",
+  "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01</b> (Cmt) günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.5°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>10.2°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01</b> (Paz) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01</b> (Sal) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.6 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>903.1 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.6 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.8 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz), <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.5°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>4.4 mm</b> yağış bekleniyor; AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.0–11.5 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -1.7,
+      "temp": -1.8,
       "precip": 0.0,
-      "wind_kmh": 4,
-      "wind_dir": "B",
+      "wind_kmh": 5,
+      "wind_dir": "KB",
       "humidity": 90,
-      "obs_clock": "00:47",
-      "obs_iso": "2027-01-01T00:47:00+03:00",
+      "obs_clock": "00:53",
+      "obs_iso": "2027-01-01T00:53:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17752,
       "hadise": "AB",
-      "pred_temp": -0.1,
+      "pred_temp": -0.3,
       "pred_precip": 0.0,
       "pred_wind": 3,
-      "pred_wind_dir": "G"
+      "pred_wind_dir": "G",
+      "feels_like": -3.6
     },
     "Bolvadin": {
       "temp": -0.5,
       "precip": 0.0,
-      "wind_kmh": 9,
+      "wind_kmh": 12,
       "wind_dir": "K",
       "humidity": 79,
-      "obs_clock": "00:46",
-      "obs_iso": "2027-01-01T00:46:00+03:00",
+      "obs_clock": "00:52",
+      "obs_iso": "2027-01-01T00:52:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17796,
       "hadise": "A",
-      "pred_temp": 0.7,
+      "pred_temp": 0.5,
       "pred_precip": 0.0,
-      "pred_wind": 5,
-      "pred_wind_dir": "D"
+      "pred_wind": 4,
+      "pred_wind_dir": "D",
+      "feels_like": -4.4
     },
     "Bayat": {
       "temp": -1.7,
       "precip": 0.0,
-      "wind_kmh": 18,
+      "wind_kmh": 21,
       "wind_dir": "B",
       "humidity": 85,
-      "obs_clock": "00:50",
-      "obs_iso": "2027-01-01T00:50:00+03:00",
+      "obs_clock": "00:53",
+      "obs_iso": "2027-01-01T00:53:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17753,
       "hadise": "A",
       "pred_temp": 0.1,
       "pred_precip": 0.0,
-      "pred_wind": 7,
-      "pred_wind_dir": "GB"
+      "pred_wind": 8,
+      "pred_wind_dir": "GB",
+      "feels_like": -7.5
     },
     "Kemerkaya": {
       "temp": 0.0,
@@ -59,15 +62,16 @@
       "wind_kmh": null,
       "wind_dir": "-",
       "humidity": 93,
-      "obs_clock": "00:50",
-      "obs_iso": "2027-01-01T00:50:00+03:00",
+      "obs_clock": "00:53",
+      "obs_iso": "2027-01-01T00:53:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 18749,
       "hadise": "AB",
       "pred_temp": 0.3,
       "pred_precip": 0.0,
       "pred_wind": 8,
-      "pred_wind_dir": "G"
+      "pred_wind_dir": "G",
+      "feels_like": 0.0
     }
   },
   "station_coords": {
@@ -102,30 +106,13 @@
       "elevation": 980,
       "lat": 39.0197,
       "lon": 31.15,
-      "consensus_pct": 98,
+      "consensus_pct": 78,
       "rainy_hours": [],
       "daily": [
         {
-          "date": "31.12 (Thu)",
-          "icon": "🥶",
-          "t_min": -2,
-          "t_max": 6,
-          "total_precip": 0.0,
-          "total_snow": 0.0,
-          "rain_window": null,
-          "card_lines": [
-            "Yağışsız"
-          ],
-          "card_type": "DRY",
-          "max_wind": 7,
-          "max_gust": 16,
-          "wind_dir_short": "G",
-          "min_freezing_m": 1200
-        },
-        {
           "date": "01.01 (Fri)",
           "icon": "🥶",
-          "t_min": -1,
+          "t_min": -2,
           "t_max": 9,
           "total_precip": 0.0,
           "total_snow": 0.0,
@@ -189,23 +176,26 @@
           "max_gust": 18,
           "wind_dir_short": "GD",
           "min_freezing_m": 2043
+        },
+        {
+          "date": "05.01 (Tue)",
+          "icon": "🌧",
+          "t_min": 4,
+          "t_max": 7,
+          "total_precip": 4.4,
+          "total_snow": 0.1,
+          "rain_window": "04:00–23:00",
+          "card_lines": [
+            "Yağmur 4.3mm (04:00-23:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 11,
+          "max_gust": 23,
+          "wind_dir_short": "GD",
+          "min_freezing_m": 1790
         }
       ],
       "hourly_48h": [
-        {
-          "time": "23:00",
-          "day": "31.12",
-          "temp": -0.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": -0.1,
-          "humidity": 70,
-          "dew_point": -5.0,
-          "gust": 5
-        },
         {
           "time": "00:00",
           "day": "01.01",
@@ -863,6 +853,20 @@
           "humidity": 83,
           "dew_point": 0.4,
           "gust": 10
+        },
+        {
+          "time": "23:00",
+          "day": "02.01",
+          "temp": 2.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 2.8,
+          "humidity": 84,
+          "dew_point": 0.3,
+          "gust": 8
         }
       ],
       "precip_stats": {
@@ -912,9 +916,9 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01 (Cmt)</b> günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-2.2°C</b>). <b>01.01 (Cum)</b> gündüz <b>3.0°C</b> ısınma var. En ılıman gün <b>03.01 (Paz)</b> (<b>10.2°C</b>).\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.3 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.9 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.2°C</b>.\n☀️ <b>Cephe & Yağış:</b> Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu.",
+      "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01</b> (Cmt) günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.5°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>10.2°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01</b> (Paz) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01</b> (Sal) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.6 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>903.1 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.6 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.8 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz), <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.5°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>4.4 mm</b> yağış bekleniyor; AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.0–11.5 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Emirdağ'da önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Emirdağ'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
         "badges": [
           {
             "label": "Don riski",
@@ -927,45 +931,45 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01 (Cmt)</b> günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir."
+            "html": "Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>02.01</b> (Cmt) günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "En soğuk nokta <b>31.12 (Per)</b> (<b>-2.2°C</b>). <b>01.01 (Cum)</b> gündüz <b>3.0°C</b> ısınma var. En ılıman gün <b>03.01 (Paz)</b> (<b>10.2°C</b>)."
+            "html": "5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.5°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>10.2°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01</b> (Paz) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01</b> (Sal) sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (980 m)",
             "icon": "🧭",
             "severity": "info",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.3 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.9 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.6 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>903.1 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.6 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.8 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz), <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.2°C</b>."
+            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.5°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
-            "icon": "☀️",
+            "icon": "🌧",
             "severity": "info",
-            "html": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+            "html": "<b>05.01</b> (Sal) günü yaklaşık <b>4.4 mm</b> yağış bekleniyor; AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.0–11.5 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 98,
+        "consensus_pct": 78,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -982,23 +986,28 @@
             "spread": null
           },
           {
-            "day": "31.12 (Per)",
-            "detail": "sıcaklık gündüz 5.1–7.1°C, gece -4.0–-0.2°C",
-            "wet": [],
-            "dry": [],
-            "spread": null
+            "day": "05.01 (Sal)",
+            "detail": "yağış 0.0–11.5 mm (yağışlı: AIFS, ICON; kuru: GFS); sıcaklık gündüz 6.0–9.0°C, gece 1.9–5.8°C",
+            "wet": [
+              "AIFS",
+              "ICON"
+            ],
+            "dry": [
+              "GFS"
+            ],
+            "spread": "0.0–11.5"
           }
         ],
         "pressure": {
-          "text": "beş günde deniz seviyesi basıncı <b>1025.5 hPa</b>'dan <b>1014.9 hPa</b>'ya iniyor (<b>10.6 hPa</b> düşüş). Beş günün en yüksek <b>1025.5 hPa</b> (<b>31.12 (Per)</b>), en düşük deniz seviyesi basıncı <b>1014.9 hPa</b> (<b>04.01 (Pzt)</b>).",
+          "text": "beş günde deniz seviyesi basıncı <b>1021.6 hPa</b>'dan <b>1011.8 hPa</b>'ya iniyor (<b>9.8 hPa</b> düşüş). Beş günün en yüksek <b>1021.6 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1011.8 hPa</b> (<b>05.01 (Sal)</b>).",
           "kind": "fall",
-          "msl_min": 1014.9,
-          "msl_max": 1025.5,
-          "msl_min_day": "04.01 (Pzt)",
-          "msl_max_day": "31.12 (Per)",
+          "msl_min": 1011.8,
+          "msl_max": 1021.6,
+          "msl_min_day": "05.01 (Sal)",
+          "msl_max_day": "01.01 (Cum)",
           "mid_trough": false,
           "mid_ridge": false,
-          "dp_msl": -10.6
+          "dp_msl": -9.8
         },
         "ai_assisted": true
       },
@@ -1006,8 +1015,8 @@
         {
           "level": "frost",
           "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-1.7°C)",
-          "detail": "07:00 civarında sıcaklık -1.7°C'ye inerek kırağı/buzlanma yapacak."
+          "title": "Gece Don & Ayaz Riski (-1.8°C)",
+          "detail": "07:00 civarında sıcaklık -1.8°C'ye inerek kırağı/buzlanma yapacak."
         },
         {
           "level": "fog",
@@ -1016,12 +1025,12 @@
           "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
         }
       ],
-      "feels_like": -0.8,
+      "feels_like": -3.6,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
           "min_temp": -1.5,
-          "time_window": "31.12 23:00–09:00",
+          "time_window": "01.01 00:00–09:00",
           "guidance": "Hafif don/kırağı riski var (-1.5°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
         },
         "spray": {
@@ -1038,61 +1047,6 @@
         }
       },
       "model_breakdown": [
-        {
-          "date": "31.12 (Per)",
-          "iso_date": "2026-12-31",
-          "models": {
-            "ecmwf_ifs025": {
-              "name": "ECMWF IFS",
-              "short": "IFS",
-              "t_min": -1.5,
-              "t_max": 7.1,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "ecmwf_aifs025": {
-              "name": "ECMWF AIFS",
-              "short": "AIFS",
-              "t_min": -3.5,
-              "t_max": 6.8,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "icon_seamless": {
-              "name": "ICON",
-              "short": "ICON",
-              "t_min": -4.0,
-              "t_max": 5.1,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "meteofrance_arpege_europe": {
-              "name": "ARPEGE",
-              "short": "ARPEGE",
-              "t_min": -3.1,
-              "t_max": 6.2,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "gfs_seamless": {
-              "name": "GFS",
-              "short": "GFS",
-              "t_min": -0.2,
-              "t_max": 6.3,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            }
-          },
-          "spread": {
-            "precip_min": 0.0,
-            "precip_max": 0.0,
-            "precip_spread": 0.0,
-            "t_max_min": 5.1,
-            "t_max_max": 7.1,
-            "t_min_min": -4.0,
-            "t_min_max": -0.2
-          }
-        },
         {
           "date": "01.01 (Cum)",
           "iso_date": "2027-01-01",
@@ -1312,6 +1266,61 @@
             "t_min_min": -0.4,
             "t_min_max": 2.3
           }
+        },
+        {
+          "date": "05.01 (Sal)",
+          "iso_date": "2027-01-05",
+          "models": {
+            "ecmwf_ifs025": {
+              "name": "ECMWF IFS",
+              "short": "IFS",
+              "t_min": 3.9,
+              "t_max": 9.0,
+              "precip_mm": 0.8,
+              "rainy_hours": "22:00–23:00"
+            },
+            "ecmwf_aifs025": {
+              "name": "ECMWF AIFS",
+              "short": "AIFS",
+              "t_min": 3.7,
+              "t_max": 6.4,
+              "precip_mm": 7.6,
+              "rainy_hours": "00:00–23:00"
+            },
+            "icon_seamless": {
+              "name": "ICON",
+              "short": "ICON",
+              "t_min": 1.9,
+              "t_max": 6.0,
+              "precip_mm": 11.5,
+              "rainy_hours": "04:00–23:00"
+            },
+            "meteofrance_arpege_europe": {
+              "name": "ARPEGE",
+              "short": "ARPEGE",
+              "t_min": null,
+              "t_max": null,
+              "precip_mm": null,
+              "rainy_hours": null
+            },
+            "gfs_seamless": {
+              "name": "GFS",
+              "short": "GFS",
+              "t_min": 5.8,
+              "t_max": 7.4,
+              "precip_mm": 0.0,
+              "rainy_hours": null
+            }
+          },
+          "spread": {
+            "precip_min": 0.0,
+            "precip_max": 11.5,
+            "precip_spread": 11.5,
+            "t_max_min": 6.0,
+            "t_max_max": 9.0,
+            "t_min_min": 1.9,
+            "t_min_max": 5.8
+          }
         }
       ],
       "precip_archive": {
@@ -1330,7 +1339,7 @@
           },
           {
             "month": "2027-01",
-            "label": "01/2027",
+            "label": "Oca 2027",
             "total_mm": 0.0,
             "rainy_days": 0
           }
@@ -1485,26 +1494,9 @@
       "elevation": 1015,
       "lat": 38.7111,
       "lon": 31.0486,
-      "consensus_pct": 93,
+      "consensus_pct": 76,
       "rainy_hours": [],
       "daily": [
-        {
-          "date": "31.12 (Thu)",
-          "icon": "🥶",
-          "t_min": -3,
-          "t_max": 6,
-          "total_precip": 0.0,
-          "total_snow": 0.0,
-          "rain_window": null,
-          "card_lines": [
-            "Yağışsız"
-          ],
-          "card_type": "DRY",
-          "max_wind": 5,
-          "max_gust": 12,
-          "wind_dir_short": "D",
-          "min_freezing_m": 867
-        },
         {
           "date": "01.01 (Fri)",
           "icon": "🥶",
@@ -1572,23 +1564,26 @@
           "max_gust": 24,
           "wind_dir_short": "D",
           "min_freezing_m": 1877
+        },
+        {
+          "date": "05.01 (Tue)",
+          "icon": "🌧",
+          "t_min": 5,
+          "t_max": 7,
+          "total_precip": 6.1,
+          "total_snow": 0.1,
+          "rain_window": "04:00–23:00",
+          "card_lines": [
+            "Yağmur 5.9mm (04:00-23:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 13,
+          "max_gust": 27,
+          "wind_dir_short": "D",
+          "min_freezing_m": 1853
         }
       ],
       "hourly_48h": [
-        {
-          "time": "23:00",
-          "day": "31.12",
-          "temp": 0.7,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "D",
-          "phase": "NONE",
-          "feels_like": 0.7,
-          "humidity": 65,
-          "dew_point": -5.1,
-          "gust": 8
-        },
         {
           "time": "00:00",
           "day": "01.01",
@@ -2246,6 +2241,20 @@
           "humidity": 85,
           "dew_point": 0.8,
           "gust": 8
+        },
+        {
+          "time": "23:00",
+          "day": "02.01",
+          "temp": 2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE",
+          "feels_like": 2.6,
+          "humidity": 87,
+          "dew_point": 0.7,
+          "gust": 8
         }
       ],
       "precip_stats": {
@@ -2295,12 +2304,16 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Bolvadin'de önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>5–12 km/s</b>) ve değişken yönlü. <b>04.01 (Pzt)</b> günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-2.6°C</b>), en ılıman günü ise <b>01.01 (Cum)</b> (<b>9.9°C</b>). <b>01.01 (Cum)</b> gündüz <b>3.7°C</b> ısınma var.\n🧭 <b>Basınç (1015 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.9 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1026.0 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1015.2 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>31.12 (Per)</b> sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.6°C</b>.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 (Pzt)</b> günü yaklaşık <b>0.7 mm</b> yağış bekleniyor. Hafif yağmur geçişleri bekleniyor.",
+      "synoptic_html": "📌 <b>Özet:</b> Bolvadin'de önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–13 km/s</b>) ve değişken yönlü. <b>05.01</b> (Sal) günü zaman zaman <b>27 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-0.9°C</b> / <b>9.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01</b> (Pzt) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01</b> (Sal) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1015 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1018.1 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1015 m</b> rakımda yüzey basıncı <b>899.7 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.9 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.8 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.9°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.7 mm</b> yağış bekleniyor; AIFS ve ARPEGE yağış beklerken IFS, ICON ve GFS kuru kalıyor (<b>0.0–2.7 mm</b>). <b>05.01</b> (Sal) günü yaklaşık <b>6.1 mm</b> yağış bekleniyor; yağış miktarında modeller <b>2.0–12.6 mm</b> aralığında ayrışıyor. Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Bolvadin'de önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Bolvadin'de önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
         "badges": [
           {
             "label": "Don riski",
+            "severity": "warn"
+          },
+          {
+            "label": "Alçak basınç",
             "severity": "warn"
           }
         ],
@@ -2310,45 +2323,45 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde genellikle hafif (<b>5–12 km/s</b>) ve değişken yönlü. <b>04.01 (Pzt)</b> günü zaman zaman <b>24 km/s</b>&#x27;ye kadar esebilir."
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–13 km/s</b>) ve değişken yönlü. <b>05.01</b> (Sal) günü zaman zaman <b>27 km/s</b>&#x27;ye kadar esebilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "En soğuk nokta <b>31.12 (Per)</b> (<b>-2.6°C</b>), en ılıman günü ise <b>01.01 (Cum)</b> (<b>9.9°C</b>). <b>01.01 (Cum)</b> gündüz <b>3.7°C</b> ısınma var."
+            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-0.9°C</b> / <b>9.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01</b> (Pzt) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01</b> (Sal) sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1015 m)",
             "icon": "🧭",
-            "severity": "info",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.9 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1026.0 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1015.2 hPa</b>&#x27;ya geriliyor."
+            "severity": "warn",
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1018.1 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1015 m</b> rakımda yüzey basıncı <b>899.7 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.9 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.8 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>31.12 (Per)</b> sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) için de geçerli."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.6°C</b>."
+            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.9°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "info",
-            "html": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.7 mm</b> yağış bekleniyor. Hafif yağmur geçişleri bekleniyor."
+            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.7 mm</b> yağış bekleniyor; AIFS ve ARPEGE yağış beklerken IFS, ICON ve GFS kuru kalıyor (<b>0.0–2.7 mm</b>). <b>05.01</b> (Sal) günü yaklaşık <b>6.1 mm</b> yağış bekleniyor; yağış miktarında modeller <b>2.0–12.6 mm</b> aralığında ayrışıyor. Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 93,
+        "consensus_pct": 76,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -2372,23 +2385,28 @@
             "spread": "0.0–2.7"
           },
           {
-            "day": "31.12 (Per)",
-            "detail": "sıcaklık gündüz 4.8–7.4°C, gece -4.2–0.0°C",
-            "wet": [],
+            "day": "05.01 (Sal)",
+            "detail": "yağış 2.0–12.6 mm (yağışlı: IFS, AIFS, ICON, GFS; kuru: yok); sıcaklık gündüz 6.0–8.4°C, gece 4.0–7.1°C",
+            "wet": [
+              "IFS",
+              "AIFS",
+              "ICON",
+              "GFS"
+            ],
             "dry": [],
-            "spread": null
+            "spread": "2.0–12.6"
           }
         ],
         "pressure": {
-          "text": "beş günde deniz seviyesi basıncı <b>1026.0 hPa</b>'dan <b>1015.2 hPa</b>'ya iniyor (<b>10.8 hPa</b> düşüş). Beş günün en yüksek <b>1026.0 hPa</b> (<b>31.12 (Per)</b>), en düşük deniz seviyesi basıncı <b>1015.2 hPa</b> (<b>04.01 (Pzt)</b>).",
+          "text": "beş günde deniz seviyesi basıncı <b>1021.9 hPa</b>'dan <b>1011.8 hPa</b>'ya iniyor (<b>10.1 hPa</b> düşüş). Beş günün en yüksek <b>1021.9 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1011.8 hPa</b> (<b>05.01 (Sal)</b>).",
           "kind": "fall",
-          "msl_min": 1015.2,
-          "msl_max": 1026.0,
-          "msl_min_day": "04.01 (Pzt)",
-          "msl_max_day": "31.12 (Per)",
+          "msl_min": 1011.8,
+          "msl_max": 1021.9,
+          "msl_min_day": "05.01 (Sal)",
+          "msl_max_day": "01.01 (Cum)",
           "mid_trough": false,
           "mid_ridge": false,
-          "dp_msl": -10.8
+          "dp_msl": -10.1
         },
         "ai_assisted": true
       },
@@ -2415,61 +2433,6 @@
         }
       },
       "model_breakdown": [
-        {
-          "date": "31.12 (Per)",
-          "iso_date": "2026-12-31",
-          "models": {
-            "ecmwf_ifs025": {
-              "name": "ECMWF IFS",
-              "short": "IFS",
-              "t_min": -2.2,
-              "t_max": 7.0,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "ecmwf_aifs025": {
-              "name": "ECMWF AIFS",
-              "short": "AIFS",
-              "t_min": -3.8,
-              "t_max": 7.4,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "icon_seamless": {
-              "name": "ICON",
-              "short": "ICON",
-              "t_min": -3.5,
-              "t_max": 4.8,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "meteofrance_arpege_europe": {
-              "name": "ARPEGE",
-              "short": "ARPEGE",
-              "t_min": -4.2,
-              "t_max": 5.0,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "gfs_seamless": {
-              "name": "GFS",
-              "short": "GFS",
-              "t_min": 0.0,
-              "t_max": 6.0,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            }
-          },
-          "spread": {
-            "precip_min": 0.0,
-            "precip_max": 0.0,
-            "precip_spread": 0.0,
-            "t_max_min": 4.8,
-            "t_max_max": 7.4,
-            "t_min_min": -4.2,
-            "t_min_max": 0.0
-          }
-        },
         {
           "date": "01.01 (Cum)",
           "iso_date": "2027-01-01",
@@ -2689,6 +2652,61 @@
             "t_min_min": -0.1,
             "t_min_max": 3.0
           }
+        },
+        {
+          "date": "05.01 (Sal)",
+          "iso_date": "2027-01-05",
+          "models": {
+            "ecmwf_ifs025": {
+              "name": "ECMWF IFS",
+              "short": "IFS",
+              "t_min": 4.0,
+              "t_max": 8.4,
+              "precip_mm": 2.2,
+              "rainy_hours": "07:00–23:00"
+            },
+            "ecmwf_aifs025": {
+              "name": "ECMWF AIFS",
+              "short": "AIFS",
+              "t_min": 4.3,
+              "t_max": 6.5,
+              "precip_mm": 11.1,
+              "rainy_hours": "00:00–23:00"
+            },
+            "icon_seamless": {
+              "name": "ICON",
+              "short": "ICON",
+              "t_min": 4.5,
+              "t_max": 6.0,
+              "precip_mm": 12.6,
+              "rainy_hours": "04:00–23:00"
+            },
+            "meteofrance_arpege_europe": {
+              "name": "ARPEGE",
+              "short": "ARPEGE",
+              "t_min": null,
+              "t_max": null,
+              "precip_mm": null,
+              "rainy_hours": null
+            },
+            "gfs_seamless": {
+              "name": "GFS",
+              "short": "GFS",
+              "t_min": 7.1,
+              "t_max": 7.9,
+              "precip_mm": 2.0,
+              "rainy_hours": "03:00–18:00"
+            }
+          },
+          "spread": {
+            "precip_min": 2.0,
+            "precip_max": 12.6,
+            "precip_spread": 10.6,
+            "t_max_min": 6.0,
+            "t_max_max": 8.4,
+            "t_min_min": 4.0,
+            "t_min_max": 7.1
+          }
         }
       ],
       "precip_archive": {
@@ -2707,7 +2725,7 @@
           },
           {
             "month": "2027-01",
-            "label": "01/2027",
+            "label": "Oca 2027",
             "total_mm": 0.0,
             "rainy_days": 0
           }
@@ -2862,30 +2880,13 @@
       "elevation": 1060,
       "lat": 38.9831,
       "lon": 30.925,
-      "consensus_pct": 98,
+      "consensus_pct": 78,
       "rainy_hours": [],
       "daily": [
         {
-          "date": "31.12 (Thu)",
-          "icon": "🥶",
-          "t_min": -3,
-          "t_max": 7,
-          "total_precip": 0.0,
-          "total_snow": 0.0,
-          "rain_window": null,
-          "card_lines": [
-            "Yağışsız"
-          ],
-          "card_type": "DRY",
-          "max_wind": 7,
-          "max_gust": 13,
-          "wind_dir_short": "G",
-          "min_freezing_m": 893
-        },
-        {
           "date": "01.01 (Fri)",
           "icon": "🥶",
-          "t_min": -1,
+          "t_min": -2,
           "t_max": 10,
           "total_precip": 0.0,
           "total_snow": 0.0,
@@ -2949,23 +2950,26 @@
           "max_gust": 32,
           "wind_dir_short": "G",
           "min_freezing_m": 1997
+        },
+        {
+          "date": "05.01 (Tue)",
+          "icon": "🌧",
+          "t_min": 4,
+          "t_max": 7,
+          "total_precip": 6.0,
+          "total_snow": 0.0,
+          "rain_window": "04:00–23:00",
+          "card_lines": [
+            "Yağmur 5.8mm (04:00-23:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 10,
+          "max_gust": 20,
+          "wind_dir_short": "GD",
+          "min_freezing_m": 1800
         }
       ],
       "hourly_48h": [
-        {
-          "time": "23:00",
-          "day": "31.12",
-          "temp": 0.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 7,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": -2.4,
-          "humidity": 69,
-          "dew_point": -5.0,
-          "gust": 13
-        },
         {
           "time": "00:00",
           "day": "01.01",
@@ -3623,6 +3627,20 @@
           "humidity": 85,
           "dew_point": 2.1,
           "gust": 27
+        },
+        {
+          "time": "23:00",
+          "day": "02.01",
+          "temp": 4.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 13,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 1.2,
+          "humidity": 85,
+          "dew_point": 1.9,
+          "gust": 26
         }
       ],
       "precip_stats": {
@@ -3672,9 +3690,9 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Bayat'ta önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–21 km/s</b>), <b>01.01 (Cum)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>, hamleler <b>42 km/s</b>.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-2.5°C</b>). En ılıman gün <b>03.01 (Paz)</b> (<b>9.9°C</b>).\n🧭 <b>Basınç (1060 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.2 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.7 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>31.12 (Per)</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.5°C</b>.\n☀️ <b>Cephe & Yağış:</b> Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu.",
+      "synoptic_html": "📌 <b>Özet:</b> Bayat'ta önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>10–21 km/s</b>) <b>01.01</b> (Cum) civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01</b> (Cmt) günü <b>21 km/s</b>. Hamleler <b>02.01</b> (Cmt) günü <b>42 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-0.7°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>9.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.3°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1060 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.5 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1060 m</b> rakımda yüzey basıncı <b>894.7 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.7 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı geçit hattında pus ve gizli buzlanma görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.7°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>6.0 mm</b> yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.0–15.9 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Bayat'ta önümüzdeki 5 gün yağış beklenmiyor. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Bayat'ta önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
         "badges": [
           {
             "label": "Don riski",
@@ -3687,45 +3705,45 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–21 km/s</b>), <b>01.01 (Cum)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>, hamleler <b>42 km/s</b>."
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>10–21 km/s</b>) <b>01.01</b> (Cum) civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01</b> (Cmt) günü <b>21 km/s</b>. Hamleler <b>02.01</b> (Cmt) günü <b>42 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "En soğuk nokta <b>31.12 (Per)</b> (<b>-2.5°C</b>). En ılıman gün <b>03.01 (Paz)</b> (<b>9.9°C</b>)."
+            "html": "5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-0.7°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>9.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.3°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1060 m)",
             "icon": "🧭",
             "severity": "info",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.2 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.7 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.5 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1060 m</b> rakımda yüzey basıncı <b>894.7 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.7 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>31.12 (Per)</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı geçit hattında pus ve gizli buzlanma görülebilir."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "<b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.5°C</b>."
+            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.7°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
-            "icon": "☀️",
+            "icon": "🌧",
             "severity": "info",
-            "html": "Önümüzdeki 5 günde kayda değer bir yağış beklenmiyor; hava genel olarak açık veya az bulutlu."
+            "html": "<b>05.01</b> (Sal) günü yaklaşık <b>6.0 mm</b> yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.0–15.9 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 98,
+        "consensus_pct": 78,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -3735,23 +3753,29 @@
             "spread": null
           },
           {
-            "day": "31.12 (Per)",
-            "detail": "sıcaklık gündüz 6.5–7.9°C, gece -4.2–0.2°C",
-            "wet": [],
-            "dry": [],
-            "spread": null
+            "day": "05.01 (Sal)",
+            "detail": "yağış 0.0–15.9 mm (yağışlı: IFS, AIFS, ICON; kuru: GFS)",
+            "wet": [
+              "IFS",
+              "AIFS",
+              "ICON"
+            ],
+            "dry": [
+              "GFS"
+            ],
+            "spread": "0.0–15.9"
           }
         ],
         "pressure": {
-          "text": "beş günde deniz seviyesi basıncı <b>1025.3 hPa</b>'dan <b>1014.7 hPa</b>'ya iniyor (<b>10.6 hPa</b> düşüş). Beş günün en yüksek <b>1025.3 hPa</b> (<b>31.12 (Per)</b>), en düşük deniz seviyesi basıncı <b>1014.7 hPa</b> (<b>04.01 (Pzt)</b>).",
+          "text": "beş günde deniz seviyesi basıncı <b>1021.2 hPa</b>'dan <b>1011.7 hPa</b>'ya iniyor (<b>9.5 hPa</b> düşüş). Beş günün en yüksek <b>1021.2 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1011.7 hPa</b> (<b>05.01 (Sal)</b>).",
           "kind": "fall",
-          "msl_min": 1014.7,
-          "msl_max": 1025.3,
-          "msl_min_day": "04.01 (Pzt)",
-          "msl_max_day": "31.12 (Per)",
+          "msl_min": 1011.7,
+          "msl_max": 1021.2,
+          "msl_min_day": "05.01 (Sal)",
+          "msl_max_day": "01.01 (Cum)",
           "mid_trough": false,
           "mid_ridge": false,
-          "dp_msl": -10.6
+          "dp_msl": -9.5
         },
         "ai_assisted": true
       },
@@ -3769,7 +3793,7 @@
           "detail": "Zayıf rüzgar ve açık gökyüzü nedeniyle görüş mesafesinde azalma olabilir."
         }
       ],
-      "feels_like": -7.8,
+      "feels_like": -7.5,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
@@ -3791,61 +3815,6 @@
         }
       },
       "model_breakdown": [
-        {
-          "date": "31.12 (Per)",
-          "iso_date": "2026-12-31",
-          "models": {
-            "ecmwf_ifs025": {
-              "name": "ECMWF IFS",
-              "short": "IFS",
-              "t_min": -2.0,
-              "t_max": 7.9,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "ecmwf_aifs025": {
-              "name": "ECMWF AIFS",
-              "short": "AIFS",
-              "t_min": -3.3,
-              "t_max": 7.1,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "icon_seamless": {
-              "name": "ICON",
-              "short": "ICON",
-              "t_min": -4.2,
-              "t_max": 6.5,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "meteofrance_arpege_europe": {
-              "name": "ARPEGE",
-              "short": "ARPEGE",
-              "t_min": -3.0,
-              "t_max": 7.9,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "gfs_seamless": {
-              "name": "GFS",
-              "short": "GFS",
-              "t_min": 0.2,
-              "t_max": 6.9,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            }
-          },
-          "spread": {
-            "precip_min": 0.0,
-            "precip_max": 0.0,
-            "precip_spread": 0.0,
-            "t_max_min": 6.5,
-            "t_max_max": 7.9,
-            "t_min_min": -4.2,
-            "t_min_max": 0.2
-          }
-        },
         {
           "date": "01.01 (Cum)",
           "iso_date": "2027-01-01",
@@ -4065,6 +4034,61 @@
             "t_min_min": 0.9,
             "t_min_max": 2.9
           }
+        },
+        {
+          "date": "05.01 (Sal)",
+          "iso_date": "2027-01-05",
+          "models": {
+            "ecmwf_ifs025": {
+              "name": "ECMWF IFS",
+              "short": "IFS",
+              "t_min": 4.0,
+              "t_max": 8.4,
+              "precip_mm": 1.3,
+              "rainy_hours": "22:00–23:00"
+            },
+            "ecmwf_aifs025": {
+              "name": "ECMWF AIFS",
+              "short": "AIFS",
+              "t_min": 4.1,
+              "t_max": 6.3,
+              "precip_mm": 9.9,
+              "rainy_hours": "00:00–23:00"
+            },
+            "icon_seamless": {
+              "name": "ICON",
+              "short": "ICON",
+              "t_min": 4.1,
+              "t_max": 5.2,
+              "precip_mm": 15.9,
+              "rainy_hours": "01:00–23:00"
+            },
+            "meteofrance_arpege_europe": {
+              "name": "ARPEGE",
+              "short": "ARPEGE",
+              "t_min": null,
+              "t_max": null,
+              "precip_mm": null,
+              "rainy_hours": null
+            },
+            "gfs_seamless": {
+              "name": "GFS",
+              "short": "GFS",
+              "t_min": 5.9,
+              "t_max": 6.6,
+              "precip_mm": 0.0,
+              "rainy_hours": null
+            }
+          },
+          "spread": {
+            "precip_min": 0.0,
+            "precip_max": 15.9,
+            "precip_spread": 15.9,
+            "t_max_min": 5.2,
+            "t_max_max": 8.4,
+            "t_min_min": 4.0,
+            "t_min_max": 5.9
+          }
         }
       ],
       "precip_archive": {
@@ -4083,7 +4107,7 @@
           },
           {
             "month": "2027-01",
-            "label": "01/2027",
+            "label": "Oca 2027",
             "total_mm": 0.0,
             "rainy_days": 0
           }
@@ -4238,26 +4262,9 @@
       "elevation": 1150,
       "lat": 38.8898,
       "lon": 31.0643,
-      "consensus_pct": 97,
+      "consensus_pct": 78,
       "rainy_hours": [],
       "daily": [
-        {
-          "date": "31.12 (Thu)",
-          "icon": "🥶",
-          "t_min": -2,
-          "t_max": 7,
-          "total_precip": 0.0,
-          "total_snow": 0.0,
-          "rain_window": null,
-          "card_lines": [
-            "Yağışsız"
-          ],
-          "card_type": "DRY",
-          "max_wind": 8,
-          "max_gust": 16,
-          "wind_dir_short": "G",
-          "min_freezing_m": 1080
-        },
         {
           "date": "01.01 (Fri)",
           "icon": "🥶",
@@ -4325,23 +4332,26 @@
           "max_gust": 28,
           "wind_dir_short": "G",
           "min_freezing_m": 1957
+        },
+        {
+          "date": "05.01 (Tue)",
+          "icon": "🌨",
+          "t_min": 4,
+          "t_max": 6,
+          "total_precip": 6.0,
+          "total_snow": 0.2,
+          "rain_window": "04:00–23:00",
+          "card_lines": [
+            "Yağmur 5.8mm (04:00-23:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 11,
+          "max_gust": 25,
+          "wind_dir_short": "GD",
+          "min_freezing_m": 1820
         }
       ],
       "hourly_48h": [
-        {
-          "time": "23:00",
-          "day": "31.12",
-          "temp": 0.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 8,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": -2.5,
-          "humidity": 64,
-          "dew_point": -5.9,
-          "gust": 16
-        },
         {
           "time": "00:00",
           "day": "01.01",
@@ -4999,6 +5009,20 @@
           "humidity": 83,
           "dew_point": 1.5,
           "gust": 30
+        },
+        {
+          "time": "23:00",
+          "day": "02.01",
+          "temp": 4.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 14,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 0.7,
+          "humidity": 83,
+          "dew_point": 1.4,
+          "gust": 30
         }
       ],
       "precip_stats": {
@@ -5048,9 +5072,9 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Kemerkaya'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>8–21 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>, hamleler <b>42 km/s</b>.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-2.4°C</b>). En ılıman gün <b>03.01 (Paz)</b> (<b>9.1°C</b>).\n🧭 <b>Basınç (1150 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.1 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.6 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Ortalama nem <b>%71</b> (en yüksek <b>%89</b>); yoğun sis beklenmiyor.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.4°C</b>.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 (Pzt)</b> günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. Hafif yağmur geçişleri bekleniyor.",
+      "synoptic_html": "📌 <b>Özet:</b> Kemerkaya'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>11–21 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01</b> (Cmt) günü <b>21 km/s</b>. Hamleler <b>02.01</b> (Cmt) günü <b>42 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-0.1°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>9.1°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>9.0°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1150 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.4 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1150 m</b> rakımda yüzey basıncı <b>884.8 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.6 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı yamaçlarda sabah kırağısı görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.1°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>6.0 mm</b> yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.2–15.8 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Kemerkaya'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Kemerkaya'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
         "badges": [
           {
             "label": "Don riski",
@@ -5063,45 +5087,45 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>8–21 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>, hamleler <b>42 km/s</b>."
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>11–21 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01</b> (Cmt) günü <b>21 km/s</b>. Hamleler <b>02.01</b> (Cmt) günü <b>42 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "En soğuk nokta <b>31.12 (Per)</b> (<b>-2.4°C</b>). En ılıman gün <b>03.01 (Paz)</b> (<b>9.1°C</b>)."
+            "html": "5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-0.1°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>9.1°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>9.0°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1150 m)",
             "icon": "🧭",
             "severity": "info",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.1 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1014.6 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.4 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1150 m</b> rakımda yüzey basıncı <b>884.8 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.6 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Ortalama nem <b>%71</b> (en yüksek <b>%89</b>); yoğun sis beklenmiyor."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı yamaçlarda sabah kırağısı görülebilir."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "Çiğ noktası <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b> ve <b>01.01 (Cum)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-2.4°C</b>."
+            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.1°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "info",
-            "html": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. Hafif yağmur geçişleri bekleniyor."
+            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>6.0 mm</b> yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.2–15.8 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 97,
+        "consensus_pct": 78,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -5111,23 +5135,29 @@
             "spread": null
           },
           {
-            "day": "31.12 (Per)",
-            "detail": "sıcaklık gündüz 5.6–7.4°C, gece -3.8–-0.3°C",
-            "wet": [],
-            "dry": [],
-            "spread": null
+            "day": "05.01 (Sal)",
+            "detail": "yağış 0.2–15.8 mm (yağışlı: IFS, AIFS, ICON; kuru: GFS)",
+            "wet": [
+              "IFS",
+              "AIFS",
+              "ICON"
+            ],
+            "dry": [
+              "GFS"
+            ],
+            "spread": "0.2–15.8"
           }
         ],
         "pressure": {
-          "text": "beş günde deniz seviyesi basıncı <b>1025.1 hPa</b>'dan <b>1014.6 hPa</b>'ya iniyor (<b>10.5 hPa</b> düşüş). Beş günün en yüksek <b>1025.1 hPa</b> (<b>31.12 (Per)</b>), en düşük deniz seviyesi basıncı <b>1014.6 hPa</b> (<b>04.01 (Pzt)</b>).",
+          "text": "beş günde deniz seviyesi basıncı <b>1021.1 hPa</b>'dan <b>1011.6 hPa</b>'ya iniyor (<b>9.5 hPa</b> düşüş). Beş günün en yüksek <b>1021.1 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1011.6 hPa</b> (<b>05.01 (Sal)</b>).",
           "kind": "fall",
-          "msl_min": 1014.6,
-          "msl_max": 1025.1,
-          "msl_min_day": "04.01 (Pzt)",
-          "msl_max_day": "31.12 (Per)",
+          "msl_min": 1011.6,
+          "msl_max": 1021.1,
+          "msl_min_day": "05.01 (Sal)",
+          "msl_max_day": "01.01 (Cum)",
           "mid_trough": false,
           "mid_ridge": false,
-          "dp_msl": -10.5
+          "dp_msl": -9.5
         },
         "ai_assisted": true
       },
@@ -5147,61 +5177,6 @@
         }
       },
       "model_breakdown": [
-        {
-          "date": "31.12 (Per)",
-          "iso_date": "2026-12-31",
-          "models": {
-            "ecmwf_ifs025": {
-              "name": "ECMWF IFS",
-              "short": "IFS",
-              "t_min": -2.5,
-              "t_max": 7.4,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "ecmwf_aifs025": {
-              "name": "ECMWF AIFS",
-              "short": "AIFS",
-              "t_min": -3.8,
-              "t_max": 6.6,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "icon_seamless": {
-              "name": "ICON",
-              "short": "ICON",
-              "t_min": -2.1,
-              "t_max": 5.6,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "meteofrance_arpege_europe": {
-              "name": "ARPEGE",
-              "short": "ARPEGE",
-              "t_min": -3.0,
-              "t_max": 6.6,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "gfs_seamless": {
-              "name": "GFS",
-              "short": "GFS",
-              "t_min": -0.3,
-              "t_max": 6.0,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            }
-          },
-          "spread": {
-            "precip_min": 0.0,
-            "precip_max": 0.0,
-            "precip_spread": 0.0,
-            "t_max_min": 5.6,
-            "t_max_max": 7.4,
-            "t_min_min": -3.8,
-            "t_min_max": -0.3
-          }
-        },
         {
           "date": "01.01 (Cum)",
           "iso_date": "2027-01-01",
@@ -5421,6 +5396,61 @@
             "t_min_min": 0.4,
             "t_min_max": 2.4
           }
+        },
+        {
+          "date": "05.01 (Sal)",
+          "iso_date": "2027-01-05",
+          "models": {
+            "ecmwf_ifs025": {
+              "name": "ECMWF IFS",
+              "short": "IFS",
+              "t_min": 3.4,
+              "t_max": 7.8,
+              "precip_mm": 1.3,
+              "rainy_hours": "22:00–23:00"
+            },
+            "ecmwf_aifs025": {
+              "name": "ECMWF AIFS",
+              "short": "AIFS",
+              "t_min": 3.6,
+              "t_max": 5.8,
+              "precip_mm": 9.9,
+              "rainy_hours": "00:00–23:00"
+            },
+            "icon_seamless": {
+              "name": "ICON",
+              "short": "ICON",
+              "t_min": 3.8,
+              "t_max": 5.5,
+              "precip_mm": 15.8,
+              "rainy_hours": "04:00–23:00"
+            },
+            "meteofrance_arpege_europe": {
+              "name": "ARPEGE",
+              "short": "ARPEGE",
+              "t_min": null,
+              "t_max": null,
+              "precip_mm": null,
+              "rainy_hours": null
+            },
+            "gfs_seamless": {
+              "name": "GFS",
+              "short": "GFS",
+              "t_min": 5.1,
+              "t_max": 6.0,
+              "precip_mm": 0.2,
+              "rainy_hours": "04:00–11:00"
+            }
+          },
+          "spread": {
+            "precip_min": 0.2,
+            "precip_max": 15.8,
+            "precip_spread": 15.6,
+            "t_max_min": 5.5,
+            "t_max_max": 7.8,
+            "t_min_min": 3.4,
+            "t_min_max": 5.1
+          }
         }
       ],
       "precip_archive": {
@@ -5439,7 +5469,7 @@
           },
           {
             "month": "2027-01",
-            "label": "01/2027",
+            "label": "Oca 2027",
             "total_mm": 0.0,
             "rainy_days": 0
           }
@@ -5594,26 +5624,9 @@
       "elevation": 1350,
       "lat": 38.8612,
       "lon": 31.072,
-      "consensus_pct": 97,
+      "consensus_pct": 78,
       "rainy_hours": [],
       "daily": [
-        {
-          "date": "31.12 (Thu)",
-          "icon": "🥶",
-          "t_min": -4,
-          "t_max": 5,
-          "total_precip": 0.0,
-          "total_snow": 0.0,
-          "rain_window": null,
-          "card_lines": [
-            "Yağışsız"
-          ],
-          "card_type": "DRY",
-          "max_wind": 5,
-          "max_gust": 11,
-          "wind_dir_short": "GD",
-          "min_freezing_m": 1143
-        },
         {
           "date": "01.01 (Fri)",
           "icon": "🥶",
@@ -5681,23 +5694,26 @@
           "max_gust": 28,
           "wind_dir_short": "GD",
           "min_freezing_m": 1897
+        },
+        {
+          "date": "05.01 (Tue)",
+          "icon": "🌧",
+          "t_min": 3,
+          "t_max": 5,
+          "total_precip": 6.3,
+          "total_snow": 0.0,
+          "rain_window": "04:00–23:00",
+          "card_lines": [
+            "Yağmur 6.1mm (04:00-23:00)"
+          ],
+          "card_type": "RAIN",
+          "max_wind": 13,
+          "max_gust": 31,
+          "wind_dir_short": "GD",
+          "min_freezing_m": 1823
         }
       ],
       "hourly_48h": [
-        {
-          "time": "23:00",
-          "day": "31.12",
-          "temp": -1.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "GD",
-          "phase": "NONE",
-          "feels_like": -3.0,
-          "humidity": 63,
-          "dew_point": -7.2,
-          "gust": 10
-        },
         {
           "time": "00:00",
           "day": "01.01",
@@ -6355,22 +6371,31 @@
           "humidity": 83,
           "dew_point": -0.5,
           "gust": 16
+        },
+        {
+          "time": "23:00",
+          "day": "02.01",
+          "temp": 1.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 8,
+          "wind_dir": "GD",
+          "phase": "NONE",
+          "feels_like": -0.6,
+          "humidity": 85,
+          "dew_point": -0.6,
+          "gust": 15
         }
       ],
       "precip_stats": {
         "today_mm": 0.0,
         "today_forecast_mm": 0.0,
-        "week_mm": 5.2,
-        "week_rainy_days": 5,
-        "month_mm": 61.5,
-        "month_rainy_days": 18,
-        "month_name": "12/2026",
+        "week_mm": 5.0,
+        "week_rainy_days": 4,
+        "month_mm": 0.0,
+        "month_rainy_days": 0,
+        "month_name": "01/2027",
         "last_7_days": [
-          {
-            "date": "25.12",
-            "mm": 0.2,
-            "is_today": false
-          },
           {
             "date": "26.12",
             "mm": 0.3,
@@ -6399,17 +6424,26 @@
           {
             "date": "31.12",
             "mm": 0.0,
+            "is_today": false
+          },
+          {
+            "date": "01.01",
+            "mm": 0.0,
             "is_today": true
           }
         ],
         "source": "Radar/Grid"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Avdan'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (<b>5–16 km/s</b>) ve Güneydoğu yönlü. <b>04.01 (Pzt)</b> günü zaman zaman <b>28 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>31.12 (Per)</b> (<b>-3.9°C</b>), en ılıman günü ise <b>01.01 (Cum)</b> (<b>7.6°C</b>).\n🧭 <b>Basınç (1350 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1020.6 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1015.0 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> Çiğ noktası <b>02.01 (Cmt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b>, <b>01.01 (Cum)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-3.9°C</b>.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 (Pzt)</b> günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. Hafif yağmur geçişleri bekleniyor.",
+      "synoptic_html": "📌 <b>Özet:</b> Avdan'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>13–16 km/s</b>); hakim yön Güney (Kıble). Hamleler <b>05.01</b> (Sal) günü <b>31 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-1.8°C</b> / <b>7.6°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>9.4°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01</b> (Cmt) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01</b> (Paz) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1350 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.8 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1350 m</b> rakımda yüzey basıncı <b>863.3 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.7 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) geceleri don bekleniyor. En düşük sıcaklık <b>-1.8°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>6.3 mm</b> yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.2–14.4 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Avdan'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 31.12 Perşembe gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
+        "summary": "Avdan'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; genel olarak sakin bir hava hakim.",
         "badges": [
           {
             "label": "Don riski",
+            "severity": "warn"
+          },
+          {
+            "label": "Alçak basınç",
             "severity": "warn"
           }
         ],
@@ -6419,45 +6453,45 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde genellikle hafif-orta kuvvette (<b>5–16 km/s</b>) ve Güneydoğu yönlü. <b>04.01 (Pzt)</b> günü zaman zaman <b>28 km/s</b>&#x27;ye kadar esebilir."
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>13–16 km/s</b>); hakim yön Güney (Kıble). Hamleler <b>05.01</b> (Sal) günü <b>31 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "En soğuk nokta <b>31.12 (Per)</b> (<b>-3.9°C</b>), en ılıman günü ise <b>01.01 (Cum)</b> (<b>7.6°C</b>)."
+            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-1.8°C</b> / <b>7.6°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>9.4°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01</b> (Cmt) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01</b> (Paz) sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1350 m)",
             "icon": "🧭",
-            "severity": "info",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1020.6 hPa</b>. Önce <b>31.12 (Per)</b> günü <b>1025.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>04.01 (Pzt)</b> günü <b>1015.0 hPa</b>&#x27;ya geriliyor."
+            "severity": "warn",
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.8 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1350 m</b> rakımda yüzey basıncı <b>863.3 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.7 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> için de geçerli."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) için de geçerli."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "Çiğ noktası <b>02.01 (Cmt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir. <b>31.12 (Per)</b>, <b>01.01 (Cum)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-3.9°C</b>."
+            "html": "<b>01.01</b> (Cum), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) geceleri don bekleniyor. En düşük sıcaklık <b>-1.8°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "info",
-            "html": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. Hafif yağmur geçişleri bekleniyor."
+            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>6.3 mm</b> yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken GFS kuru kalıyor (<b>0.2–14.4 mm</b>). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 97,
+        "consensus_pct": 78,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -6481,23 +6515,29 @@
             "spread": null
           },
           {
-            "day": "31.12 (Per)",
-            "detail": "sıcaklık gündüz 3.8–5.3°C, gece -6.0–-1.6°C",
-            "wet": [],
-            "dry": [],
-            "spread": null
+            "day": "05.01 (Sal)",
+            "detail": "yağış 0.2–14.4 mm (yağışlı: IFS, AIFS, ICON; kuru: GFS)",
+            "wet": [
+              "IFS",
+              "AIFS",
+              "ICON"
+            ],
+            "dry": [
+              "GFS"
+            ],
+            "spread": "0.2–14.4"
           }
         ],
         "pressure": {
-          "text": "beş günde deniz seviyesi basıncı <b>1025.5 hPa</b>'dan <b>1015.0 hPa</b>'ya iniyor (<b>10.5 hPa</b> düşüş). Beş günün en yüksek <b>1025.5 hPa</b> (<b>31.12 (Per)</b>), en düşük deniz seviyesi basıncı <b>1015.0 hPa</b> (<b>04.01 (Pzt)</b>).",
+          "text": "beş günde deniz seviyesi basıncı <b>1021.5 hPa</b>'dan <b>1011.7 hPa</b>'ya iniyor (<b>9.8 hPa</b> düşüş). Beş günün en yüksek <b>1021.5 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1011.7 hPa</b> (<b>05.01 (Sal)</b>).",
           "kind": "fall",
-          "msl_min": 1015.0,
-          "msl_max": 1025.5,
-          "msl_min_day": "04.01 (Pzt)",
-          "msl_max_day": "31.12 (Per)",
+          "msl_min": 1011.7,
+          "msl_max": 1021.5,
+          "msl_min_day": "05.01 (Sal)",
+          "msl_max_day": "01.01 (Cum)",
           "mid_trough": false,
           "mid_ridge": false,
-          "dp_msl": -10.5
+          "dp_msl": -9.8
         },
         "ai_assisted": true
       },
@@ -6514,7 +6554,7 @@
         "frost": {
           "level": "hafif",
           "min_temp": -1.8,
-          "time_window": "31.12 23:00–09:00",
+          "time_window": "01.01 00:00–09:00",
           "guidance": "Hafif don/kırağı riski var (-1.8°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
         },
         "spray": {
@@ -6537,61 +6577,6 @@
         }
       },
       "model_breakdown": [
-        {
-          "date": "31.12 (Per)",
-          "iso_date": "2026-12-31",
-          "models": {
-            "ecmwf_ifs025": {
-              "name": "ECMWF IFS",
-              "short": "IFS",
-              "t_min": -4.4,
-              "t_max": 4.8,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "ecmwf_aifs025": {
-              "name": "ECMWF AIFS",
-              "short": "AIFS",
-              "t_min": -6.0,
-              "t_max": 5.2,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "icon_seamless": {
-              "name": "ICON",
-              "short": "ICON",
-              "t_min": -2.7,
-              "t_max": 3.8,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "meteofrance_arpege_europe": {
-              "name": "ARPEGE",
-              "short": "ARPEGE",
-              "t_min": -4.3,
-              "t_max": 5.3,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            },
-            "gfs_seamless": {
-              "name": "GFS",
-              "short": "GFS",
-              "t_min": -1.6,
-              "t_max": 4.7,
-              "precip_mm": 0.0,
-              "rainy_hours": null
-            }
-          },
-          "spread": {
-            "precip_min": 0.0,
-            "precip_max": 0.0,
-            "precip_spread": 0.0,
-            "t_max_min": 3.8,
-            "t_max_max": 5.3,
-            "t_min_min": -6.0,
-            "t_min_max": -1.6
-          }
-        },
         {
           "date": "01.01 (Cum)",
           "iso_date": "2027-01-01",
@@ -6811,6 +6796,61 @@
             "t_min_min": -1.8,
             "t_min_max": 0.9
           }
+        },
+        {
+          "date": "05.01 (Sal)",
+          "iso_date": "2027-01-05",
+          "models": {
+            "ecmwf_ifs025": {
+              "name": "ECMWF IFS",
+              "short": "IFS",
+              "t_min": 1.8,
+              "t_max": 6.2,
+              "precip_mm": 2.2,
+              "rainy_hours": "07:00–23:00"
+            },
+            "ecmwf_aifs025": {
+              "name": "ECMWF AIFS",
+              "short": "AIFS",
+              "t_min": 2.1,
+              "t_max": 4.3,
+              "precip_mm": 11.1,
+              "rainy_hours": "00:00–23:00"
+            },
+            "icon_seamless": {
+              "name": "ICON",
+              "short": "ICON",
+              "t_min": 2.5,
+              "t_max": 4.4,
+              "precip_mm": 14.4,
+              "rainy_hours": "04:00–23:00"
+            },
+            "meteofrance_arpege_europe": {
+              "name": "ARPEGE",
+              "short": "ARPEGE",
+              "t_min": null,
+              "t_max": null,
+              "precip_mm": null,
+              "rainy_hours": null
+            },
+            "gfs_seamless": {
+              "name": "GFS",
+              "short": "GFS",
+              "t_min": 3.8,
+              "t_max": 4.7,
+              "precip_mm": 0.2,
+              "rainy_hours": "04:00–11:00"
+            }
+          },
+          "spread": {
+            "precip_min": 0.2,
+            "precip_max": 14.4,
+            "precip_spread": 14.2,
+            "t_max_min": 4.3,
+            "t_max_max": 6.2,
+            "t_min_min": 1.8,
+            "t_min_max": 3.8
+          }
         }
       ],
       "precip_archive": {
@@ -6826,6 +6866,12 @@
             "label": "Ara 2026",
             "total_mm": 61.5,
             "rainy_days": 18
+          },
+          {
+            "month": "2027-01",
+            "label": "Oca 2027",
+            "total_mm": 0.0,
+            "rainy_days": 0
           }
         ],
         "top_rainy_days": [
@@ -6851,10 +6897,6 @@
           }
         ],
         "recent_days": [
-          {
-            "date": "2026-12-02",
-            "mm": 2.0
-          },
           {
             "date": "2026-12-03",
             "mm": 1.5
@@ -6970,14 +7012,18 @@
           {
             "date": "2026-12-31",
             "mm": 0.0
+          },
+          {
+            "date": "2027-01-01",
+            "mm": 0.0
           }
         ]
       }
     }
   },
   "model_scorecard": {
-    "updated_at": "31.12.2026 23:58",
-    "updated_iso": "2026-12-31T23:58:56.017473+03:00",
+    "updated_at": "01.01.2027 00:54",
+    "updated_iso": "2027-01-01T00:54:29.126032+03:00",
     "window_days": 30,
     "retention_days": 90,
     "ready_for_weighting": true,
@@ -6985,9 +7031,9 @@
     "min_precip_days": 5,
     "status": "Hazır",
     "progress": {
-      "temp_n": 109,
+      "temp_n": 110,
       "temp_target": 24,
-      "precip_n": 20,
+      "precip_n": 24,
       "precip_target": 5
     },
     "models": [
@@ -7016,18 +7062,18 @@
       "ready_for_weighting": true,
       "models": [
         {
-          "temp_mae": 1.07,
-          "temp_bias": -0.33,
-          "temp_n": 488,
-          "precip_mae": 0.78,
-          "precip_bias": -0.2,
-          "rain_hit_rate": 85.0,
-          "precip_n": 20,
-          "wind_mae": 8.77,
-          "wind_n": 366,
-          "composite_score": 0.4965,
-          "accuracy_pct": 49.6,
-          "suggested_weight_pct": 21.1,
+          "temp_mae": 1.08,
+          "temp_bias": -0.31,
+          "temp_n": 492,
+          "precip_mae": 0.67,
+          "precip_bias": -0.18,
+          "rain_hit_rate": 83.3,
+          "precip_n": 24,
+          "wind_mae": 8.75,
+          "wind_n": 369,
+          "composite_score": 0.5059,
+          "accuracy_pct": 50.6,
+          "suggested_weight_pct": 20.8,
           "status": "Hazır",
           "ready": true,
           "id": "meteofrance_arpege_europe",
@@ -7037,16 +7083,16 @@
         {
           "temp_mae": 1.0,
           "temp_bias": -0.36,
-          "temp_n": 488,
-          "precip_mae": 0.92,
-          "precip_bias": -0.62,
+          "temp_n": 492,
+          "precip_mae": 0.78,
+          "precip_bias": -0.53,
           "rain_hit_rate": 75.0,
-          "precip_n": 20,
+          "precip_n": 24,
           "wind_mae": 9.71,
-          "wind_n": 366,
-          "composite_score": 0.4795,
-          "accuracy_pct": 48.0,
-          "suggested_weight_pct": 20.3,
+          "wind_n": 369,
+          "composite_score": 0.4923,
+          "accuracy_pct": 49.2,
+          "suggested_weight_pct": 20.4,
           "status": "Hazır",
           "ready": true,
           "id": "icon_seamless",
@@ -7054,17 +7100,17 @@
           "rank": 2
         },
         {
-          "temp_mae": 1.1,
-          "temp_bias": 0.55,
-          "temp_n": 488,
-          "precip_mae": 0.88,
-          "precip_bias": -0.37,
-          "rain_hit_rate": 80.0,
-          "precip_n": 20,
-          "wind_mae": 8.85,
-          "wind_n": 366,
-          "composite_score": 0.4787,
-          "accuracy_pct": 47.9,
+          "temp_mae": 1.12,
+          "temp_bias": 0.57,
+          "temp_n": 492,
+          "precip_mae": 0.74,
+          "precip_bias": -0.32,
+          "rain_hit_rate": 79.2,
+          "precip_n": 24,
+          "wind_mae": 8.83,
+          "wind_n": 369,
+          "composite_score": 0.4895,
+          "accuracy_pct": 48.9,
           "suggested_weight_pct": 20.3,
           "status": "Hazır",
           "ready": true,
@@ -7073,17 +7119,17 @@
           "rank": 3
         },
         {
-          "temp_mae": 1.05,
-          "temp_bias": -0.37,
-          "temp_n": 488,
-          "precip_mae": 1.11,
-          "precip_bias": 0.94,
-          "rain_hit_rate": 85.0,
-          "precip_n": 20,
-          "wind_mae": 9.68,
-          "wind_n": 366,
-          "composite_score": 0.4665,
-          "accuracy_pct": 46.6,
+          "temp_mae": 1.06,
+          "temp_bias": -0.36,
+          "temp_n": 492,
+          "precip_mae": 0.93,
+          "precip_bias": 0.77,
+          "rain_hit_rate": 83.3,
+          "precip_n": 24,
+          "wind_mae": 9.66,
+          "wind_n": 369,
+          "composite_score": 0.4784,
+          "accuracy_pct": 47.8,
           "suggested_weight_pct": 19.8,
           "status": "Hazır",
           "ready": true,
@@ -7093,17 +7139,17 @@
         },
         {
           "temp_mae": 1.0,
-          "temp_bias": -0.23,
-          "temp_n": 436,
-          "precip_mae": 1.32,
-          "precip_bias": -0.61,
-          "rain_hit_rate": 55.0,
-          "precip_n": 20,
-          "wind_mae": 9.95,
-          "wind_n": 327,
-          "composite_score": 0.4372,
-          "accuracy_pct": 43.7,
-          "suggested_weight_pct": 18.5,
+          "temp_bias": -0.22,
+          "temp_n": 440,
+          "precip_mae": 1.12,
+          "precip_bias": -0.52,
+          "rain_hit_rate": 58.3,
+          "precip_n": 24,
+          "wind_mae": 9.93,
+          "wind_n": 330,
+          "composite_score": 0.451,
+          "accuracy_pct": 45.1,
+          "suggested_weight_pct": 18.7,
           "status": "Hazır",
           "ready": true,
           "id": "ecmwf_aifs025",
@@ -7117,18 +7163,18 @@
         "ready_for_weighting": true,
         "models": [
           {
-            "temp_mae": 1.08,
-            "temp_bias": -0.55,
-            "temp_n": 122,
-            "precip_mae": 0.71,
-            "precip_bias": 0.66,
-            "rain_hit_rate": 100.0,
-            "precip_n": 5,
-            "wind_mae": 7.54,
-            "wind_n": 122,
-            "composite_score": 0.5223,
-            "accuracy_pct": 52.2,
-            "suggested_weight_pct": 22.2,
+            "temp_mae": 1.09,
+            "temp_bias": -0.53,
+            "temp_n": 123,
+            "precip_mae": 0.63,
+            "precip_bias": 0.52,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
+            "wind_mae": 7.51,
+            "wind_n": 123,
+            "composite_score": 0.5152,
+            "accuracy_pct": 51.5,
+            "suggested_weight_pct": 21.8,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7136,18 +7182,18 @@
             "rank": 1
           },
           {
-            "temp_mae": 0.97,
-            "temp_bias": -0.34,
-            "temp_n": 122,
-            "precip_mae": 1.24,
-            "precip_bias": -1.04,
-            "rain_hit_rate": 100.0,
-            "precip_n": 5,
-            "wind_mae": 6.8,
-            "wind_n": 122,
-            "composite_score": 0.4911,
-            "accuracy_pct": 49.1,
-            "suggested_weight_pct": 20.9,
+            "temp_mae": 0.98,
+            "temp_bias": -0.32,
+            "temp_n": 123,
+            "precip_mae": 1.07,
+            "precip_bias": -0.9,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
+            "wind_mae": 6.77,
+            "wind_n": 123,
+            "composite_score": 0.4901,
+            "accuracy_pct": 49.0,
+            "suggested_weight_pct": 20.8,
             "status": "Hazır",
             "ready": true,
             "id": "meteofrance_arpege_europe",
@@ -7155,56 +7201,56 @@
             "rank": 2
           },
           {
-            "temp_mae": 1.02,
-            "temp_bias": -0.01,
-            "temp_n": 122,
-            "precip_mae": 1.5,
-            "precip_bias": -1.5,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
-            "wind_mae": 7.02,
-            "wind_n": 122,
-            "composite_score": 0.4548,
-            "accuracy_pct": 45.5,
-            "suggested_weight_pct": 19.3,
-            "status": "Hazır",
-            "ready": true,
-            "id": "gfs_seamless",
-            "label": "GFS",
-            "rank": 3
-          },
-          {
-            "temp_mae": 1.04,
+            "temp_mae": 1.03,
             "temp_bias": -0.68,
-            "temp_n": 122,
-            "precip_mae": 1.38,
-            "precip_bias": -1.22,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
-            "wind_mae": 7.87,
-            "wind_n": 122,
-            "composite_score": 0.4545,
-            "accuracy_pct": 45.5,
-            "suggested_weight_pct": 19.3,
+            "temp_n": 123,
+            "precip_mae": 1.18,
+            "precip_bias": -1.05,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
+            "wind_mae": 7.83,
+            "wind_n": 123,
+            "composite_score": 0.4586,
+            "accuracy_pct": 45.9,
+            "suggested_weight_pct": 19.5,
             "status": "Hazır",
             "ready": true,
             "id": "icon_seamless",
             "label": "ICON",
+            "rank": 3
+          },
+          {
+            "temp_mae": 1.03,
+            "temp_bias": 0.01,
+            "temp_n": 123,
+            "precip_mae": 1.28,
+            "precip_bias": -1.28,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
+            "wind_mae": 6.99,
+            "wind_n": 123,
+            "composite_score": 0.4569,
+            "accuracy_pct": 45.7,
+            "suggested_weight_pct": 19.4,
+            "status": "Hazır",
+            "ready": true,
+            "id": "gfs_seamless",
+            "label": "GFS",
             "rank": 4
           },
           {
-            "temp_mae": 1.02,
-            "temp_bias": -0.88,
-            "temp_n": 109,
-            "precip_mae": 1.79,
-            "precip_bias": -1.38,
-            "rain_hit_rate": 60.0,
-            "precip_n": 5,
-            "wind_mae": 7.08,
-            "wind_n": 109,
-            "composite_score": 0.43,
-            "accuracy_pct": 43.0,
-            "suggested_weight_pct": 18.3,
+            "temp_mae": 1.01,
+            "temp_bias": -0.87,
+            "temp_n": 110,
+            "precip_mae": 1.52,
+            "precip_bias": -1.18,
+            "rain_hit_rate": 50.0,
+            "precip_n": 6,
+            "wind_mae": 7.02,
+            "wind_n": 110,
+            "composite_score": 0.4363,
+            "accuracy_pct": 43.6,
+            "suggested_weight_pct": 18.5,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7217,17 +7263,17 @@
         "ready_for_weighting": true,
         "models": [
           {
-            "temp_mae": 1.22,
-            "temp_bias": -0.62,
-            "temp_n": 122,
-            "precip_mae": 0.38,
-            "precip_bias": 0.34,
-            "rain_hit_rate": 60.0,
-            "precip_n": 5,
-            "wind_mae": 8.78,
-            "wind_n": 122,
-            "composite_score": 0.5047,
-            "accuracy_pct": 50.5,
+            "temp_mae": 1.21,
+            "temp_bias": -0.61,
+            "temp_n": 123,
+            "precip_mae": 0.32,
+            "precip_bias": 0.28,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
+            "wind_mae": 8.8,
+            "wind_n": 123,
+            "composite_score": 0.5231,
+            "accuracy_pct": 52.3,
             "suggested_weight_pct": 21.2,
             "status": "Hazır",
             "ready": true,
@@ -7236,18 +7282,18 @@
             "rank": 1
           },
           {
-            "temp_mae": 1.23,
-            "temp_bias": 0.77,
-            "temp_n": 122,
-            "precip_mae": 0.6,
-            "precip_bias": 0.6,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
-            "wind_mae": 7.69,
-            "wind_n": 122,
-            "composite_score": 0.4998,
-            "accuracy_pct": 50.0,
-            "suggested_weight_pct": 21.0,
+            "temp_mae": 1.25,
+            "temp_bias": 0.8,
+            "temp_n": 123,
+            "precip_mae": 0.5,
+            "precip_bias": 0.5,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
+            "wind_mae": 7.65,
+            "wind_n": 123,
+            "composite_score": 0.5147,
+            "accuracy_pct": 51.5,
+            "suggested_weight_pct": 20.8,
             "status": "Hazır",
             "ready": true,
             "id": "gfs_seamless",
@@ -7255,18 +7301,18 @@
             "rank": 2
           },
           {
-            "temp_mae": 0.99,
+            "temp_mae": 0.98,
             "temp_bias": -0.24,
-            "temp_n": 109,
-            "precip_mae": 0.6,
-            "precip_bias": 0.52,
-            "rain_hit_rate": 60.0,
-            "precip_n": 5,
-            "wind_mae": 10.94,
-            "wind_n": 109,
-            "composite_score": 0.494,
-            "accuracy_pct": 49.4,
-            "suggested_weight_pct": 20.7,
+            "temp_n": 110,
+            "precip_mae": 0.5,
+            "precip_bias": 0.43,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
+            "wind_mae": 10.92,
+            "wind_n": 110,
+            "composite_score": 0.5143,
+            "accuracy_pct": 51.4,
+            "suggested_weight_pct": 20.8,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7274,17 +7320,17 @@
             "rank": 3
           },
           {
-            "temp_mae": 1.45,
-            "temp_bias": -0.87,
-            "temp_n": 122,
-            "precip_mae": 0.54,
-            "precip_bias": 0.54,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
-            "wind_mae": 7.82,
-            "wind_n": 122,
-            "composite_score": 0.4868,
-            "accuracy_pct": 48.7,
+            "temp_mae": 1.44,
+            "temp_bias": -0.85,
+            "temp_n": 123,
+            "precip_mae": 0.45,
+            "precip_bias": 0.45,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
+            "wind_mae": 7.78,
+            "wind_n": 123,
+            "composite_score": 0.5042,
+            "accuracy_pct": 50.4,
             "suggested_weight_pct": 20.4,
             "status": "Hazır",
             "ready": true,
@@ -7293,18 +7339,18 @@
             "rank": 4
           },
           {
-            "temp_mae": 1.3,
-            "temp_bias": -0.85,
-            "temp_n": 122,
-            "precip_mae": 1.64,
-            "precip_bias": 1.61,
-            "rain_hit_rate": 60.0,
-            "precip_n": 5,
+            "temp_mae": 1.29,
+            "temp_bias": -0.83,
+            "temp_n": 123,
+            "precip_mae": 1.36,
+            "precip_bias": 1.34,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
             "wind_mae": 8.82,
-            "wind_n": 122,
-            "composite_score": 0.3974,
-            "accuracy_pct": 39.7,
-            "suggested_weight_pct": 16.7,
+            "wind_n": 123,
+            "composite_score": 0.4158,
+            "accuracy_pct": 41.6,
+            "suggested_weight_pct": 16.8,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7317,18 +7363,18 @@
         "ready_for_weighting": true,
         "models": [
           {
-            "temp_mae": 0.91,
-            "temp_bias": -0.21,
-            "temp_n": 122,
-            "precip_mae": 0.95,
-            "precip_bias": 0.95,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
+            "temp_mae": 0.92,
+            "temp_bias": -0.19,
+            "temp_n": 123,
+            "precip_mae": 0.81,
+            "precip_bias": 0.77,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
             "wind_mae": 12.67,
-            "wind_n": 122,
-            "composite_score": 0.4832,
-            "accuracy_pct": 48.3,
-            "suggested_weight_pct": 21.1,
+            "wind_n": 123,
+            "composite_score": 0.4973,
+            "accuracy_pct": 49.7,
+            "suggested_weight_pct": 21.0,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7336,17 +7382,17 @@
             "rank": 1
           },
           {
-            "temp_mae": 1.06,
-            "temp_bias": -0.61,
-            "temp_n": 122,
-            "precip_mae": 0.84,
-            "precip_bias": -0.6,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
-            "wind_mae": 12.47,
-            "wind_n": 122,
-            "composite_score": 0.4744,
-            "accuracy_pct": 47.4,
+            "temp_mae": 1.05,
+            "temp_bias": -0.6,
+            "temp_n": 123,
+            "precip_mae": 0.72,
+            "precip_bias": -0.52,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
+            "wind_mae": 12.5,
+            "wind_n": 123,
+            "composite_score": 0.4906,
+            "accuracy_pct": 49.1,
             "suggested_weight_pct": 20.8,
             "status": "Hazır",
             "ready": true,
@@ -7355,18 +7401,18 @@
             "rank": 2
           },
           {
-            "temp_mae": 1.18,
-            "temp_bias": 0.56,
-            "temp_n": 122,
-            "precip_mae": 0.84,
-            "precip_bias": -0.2,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
+            "temp_mae": 1.2,
+            "temp_bias": 0.59,
+            "temp_n": 123,
+            "precip_mae": 0.72,
+            "precip_bias": -0.18,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
             "wind_mae": 11.84,
-            "wind_n": 122,
-            "composite_score": 0.4629,
-            "accuracy_pct": 46.3,
-            "suggested_weight_pct": 20.2,
+            "wind_n": 123,
+            "composite_score": 0.476,
+            "accuracy_pct": 47.6,
+            "suggested_weight_pct": 20.1,
             "status": "Hazır",
             "ready": true,
             "id": "gfs_seamless",
@@ -7374,17 +7420,17 @@
             "rank": 3
           },
           {
-            "temp_mae": 1.15,
-            "temp_bias": -0.07,
-            "temp_n": 122,
-            "precip_mae": 0.74,
-            "precip_bias": -0.42,
-            "rain_hit_rate": 60.0,
-            "precip_n": 5,
-            "wind_mae": 11.69,
-            "wind_n": 122,
-            "composite_score": 0.4584,
-            "accuracy_pct": 45.8,
+            "temp_mae": 1.16,
+            "temp_bias": -0.05,
+            "temp_n": 123,
+            "precip_mae": 0.63,
+            "precip_bias": -0.37,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
+            "wind_mae": 11.7,
+            "wind_n": 123,
+            "composite_score": 0.4749,
+            "accuracy_pct": 47.5,
             "suggested_weight_pct": 20.1,
             "status": "Hazır",
             "ready": true,
@@ -7395,16 +7441,16 @@
           {
             "temp_mae": 1.02,
             "temp_bias": -0.02,
-            "temp_n": 109,
-            "precip_mae": 1.57,
-            "precip_bias": -0.63,
-            "rain_hit_rate": 40.0,
-            "precip_n": 5,
-            "wind_mae": 11.83,
-            "wind_n": 109,
-            "composite_score": 0.4075,
-            "accuracy_pct": 40.7,
-            "suggested_weight_pct": 17.8,
+            "temp_n": 110,
+            "precip_mae": 1.32,
+            "precip_bias": -0.54,
+            "rain_hit_rate": 50.0,
+            "precip_n": 6,
+            "wind_mae": 11.84,
+            "wind_n": 110,
+            "composite_score": 0.4249,
+            "accuracy_pct": 42.5,
+            "suggested_weight_pct": 18.0,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7418,17 +7464,17 @@
         "models": [
           {
             "temp_mae": 0.73,
-            "temp_bias": -0.03,
-            "temp_n": 122,
-            "precip_mae": 0.62,
-            "precip_bias": 0.14,
+            "temp_bias": -0.02,
+            "temp_n": 123,
+            "precip_mae": 0.52,
+            "precip_bias": 0.12,
             "rain_hit_rate": 100.0,
-            "precip_n": 5,
+            "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5942,
-            "accuracy_pct": 59.4,
-            "suggested_weight_pct": 22.9,
+            "composite_score": 0.6109,
+            "accuracy_pct": 61.1,
+            "suggested_weight_pct": 22.6,
             "status": "Hazır",
             "ready": true,
             "id": "meteofrance_arpege_europe",
@@ -7437,16 +7483,16 @@
           },
           {
             "temp_mae": 0.98,
-            "temp_bias": 0.86,
-            "temp_n": 122,
-            "precip_mae": 0.56,
-            "precip_bias": -0.36,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
+            "temp_bias": 0.87,
+            "temp_n": 123,
+            "precip_mae": 0.47,
+            "precip_bias": -0.3,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5373,
-            "accuracy_pct": 53.7,
+            "composite_score": 0.5562,
+            "accuracy_pct": 55.6,
             "suggested_weight_pct": 20.7,
             "status": "Hazır",
             "ready": true,
@@ -7455,17 +7501,17 @@
             "rank": 2
           },
           {
-            "temp_mae": 0.69,
-            "temp_bias": 0.45,
-            "temp_n": 122,
-            "precip_mae": 1.08,
-            "precip_bias": -1.0,
-            "rain_hit_rate": 80.0,
-            "precip_n": 5,
+            "temp_mae": 0.7,
+            "temp_bias": 0.46,
+            "temp_n": 123,
+            "precip_mae": 0.9,
+            "precip_bias": -0.83,
+            "rain_hit_rate": 83.3,
+            "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5282,
-            "accuracy_pct": 52.8,
+            "composite_score": 0.5465,
+            "accuracy_pct": 54.6,
             "suggested_weight_pct": 20.3,
             "status": "Hazır",
             "ready": true,
@@ -7474,18 +7520,18 @@
             "rank": 3
           },
           {
-            "temp_mae": 0.93,
+            "temp_mae": 0.92,
             "temp_bias": 0.12,
-            "temp_n": 122,
-            "precip_mae": 1.13,
-            "precip_bias": 0.53,
+            "temp_n": 123,
+            "precip_mae": 0.94,
+            "precip_bias": 0.44,
             "rain_hit_rate": 100.0,
-            "precip_n": 5,
+            "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.4981,
-            "accuracy_pct": 49.8,
-            "suggested_weight_pct": 19.2,
+            "composite_score": 0.5186,
+            "accuracy_pct": 51.9,
+            "suggested_weight_pct": 19.3,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7493,18 +7539,18 @@
             "rank": 4
           },
           {
-            "temp_mae": 0.99,
-            "temp_bias": 0.25,
-            "temp_n": 109,
-            "precip_mae": 1.34,
-            "precip_bias": -0.95,
-            "rain_hit_rate": 60.0,
-            "precip_n": 5,
+            "temp_mae": 1.0,
+            "temp_bias": 0.23,
+            "temp_n": 110,
+            "precip_mae": 1.12,
+            "precip_bias": -0.79,
+            "rain_hit_rate": 66.7,
+            "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.4399,
-            "accuracy_pct": 44.0,
-            "suggested_weight_pct": 16.9,
+            "composite_score": 0.4592,
+            "accuracy_pct": 45.9,
+            "suggested_weight_pct": 17.1,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_aifs025",
@@ -7518,7 +7564,7 @@
     "avdan_note": "Avdan yaylasında MGM sensörü yok; karne 4 istasyonun bölgesel özetini gösterir."
   },
   "europe_synoptic": {
-    "headline": "Avrupa AB'nin etkisinde, Afyon ise yüksek basınç altında. Pazar günü Afyon'a basınç nötrleşiyor; Çarşamba günü Avrupa'ya yüksek basınç yerleşiyor. Avrupa'daki alçak basınç 06.01 Çar civarında erken eğilim olarak Türkiye'ye doğru kayma sinyali veriyor.",
+    "headline": "Avrupa AB'nin etkisinde, Afyon ise yüksek basınç altında. Pazar günü Afyon'a basınç nötrleşiyor; Çarşamba günü Avrupa'ya yüksek basınç yerleşiyor. Avrupa'daki AB'nin 06.01 Çar civarında Türkiye'ye kayması bekleniyor.",
     "regime_badge": {
       "label": "Doğulama Sinyali",
       "severity": "approaching"
@@ -7526,16 +7572,16 @@
     "arrival_window": {
       "date": "2027-01-06",
       "day_label": "06.01 Çar",
-      "day_index": 7,
-      "confidence": "Erken Trend (7–10. gün)",
-      "label": "06.01 Çar • Erken Trend (7–10. gün)"
+      "day_index": 6,
+      "confidence": "Orta-Yüksek (1–6. gün)",
+      "label": "06.01 Çar • Orta-Yüksek (1–6. gün)"
     },
     "east_block_status": "Doğu yüksek basıncı 1028 hPa'dan 1022 hPa civarına geriliyor; duvar zayıflıyor.",
-    "afyon_rain_signal": "06.01 Çar civarında Afyon'da 4.7 mm yağış bekleniyor; 850 hPa sıcaklığı 2.4°C. 10 günlük toplam yaklaşık 10.6 mm.",
+    "afyon_rain_signal": "06.01 Çar civarında Afyon'da 4.7 mm yağış bekleniyor; 850 hPa sıcaklığı 2.4°C. 10 günlük toplam yaklaşık 13.3 mm.",
     "dipole_today": {
-      "dipole_state": "Geçiş / dengeli akış",
-      "dipole_z500_dam": 6.1,
-      "dipole_hpa": 14.4
+      "dipole_state": "Avrupa'da alçak, Türkiye'de yüksek basınç blokajı",
+      "dipole_z500_dam": 21.4,
+      "dipole_hpa": 12.3
     },
     "snapshot": {
       "date": "2027-01-06",
@@ -7581,77 +7627,52 @@
       ]
     },
     "today_snapshot": {
-      "date": "2026-12-31",
-      "day_label": "Bugün Per",
+      "date": "2027-01-01",
+      "day_label": "Bugün Cum",
       "points": [
         {
           "id": "azores",
           "label": "Azor",
-          "msl_hpa": 1027.0,
-          "z500_dam": 570.7,
+          "msl_hpa": 1027.4,
+          "z500_dam": 573.8,
           "pill": "YB"
         },
         {
           "id": "europe",
           "label": "Orta Avrupa",
-          "msl_hpa": 1010.5,
-          "z500_dam": 558.7,
+          "msl_hpa": 1008.6,
+          "z500_dam": 547.8,
           "pill": "AB"
         },
         {
           "id": "balkans",
           "label": "Balkanlar",
-          "msl_hpa": 1021.4,
-          "z500_dam": 567.6,
-          "pill": "YB"
+          "msl_hpa": 1016.0,
+          "z500_dam": 561.3,
+          "pill": "NÖTR"
         },
         {
           "id": "afyon",
           "label": "Afyon",
-          "msl_hpa": 1024.9,
-          "z500_dam": 564.8,
+          "msl_hpa": 1020.9,
+          "z500_dam": 569.2,
           "pill": "YB",
-          "t850_c": 1.3
+          "t850_c": 5.0
         },
         {
           "id": "east",
           "label": "Doğu/Rusya",
           "msl_hpa": 1027.5,
-          "z500_dam": 547.7,
+          "z500_dam": 552.2,
           "pill": "AB"
         }
       ]
     },
     "days": [
       {
-        "date": "2026-12-31",
-        "day_label": "Bugün Per",
-        "day_index": 1,
-        "is_early_trend": false,
-        "azores_msl": 1027.0,
-        "azores_z500": 570.7,
-        "eu_msl": 1010.5,
-        "eu_z500": 558.7,
-        "balkans_msl": 1021.4,
-        "balkans_z500": 567.6,
-        "tr_msl": 1024.9,
-        "tr_z500": 564.8,
-        "east_msl": 1027.5,
-        "east_z500": 547.7,
-        "tr_t850": 1.3,
-        "tr_t850_min": -0.8,
-        "tr_precip": 0.0,
-        "dipole_state": "Geçiş / dengeli akış",
-        "dipole_z500_dam": 6.1,
-        "dipole_hpa": 14.4,
-        "eu_pill": "AB",
-        "tr_pill": "YB",
-        "is_arrival": false
-      },
-      {
         "date": "2027-01-01",
-        "day_label": "01.01 Cum",
-        "day_index": 2,
+        "day_label": "Bugün Cum",
+        "day_index": 1,
         "is_early_trend": false,
         "azores_msl": 1027.4,
         "azores_z500": 573.8,
@@ -7676,7 +7697,7 @@
       {
         "date": "2027-01-02",
         "day_label": "02.01 Cmt",
-        "day_index": 3,
+        "day_index": 2,
         "is_early_trend": false,
         "azores_msl": 1021.6,
         "azores_z500": 572.4,
@@ -7701,7 +7722,7 @@
       {
         "date": "2027-01-03",
         "day_label": "03.01 Paz",
-        "day_index": 4,
+        "day_index": 3,
         "is_early_trend": false,
         "azores_msl": 1022.8,
         "azores_z500": 575.0,
@@ -7726,7 +7747,7 @@
       {
         "date": "2027-01-04",
         "day_label": "04.01 Pzt",
-        "day_index": 5,
+        "day_index": 4,
         "is_early_trend": false,
         "azores_msl": 1025.5,
         "azores_z500": 580.4,
@@ -7751,7 +7772,7 @@
       {
         "date": "2027-01-05",
         "day_label": "05.01 Sal",
-        "day_index": 6,
+        "day_index": 5,
         "is_early_trend": false,
         "azores_msl": 1030.1,
         "azores_z500": 585.5,
@@ -7776,8 +7797,8 @@
       {
         "date": "2027-01-06",
         "day_label": "06.01 Çar",
-        "day_index": 7,
-        "is_early_trend": true,
+        "day_index": 6,
+        "is_early_trend": false,
         "azores_msl": 1030.0,
         "azores_z500": 584.5,
         "eu_msl": 1024.6,
@@ -7801,7 +7822,7 @@
       {
         "date": "2027-01-07",
         "day_label": "07.01 Per",
-        "day_index": 8,
+        "day_index": 7,
         "is_early_trend": true,
         "azores_msl": 1028.4,
         "azores_z500": 581.6,
@@ -7826,7 +7847,7 @@
       {
         "date": "2027-01-08",
         "day_label": "08.01 Cum",
-        "day_index": 9,
+        "day_index": 8,
         "is_early_trend": true,
         "azores_msl": 1028.2,
         "azores_z500": 580.1,
@@ -7851,7 +7872,7 @@
       {
         "date": "2027-01-09",
         "day_label": "09.01 Cmt",
-        "day_index": 10,
+        "day_index": 9,
         "is_early_trend": true,
         "azores_msl": 1029.1,
         "azores_z500": 580.8,
@@ -7871,6 +7892,31 @@
         "dipole_hpa": -1.7,
         "eu_pill": "AB",
         "tr_pill": "NÖTR",
+        "is_arrival": false
+      },
+      {
+        "date": "2027-01-10",
+        "day_label": "10.01 Paz",
+        "day_index": 10,
+        "is_early_trend": true,
+        "azores_msl": 1029.0,
+        "azores_z500": 580.3,
+        "eu_msl": 1024.6,
+        "eu_z500": 554.9,
+        "balkans_msl": 1019.8,
+        "balkans_z500": 546.4,
+        "tr_msl": 1013.3,
+        "tr_z500": 552.9,
+        "east_msl": 1014.3,
+        "east_z500": 547.8,
+        "tr_t850": 2.3,
+        "tr_t850_min": -1.2,
+        "tr_precip": 2.7,
+        "dipole_state": "Avrupa'da yüksek basınç, Türkiye'ye koridor açık",
+        "dipole_z500_dam": -2.0,
+        "dipole_hpa": -11.3,
+        "eu_pill": "AB",
+        "tr_pill": "AB",
         "is_arrival": false
       }
     ],
@@ -7914,17 +7960,5 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
-  },
-  "mgm_fetch": {
-    "attempted_at": "2027-01-01T00:51:05.952735+03:00",
-    "updated": [
-      "Emirdağ",
-      "Bolvadin",
-      "Bayat",
-      "Kemerkaya"
-    ],
-    "failed": [],
-    "unchanged": [],
-    "ok_count": 4
   }
 }
