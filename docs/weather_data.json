@@ -1,18 +1,18 @@
 {
-  "updated_at": "01.01.2027 09:59",
-  "updated_iso": "2027-01-01T09:59:33.561305+03:00",
-  "mgm_updated_at": "01.01.2027 09:59",
-  "mgm_updated_iso": "2027-01-01T09:59:33.561305+03:00",
+  "updated_at": "01.01.2027 10:07",
+  "updated_iso": "2027-01-01T10:07:23.068050+03:00",
+  "mgm_updated_at": "01.01.2027 10:07",
+  "mgm_updated_iso": "2027-01-01T10:07:23.068050+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (6–12 km/s) ve Güney (Kıble) yönlü. <b>05.01</b> (Sal) günü zaman zaman 25 km/s&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.8°C</b>), en ılıman günü ise <b>02.01</b> (Cmt) (<b>9.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.2°C</b> fark oluşuyor; sabahlar serin geçecek.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. Önce <b>01.01</b> (Cum) günü <b>1021.4 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.2 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>03.01</b> (Paz) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>7.2 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor.",
   "live_mgm": {
     "Emirdağ": {
-      "temp": -0.3,
+      "temp": 0.1,
       "precip": 0.0,
-      "wind_kmh": 9,
-      "wind_dir": "D",
-      "humidity": 89,
-      "obs_clock": "09:56",
-      "obs_iso": "2027-01-01T09:56:00+03:00",
+      "wind_kmh": 0,
+      "wind_dir": "K",
+      "humidity": 86,
+      "obs_clock": "10:05",
+      "obs_iso": "2027-01-01T10:05:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17752,
       "hadise": "AB",
@@ -22,13 +22,13 @@
       "pred_wind_dir": "G"
     },
     "Bolvadin": {
-      "temp": 1.6,
+      "temp": 2.9,
       "precip": 0.0,
       "wind_kmh": 0,
       "wind_dir": "K",
-      "humidity": 79,
-      "obs_clock": "09:55",
-      "obs_iso": "2027-01-01T09:55:00+03:00",
+      "humidity": 72,
+      "obs_clock": "10:04",
+      "obs_iso": "2027-01-01T10:04:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17796,
       "hadise": "A",
@@ -38,13 +38,13 @@
       "pred_wind_dir": "K"
     },
     "Bayat": {
-      "temp": 5.0,
+      "temp": 5.7,
       "precip": 0.0,
-      "wind_kmh": 49,
+      "wind_kmh": 53,
       "wind_dir": "G",
-      "humidity": 57,
-      "obs_clock": "09:56",
-      "obs_iso": "2027-01-01T09:56:00+03:00",
+      "humidity": 53,
+      "obs_clock": "10:05",
+      "obs_iso": "2027-01-01T10:05:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17753,
       "hadise": "A",
@@ -54,13 +54,13 @@
       "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": 5.2,
+      "temp": 5.4,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
-      "humidity": 51,
-      "obs_clock": "09:56",
-      "obs_iso": "2027-01-01T09:56:00+03:00",
+      "humidity": 50,
+      "obs_clock": "10:05",
+      "obs_iso": "2027-01-01T10:05:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 18749,
       "hadise": "AB",
@@ -6570,14 +6570,7 @@
         },
         "ai_assisted": true
       },
-      "alerts": [
-        {
-          "level": "frost",
-          "icon": "❄️",
-          "title": "Gece Don & Ayaz Riski (-1.3°C)",
-          "detail": "09:00 civarında sıcaklık -1.3°C'ye inerek kırağı/buzlanma yapacak."
-        }
-      ],
+      "alerts": [],
       "feels_like": -3.6,
       "agri_outdoor": {
         "frost": {
@@ -7991,7 +7984,7 @@
     "ai_assisted": true
   },
   "mgm_fetch": {
-    "attempted_at": "2027-01-01T09:59:33.561305+03:00",
+    "attempted_at": "2027-01-01T10:07:23.068050+03:00",
     "updated": [
       "Emirdağ",
       "Bolvadin",
