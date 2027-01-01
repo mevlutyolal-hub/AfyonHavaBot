@@ -1,8 +1,8 @@
 {
-  "updated_at": "01.01.2027 03:28",
-  "updated_iso": "2027-01-01T03:28:37.871112+03:00",
-  "mgm_updated_at": "01.01.2027 03:28",
-  "mgm_updated_iso": "2027-01-01T03:28:37.871112+03:00",
+  "updated_at": "01.01.2027 03:29",
+  "updated_iso": "2027-01-01T03:29:17.916464+03:00",
+  "mgm_updated_at": "01.01.2027 03:29",
+  "mgm_updated_iso": "2027-01-01T03:29:17.916464+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (6–12 km/s) ve Güney (Kıble) yönlü. <b>05.01</b> (Sal) günü zaman zaman 28 km/s&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.6°C</b>), en ılıman günü ise <b>02.01</b> (Cmt) (<b>10.0°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.0°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01</b> (Cum) sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01</b> (Sal) sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.3 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. 980 m rakımda yüzey basıncı <b>902.8 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1011.2 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz), <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.6°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>4.9 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.1–13.1 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
@@ -19,8 +19,7 @@
       "pred_temp": -0.8,
       "pred_precip": 0.0,
       "pred_wind": 3,
-      "pred_wind_dir": "G",
-      "feels_like": -2.3
+      "pred_wind_dir": "G"
     },
     "Bolvadin": {
       "temp": -2.3,
@@ -36,8 +35,7 @@
       "pred_temp": -0.5,
       "pred_precip": 0.0,
       "pred_wind": 3,
-      "pred_wind_dir": "KD",
-      "feels_like": -6.6
+      "pred_wind_dir": "KD"
     },
     "Bayat": {
       "temp": -1.2,
@@ -53,8 +51,7 @@
       "pred_temp": -0.2,
       "pred_precip": 0.0,
       "pred_wind": 7,
-      "pred_wind_dir": "GB",
-      "feels_like": -6.4
+      "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
       "temp": 0.6,
@@ -70,8 +67,7 @@
       "pred_temp": 0.2,
       "pred_precip": 0.0,
       "pred_wind": 8,
-      "pred_wind_dir": "G",
-      "feels_like": 0.6
+      "pred_wind_dir": "G"
     }
   },
   "station_coords": {
@@ -8001,5 +7997,17 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
+  },
+  "mgm_fetch": {
+    "attempted_at": "2027-01-01T03:29:17.916464+03:00",
+    "updated": [
+      "Emirdağ",
+      "Bolvadin",
+      "Bayat",
+      "Kemerkaya"
+    ],
+    "failed": [],
+    "unchanged": [],
+    "ok_count": 4
   }
 }
