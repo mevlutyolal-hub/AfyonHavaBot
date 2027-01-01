@@ -1,77 +1,73 @@
 {
-  "updated_at": "01.01.2027 18:24",
-  "updated_iso": "2027-01-01T18:24:50.490924+03:00",
-  "mgm_updated_at": "01.01.2027 18:24",
-  "mgm_updated_iso": "2027-01-01T18:24:50.490924+03:00",
+  "updated_at": "01.01.2027 18:31",
+  "updated_iso": "2027-01-01T18:31:13.072356+03:00",
+  "mgm_updated_at": "01.01.2027 18:31",
+  "mgm_updated_iso": "2027-01-01T18:31:13.072356+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki günlerde yağış geçişleri ve kar veya sulu kar görülebilir; 01.01 Cuma gecesi hafif don bekleniyor.\n🌬 <b>Rüzgar:</b> Rüzgar hafif ve değişken yönlü; <b>05.01</b> Salı günü <b>26 km/s</b> hıza ulaşabilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk nokta <b>01.01</b> Cuma günü <b>-1.8°C</b>, en ılıman gün ise <b>03.01</b> Pazar günü <b>10.2°C</b>.\n🧭 <b>Basınç (980 m):</b> Yüksek basınç etkisiyse <b>01.01</b> Cuma günü <b>1021.6 hPa</b> seviyesine çıkıp <b>05.01</b> Salı günü <b>1010.1 hPa</b> değerine geriliyor.\n💧 <b>Nem & Sis:</b> Nemle doygunluk artarken <b>03.01</b> Pazar, <b>04.01</b> Pazartesi ve <b>05.01</b> Salı sabahları pus ve kırağı görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> Cuma gecesi <b>-1.8°C</b> ile hafif don ve gizli buzlanma riski var; <b>02.01</b>, <b>03.01</b> ve <b>04.01</b> sabahları kırağı oluşabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> Salı günü yer yer kar veya sulu kar içeren yaklaşık <b>11.5 mm</b> yağış bekleniyor.",
   "live_mgm": {
     "Emirdağ": {
       "temp": 8.8,
       "precip": 0.2,
-      "wind_kmh": 31,
-      "wind_dir": "GB",
-      "humidity": 62,
-      "obs_clock": "18:23",
-      "obs_iso": "2027-01-01T18:23:00+03:00",
+      "wind_kmh": 43,
+      "wind_dir": "B",
+      "humidity": 61,
+      "obs_clock": "18:29",
+      "obs_iso": "2027-01-01T18:29:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17752,
       "hadise": "AB",
       "pred_temp": 4.8,
       "pred_precip": 0.0,
       "pred_wind": 7,
-      "pred_wind_dir": "GB",
-      "feels_like": 4.9
+      "pred_wind_dir": "GB"
     },
     "Bolvadin": {
-      "temp": 7.4,
+      "temp": 7.6,
       "precip": 0.0,
-      "wind_kmh": 13,
+      "wind_kmh": 10,
       "wind_dir": "B",
       "humidity": 57,
-      "obs_clock": "18:22",
-      "obs_iso": "2027-01-01T18:22:00+03:00",
+      "obs_clock": "18:28",
+      "obs_iso": "2027-01-01T18:28:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17796,
       "hadise": "A",
       "pred_temp": 5.2,
       "pred_precip": 0.0,
       "pred_wind": 7,
-      "pred_wind_dir": "B",
-      "feels_like": 5.0
+      "pred_wind_dir": "B"
     },
     "Bayat": {
       "temp": 8.0,
       "precip": 0.0,
-      "wind_kmh": 73,
+      "wind_kmh": 61,
       "wind_dir": "GB",
       "humidity": 65,
-      "obs_clock": "18:23",
-      "obs_iso": "2027-01-01T18:23:00+03:00",
+      "obs_clock": "18:29",
+      "obs_iso": "2027-01-01T18:29:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17753,
       "hadise": "A",
       "pred_temp": 6.0,
       "pred_precip": 0.0,
       "pred_wind": 14,
-      "pred_wind_dir": "GB",
-      "feels_like": 1.8
+      "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
-      "temp": 5.4,
+      "temp": 5.6,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
-      "humidity": 86,
-      "obs_clock": "18:23",
-      "obs_iso": "2027-01-01T18:23:00+03:00",
+      "humidity": 87,
+      "obs_clock": "18:29",
+      "obs_iso": "2027-01-01T18:29:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 18749,
       "hadise": "AB",
       "pred_temp": 5.5,
       "pred_precip": 0.0,
       "pred_wind": 15,
-      "pred_wind_dir": "GB",
-      "feels_like": 5.4
+      "pred_wind_dir": "GB"
     }
   },
   "station_coords": {
@@ -8002,5 +7998,17 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
+  },
+  "mgm_fetch": {
+    "attempted_at": "2027-01-01T18:31:13.072356+03:00",
+    "updated": [
+      "Emirdağ",
+      "Bolvadin",
+      "Bayat",
+      "Kemerkaya"
+    ],
+    "failed": [],
+    "unchanged": [],
+    "ok_count": 4
   }
 }
