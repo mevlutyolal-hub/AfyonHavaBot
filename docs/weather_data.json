@@ -1,8 +1,8 @@
 {
   "updated_at": "01.01.2027 15:36",
-  "updated_iso": "2027-01-01T15:36:30.847622+03:00",
+  "updated_iso": "2027-01-01T15:36:57.808540+03:00",
   "mgm_updated_at": "01.01.2027 15:36",
-  "mgm_updated_iso": "2027-01-01T15:36:30.847622+03:00",
+  "mgm_updated_iso": "2027-01-01T15:36:57.808540+03:00",
   "synoptic_html": "📌 <b>Özet:</b> Önümüzdeki 5 gün yağış geçişleri ve yer yer kar veya sulu kar bekleniyor. 01.01 Cuma gecesi hafif don riski var.\n🌬 <b>Rüzgar:</b> Rüzgar hafif-orta kuvvette (<b>6–13 km/s</b>) seyrederken, <b>05.01 Salı</b> günü <b>28 km/s</b> hıza ulaşabilir.\n🌡 <b>Sıcaklık & Genlik:</b> En soğuk saatler <b>01.01 Cuma</b> günü <b>-1.8°C</b> ile ölçülürken, en ılıman gün <b>03.01 Pazar</b> günü <b>10.2°C</b> olacak.\n🧭 <b>Basınç (980 m):</b> Ortalama basınç <b>1017.0 hPa</b> civarında. <b>01.01 Cuma</b> günü <b>1021.5 hPa</b> seviyesine çıkan basınç, <b>05.01 Salı</b> günü <b>1010.2 hPa</b> değerine geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde nem doygunluğa yaklaşırken, <b>02.01 Cumartesi</b> günü başlayan pus ve kırağı sonraki günlerde de etkisini sürdürüyor.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 Cuma</b> gecesi sıcaklık <b>-1.8°C</b> düşerek hafif don ve buzlanma yapıyor. <b>02.01 Cumartesi</b>, <b>03.01 Pazar</b> ve <b>04.01 Pazartesi</b> sabahları kırağı bekleniyor.\n🌧 <b>Cephe & Yağış:</b> <b>05.01 Salı</b> günü yaklaşık <b>14.5 mm</b> yağış düşmesi öngörülüyor.",
   "live_mgm": {
     "Emirdağ": {
@@ -19,8 +19,7 @@
       "pred_temp": 9.2,
       "pred_precip": 0.0,
       "pred_wind": 6,
-      "pred_wind_dir": "GB",
-      "feels_like": 11.2
+      "pred_wind_dir": "GB"
     },
     "Bolvadin": {
       "temp": 11.4,
@@ -36,8 +35,7 @@
       "pred_temp": 9.8,
       "pred_precip": 0.0,
       "pred_wind": 9,
-      "pred_wind_dir": "GB",
-      "feels_like": 11.4
+      "pred_wind_dir": "GB"
     },
     "Bayat": {
       "temp": 10.0,
@@ -53,8 +51,7 @@
       "pred_temp": 9.5,
       "pred_precip": 0.0,
       "pred_wind": 18,
-      "pred_wind_dir": "GB",
-      "feels_like": 4.4
+      "pred_wind_dir": "GB"
     },
     "Kemerkaya": {
       "temp": 8.8,
@@ -70,8 +67,7 @@
       "pred_temp": 8.9,
       "pred_precip": 0.0,
       "pred_wind": 19,
-      "pred_wind_dir": "GB",
-      "feels_like": 8.8
+      "pred_wind_dir": "GB"
     }
   },
   "station_coords": {
@@ -8015,5 +8011,17 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
+  },
+  "mgm_fetch": {
+    "attempted_at": "2027-01-01T15:36:57.808540+03:00",
+    "updated": [
+      "Emirdağ",
+      "Bolvadin",
+      "Bayat",
+      "Kemerkaya"
+    ],
+    "failed": [],
+    "unchanged": [],
+    "ok_count": 4
   }
 }
