@@ -1,73 +1,77 @@
 {
-  "updated_at": "01.01.2027 13:09",
-  "updated_iso": "2027-01-01T13:09:37.863935+03:00",
-  "mgm_updated_at": "01.01.2027 13:09",
-  "mgm_updated_iso": "2027-01-01T13:09:37.863935+03:00",
-  "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>05.01</b> (Sal) günü zaman zaman <b>29 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.8°C</b>), en ılıman günü ise <b>02.01</b> (Cmt) (<b>9.8°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.2°C</b> fark oluşuyor; sabahlar serin geçecek.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>902.4 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.1 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>03.01</b> (Paz) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>14.3 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.0–27.7 mm</b>).",
+  "updated_at": "01.01.2027 13:14",
+  "updated_iso": "2027-01-01T13:14:38.254566+03:00",
+  "mgm_updated_at": "01.01.2027 13:14",
+  "mgm_updated_iso": "2027-01-01T13:14:38.254566+03:00",
+  "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–11 km/s</b>) ve değişken yönlü. <b>05.01 (Sal)</b> günü zaman zaman <b>26 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01 (Cum)</b> (<b>-1.8°C</b>), en ılıman günü ise <b>03.01 (Paz)</b> (<b>10.0°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>11.1°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>902.4 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b>, <b>04.01 (Pzt)</b> ve <b>05.01 (Sal)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01 (Sal)</b> günü yaklaşık <b>13.3 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–27.7 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
   "live_mgm": {
     "Emirdağ": {
       "temp": 10.3,
       "precip": 0.2,
-      "wind_kmh": 32,
+      "wind_kmh": 13,
       "wind_dir": "B",
-      "humidity": 45,
-      "obs_clock": "13:08",
-      "obs_iso": "2027-01-01T13:08:00+03:00",
+      "humidity": 44,
+      "obs_clock": "13:11",
+      "obs_iso": "2027-01-01T13:11:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17752,
       "hadise": "AB",
-      "pred_temp": 5.1,
+      "pred_temp": 7.0,
       "pred_precip": 0.0,
       "pred_wind": 4,
-      "pred_wind_dir": "D"
+      "pred_wind_dir": "GD",
+      "feels_like": 10.3
     },
     "Bolvadin": {
       "temp": 10.4,
       "precip": 0.0,
-      "wind_kmh": 12,
+      "wind_kmh": 26,
       "wind_dir": "GB",
-      "humidity": 42,
-      "obs_clock": "13:07",
-      "obs_iso": "2027-01-01T13:07:00+03:00",
+      "humidity": 41,
+      "obs_clock": "13:10",
+      "obs_iso": "2027-01-01T13:10:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17796,
       "hadise": "A",
-      "pred_temp": 5.1,
+      "pred_temp": 7.1,
       "pred_precip": 0.0,
       "pred_wind": 4,
-      "pred_wind_dir": "GB"
+      "pred_wind_dir": "GB",
+      "feels_like": 10.4
     },
     "Bayat": {
-      "temp": 9.3,
+      "temp": 9.2,
       "precip": 0.0,
-      "wind_kmh": 101,
+      "wind_kmh": 61,
       "wind_dir": "GB",
       "humidity": 50,
-      "obs_clock": "13:08",
-      "obs_iso": "2027-01-01T13:08:00+03:00",
+      "obs_clock": "13:11",
+      "obs_iso": "2027-01-01T13:11:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 17753,
       "hadise": "A",
-      "pred_temp": 7.3,
+      "pred_temp": 8.5,
       "pred_precip": 0.0,
-      "pred_wind": 12,
-      "pred_wind_dir": "GB"
+      "pred_wind": 15,
+      "pred_wind_dir": "GB",
+      "feels_like": 3.9
     },
     "Kemerkaya": {
-      "temp": 7.3,
+      "temp": 7.4,
       "precip": 0.0,
       "wind_kmh": null,
       "wind_dir": "-",
-      "humidity": 54,
-      "obs_clock": "13:08",
-      "obs_iso": "2027-01-01T13:08:00+03:00",
+      "humidity": 58,
+      "obs_clock": "13:11",
+      "obs_iso": "2027-01-01T13:11:00+03:00",
       "obs_date": "01.01.2027",
       "ist_no": 18749,
       "hadise": "AB",
-      "pred_temp": 6.8,
+      "pred_temp": 7.9,
       "pred_precip": 0.0,
-      "pred_wind": 14,
-      "pred_wind_dir": "GB"
+      "pred_wind": 16,
+      "pred_wind_dir": "GB",
+      "feels_like": 7.4
     }
   },
   "station_coords": {
@@ -102,7 +106,7 @@
       "elevation": 980,
       "lat": 39.0197,
       "lon": 31.15,
-      "consensus_pct": 78,
+      "consensus_pct": 76,
       "rainy_hours": [],
       "daily": [
         {
@@ -134,10 +138,10 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 12,
-          "max_gust": 23,
+          "max_wind": 11,
+          "max_gust": 22,
           "wind_dir_short": "G",
-          "min_freezing_m": 2333
+          "min_freezing_m": 2320
         },
         {
           "date": "03.01 (Sun)",
@@ -154,7 +158,7 @@
           "max_wind": 6,
           "max_gust": 13,
           "wind_dir_short": "G",
-          "min_freezing_m": 2203
+          "min_freezing_m": 2197
         },
         {
           "date": "04.01 (Mon)",
@@ -168,45 +172,31 @@
             "Hafif yağış 0.2mm"
           ],
           "card_type": "RAIN",
-          "max_wind": 10,
-          "max_gust": 23,
+          "max_wind": 9,
+          "max_gust": 22,
           "wind_dir_short": "GD",
-          "min_freezing_m": 2003
+          "min_freezing_m": 1997
         },
         {
           "date": "05.01 (Tue)",
           "icon": "🌨",
           "t_min": 3,
-          "t_max": 5,
-          "total_precip": 14.3,
+          "t_max": 6,
+          "total_precip": 13.3,
           "total_snow": 1.6,
-          "rain_window": "01:00–23:00",
+          "rain_window": "04:00–23:00",
           "card_lines": [
-            "Yağmur 2.5mm (01:00-06:00)",
-            "KKY 11.8mm (07:00-23:00)"
+            "Yağmur 1.3mm (04:00-06:00)",
+            "KKY 11.7mm (07:00-23:00)"
           ],
           "card_type": "MIX",
-          "max_wind": 10,
-          "max_gust": 29,
-          "wind_dir_short": "GD",
-          "min_freezing_m": 1847
+          "max_wind": 8,
+          "max_gust": 26,
+          "wind_dir_short": "D",
+          "min_freezing_m": 2067
         }
       ],
       "hourly_48h": [
-        {
-          "time": "12:00",
-          "day": "01.01",
-          "temp": 5.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "D",
-          "phase": "NONE",
-          "feels_like": 5.1,
-          "humidity": 49,
-          "dew_point": -5.2,
-          "gust": 11
-        },
         {
           "time": "13:00",
           "day": "01.01",
@@ -230,21 +220,21 @@
           "wind": 5,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.1,
-          "humidity": 43,
-          "dew_point": -3.4,
+          "feels_like": 8.5,
+          "humidity": 44,
+          "dew_point": -3.3,
           "gust": 13
         },
         {
           "time": "15:00",
           "day": "01.01",
-          "temp": 9.4,
+          "temp": 9.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.9,
+          "feels_like": 8.8,
           "humidity": 43,
           "dew_point": -2.7,
           "gust": 12
@@ -252,13 +242,13 @@
         {
           "time": "16:00",
           "day": "01.01",
-          "temp": 8.9,
+          "temp": 8.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.2,
+          "feels_like": 8.1,
           "humidity": 46,
           "dew_point": -2.3,
           "gust": 11
@@ -266,27 +256,27 @@
         {
           "time": "17:00",
           "day": "01.01",
-          "temp": 7.1,
+          "temp": 7.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": 6.2,
-          "humidity": 51,
-          "dew_point": -2.3,
+          "humidity": 52,
+          "dew_point": -2.2,
           "gust": 10
         },
         {
           "time": "18:00",
           "day": "01.01",
-          "temp": 5.1,
+          "temp": 5.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 3.9,
+          "feels_like": 3.7,
           "humidity": 58,
           "dew_point": -2.6,
           "gust": 8
@@ -294,16 +284,16 @@
         {
           "time": "19:00",
           "day": "01.01",
-          "temp": 3.8,
+          "temp": 3.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 2.0,
+          "feels_like": 1.9,
           "humidity": 62,
           "dew_point": -3.0,
-          "gust": 10
+          "gust": 11
         },
         {
           "time": "20:00",
@@ -314,9 +304,9 @@
           "wind": 7,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 0.9,
-          "humidity": 64,
-          "dew_point": -3.3,
+          "feels_like": 0.8,
+          "humidity": 65,
+          "dew_point": -3.2,
           "gust": 11
         },
         {
@@ -330,7 +320,7 @@
           "phase": "NONE",
           "feels_like": 0.2,
           "humidity": 67,
-          "dew_point": -3.3,
+          "dew_point": -3.2,
           "gust": 12
         },
         {
@@ -343,7 +333,7 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.1,
-          "humidity": 68,
+          "humidity": 69,
           "dew_point": -3.2,
           "gust": 12
         },
@@ -356,21 +346,21 @@
           "wind": 7,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -0.1,
-          "humidity": 69,
-          "dew_point": -3.3,
+          "feels_like": -0.2,
+          "humidity": 70,
+          "dew_point": -3.2,
           "gust": 12
         },
         {
           "time": "00:00",
           "day": "02.01",
-          "temp": 1.7,
+          "temp": 1.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -0.1,
+          "feels_like": -0.2,
           "humidity": 71,
           "dew_point": -3.2,
           "gust": 11
@@ -378,7 +368,7 @@
         {
           "time": "01:00",
           "day": "02.01",
-          "temp": 1.4,
+          "temp": 1.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
@@ -386,7 +376,7 @@
           "phase": "NONE",
           "feels_like": -0.2,
           "humidity": 73,
-          "dew_point": -3.2,
+          "dew_point": -3.1,
           "gust": 10
         },
         {
@@ -400,7 +390,7 @@
           "phase": "NONE",
           "feels_like": -0.5,
           "humidity": 74,
-          "dew_point": -3.0,
+          "dew_point": -3.1,
           "gust": 7
         },
         {
@@ -414,7 +404,7 @@
           "phase": "NONE",
           "feels_like": -0.7,
           "humidity": 76,
-          "dew_point": -2.8,
+          "dew_point": -2.9,
           "gust": 7
         },
         {
@@ -426,9 +416,9 @@
           "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -0.6,
+          "feels_like": -0.7,
           "humidity": 78,
-          "dew_point": -2.6,
+          "dew_point": -2.7,
           "gust": 7
         },
         {
@@ -437,13 +427,13 @@
           "temp": 1.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -0.6,
+          "feels_like": -0.7,
           "humidity": 78,
           "dew_point": -2.4,
-          "gust": 7
+          "gust": 8
         },
         {
           "time": "06:00",
@@ -462,13 +452,13 @@
         {
           "time": "07:00",
           "day": "02.01",
-          "temp": 1.2,
+          "temp": 1.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -0.6,
+          "feels_like": -0.5,
           "humidity": 80,
           "dew_point": -1.9,
           "gust": 8
@@ -476,27 +466,27 @@
         {
           "time": "08:00",
           "day": "02.01",
-          "temp": 1.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 6,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": -0.3,
-          "humidity": 81,
-          "dew_point": -1.7,
-          "gust": 8
-        },
-        {
-          "time": "09:00",
-          "day": "02.01",
-          "temp": 1.8,
+          "temp": 1.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.4,
+          "feels_like": -0.1,
+          "humidity": 81,
+          "dew_point": -1.6,
+          "gust": 8
+        },
+        {
+          "time": "09:00",
+          "day": "02.01",
+          "temp": 1.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 0.6,
           "humidity": 80,
           "dew_point": -1.3,
           "gust": 7
@@ -504,44 +494,44 @@
         {
           "time": "10:00",
           "day": "02.01",
-          "temp": 3.4,
+          "temp": 3.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.4,
-          "humidity": 76,
+          "feels_like": 3.3,
+          "humidity": 77,
           "dew_point": -0.5,
           "gust": 7
         },
         {
           "time": "11:00",
           "day": "02.01",
-          "temp": 5.5,
+          "temp": 5.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": 5.5,
-          "humidity": 71,
-          "dew_point": 0.6,
+          "feels_like": 4.4,
+          "humidity": 72,
+          "dew_point": 0.5,
           "gust": 8
         },
         {
           "time": "12:00",
           "day": "02.01",
-          "temp": 7.6,
+          "temp": 7.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 6.7,
-          "humidity": 63,
-          "dew_point": 0.9,
-          "gust": 11
+          "feels_like": 6.5,
+          "humidity": 64,
+          "dew_point": 0.8,
+          "gust": 10
         },
         {
           "time": "13:00",
@@ -554,22 +544,22 @@
           "phase": "NONE",
           "feels_like": 7.8,
           "humidity": 60,
-          "dew_point": 1.4,
+          "dew_point": 1.3,
           "gust": 16
         },
         {
           "time": "14:00",
           "day": "02.01",
-          "temp": 9.8,
+          "temp": 9.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.3,
-          "humidity": 57,
+          "feels_like": 8.2,
+          "humidity": 58,
           "dew_point": 1.7,
-          "gust": 21
+          "gust": 22
         },
         {
           "time": "15:00",
@@ -577,13 +567,13 @@
           "temp": 9.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 12,
+          "wind": 11,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.1,
+          "feels_like": 8.2,
           "humidity": 58,
           "dew_point": 1.9,
-          "gust": 23
+          "gust": 22
         },
         {
           "time": "16:00",
@@ -597,54 +587,54 @@
           "feels_like": 7.6,
           "humidity": 61,
           "dew_point": 2.0,
-          "gust": 22
+          "gust": 21
         },
         {
           "time": "17:00",
           "day": "02.01",
-          "temp": 8.0,
+          "temp": 7.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 6.5,
+          "feels_like": 6.4,
           "humidity": 66,
-          "dew_point": 2.0,
+          "dew_point": 1.9,
           "gust": 19
         },
         {
           "time": "18:00",
           "day": "02.01",
-          "temp": 6.3,
+          "temp": 6.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 4.8,
+          "feels_like": 4.7,
           "humidity": 73,
           "dew_point": 1.7,
-          "gust": 14
+          "gust": 15
         },
         {
           "time": "19:00",
           "day": "02.01",
-          "temp": 5.0,
+          "temp": 4.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.6,
+          "feels_like": 3.4,
           "humidity": 78,
-          "dew_point": 1.4,
-          "gust": 12
+          "dew_point": 1.3,
+          "gust": 11
         },
         {
           "time": "20:00",
           "day": "02.01",
-          "temp": 4.1,
+          "temp": 4.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -652,21 +642,21 @@
           "phase": "NONE",
           "feels_like": 2.6,
           "humidity": 80,
-          "dew_point": 0.9,
+          "dew_point": 0.8,
           "gust": 10
         },
         {
           "time": "21:00",
           "day": "02.01",
-          "temp": 3.5,
+          "temp": 3.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 2.1,
+          "feels_like": 2.0,
           "humidity": 81,
-          "dew_point": 0.6,
+          "dew_point": 0.5,
           "gust": 9
         },
         {
@@ -675,18 +665,18 @@
           "temp": 3.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.6,
+          "feels_like": 1.7,
           "humidity": 83,
-          "dew_point": 0.3,
+          "dew_point": 0.4,
           "gust": 8
         },
         {
           "time": "23:00",
           "day": "02.01",
-          "temp": 2.8,
+          "temp": 2.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
@@ -694,44 +684,58 @@
           "phase": "NONE",
           "feels_like": 1.5,
           "humidity": 84,
-          "dew_point": 0.2,
-          "gust": 7
+          "dew_point": 0.3,
+          "gust": 6
         },
         {
           "time": "00:00",
           "day": "03.01",
-          "temp": 2.5,
+          "temp": 2.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 2.5,
+          "feels_like": 2.6,
           "humidity": 85,
-          "dew_point": 0.2,
+          "dew_point": 0.3,
           "gust": 6
         },
         {
           "time": "01:00",
           "day": "03.01",
-          "temp": 2.3,
+          "temp": 2.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 2.3,
+          "feels_like": 2.4,
           "humidity": 85,
-          "dew_point": 0.0,
+          "dew_point": 0.1,
           "gust": 5
         },
         {
           "time": "02:00",
           "day": "03.01",
-          "temp": 2.0,
+          "temp": 2.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 2.1,
+          "humidity": 85,
+          "dew_point": -0.2,
+          "gust": 5
+        },
+        {
+          "time": "03:00",
+          "day": "03.01",
+          "temp": 2.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 2.0,
@@ -740,73 +744,59 @@
           "gust": 5
         },
         {
-          "time": "03:00",
-          "day": "03.01",
-          "temp": 1.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": 1.8,
-          "humidity": 86,
-          "dew_point": -0.4,
-          "gust": 6
-        },
-        {
           "time": "04:00",
           "day": "03.01",
-          "temp": 1.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 5,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": 0.2,
-          "humidity": 86,
-          "dew_point": -0.5,
-          "gust": 6
-        },
-        {
-          "time": "05:00",
-          "day": "03.01",
-          "temp": 1.2,
+          "temp": 1.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 1.2,
-          "humidity": 87,
-          "dew_point": -0.8,
+          "feels_like": 1.7,
+          "humidity": 86,
+          "dew_point": -0.4,
           "gust": 6
         },
         {
-          "time": "06:00",
+          "time": "05:00",
           "day": "03.01",
-          "temp": 0.9,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": 0.9,
-          "humidity": 87,
-          "dew_point": -1.0,
-          "gust": 6
-        },
-        {
-          "time": "07:00",
-          "day": "03.01",
-          "temp": 0.7,
+          "temp": 1.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.7,
+          "feels_like": 1.4,
           "humidity": 87,
-          "dew_point": -1.2,
+          "dew_point": -0.6,
+          "gust": 6
+        },
+        {
+          "time": "06:00",
+          "day": "03.01",
+          "temp": 1.1,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 4,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 1.1,
+          "humidity": 87,
+          "dew_point": -0.9,
+          "gust": 6
+        },
+        {
+          "time": "07:00",
+          "day": "03.01",
+          "temp": 0.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 0.9,
+          "humidity": 87,
+          "dew_point": -1.1,
           "gust": 5
         },
         {
@@ -820,22 +810,22 @@
           "phase": "NONE",
           "feels_like": 0.7,
           "humidity": 88,
-          "dew_point": -1.2,
+          "dew_point": -1.1,
           "gust": 5
         },
         {
           "time": "09:00",
           "day": "03.01",
-          "temp": 1.0,
+          "temp": 1.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.0,
+          "feels_like": 1.1,
           "humidity": 87,
-          "dew_point": -1.0,
-          "gust": 6
+          "dew_point": -0.9,
+          "gust": 5
         },
         {
           "time": "10:00",
@@ -847,9 +837,9 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 2.6,
-          "humidity": 83,
+          "humidity": 84,
           "dew_point": -0.0,
-          "gust": 7
+          "gust": 6
         },
         {
           "time": "11:00",
@@ -864,6 +854,20 @@
           "humidity": 79,
           "dew_point": 1.3,
           "gust": 8
+        },
+        {
+          "time": "12:00",
+          "day": "03.01",
+          "temp": 6.8,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "KD",
+          "phase": "NONE",
+          "feels_like": 6.2,
+          "humidity": 70,
+          "dew_point": 1.6,
+          "gust": 11
         }
       ],
       "precip_stats": {
@@ -913,7 +917,7 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>05.01</b> (Sal) günü zaman zaman <b>29 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.8°C</b>), en ılıman günü ise <b>02.01</b> (Cmt) (<b>9.8°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.2°C</b> fark oluşuyor; sabahlar serin geçecek.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>902.4 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.1 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>03.01</b> (Paz) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01</b> (Sal) günü yaklaşık <b>14.3 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.0–27.7 mm</b>).",
+      "synoptic_html": "📌 <b>Özet:</b> Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–11 km/s</b>) ve değişken yönlü. <b>05.01 (Sal)</b> günü zaman zaman <b>26 km/s</b>&#x27;ye kadar esebilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01 (Cum)</b> (<b>-1.8°C</b>), en ılıman günü ise <b>03.01 (Paz)</b> (<b>10.0°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>11.1°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (980 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>902.4 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b>, <b>04.01 (Pzt)</b> ve <b>05.01 (Sal)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>05.01 (Sal)</b> günü yaklaşık <b>13.3 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–27.7 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
         "summary": "Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.",
         "badges": [
@@ -936,45 +940,45 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–12 km/s</b>) ve Güney (Kıble) yönlü. <b>05.01</b> (Sal) günü zaman zaman <b>29 km/s</b>&#x27;ye kadar esebilir."
+            "html": "Rüzgar önümüzdeki günlerde genellikle hafif (<b>6–11 km/s</b>) ve değişken yönlü. <b>05.01 (Sal)</b> günü zaman zaman <b>26 km/s</b>&#x27;ye kadar esebilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-1.8°C</b>), en ılıman günü ise <b>02.01</b> (Cmt) (<b>9.8°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.2°C</b> fark oluşuyor; sabahlar serin geçecek."
+            "html": "5 günlük dönemin en soğuk noktası <b>01.01 (Cum)</b> (<b>-1.8°C</b>), en ılıman günü ise <b>03.01 (Paz)</b> (<b>10.0°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>11.1°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (980 m)",
             "icon": "🧭",
             "severity": "warn",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>902.4 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.1 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>980 m</b> rakımda yüzey basıncı <b>902.4 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.5 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>03.01</b> (Paz) sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>04.01</b> (Pzt) ve <b>05.01</b> (Sal) için de geçerli."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b>, <b>04.01 (Pzt)</b> ve <b>05.01 (Sal)</b> için de geçerli."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
+            "html": "<b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-1.8°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "alert",
-            "html": "<b>05.01</b> (Sal) günü yaklaşık <b>14.3 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.0–27.7 mm</b>)."
+            "html": "<b>05.01 (Sal)</b> günü yaklaşık <b>13.3 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–27.7 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 78,
+        "consensus_pct": 76,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
@@ -985,41 +989,41 @@
           },
           {
             "day": "03.01 (Paz)",
-            "detail": "sıcaklık gündüz 9.3–10.3°C, gece -1.3–2.5°C",
+            "detail": "sıcaklık gündüz 9.3–11.2°C, gece -0.9–2.5°C",
             "wet": [],
             "dry": [],
             "spread": null
           },
           {
             "day": "05.01 (Sal)",
-            "detail": "yağış 0.0–27.7 mm (yağışlı: IFS, AIFS, ICON, GFS; kuru: ARPEGE); sıcaklık gündüz 3.6–8.7°C, gece 1.2–4.6°C",
+            "detail": "yağış 0.0–27.7 mm (yağışlı: IFS, AIFS, GFS; kuru: ICON, ARPEGE); sıcaklık gündüz 3.6–12.1°C, gece 0.2–4.6°C",
             "wet": [
               "IFS",
               "AIFS",
-              "ICON",
               "GFS"
             ],
             "dry": [
+              "ICON",
               "ARPEGE"
             ],
             "spread": "0.0–27.7"
           }
         ],
         "pressure": {
-          "text": "beş günde deniz seviyesi basıncı <b>1021.5 hPa</b>'dan <b>1010.1 hPa</b>'ya iniyor (<b>11.4 hPa</b> düşüş). Beş günün en yüksek <b>1021.5 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1010.1 hPa</b> (<b>05.01 (Sal)</b>).",
+          "text": "beş günde deniz seviyesi basıncı <b>1021.5 hPa</b>'dan <b>1010.3 hPa</b>'ya iniyor (<b>11.2 hPa</b> düşüş). Beş günün en yüksek <b>1021.5 hPa</b> (<b>01.01 (Cum)</b>), en düşük deniz seviyesi basıncı <b>1010.3 hPa</b> (<b>05.01 (Sal)</b>).",
           "kind": "fall",
-          "msl_min": 1010.1,
+          "msl_min": 1010.3,
           "msl_max": 1021.5,
           "msl_min_day": "05.01 (Sal)",
           "msl_max_day": "01.01 (Cum)",
           "mid_trough": false,
           "mid_ridge": false,
-          "dp_msl": -11.4
+          "dp_msl": -11.2
         },
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": 5.8,
+      "feels_like": 10.3,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -1031,16 +1035,16 @@
           "suitable": true,
           "windows": [
             {
-              "start": "12:00",
+              "start": "13:00",
               "end": "18:00",
-              "label": "12:00–18:00",
-              "hours": 7
+              "label": "13:00–18:00",
+              "hours": 6
             },
             {
               "start": "11:00",
-              "end": "11:00",
-              "label": "11:00",
-              "hours": 1
+              "end": "12:00",
+              "label": "11:00–12:00",
+              "hours": 2
             }
           ],
           "reason": "Gündüz saatlerinde yağışsız, rüzgârı sakin ve sıcaklığı uygun pencereler var."
@@ -1071,7 +1075,7 @@
               "name": "ICON",
               "short": "ICON",
               "t_min": -5.6,
-              "t_max": 9.7,
+              "t_max": 9.3,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -1125,8 +1129,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": -0.2,
-              "t_max": 10.2,
+              "t_min": -0.4,
+              "t_max": 10.1,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -1153,7 +1157,7 @@
             "precip_spread": 0.0,
             "t_max_min": 8.3,
             "t_max_max": 10.8,
-            "t_min_min": -0.2,
+            "t_min_min": -0.4,
             "t_min_max": 2.5
           }
         },
@@ -1180,8 +1184,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": -1.3,
-              "t_max": 10.1,
+              "t_min": -0.9,
+              "t_max": 11.2,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -1207,8 +1211,8 @@
             "precip_max": 0.1,
             "precip_spread": 0.1,
             "t_max_min": 9.3,
-            "t_max_max": 10.3,
-            "t_min_min": -1.3,
+            "t_max_max": 11.2,
+            "t_min_min": -0.9,
             "t_min_max": 2.5
           }
         },
@@ -1235,10 +1239,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": -0.7,
-              "t_max": 7.2,
-              "precip_mm": 0.0,
-              "rainy_hours": null
+              "t_min": -0.9,
+              "t_max": 8.0,
+              "precip_mm": 0.3,
+              "rainy_hours": "19:00–21:00"
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -1263,7 +1267,7 @@
             "precip_spread": 0.7,
             "t_max_min": 7.1,
             "t_max_max": 9.4,
-            "t_min_min": -0.7,
+            "t_min_min": -0.9,
             "t_min_max": 2.0
           }
         },
@@ -1290,10 +1294,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.2,
-              "t_max": 8.7,
-              "precip_mm": 5.3,
-              "rainy_hours": "01:00–23:00"
+              "t_min": 0.2,
+              "t_max": 12.1,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -1317,8 +1321,8 @@
             "precip_max": 27.7,
             "precip_spread": 27.7,
             "t_max_min": 3.6,
-            "t_max_max": 8.7,
-            "t_min_min": 1.2,
+            "t_max_max": 12.1,
+            "t_min_min": 0.2,
             "t_min_max": 4.6
           }
         }
@@ -1494,7 +1498,7 @@
       "elevation": 1015,
       "lat": 38.7111,
       "lon": 31.0486,
-      "consensus_pct": 72,
+      "consensus_pct": 70,
       "rainy_hours": [],
       "daily": [
         {
@@ -1509,7 +1513,7 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 11,
+          "max_wind": 10,
           "max_gust": 20,
           "wind_dir_short": "KB",
           "min_freezing_m": 2743
@@ -1526,10 +1530,10 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 8,
-          "max_gust": 15,
+          "max_wind": 9,
+          "max_gust": 16,
           "wind_dir_short": "KD",
-          "min_freezing_m": 2173
+          "min_freezing_m": 2170
         },
         {
           "date": "03.01 (Sun)",
@@ -1544,113 +1548,99 @@
           ],
           "card_type": "DRY",
           "max_wind": 7,
-          "max_gust": 15,
+          "max_gust": 14,
           "wind_dir_short": "D",
-          "min_freezing_m": 2113
+          "min_freezing_m": 2117
         },
         {
           "date": "04.01 (Mon)",
           "icon": "🌧",
           "t_min": 1,
           "t_max": 8,
-          "total_precip": 0.8,
+          "total_precip": 0.7,
           "total_snow": 0.0,
-          "rain_window": "21:00–23:00",
+          "rain_window": "22:00–23:00",
           "card_lines": [
-            "Yağmur 0.5mm (21:00-23:00)"
+            "Yağmur 0.3mm (22:00-23:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 14,
-          "max_gust": 30,
+          "max_gust": 28,
           "wind_dir_short": "D",
-          "min_freezing_m": 1933
+          "min_freezing_m": 1937
         },
         {
           "date": "05.01 (Tue)",
           "icon": "🌨",
-          "t_min": 3,
+          "t_min": 4,
           "t_max": 5,
-          "total_precip": 19.4,
+          "total_precip": 17.7,
           "total_snow": 3.8,
           "rain_window": "00:00–23:00",
           "card_lines": [
-            "Yağmur 1.5mm (00:00-03:00)",
-            "KKY 17.9mm (04:00-23:00)"
+            "Yağmur 0.7mm (00:00-03:00)",
+            "KKY 17.1mm (04:00-23:00)"
           ],
           "card_type": "MIX",
-          "max_wind": 17,
-          "max_gust": 41,
+          "max_wind": 14,
+          "max_gust": 32,
           "wind_dir_short": "D",
-          "min_freezing_m": 1760
+          "min_freezing_m": 2050
         }
       ],
       "hourly_48h": [
         {
-          "time": "12:00",
-          "day": "01.01",
-          "temp": 5.1,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 4,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": 5.1,
-          "humidity": 50,
-          "dew_point": -4.6,
-          "gust": 9
-        },
-        {
           "time": "13:00",
           "day": "01.01",
-          "temp": 7.3,
+          "temp": 7.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 7.3,
-          "humidity": 45,
+          "feels_like": 7.1,
+          "humidity": 46,
           "dew_point": -4.1,
-          "gust": 12
+          "gust": 11
         },
         {
           "time": "14:00",
           "day": "01.01",
-          "temp": 9.1,
+          "temp": 9.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.1,
-          "humidity": 40,
-          "dew_point": -4.0,
+          "feels_like": 8.0,
+          "humidity": 41,
+          "dew_point": -3.9,
           "gust": 15
         },
         {
           "time": "15:00",
           "day": "01.01",
-          "temp": 10.0,
+          "temp": 9.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 10.0,
-          "humidity": 37,
+          "feels_like": 8.7,
+          "humidity": 38,
           "dew_point": -4.1,
           "gust": 18
         },
         {
           "time": "16:00",
           "day": "01.01",
-          "temp": 9.6,
+          "temp": 9.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 10,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 8.1,
+          "feels_like": 8.0,
           "humidity": 40,
           "dew_point": -3.4,
           "gust": 20
@@ -1658,35 +1648,35 @@
         {
           "time": "17:00",
           "day": "01.01",
-          "temp": 7.8,
+          "temp": 7.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 10,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 6.0,
+          "feels_like": 5.9,
           "humidity": 47,
-          "dew_point": -3.0,
-          "gust": 19
+          "dew_point": -2.9,
+          "gust": 18
         },
         {
           "time": "18:00",
           "day": "01.01",
-          "temp": 5.5,
+          "temp": 5.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "B",
           "phase": "NONE",
-          "feels_like": 3.6,
-          "humidity": 54,
-          "dew_point": -3.1,
+          "feels_like": 3.4,
+          "humidity": 55,
+          "dew_point": -3.0,
           "gust": 16
         },
         {
           "time": "19:00",
           "day": "01.01",
-          "temp": 4.1,
+          "temp": 4.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 8,
@@ -1707,14 +1697,14 @@
           "wind_dir": "B",
           "phase": "NONE",
           "feels_like": 1.3,
-          "humidity": 64,
-          "dew_point": -3.1,
+          "humidity": 63,
+          "dew_point": -3.2,
           "gust": 14
         },
         {
           "time": "21:00",
           "day": "01.01",
-          "temp": 2.7,
+          "temp": 2.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
@@ -1748,7 +1738,7 @@
           "wind": 6,
           "wind_dir": "B",
           "phase": "NONE",
-          "feels_like": -0.0,
+          "feels_like": -0.1,
           "humidity": 71,
           "dew_point": -3.1,
           "gust": 11
@@ -1760,31 +1750,31 @@
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
-          "wind_dir": "B",
+          "wind_dir": "KB",
           "phase": "NONE",
           "feels_like": -0.4,
           "humidity": 74,
           "dew_point": -2.9,
-          "gust": 10
+          "gust": 11
         },
         {
           "time": "01:00",
           "day": "02.01",
-          "temp": 1.1,
+          "temp": 1.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "KB",
           "phase": "NONE",
-          "feels_like": -0.8,
+          "feels_like": -0.9,
           "humidity": 76,
-          "dew_point": -2.7,
+          "dew_point": -2.8,
           "gust": 10
         },
         {
           "time": "02:00",
           "day": "02.01",
-          "temp": 0.8,
+          "temp": 0.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -1792,7 +1782,7 @@
           "phase": "NONE",
           "feels_like": -1.2,
           "humidity": 79,
-          "dew_point": -2.6,
+          "dew_point": -2.7,
           "gust": 10
         },
         {
@@ -1804,9 +1794,9 @@
           "wind": 6,
           "wind_dir": "KB",
           "phase": "NONE",
-          "feels_like": -1.4,
+          "feels_like": -1.5,
           "humidity": 82,
-          "dew_point": -2.4,
+          "dew_point": -2.5,
           "gust": 10
         },
         {
@@ -1826,7 +1816,7 @@
         {
           "time": "05:00",
           "day": "02.01",
-          "temp": 0.3,
+          "temp": 0.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -1834,47 +1824,47 @@
           "phase": "NONE",
           "feels_like": -1.5,
           "humidity": 85,
-          "dew_point": -1.9,
+          "dew_point": -2.0,
           "gust": 9
         },
         {
           "time": "06:00",
           "day": "02.01",
-          "temp": 0.4,
+          "temp": 0.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "KB",
           "phase": "NONE",
-          "feels_like": -1.2,
+          "feels_like": -1.4,
           "humidity": 86,
-          "dew_point": -1.7,
+          "dew_point": -1.8,
           "gust": 9
         },
         {
           "time": "07:00",
           "day": "02.01",
-          "temp": 0.6,
+          "temp": 0.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "K",
           "phase": "NONE",
-          "feels_like": -0.9,
-          "humidity": 86,
-          "dew_point": -1.4,
+          "feels_like": -1.1,
+          "humidity": 87,
+          "dew_point": -1.5,
           "gust": 8
         },
         {
           "time": "08:00",
           "day": "02.01",
-          "temp": 0.8,
+          "temp": 0.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 0.8,
+          "feels_like": 0.7,
           "humidity": 87,
           "dew_point": -1.2,
           "gust": 7
@@ -1899,7 +1889,7 @@
           "temp": 2.2,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 4,
+          "wind": 5,
           "wind_dir": "KD",
           "phase": "NONE",
           "feels_like": 2.2,
@@ -1910,13 +1900,13 @@
         {
           "time": "11:00",
           "day": "02.01",
-          "temp": 4.0,
+          "temp": 3.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 4,
           "wind_dir": "D",
           "phase": "NONE",
-          "feels_like": 4.0,
+          "feels_like": 3.9,
           "humidity": 78,
           "dew_point": 0.4,
           "gust": 8
@@ -1924,13 +1914,13 @@
         {
           "time": "12:00",
           "day": "02.01",
-          "temp": 5.6,
+          "temp": 5.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 4,
           "wind_dir": "D",
           "phase": "NONE",
-          "feels_like": 5.6,
+          "feels_like": 5.5,
           "humidity": 72,
           "dew_point": 0.8,
           "gust": 9
@@ -1938,125 +1928,125 @@
         {
           "time": "13:00",
           "day": "02.01",
-          "temp": 7.1,
+          "temp": 7.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": 7.1,
-          "humidity": 66,
-          "dew_point": 1.2,
+          "feels_like": 7.0,
+          "humidity": 68,
+          "dew_point": 1.3,
           "gust": 9
         },
         {
           "time": "14:00",
           "day": "02.01",
-          "temp": 8.3,
+          "temp": 8.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 7.8,
-          "humidity": 63,
-          "dew_point": 1.6,
+          "feels_like": 7.7,
+          "humidity": 64,
+          "dew_point": 1.8,
           "gust": 10
         },
         {
           "time": "15:00",
           "day": "02.01",
-          "temp": 9.0,
+          "temp": 8.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 8,
-          "wind_dir": "GB",
+          "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 7.7,
-          "humidity": 61,
-          "dew_point": 1.9,
+          "feels_like": 7.6,
+          "humidity": 62,
+          "dew_point": 2.0,
           "gust": 15
         },
         {
           "time": "16:00",
           "day": "02.01",
-          "temp": 8.6,
+          "temp": 8.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 8,
+          "wind": 9,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 7.3,
-          "humidity": 63,
+          "feels_like": 7.0,
+          "humidity": 64,
           "dew_point": 2.0,
-          "gust": 15
+          "gust": 16
         },
         {
           "time": "17:00",
           "day": "02.01",
-          "temp": 7.5,
+          "temp": 7.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 6.2,
-          "humidity": 68,
+          "feels_like": 6.0,
+          "humidity": 69,
           "dew_point": 1.9,
           "gust": 14
         },
         {
           "time": "18:00",
           "day": "02.01",
-          "temp": 5.8,
+          "temp": 5.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 4.5,
-          "humidity": 74,
-          "dew_point": 1.5,
+          "feels_like": 4.4,
+          "humidity": 75,
+          "dew_point": 1.4,
           "gust": 13
         },
         {
           "time": "19:00",
           "day": "02.01",
-          "temp": 4.7,
+          "temp": 4.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 5,
+          "wind": 6,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.5,
-          "humidity": 78,
+          "feels_like": 3.3,
+          "humidity": 79,
           "dew_point": 1.2,
           "gust": 11
         },
         {
           "time": "20:00",
           "day": "02.01",
-          "temp": 3.9,
+          "temp": 3.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": 3.9,
-          "humidity": 81,
-          "dew_point": 0.9,
+          "feels_like": 3.8,
+          "humidity": 82,
+          "dew_point": 0.8,
           "gust": 10
         },
         {
           "time": "21:00",
           "day": "02.01",
-          "temp": 3.2,
+          "temp": 3.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "D",
           "phase": "NONE",
-          "feels_like": 3.2,
+          "feels_like": 3.1,
           "humidity": 84,
           "dew_point": 0.7,
           "gust": 9
@@ -2064,27 +2054,27 @@
         {
           "time": "22:00",
           "day": "02.01",
-          "temp": 2.7,
+          "temp": 2.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 2.7,
-          "humidity": 85,
+          "feels_like": 1.4,
+          "humidity": 86,
           "dew_point": 0.4,
           "gust": 8
         },
         {
           "time": "23:00",
           "day": "02.01",
-          "temp": 2.3,
+          "temp": 2.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 5,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 2.3,
+          "feels_like": 2.2,
           "humidity": 86,
           "dew_point": 0.1,
           "gust": 8
@@ -2092,43 +2082,43 @@
         {
           "time": "00:00",
           "day": "03.01",
-          "temp": 2.0,
+          "temp": 1.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 2.0,
-          "humidity": 86,
-          "dew_point": -0.0,
+          "feels_like": 1.9,
+          "humidity": 87,
+          "dew_point": -0.1,
           "gust": 7
         },
         {
           "time": "01:00",
           "day": "03.01",
-          "temp": 1.7,
+          "temp": 1.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 1.7,
-          "humidity": 86,
-          "dew_point": -0.3,
+          "feels_like": 1.6,
+          "humidity": 87,
+          "dew_point": -0.4,
           "gust": 6
         },
         {
           "time": "02:00",
           "day": "03.01",
-          "temp": 1.5,
+          "temp": 1.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 1.5,
+          "feels_like": 1.4,
           "humidity": 87,
-          "dew_point": -0.4,
+          "dew_point": -0.5,
           "gust": 6
         },
         {
@@ -2148,13 +2138,13 @@
         {
           "time": "04:00",
           "day": "03.01",
-          "temp": 1.1,
+          "temp": 1.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "K",
           "phase": "NONE",
-          "feels_like": 1.1,
+          "feels_like": 1.0,
           "humidity": 89,
           "dew_point": -0.6,
           "gust": 5
@@ -2162,13 +2152,13 @@
         {
           "time": "05:00",
           "day": "03.01",
-          "temp": 0.8,
+          "temp": 0.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
           "wind_dir": "K",
           "phase": "NONE",
-          "feels_like": 0.8,
+          "feels_like": 0.7,
           "humidity": 90,
           "dew_point": -0.7,
           "gust": 5
@@ -2180,7 +2170,21 @@
           "precip": 0.0,
           "snow": 0.0,
           "wind": 3,
-          "wind_dir": "K",
+          "wind_dir": "KD",
+          "phase": "NONE",
+          "feels_like": 0.6,
+          "humidity": 91,
+          "dew_point": -0.7,
+          "gust": 4
+        },
+        {
+          "time": "07:00",
+          "day": "03.01",
+          "temp": 0.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 3,
+          "wind_dir": "KD",
           "phase": "NONE",
           "feels_like": 0.6,
           "humidity": 91,
@@ -2188,29 +2192,15 @@
           "gust": 5
         },
         {
-          "time": "07:00",
-          "day": "03.01",
-          "temp": 0.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 3,
-          "wind_dir": "KD",
-          "phase": "NONE",
-          "feels_like": 0.5,
-          "humidity": 92,
-          "dew_point": -0.7,
-          "gust": 5
-        },
-        {
           "time": "08:00",
           "day": "03.01",
-          "temp": 0.5,
+          "temp": 0.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 0.5,
+          "feels_like": 0.6,
           "humidity": 91,
           "dew_point": -0.7,
           "gust": 5
@@ -2218,16 +2208,16 @@
         {
           "time": "09:00",
           "day": "03.01",
-          "temp": 1.0,
+          "temp": 1.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "KD",
           "phase": "NONE",
-          "feels_like": 1.0,
-          "humidity": 91,
+          "feels_like": 1.1,
+          "humidity": 90,
           "dew_point": -0.4,
-          "gust": 6
+          "gust": 5
         },
         {
           "time": "10:00",
@@ -2236,26 +2226,40 @@
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
-          "wind_dir": "KD",
+          "wind_dir": "D",
           "phase": "NONE",
           "feels_like": 2.3,
           "humidity": 88,
           "dew_point": 0.4,
-          "gust": 7
+          "gust": 6
         },
         {
           "time": "11:00",
           "day": "03.01",
-          "temp": 4.1,
+          "temp": 4.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 5,
+          "wind_dir": "D",
+          "phase": "NONE",
+          "feels_like": 4.2,
+          "humidity": 82,
+          "dew_point": 1.3,
+          "gust": 8
+        },
+        {
+          "time": "12:00",
+          "day": "03.01",
+          "temp": 6.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 4,
           "wind_dir": "D",
           "phase": "NONE",
-          "feels_like": 4.1,
-          "humidity": 82,
-          "dew_point": 1.4,
-          "gust": 8
+          "feels_like": 6.2,
+          "humidity": 75,
+          "dew_point": 2.1,
+          "gust": 10
         }
       ],
       "precip_stats": {
@@ -2305,7 +2309,7 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Bolvadin'de önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–17 km/s</b>) ve yön değiştiriyor. Hamleler <b>05.01</b> (Sal) günü <b>41 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-1.3°C / 10.0°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.3°C</b> fark oluşuyor; sabahlar serin geçecek. <b>05.01</b> (Sal) gündüz <b>3.3°C</b> serinleme var.\n🧭 <b>Basınç (1015 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.7 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1015 m</b> rakımda yüzey basıncı <b>899.2 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1022.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.4 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.3°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.8 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>19.4 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.2–38.2 mm</b>).",
+      "synoptic_html": "📌 <b>Özet:</b> Bolvadin'de önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–14 km/s</b>) ve yön değiştiriyor. Hamleler <b>05.01 (Sal)</b> günü <b>32 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01 (Cum)</b> (<b>-1.3°C</b> / <b>9.9°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>11.2°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>05.01 (Sal)</b> gündüz <b>3.2°C</b> serinleme var. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1015 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.7 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1015 m</b> rakımda yüzey basıncı <b>899.2 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1022.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.4 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b>, <b>04.01 (Pzt)</b> ve <b>05.01 (Sal)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-1.3°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 (Pzt)</b> günü yaklaşık <b>0.7 mm</b> yağış bekleniyor; AIFS ve ARPEGE yağış beklerken ICON ve GFS kuru kalıyor (<b>0.0–1.6 mm</b>). <b>05.01 (Sal)</b> günü yaklaşık <b>17.7 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–38.2 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
         "summary": "Bolvadin'de önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.",
         "badges": [
@@ -2328,92 +2332,86 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–17 km/s</b>) ve yön değiştiriyor. Hamleler <b>05.01</b> (Sal) günü <b>41 km/s</b>&#x27;ye çıkabilir."
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>7–14 km/s</b>) ve yön değiştiriyor. Hamleler <b>05.01 (Sal)</b> günü <b>32 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-1.3°C / 10.0°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>11.3°C</b> fark oluşuyor; sabahlar serin geçecek. <b>05.01</b> (Sal) gündüz <b>3.3°C</b> serinleme var."
+            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01 (Cum)</b> (<b>-1.3°C</b> / <b>9.9°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>11.2°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>05.01 (Sal)</b> gündüz <b>3.2°C</b> serinleme var. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1015 m)",
             "icon": "🧭",
             "severity": "warn",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.7 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1015 m</b> rakımda yüzey basıncı <b>899.2 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1022.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.4 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.7 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1015 m</b> rakımda yüzey basıncı <b>899.2 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1022.2 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.4 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) için de geçerli."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b>, <b>04.01 (Pzt)</b> ve <b>05.01 (Sal)</b> için de geçerli."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-1.3°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
+            "html": "<b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-1.3°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "alert",
-            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.8 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>19.4 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.2–38.2 mm</b>)."
+            "html": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.7 mm</b> yağış bekleniyor; AIFS ve ARPEGE yağış beklerken ICON ve GFS kuru kalıyor (<b>0.0–1.6 mm</b>). <b>05.01 (Sal)</b> günü yaklaşık <b>17.7 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–38.2 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 72,
+        "consensus_pct": 70,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
-            "detail": "sıcaklık gündüz 9.5–10.9°C, gece -3.3–2.1°C",
+            "detail": "sıcaklık gündüz 9.4–10.9°C, gece -3.3–2.1°C",
             "wet": [],
             "dry": [],
             "spread": null
           },
           {
             "day": "02.01 (Cmt)",
-            "detail": "sıcaklık gündüz 8.1–10.1°C, gece -1.8–2.2°C",
-            "wet": [],
-            "dry": [],
-            "spread": null
-          },
-          {
-            "day": "03.01 (Paz)",
-            "detail": "sıcaklık gündüz 9.0–10.2°C, gece -1.0–2.1°C",
+            "detail": "sıcaklık gündüz 7.2–10.1°C, gece -1.9–2.2°C",
             "wet": [],
             "dry": [],
             "spread": null
           },
           {
             "day": "04.01 (Pzt)",
-            "detail": "yağış 0.1–1.6 mm (yağışlı: AIFS, ARPEGE; kuru: GFS); sıcaklık gündüz 7.6–9.0°C, gece 0.2–3.4°C",
+            "detail": "yağış 0.0–1.6 mm (yağışlı: AIFS, ARPEGE; kuru: ICON, GFS); sıcaklık gündüz 7.6–8.7°C, gece 0.2–3.4°C",
             "wet": [
               "AIFS",
               "ARPEGE"
             ],
             "dry": [
-              "GFS"
-            ],
-            "spread": "0.1–1.6"
-          },
-          {
-            "day": "05.01 (Sal)",
-            "detail": "yağış 0.2–38.2 mm (yağışlı: IFS, AIFS, ICON, GFS; kuru: ARPEGE); sıcaklık gündüz 3.7–7.9°C, gece 1.4–5.9°C",
-            "wet": [
-              "IFS",
-              "AIFS",
               "ICON",
               "GFS"
             ],
+            "spread": "0.0–1.6"
+          },
+          {
+            "day": "05.01 (Sal)",
+            "detail": "yağış 0.0–38.2 mm (yağışlı: IFS, AIFS, GFS; kuru: ICON, ARPEGE); sıcaklık gündüz 3.7–11.2°C, gece 1.4–5.9°C",
+            "wet": [
+              "IFS",
+              "AIFS",
+              "GFS"
+            ],
             "dry": [
+              "ICON",
               "ARPEGE"
             ],
-            "spread": "0.2–38.2"
+            "spread": "0.0–38.2"
           }
         ],
         "pressure": {
@@ -2430,7 +2428,7 @@
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": 5.8,
+      "feels_like": 10.4,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -2442,10 +2440,16 @@
           "suitable": true,
           "windows": [
             {
-              "start": "12:00",
+              "start": "13:00",
               "end": "18:00",
-              "label": "12:00–18:00",
-              "hours": 7
+              "label": "13:00–18:00",
+              "hours": 6
+            },
+            {
+              "start": "12:00",
+              "end": "12:00",
+              "label": "12:00",
+              "hours": 1
             }
           ],
           "reason": "Gündüz saatlerinde yağışsız, rüzgârı sakin ve sıcaklığı uygun pencereler var."
@@ -2476,7 +2480,7 @@
               "name": "ICON",
               "short": "ICON",
               "t_min": -3.3,
-              "t_max": 9.8,
+              "t_max": 9.4,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -2501,7 +2505,7 @@
             "precip_min": 0.0,
             "precip_max": 0.0,
             "precip_spread": 0.0,
-            "t_max_min": 9.5,
+            "t_max_min": 9.4,
             "t_max_max": 10.9,
             "t_min_min": -3.3,
             "t_min_max": 2.1
@@ -2530,8 +2534,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": -1.8,
-              "t_max": 8.1,
+              "t_min": -1.9,
+              "t_max": 7.2,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -2556,9 +2560,9 @@
             "precip_min": 0.0,
             "precip_max": 0.0,
             "precip_spread": 0.0,
-            "t_max_min": 8.1,
+            "t_max_min": 7.2,
             "t_max_max": 10.1,
-            "t_min_min": -1.8,
+            "t_min_min": -1.9,
             "t_min_max": 2.2
           }
         },
@@ -2585,8 +2589,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": -1.0,
-              "t_max": 9.8,
+              "t_min": -0.5,
+              "t_max": 9.7,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -2613,7 +2617,7 @@
             "precip_spread": 0.1,
             "t_max_min": 9.0,
             "t_max_max": 10.2,
-            "t_min_min": -1.0,
+            "t_min_min": -0.5,
             "t_min_max": 2.1
           }
         },
@@ -2641,9 +2645,9 @@
               "name": "ICON",
               "short": "ICON",
               "t_min": 0.6,
-              "t_max": 9.0,
-              "precip_mm": 0.5,
-              "rainy_hours": "19:00–23:00"
+              "t_max": 8.6,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -2663,11 +2667,11 @@
             }
           },
           "spread": {
-            "precip_min": 0.1,
+            "precip_min": 0.0,
             "precip_max": 1.6,
-            "precip_spread": 1.5,
+            "precip_spread": 1.6,
             "t_max_min": 7.6,
-            "t_max_max": 9.0,
+            "t_max_max": 8.7,
             "t_min_min": 0.2,
             "t_min_max": 3.4
           }
@@ -2695,10 +2699,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 2.5,
-              "t_max": 7.7,
-              "precip_mm": 8.4,
-              "rainy_hours": "00:00–23:00"
+              "t_min": 4.7,
+              "t_max": 11.2,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -2718,11 +2722,11 @@
             }
           },
           "spread": {
-            "precip_min": 0.2,
+            "precip_min": 0.0,
             "precip_max": 38.2,
-            "precip_spread": 38.0,
+            "precip_spread": 38.2,
             "t_max_min": 3.7,
-            "t_max_max": 7.9,
+            "t_max_max": 11.2,
             "t_min_min": 1.4,
             "t_min_max": 5.9
           }
@@ -2899,14 +2903,14 @@
       "elevation": 1060,
       "lat": 38.9831,
       "lon": 30.925,
-      "consensus_pct": 81,
+      "consensus_pct": 77,
       "rainy_hours": [],
       "daily": [
         {
           "date": "01.01 (Fri)",
           "icon": "🥶",
           "t_min": -1,
-          "t_max": 10,
+          "t_max": 9,
           "total_precip": 0.0,
           "total_snow": 0.0,
           "rain_window": null,
@@ -2934,7 +2938,7 @@
           "max_wind": 21,
           "max_gust": 41,
           "wind_dir_short": "GB",
-          "min_freezing_m": 2263
+          "min_freezing_m": 2243
         },
         {
           "date": "03.01 (Sun)",
@@ -2948,8 +2952,8 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 18,
-          "max_gust": 35,
+          "max_wind": 19,
+          "max_gust": 37,
           "wind_dir_short": "G",
           "min_freezing_m": 2160
         },
@@ -2958,61 +2962,47 @@
           "icon": "🌦",
           "t_min": 3,
           "t_max": 8,
-          "total_precip": 0.4,
+          "total_precip": 0.3,
           "total_snow": 0.0,
           "rain_window": null,
           "card_lines": [
-            "Hafif yağış 0.4mm"
+            "Hafif yağış 0.3mm"
           ],
           "card_type": "RAIN",
-          "max_wind": 18,
-          "max_gust": 37,
+          "max_wind": 20,
+          "max_gust": 44,
           "wind_dir_short": "G",
-          "min_freezing_m": 1953
+          "min_freezing_m": 1957
         },
         {
           "date": "05.01 (Tue)",
           "icon": "🌧",
           "t_min": 3,
-          "t_max": 5,
-          "total_precip": 16.1,
+          "t_max": 6,
+          "total_precip": 15.0,
           "total_snow": 0.0,
-          "rain_window": "00:00–23:00",
+          "rain_window": "01:00–23:00",
           "card_lines": [
-            "Yağmur 16.1mm (00:00-23:00)"
+            "Yağmur 14.9mm (01:00-23:00)"
           ],
           "card_type": "RAIN",
           "max_wind": 17,
           "max_gust": 30,
           "wind_dir_short": "GD",
-          "min_freezing_m": 1790
+          "min_freezing_m": 2027
         }
       ],
       "hourly_48h": [
         {
-          "time": "12:00",
-          "day": "01.01",
-          "temp": 7.3,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 12,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": 4.9,
-          "humidity": 40,
-          "dew_point": -5.8,
-          "gust": 25
-        },
-        {
           "time": "13:00",
           "day": "01.01",
-          "temp": 8.6,
+          "temp": 8.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 6.2,
+          "feels_like": 6.1,
           "humidity": 37,
           "dew_point": -5.5,
           "gust": 30
@@ -3020,13 +3010,13 @@
         {
           "time": "14:00",
           "day": "01.01",
-          "temp": 9.4,
+          "temp": 9.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 17,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 6.9,
+          "feels_like": 6.8,
           "humidity": 36,
           "dew_point": -5.2,
           "gust": 34
@@ -3034,41 +3024,41 @@
         {
           "time": "15:00",
           "day": "01.01",
-          "temp": 9.6,
+          "temp": 9.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 18,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 7.0,
-          "humidity": 36,
-          "dew_point": -4.9,
+          "feels_like": 6.9,
+          "humidity": 37,
+          "dew_point": -4.7,
           "gust": 36
         },
         {
           "time": "16:00",
           "day": "01.01",
-          "temp": 8.9,
+          "temp": 8.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 18,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 6.3,
+          "feels_like": 6.1,
           "humidity": 40,
-          "dew_point": -4.1,
+          "dew_point": -4.0,
           "gust": 35
         },
         {
           "time": "17:00",
           "day": "01.01",
-          "temp": 7.5,
+          "temp": 7.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 4.8,
+          "feels_like": 4.6,
           "humidity": 47,
           "dew_point": -3.3,
           "gust": 32
@@ -3076,35 +3066,35 @@
         {
           "time": "18:00",
           "day": "01.01",
-          "temp": 5.9,
+          "temp": 5.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 13,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 3.1,
-          "humidity": 53,
-          "dew_point": -3.0,
+          "feels_like": 3.0,
+          "humidity": 54,
+          "dew_point": -2.9,
           "gust": 28
         },
         {
           "time": "19:00",
           "day": "01.01",
-          "temp": 4.7,
+          "temp": 4.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 1.9,
+          "feels_like": 1.8,
           "humidity": 60,
           "dew_point": -2.6,
-          "gust": 25
+          "gust": 24
         },
         {
           "time": "20:00",
           "day": "01.01",
-          "temp": 3.8,
+          "temp": 3.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
@@ -3125,7 +3115,7 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": 0.3,
-          "humidity": 68,
+          "humidity": 69,
           "dew_point": -2.2,
           "gust": 21
         },
@@ -3139,14 +3129,14 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.2,
-          "humidity": 70,
+          "humidity": 71,
           "dew_point": -2.2,
           "gust": 20
         },
         {
           "time": "23:00",
           "day": "01.01",
-          "temp": 2.5,
+          "temp": 2.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
@@ -3154,13 +3144,13 @@
           "phase": "NONE",
           "feels_like": -0.4,
           "humidity": 72,
-          "dew_point": -2.2,
+          "dew_point": -2.1,
           "gust": 20
         },
         {
           "time": "00:00",
           "day": "02.01",
-          "temp": 2.4,
+          "temp": 2.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
@@ -3168,7 +3158,7 @@
           "phase": "NONE",
           "feels_like": -0.6,
           "humidity": 72,
-          "dew_point": -2.2,
+          "dew_point": -2.1,
           "gust": 20
         },
         {
@@ -3177,18 +3167,18 @@
           "temp": 2.4,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.8,
           "humidity": 73,
-          "dew_point": -2.1,
+          "dew_point": -2.0,
           "gust": 21
         },
         {
           "time": "02:00",
           "day": "02.01",
-          "temp": 2.2,
+          "temp": 2.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
@@ -3210,11 +3200,25 @@
           "phase": "NONE",
           "feels_like": -1.2,
           "humidity": 76,
-          "dew_point": -1.7,
+          "dew_point": -1.6,
           "gust": 23
         },
         {
           "time": "04:00",
+          "day": "02.01",
+          "temp": 2.2,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 13,
+          "wind_dir": "GB",
+          "phase": "NONE",
+          "feels_like": -1.3,
+          "humidity": 78,
+          "dew_point": -1.3,
+          "gust": 24
+        },
+        {
+          "time": "05:00",
           "day": "02.01",
           "temp": 2.3,
           "precip": 0.0,
@@ -3223,40 +3227,12 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -1.2,
-          "humidity": 77,
-          "dew_point": -1.3,
-          "gust": 24
-        },
-        {
-          "time": "05:00",
-          "day": "02.01",
-          "temp": 2.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 13,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": -1.2,
           "humidity": 79,
-          "dew_point": -0.9,
+          "dew_point": -1.0,
           "gust": 25
         },
         {
           "time": "06:00",
-          "day": "02.01",
-          "temp": 2.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 13,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": -1.1,
-          "humidity": 80,
-          "dew_point": -0.7,
-          "gust": 25
-        },
-        {
-          "time": "07:00",
           "day": "02.01",
           "temp": 2.5,
           "precip": 0.0,
@@ -3264,10 +3240,24 @@
           "wind": 13,
           "wind_dir": "GB",
           "phase": "NONE",
+          "feels_like": -1.1,
+          "humidity": 79,
+          "dew_point": -0.7,
+          "gust": 26
+        },
+        {
+          "time": "07:00",
+          "day": "02.01",
+          "temp": 2.6,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 14,
+          "wind_dir": "GB",
+          "phase": "NONE",
           "feels_like": -1.0,
-          "humidity": 81,
+          "humidity": 80,
           "dew_point": -0.5,
-          "gust": 25
+          "gust": 26
         },
         {
           "time": "08:00",
@@ -3275,52 +3265,52 @@
           "temp": 2.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 13,
+          "wind": 14,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.8,
           "humidity": 80,
           "dew_point": -0.4,
-          "gust": 25
+          "gust": 26
         },
         {
           "time": "09:00",
           "day": "02.01",
-          "temp": 3.1,
+          "temp": 3.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -0.4,
-          "humidity": 80,
+          "feels_like": -0.3,
+          "humidity": 79,
           "dew_point": -0.1,
           "gust": 26
         },
         {
           "time": "10:00",
           "day": "02.01",
-          "temp": 4.3,
+          "temp": 4.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": 1.0,
-          "humidity": 76,
+          "humidity": 75,
           "dew_point": 0.3,
           "gust": 29
         },
         {
           "time": "11:00",
           "day": "02.01",
-          "temp": 5.8,
+          "temp": 5.7,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 17,
+          "wind": 16,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 2.5,
+          "feels_like": 2.4,
           "humidity": 70,
           "dew_point": 0.7,
           "gust": 33
@@ -3328,21 +3318,21 @@
         {
           "time": "12:00",
           "day": "02.01",
-          "temp": 7.0,
+          "temp": 6.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 19,
+          "wind": 18,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 3.7,
+          "feels_like": 3.6,
           "humidity": 66,
-          "dew_point": 1.1,
-          "gust": 39
+          "dew_point": 1.0,
+          "gust": 37
         },
         {
           "time": "13:00",
           "day": "02.01",
-          "temp": 7.8,
+          "temp": 7.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 20,
@@ -3350,19 +3340,19 @@
           "phase": "NONE",
           "feels_like": 4.6,
           "humidity": 64,
-          "dew_point": 1.4,
+          "dew_point": 1.3,
           "gust": 39
         },
         {
           "time": "14:00",
           "day": "02.01",
-          "temp": 8.5,
+          "temp": 8.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 20,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 5.4,
+          "feels_like": 5.3,
           "humidity": 63,
           "dew_point": 1.8,
           "gust": 41
@@ -3370,7 +3360,7 @@
         {
           "time": "15:00",
           "day": "02.01",
-          "temp": 8.8,
+          "temp": 8.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 21,
@@ -3384,15 +3374,15 @@
         {
           "time": "16:00",
           "day": "02.01",
-          "temp": 8.6,
+          "temp": 8.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 21,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 5.5,
+          "feels_like": 5.4,
           "humidity": 64,
-          "dew_point": 2.2,
+          "dew_point": 2.1,
           "gust": 41
         },
         {
@@ -3412,15 +3402,15 @@
         {
           "time": "18:00",
           "day": "02.01",
-          "temp": 6.6,
+          "temp": 6.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 18,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.3,
+          "feels_like": 3.2,
           "humidity": 73,
-          "dew_point": 2.1,
+          "dew_point": 2.0,
           "gust": 38
         },
         {
@@ -3432,10 +3422,10 @@
           "wind": 16,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 2.7,
-          "humidity": 77,
-          "dew_point": 2.1,
-          "gust": 34
+          "feels_like": 2.6,
+          "humidity": 76,
+          "dew_point": 2.0,
+          "gust": 35
         },
         {
           "time": "20:00",
@@ -3446,10 +3436,10 @@
           "wind": 14,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 2.2,
-          "humidity": 80,
+          "feels_like": 2.1,
+          "humidity": 79,
           "dew_point": 1.9,
-          "gust": 30
+          "gust": 31
         },
         {
           "time": "21:00",
@@ -3463,7 +3453,7 @@
           "feels_like": 1.7,
           "humidity": 81,
           "dew_point": 1.8,
-          "gust": 27
+          "gust": 28
         },
         {
           "time": "22:00",
@@ -3482,21 +3472,21 @@
         {
           "time": "23:00",
           "day": "02.01",
-          "temp": 4.0,
+          "temp": 4.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.0,
+          "feels_like": 1.1,
           "humidity": 84,
-          "dew_point": 1.5,
+          "dew_point": 1.6,
           "gust": 24
         },
         {
           "time": "00:00",
           "day": "03.01",
-          "temp": 3.8,
+          "temp": 3.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
@@ -3504,22 +3494,22 @@
           "phase": "NONE",
           "feels_like": 0.9,
           "humidity": 84,
-          "dew_point": 1.4,
+          "dew_point": 1.5,
           "gust": 23
         },
         {
           "time": "01:00",
           "day": "03.01",
-          "temp": 3.6,
+          "temp": 3.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.6,
+          "feels_like": 0.7,
           "humidity": 85,
           "dew_point": 1.4,
-          "gust": 23
+          "gust": 24
         },
         {
           "time": "02:00",
@@ -3531,51 +3521,51 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 0.4,
-          "humidity": 86,
+          "humidity": 85,
           "dew_point": 1.3,
           "gust": 24
         },
         {
           "time": "03:00",
           "day": "03.01",
-          "temp": 3.2,
+          "temp": 3.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 0.2,
-          "humidity": 87,
+          "humidity": 86,
           "dew_point": 1.2,
           "gust": 24
         },
         {
           "time": "04:00",
           "day": "03.01",
-          "temp": 2.9,
+          "temp": 3.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 12,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": -0.0,
+          "humidity": 87,
+          "dew_point": 1.1,
+          "gust": 23
+        },
+        {
+          "time": "05:00",
+          "day": "03.01",
+          "temp": 2.7,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -0.1,
+          "feels_like": -0.3,
           "humidity": 88,
-          "dew_point": 1.1,
+          "dew_point": 0.9,
           "gust": 22
-        },
-        {
-          "time": "05:00",
-          "day": "03.01",
-          "temp": 2.6,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 10,
-          "wind_dir": "G",
-          "phase": "NONE",
-          "feels_like": -0.4,
-          "humidity": 89,
-          "dew_point": 1.0,
-          "gust": 21
         },
         {
           "time": "06:00",
@@ -3587,7 +3577,7 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -0.5,
-          "humidity": 90,
+          "humidity": 89,
           "dew_point": 0.9,
           "gust": 20
         },
@@ -3614,7 +3604,7 @@
           "wind": 10,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -0.7,
+          "feels_like": -0.8,
           "humidity": 90,
           "dew_point": 0.8,
           "gust": 19
@@ -3629,7 +3619,7 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -0.3,
-          "humidity": 88,
+          "humidity": 89,
           "dew_point": 0.9,
           "gust": 20
         },
@@ -3643,8 +3633,8 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 1.3,
-          "humidity": 83,
-          "dew_point": 1.5,
+          "humidity": 84,
+          "dew_point": 1.6,
           "gust": 22
         },
         {
@@ -3658,8 +3648,22 @@
           "phase": "NONE",
           "feels_like": 3.3,
           "humidity": 75,
-          "dew_point": 2.0,
-          "gust": 27
+          "dew_point": 2.1,
+          "gust": 28
+        },
+        {
+          "time": "12:00",
+          "day": "03.01",
+          "temp": 7.5,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 17,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 4.7,
+          "humidity": 69,
+          "dew_point": 2.2,
+          "gust": 34
         }
       ],
       "precip_stats": {
@@ -3709,7 +3713,7 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Bayat'ta önümüzdeki 5 gün yer yer kuvvetli yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>17–21 km/s</b>) <b>01.01</b> (Cum) civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01</b> (Cmt) günü <b>21 km/s</b>. Hamleler <b>02.01</b> (Cmt) günü <b>41 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-0.6°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>9.7°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.2°C</b> fark oluşuyor; sabahlar serin geçecek.\n🧭 <b>Basınç (1060 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1060 m</b> rakımda yüzey basıncı <b>894.1 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı geçit hattında pus ve gizli buzlanma görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.6°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>16.1 mm</b> yağış bekleniyor; yağış miktarında modeller <b>0.9–30.9 mm</b> aralığında ayrışıyor.",
+      "synoptic_html": "📌 <b>Özet:</b> Bayat'ta önümüzdeki 5 gün yer yer kuvvetli yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>17–21 km/s</b>) <b>01.01 (Cum)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>44 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası <b>01.01 (Cum)</b> (<b>-0.6°C</b>), en ılıman günü ise <b>03.01 (Paz)</b> (<b>9.6°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>10.0°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1060 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1060 m</b> rakımda yüzey basıncı <b>894.1 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01 (Sal)</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-0.6°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>05.01 (Sal)</b> günü yaklaşık <b>15.0 mm</b> yağış bekleniyor; IFS, AIFS ve GFS yağış beklerken ICON kuru kalıyor (<b>0.0–30.9 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
         "summary": "Bayat'ta önümüzdeki 5 gün yer yer kuvvetli yağış geçişleri görülecek. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.",
         "badges": [
@@ -3732,64 +3736,65 @@
             "title": "Rüzgar",
             "icon": "🌬",
             "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>17–21 km/s</b>) <b>01.01</b> (Cum) civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01</b> (Cmt) günü <b>21 km/s</b>. Hamleler <b>02.01</b> (Cmt) günü <b>41 km/s</b>&#x27;ye çıkabilir."
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>17–21 km/s</b>) <b>01.01 (Cum)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>44 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "5 günlük dönemin en soğuk noktası <b>01.01</b> (Cum) (<b>-0.6°C</b>), en ılıman günü ise <b>03.01</b> (Paz) (<b>9.7°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>10.2°C</b> fark oluşuyor; sabahlar serin geçecek."
+            "html": "5 günlük dönemin en soğuk noktası <b>01.01 (Cum)</b> (<b>-0.6°C</b>), en ılıman günü ise <b>03.01 (Paz)</b> (<b>9.6°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>10.0°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1060 m)",
             "icon": "🧭",
             "severity": "warn",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1060 m</b> rakımda yüzey basıncı <b>894.1 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1060 m</b> rakımda yüzey basıncı <b>894.1 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı geçit hattında pus ve gizli buzlanma görülebilir."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01 (Sal)</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>-0.6°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
+            "html": "<b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>-0.6°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "warn",
-            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>16.1 mm</b> yağış bekleniyor; yağış miktarında modeller <b>0.9–30.9 mm</b> aralığında ayrışıyor."
+            "html": "<b>05.01 (Sal)</b> günü yaklaşık <b>15.0 mm</b> yağış bekleniyor; IFS, AIFS ve GFS yağış beklerken ICON kuru kalıyor (<b>0.0–30.9 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 81,
+        "consensus_pct": 77,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
-            "detail": "sıcaklık gündüz 9.3–10.3°C, gece -2.7–2.1°C",
+            "detail": "sıcaklık gündüz 8.9–10.3°C, gece -2.7–2.1°C",
             "wet": [],
             "dry": [],
             "spread": null
           },
           {
             "day": "05.01 (Sal)",
-            "detail": "yağış 0.9–30.9 mm (yağışlı: IFS, AIFS, ICON, GFS; kuru: yok); sıcaklık gündüz 5.2–7.5°C, gece 1.1–5.1°C",
+            "detail": "yağış 0.0–30.9 mm (yağışlı: IFS, AIFS, GFS; kuru: ICON); sıcaklık gündüz 5.2–11.3°C, gece 1.4–5.1°C",
             "wet": [
               "IFS",
               "AIFS",
-              "ICON",
               "GFS"
             ],
-            "dry": [],
-            "spread": "0.9–30.9"
+            "dry": [
+              "ICON"
+            ],
+            "spread": "0.0–30.9"
           }
         ],
         "pressure": {
@@ -3806,25 +3811,18 @@
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": 3.8,
+      "feels_like": 3.9,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
           "min_temp": 2.2,
-          "time_window": "03.01 07:00",
+          "time_window": "03.01 08:00",
           "guidance": "Önümüzdeki 48 saatte zirai don beklenmiyor; tarla işleri için sıcaklık uygun görünüyor."
         },
         "spray": {
-          "suitable": true,
-          "windows": [
-            {
-              "start": "12:00",
-              "end": "12:00",
-              "label": "12:00",
-              "hours": 1
-            }
-          ],
-          "reason": "Gündüz saatlerinde yağışsız, rüzgârı sakin ve sıcaklığı uygun pencereler var."
+          "suitable": false,
+          "windows": [],
+          "reason": "Bugün ilaçlama uygun değil: rüzgâr veya hamleler sınırın üzerinde."
         }
       },
       "model_breakdown": [
@@ -3852,7 +3850,7 @@
               "name": "ICON",
               "short": "ICON",
               "t_min": -2.7,
-              "t_max": 9.5,
+              "t_max": 8.9,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -3877,7 +3875,7 @@
             "precip_min": 0.0,
             "precip_max": 0.0,
             "precip_spread": 0.0,
-            "t_max_min": 9.3,
+            "t_max_min": 8.9,
             "t_max_max": 10.3,
             "t_min_min": -2.7,
             "t_min_max": 2.1
@@ -3906,8 +3904,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.6,
-              "t_max": 8.9,
+              "t_min": 1.9,
+              "t_max": 8.6,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -3961,8 +3959,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 2.3,
-              "t_max": 10.2,
+              "t_min": 2.5,
+              "t_max": 10.0,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -3990,7 +3988,7 @@
             "t_max_min": 9.1,
             "t_max_max": 10.2,
             "t_min_min": 1.4,
-            "t_min_max": 2.4
+            "t_min_max": 2.5
           }
         },
         {
@@ -4016,10 +4014,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.9,
-              "t_max": 8.3,
-              "precip_mm": 0.4,
-              "rainy_hours": "22:00–23:00"
+              "t_min": 3.3,
+              "t_max": 8.2,
+              "precip_mm": 0.3,
+              "rainy_hours": "19:00–21:00"
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -4071,10 +4069,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.1,
-              "t_max": 7.5,
-              "precip_mm": 5.5,
-              "rainy_hours": "00:00–23:00"
+              "t_min": 4.0,
+              "t_max": 11.3,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -4094,12 +4092,12 @@
             }
           },
           "spread": {
-            "precip_min": 0.9,
+            "precip_min": 0.0,
             "precip_max": 30.9,
-            "precip_spread": 30.0,
+            "precip_spread": 30.9,
             "t_max_min": 5.2,
-            "t_max_max": 7.5,
-            "t_min_min": 1.1,
+            "t_max_max": 11.3,
+            "t_min_min": 1.4,
             "t_min_max": 5.1
           }
         }
@@ -4275,7 +4273,7 @@
       "elevation": 1150,
       "lat": 38.8898,
       "lon": 31.0643,
-      "consensus_pct": 78,
+      "consensus_pct": 76,
       "rainy_hours": [],
       "daily": [
         {
@@ -4290,7 +4288,7 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 18,
+          "max_wind": 19,
           "max_gust": 37,
           "wind_dir_short": "G",
           "min_freezing_m": 2750
@@ -4307,10 +4305,10 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 20,
+          "max_wind": 21,
           "max_gust": 41,
           "wind_dir_short": "G",
-          "min_freezing_m": 2227
+          "min_freezing_m": 2223
         },
         {
           "date": "03.01 (Sun)",
@@ -4324,10 +4322,10 @@
             "Yağışsız"
           ],
           "card_type": "DRY",
-          "max_wind": 17,
-          "max_gust": 34,
+          "max_wind": 18,
+          "max_gust": 36,
           "wind_dir_short": "G",
-          "min_freezing_m": 2153
+          "min_freezing_m": 2167
         },
         {
           "date": "04.01 (Mon)",
@@ -4341,69 +4339,55 @@
             "Hafif yağış 0.4mm"
           ],
           "card_type": "RAIN",
-          "max_wind": 19,
-          "max_gust": 43,
+          "max_wind": 21,
+          "max_gust": 45,
           "wind_dir_short": "G",
-          "min_freezing_m": 1940
+          "min_freezing_m": 1950
         },
         {
           "date": "05.01 (Tue)",
           "icon": "🌨",
           "t_min": 3,
           "t_max": 5,
-          "total_precip": 16.1,
+          "total_precip": 14.5,
           "total_snow": 3.9,
           "rain_window": "01:00–23:00",
           "card_lines": [
-            "Yağmur 1.7mm (01:00-03:00)",
-            "KKY 14.3mm (04:00-23:00)"
+            "Yağmur 0.5mm (01:00-03:00)",
+            "KKY 13.9mm (04:00-23:00)"
           ],
           "card_type": "MIX",
-          "max_wind": 18,
-          "max_gust": 37,
+          "max_wind": 19,
+          "max_gust": 36,
           "wind_dir_short": "GD",
-          "min_freezing_m": 1783
+          "min_freezing_m": 2040
         }
       ],
       "hourly_48h": [
         {
-          "time": "12:00",
-          "day": "01.01",
-          "temp": 6.8,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 14,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": 4.1,
-          "humidity": 41,
-          "dew_point": -5.9,
-          "gust": 29
-        },
-        {
           "time": "13:00",
           "day": "01.01",
-          "temp": 8.0,
+          "temp": 7.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 16,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 5.2,
-          "humidity": 38,
+          "feels_like": 5.1,
+          "humidity": 39,
           "dew_point": -5.5,
           "gust": 33
         },
         {
           "time": "14:00",
           "day": "01.01",
-          "temp": 8.7,
+          "temp": 8.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 18,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 6.0,
+          "feels_like": 5.8,
           "humidity": 38,
           "dew_point": -5.1,
           "gust": 36
@@ -4411,13 +4395,13 @@
         {
           "time": "15:00",
           "day": "01.01",
-          "temp": 8.9,
+          "temp": 8.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 18,
+          "wind": 19,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 6.2,
+          "feels_like": 6.0,
           "humidity": 38,
           "dew_point": -4.8,
           "gust": 37
@@ -4425,13 +4409,13 @@
         {
           "time": "16:00",
           "day": "01.01",
-          "temp": 8.3,
+          "temp": 8.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 18,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 5.4,
+          "feels_like": 5.3,
           "humidity": 42,
           "dew_point": -4.0,
           "gust": 36
@@ -4439,41 +4423,41 @@
         {
           "time": "17:00",
           "day": "01.01",
-          "temp": 6.9,
+          "temp": 6.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 16,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 3.9,
+          "feels_like": 3.8,
           "humidity": 47,
           "dew_point": -3.6,
-          "gust": 33
+          "gust": 32
         },
         {
           "time": "18:00",
           "day": "01.01",
-          "temp": 5.4,
+          "temp": 5.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 2.4,
+          "feels_like": 2.3,
           "humidity": 52,
           "dew_point": -3.8,
-          "gust": 29
+          "gust": 30
         },
         {
           "time": "19:00",
           "day": "01.01",
-          "temp": 4.3,
+          "temp": 4.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 13,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 1.2,
+          "feels_like": 1.1,
           "humidity": 57,
           "dew_point": -3.6,
           "gust": 27
@@ -4481,15 +4465,15 @@
         {
           "time": "20:00",
           "day": "01.01",
-          "temp": 3.6,
+          "temp": 3.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 0.5,
-          "humidity": 60,
-          "dew_point": -3.5,
+          "feels_like": 0.4,
+          "humidity": 61,
+          "dew_point": -3.4,
           "gust": 25
         },
         {
@@ -4501,9 +4485,9 @@
           "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -0.1,
-          "humidity": 63,
-          "dew_point": -3.2,
+          "feels_like": -0.0,
+          "humidity": 64,
+          "dew_point": -3.1,
           "gust": 24
         },
         {
@@ -4516,8 +4500,8 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.4,
-          "humidity": 65,
-          "dew_point": -3.1,
+          "humidity": 66,
+          "dew_point": -3.0,
           "gust": 25
         },
         {
@@ -4530,9 +4514,9 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.6,
-          "humidity": 66,
+          "humidity": 67,
           "dew_point": -3.0,
-          "gust": 25
+          "gust": 26
         },
         {
           "time": "00:00",
@@ -4545,8 +4529,8 @@
           "phase": "NONE",
           "feels_like": -0.7,
           "humidity": 68,
-          "dew_point": -2.7,
-          "gust": 26
+          "dew_point": -2.8,
+          "gust": 27
         },
         {
           "time": "01:00",
@@ -4555,12 +4539,12 @@
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
-          "wind_dir": "G",
+          "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.9,
           "humidity": 70,
-          "dew_point": -2.3,
-          "gust": 27
+          "dew_point": -2.4,
+          "gust": 28
         },
         {
           "time": "02:00",
@@ -4571,10 +4555,10 @@
           "wind": 14,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -1.0,
+          "feels_like": -1.1,
           "humidity": 73,
-          "dew_point": -1.8,
-          "gust": 28
+          "dew_point": -1.9,
+          "gust": 29
         },
         {
           "time": "03:00",
@@ -4585,9 +4569,9 @@
           "wind": 14,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -1.1,
-          "humidity": 76,
-          "dew_point": -1.4,
+          "feels_like": -1.2,
+          "humidity": 75,
+          "dew_point": -1.5,
           "gust": 29
         },
         {
@@ -4601,7 +4585,7 @@
           "phase": "NONE",
           "feels_like": -1.4,
           "humidity": 78,
-          "dew_point": -1.0,
+          "dew_point": -1.1,
           "gust": 29
         },
         {
@@ -4614,8 +4598,8 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -1.4,
-          "humidity": 80,
-          "dew_point": -0.8,
+          "humidity": 79,
+          "dew_point": -0.9,
           "gust": 30
         },
         {
@@ -4628,9 +4612,9 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -1.3,
-          "humidity": 81,
-          "dew_point": -0.6,
-          "gust": 30
+          "humidity": 80,
+          "dew_point": -0.7,
+          "gust": 31
         },
         {
           "time": "07:00",
@@ -4643,8 +4627,8 @@
           "phase": "NONE",
           "feels_like": -1.3,
           "humidity": 81,
-          "dew_point": -0.4,
-          "gust": 30
+          "dew_point": -0.5,
+          "gust": 31
         },
         {
           "time": "08:00",
@@ -4663,7 +4647,7 @@
         {
           "time": "09:00",
           "day": "02.01",
-          "temp": 3.0,
+          "temp": 3.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 15,
@@ -4671,7 +4655,7 @@
           "phase": "NONE",
           "feels_like": -0.6,
           "humidity": 79,
-          "dew_point": -0.2,
+          "dew_point": -0.3,
           "gust": 31
         },
         {
@@ -4684,14 +4668,14 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 0.5,
-          "humidity": 76,
+          "humidity": 75,
           "dew_point": 0.0,
           "gust": 33
         },
         {
           "time": "11:00",
           "day": "02.01",
-          "temp": 5.2,
+          "temp": 5.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 17,
@@ -4705,16 +4689,16 @@
         {
           "time": "12:00",
           "day": "02.01",
-          "temp": 6.2,
+          "temp": 6.1,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 19,
+          "wind": 18,
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 2.8,
           "humidity": 68,
           "dew_point": 0.7,
-          "gust": 39
+          "gust": 37
         },
         {
           "time": "13:00",
@@ -4727,7 +4711,7 @@
           "phase": "NONE",
           "feels_like": 3.8,
           "humidity": 66,
-          "dew_point": 1.2,
+          "dew_point": 1.1,
           "gust": 40
         },
         {
@@ -4750,7 +4734,7 @@
           "temp": 8.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 20,
+          "wind": 21,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": 4.8,
@@ -4775,42 +4759,42 @@
         {
           "time": "17:00",
           "day": "02.01",
-          "temp": 6.9,
+          "temp": 6.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 20,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.5,
-          "humidity": 71,
-          "dew_point": 1.9,
+          "feels_like": 3.4,
+          "humidity": 70,
+          "dew_point": 1.8,
           "gust": 40
         },
         {
           "time": "18:00",
           "day": "02.01",
-          "temp": 5.9,
+          "temp": 5.8,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 18,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 2.4,
+          "feels_like": 2.3,
           "humidity": 75,
-          "dew_point": 1.7,
+          "dew_point": 1.6,
           "gust": 38
         },
         {
           "time": "19:00",
           "day": "02.01",
-          "temp": 5.3,
+          "temp": 5.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 17,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.9,
-          "humidity": 76,
+          "feels_like": 1.8,
+          "humidity": 77,
           "dew_point": 1.5,
           "gust": 36
         },
@@ -4823,10 +4807,10 @@
           "wind": 15,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.5,
+          "feels_like": 1.4,
           "humidity": 78,
           "dew_point": 1.3,
-          "gust": 33
+          "gust": 34
         },
         {
           "time": "21:00",
@@ -4837,9 +4821,9 @@
           "wind": 14,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.2,
+          "feels_like": 1.1,
           "humidity": 80,
-          "dew_point": 1.2,
+          "dew_point": 1.3,
           "gust": 31
         },
         {
@@ -4851,7 +4835,7 @@
           "wind": 13,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.0,
+          "feels_like": 0.9,
           "humidity": 81,
           "dew_point": 1.1,
           "gust": 29
@@ -4879,10 +4863,10 @@
           "wind": 12,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.4,
+          "feels_like": 0.3,
           "humidity": 83,
-          "dew_point": 0.9,
-          "gust": 25
+          "dew_point": 0.8,
+          "gust": 26
         },
         {
           "time": "01:00",
@@ -4894,7 +4878,7 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 0.1,
-          "humidity": 84,
+          "humidity": 83,
           "dew_point": 0.7,
           "gust": 25
         },
@@ -4910,7 +4894,7 @@
           "feels_like": -0.2,
           "humidity": 84,
           "dew_point": 0.6,
-          "gust": 24
+          "gust": 25
         },
         {
           "time": "03:00",
@@ -4922,42 +4906,42 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -0.4,
-          "humidity": 85,
+          "humidity": 84,
           "dew_point": 0.5,
-          "gust": 24
+          "gust": 25
         },
         {
           "time": "04:00",
           "day": "03.01",
-          "temp": 2.5,
+          "temp": 2.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -0.6,
+          "feels_like": -0.5,
           "humidity": 86,
           "dew_point": 0.4,
-          "gust": 23
+          "gust": 24
         },
         {
           "time": "05:00",
           "day": "03.01",
-          "temp": 2.2,
+          "temp": 2.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -0.8,
-          "humidity": 88,
-          "dew_point": 0.4,
+          "humidity": 87,
+          "dew_point": 0.3,
           "gust": 22
         },
         {
           "time": "06:00",
           "day": "03.01",
-          "temp": 2.0,
+          "temp": 2.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
@@ -4965,7 +4949,7 @@
           "phase": "NONE",
           "feels_like": -1.0,
           "humidity": 88,
-          "dew_point": 0.3,
+          "dew_point": 0.2,
           "gust": 21
         },
         {
@@ -4974,12 +4958,12 @@
           "temp": 1.9,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 10,
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": -1.1,
           "humidity": 88,
-          "dew_point": 0.2,
+          "dew_point": 0.1,
           "gust": 21
         },
         {
@@ -5007,21 +4991,21 @@
           "phase": "NONE",
           "feels_like": -0.6,
           "humidity": 86,
-          "dew_point": 0.3,
-          "gust": 20
+          "dew_point": 0.4,
+          "gust": 21
         },
         {
           "time": "10:00",
           "day": "03.01",
-          "temp": 3.7,
+          "temp": 3.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 12,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.8,
+          "feels_like": 0.9,
           "humidity": 81,
-          "dew_point": 0.8,
+          "dew_point": 0.9,
           "gust": 23
         },
         {
@@ -5037,6 +5021,20 @@
           "humidity": 74,
           "dew_point": 1.3,
           "gust": 26
+        },
+        {
+          "time": "12:00",
+          "day": "03.01",
+          "temp": 7.0,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 15,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 4.1,
+          "humidity": 69,
+          "dew_point": 1.6,
+          "gust": 31
         }
       ],
       "precip_stats": {
@@ -5086,9 +5084,9 @@
         ],
         "source": "MGM"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Kemerkaya'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>17–20 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01</b> (Cmt) günü <b>20 km/s</b>. Hamleler <b>04.01</b> (Pzt) günü <b>43 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>0.0°C / 8.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>8.9°C</b> fark oluşuyor; sabahlar serin geçecek.\n🧭 <b>Basınç (1150 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1016.9 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1150 m</b> rakımda yüzey basıncı <b>884.2 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.2 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı yamaçlarda sabah kırağısı görülebilir.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>0.0°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>16.1 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.1–30.9 mm</b>).",
+      "synoptic_html": "📌 <b>Özet:</b> Kemerkaya'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; rüzgar zaman zaman kuvvetlenecek.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde kuvvetli (<b>18–21 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>45 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01 (Cum)</b> (<b>0.0°C</b> / <b>8.8°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>8.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1150 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1150 m</b> rakımda yüzey basıncı <b>884.3 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.2 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Ortalama nem <b>%74</b> (en yüksek <b>%91</b>); yoğun sis beklenmiyor.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>0.0°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 (Pzt)</b> günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01 (Sal)</b> günü yaklaşık <b>14.5 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–30.9 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Kemerkaya'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.",
+        "summary": "Kemerkaya'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; rüzgar zaman zaman kuvvetlenecek.",
         "badges": [
           {
             "label": "Don riski",
@@ -5097,6 +5095,10 @@
           {
             "label": "Kar/yağış",
             "severity": "alert"
+          },
+          {
+            "label": "Sert Hamle",
+            "severity": "warn"
           },
           {
             "label": "Alçak basınç",
@@ -5108,50 +5110,50 @@
             "key": "wind",
             "title": "Rüzgar",
             "icon": "🌬",
-            "severity": "info",
-            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>17–20 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01</b> (Cmt) günü <b>20 km/s</b>. Hamleler <b>04.01</b> (Pzt) günü <b>43 km/s</b>&#x27;ye çıkabilir."
+            "severity": "warn",
+            "html": "Rüzgar önümüzdeki günlerde kuvvetli (<b>18–21 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>21 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>45 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>0.0°C / 8.9°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>8.9°C</b> fark oluşuyor; sabahlar serin geçecek."
+            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01 (Cum)</b> (<b>0.0°C</b> / <b>8.8°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>8.8°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1150 m)",
             "icon": "🧭",
             "severity": "warn",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1016.9 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1150 m</b> rakımda yüzey basıncı <b>884.2 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.2 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.0 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1150 m</b> rakımda yüzey basıncı <b>884.3 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.2 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>05.01</b> (Sal) sabahı yamaçlarda sabah kırağısı görülebilir."
+            "html": "Ortalama nem <b>%74</b> (en yüksek <b>%91</b>); yoğun sis beklenmiyor."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "<b>01.01</b> (Cum) gecesi hafif don bekleniyor (<b>0.0°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
+            "html": "<b>01.01 (Cum)</b> gecesi hafif don bekleniyor (<b>0.0°C</b>). Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "alert",
-            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>16.1 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.1–30.9 mm</b>)."
+            "html": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.4 mm</b> yağış bekleniyor. <b>05.01 (Sal)</b> günü yaklaşık <b>14.5 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–30.9 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 78,
+        "consensus_pct": 76,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
-            "detail": "sıcaklık gündüz 8.7–9.8°C, gece -2.5–1.9°C",
+            "detail": "sıcaklık gündüz 8.1–9.8°C, gece -2.5–1.9°C",
             "wet": [],
             "dry": [],
             "spread": null
@@ -5164,18 +5166,25 @@
             "spread": null
           },
           {
+            "day": "04.01 (Pzt)",
+            "detail": "sıcaklık gündüz 7.1–8.1°C, gece 0.4–3.7°C",
+            "wet": [],
+            "dry": [],
+            "spread": null
+          },
+          {
             "day": "05.01 (Sal)",
-            "detail": "yağış 0.1–30.9 mm (yağışlı: IFS, AIFS, ICON, GFS; kuru: ARPEGE); sıcaklık gündüz 4.6–7.4°C, gece 0.8–5.1°C",
+            "detail": "yağış 0.0–30.9 mm (yağışlı: IFS, AIFS, GFS; kuru: ICON, ARPEGE); sıcaklık gündüz 4.6–9.9°C, gece 0.8–5.7°C",
             "wet": [
               "IFS",
               "AIFS",
-              "ICON",
               "GFS"
             ],
             "dry": [
+              "ICON",
               "ARPEGE"
             ],
-            "spread": "0.1–30.9"
+            "spread": "0.0–30.9"
           }
         ],
         "pressure": {
@@ -5192,7 +5201,7 @@
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": 7.2,
+      "feels_like": 7.4,
       "agri_outdoor": {
         "frost": {
           "level": "yok",
@@ -5231,7 +5240,7 @@
               "name": "ICON",
               "short": "ICON",
               "t_min": 1.1,
-              "t_max": 8.7,
+              "t_max": 8.1,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -5256,7 +5265,7 @@
             "precip_min": 0.0,
             "precip_max": 0.0,
             "precip_spread": 0.0,
-            "t_max_min": 8.7,
+            "t_max_min": 8.1,
             "t_max_max": 9.8,
             "t_min_min": -2.5,
             "t_min_max": 1.9
@@ -5285,8 +5294,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 3.6,
-              "t_max": 7.8,
+              "t_min": 3.4,
+              "t_max": 7.6,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -5314,7 +5323,7 @@
             "t_max_min": 7.3,
             "t_max_max": 8.3,
             "t_min_min": 0.7,
-            "t_min_max": 3.6
+            "t_min_max": 3.4
           }
         },
         {
@@ -5395,10 +5404,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 2.4,
-              "t_max": 7.8,
-              "precip_mm": 0.5,
-              "rainy_hours": "19:00–23:00"
+              "t_min": 3.7,
+              "t_max": 7.5,
+              "precip_mm": 0.3,
+              "rainy_hours": "19:00–21:00"
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -5424,7 +5433,7 @@
             "t_max_min": 7.1,
             "t_max_max": 8.1,
             "t_min_min": 0.4,
-            "t_min_max": 3.3
+            "t_min_max": 3.7
           }
         },
         {
@@ -5450,10 +5459,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 2.0,
-              "t_max": 7.4,
-              "precip_mm": 7.8,
-              "rainy_hours": "00:00–23:00"
+              "t_min": 5.7,
+              "t_max": 9.9,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -5473,13 +5482,13 @@
             }
           },
           "spread": {
-            "precip_min": 0.1,
+            "precip_min": 0.0,
             "precip_max": 30.9,
-            "precip_spread": 30.8,
+            "precip_spread": 30.9,
             "t_max_min": 4.6,
-            "t_max_max": 7.4,
+            "t_max_max": 9.9,
             "t_min_min": 0.8,
-            "t_min_max": 5.1
+            "t_min_max": 5.7
           }
         }
       ],
@@ -5654,7 +5663,7 @@
       "elevation": 1350,
       "lat": 38.8612,
       "lon": 31.072,
-      "consensus_pct": 72,
+      "consensus_pct": 70,
       "rainy_hours": [],
       "daily": [
         {
@@ -5689,7 +5698,7 @@
           "max_wind": 14,
           "max_gust": 26,
           "wind_dir_short": "G",
-          "min_freezing_m": 2087
+          "min_freezing_m": 2090
         },
         {
           "date": "03.01 (Sun)",
@@ -5704,7 +5713,7 @@
           ],
           "card_type": "DRY",
           "max_wind": 13,
-          "max_gust": 25,
+          "max_gust": 26,
           "wind_dir_short": "GD",
           "min_freezing_m": 2133
         },
@@ -5715,61 +5724,47 @@
           "t_max": 6,
           "total_precip": 0.5,
           "total_snow": 0.0,
-          "rain_window": "22:00–23:00",
+          "rain_window": null,
           "card_lines": [
-            "Yağmur 0.2mm (22:00-23:00)"
+            "Hafif yağış 0.5mm"
           ],
           "card_type": "RAIN",
-          "max_wind": 18,
-          "max_gust": 40,
+          "max_wind": 20,
+          "max_gust": 41,
           "wind_dir_short": "GD",
-          "min_freezing_m": 1933
+          "min_freezing_m": 1957
         },
         {
           "date": "05.01 (Tue)",
           "icon": "🌨",
-          "t_min": 1,
+          "t_min": 2,
           "t_max": 3,
-          "total_precip": 19.2,
+          "total_precip": 17.6,
           "total_snow": 2.5,
           "rain_window": "00:00–23:00",
           "card_lines": [
-            "Yağmur 3.7mm (00:00-05:00)",
-            "KKY 13.9mm (06:00-20:00)",
-            "Yağmur 1.6mm (21:00-23:00)"
+            "Yağmur 2.4mm (00:00-05:00)",
+            "KKY 13.7mm (06:00-20:00)",
+            "Yağmur 1.5mm (21:00-23:00)"
           ],
           "card_type": "MIX",
-          "max_wind": 18,
-          "max_gust": 45,
+          "max_wind": 16,
+          "max_gust": 40,
           "wind_dir_short": "GD",
-          "min_freezing_m": 1753
+          "min_freezing_m": 2050
         }
       ],
       "hourly_48h": [
         {
-          "time": "12:00",
-          "day": "01.01",
-          "temp": 4.4,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 9,
-          "wind_dir": "GB",
-          "phase": "NONE",
-          "feels_like": 2.2,
-          "humidity": 44,
-          "dew_point": -6.9,
-          "gust": 19
-        },
-        {
           "time": "13:00",
           "day": "01.01",
-          "temp": 6.0,
+          "temp": 5.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 10,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 3.9,
+          "feels_like": 3.8,
           "humidity": 40,
           "dew_point": -6.6,
           "gust": 23
@@ -5777,13 +5772,13 @@
         {
           "time": "14:00",
           "day": "01.01",
-          "temp": 7.2,
+          "temp": 7.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 4.9,
+          "feels_like": 4.8,
           "humidity": 38,
           "dew_point": -6.3,
           "gust": 26
@@ -5791,21 +5786,21 @@
         {
           "time": "15:00",
           "day": "01.01",
-          "temp": 7.7,
+          "temp": 7.6,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 5.3,
+          "feels_like": 5.1,
           "humidity": 37,
-          "dew_point": -6.1,
+          "dew_point": -6.2,
           "gust": 27
         },
         {
           "time": "16:00",
           "day": "01.01",
-          "temp": 7.0,
+          "temp": 6.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 14,
@@ -5813,49 +5808,49 @@
           "phase": "NONE",
           "feels_like": 4.4,
           "humidity": 41,
-          "dew_point": -5.3,
-          "gust": 27
+          "dew_point": -5.4,
+          "gust": 26
         },
         {
           "time": "17:00",
           "day": "01.01",
-          "temp": 5.4,
+          "temp": 5.3,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 2.7,
+          "feels_like": 2.6,
           "humidity": 48,
-          "dew_point": -4.9,
-          "gust": 25
+          "dew_point": -5.0,
+          "gust": 24
         },
         {
           "time": "18:00",
           "day": "01.01",
-          "temp": 3.6,
+          "temp": 3.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 10,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": 0.9,
-          "humidity": 53,
+          "feels_like": 0.8,
+          "humidity": 54,
           "dew_point": -5.1,
           "gust": 22
         },
         {
           "time": "19:00",
           "day": "01.01",
-          "temp": 2.5,
+          "temp": 2.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 9,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.1,
-          "humidity": 57,
-          "dew_point": -5.2,
+          "humidity": 58,
+          "dew_point": -5.1,
           "gust": 18
         },
         {
@@ -5868,22 +5863,22 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.5,
-          "humidity": 60,
-          "dew_point": -5.0,
+          "humidity": 61,
+          "dew_point": -4.9,
           "gust": 16
         },
         {
           "time": "21:00",
           "day": "01.01",
-          "temp": 1.5,
+          "temp": 1.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -0.8,
-          "humidity": 63,
-          "dew_point": -5.0,
+          "humidity": 64,
+          "dew_point": -4.8,
           "gust": 15
         },
         {
@@ -5896,8 +5891,8 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -1.3,
-          "humidity": 65,
-          "dew_point": -4.8,
+          "humidity": 66,
+          "dew_point": -4.7,
           "gust": 14
         },
         {
@@ -5911,7 +5906,7 @@
           "phase": "NONE",
           "feels_like": -1.7,
           "humidity": 67,
-          "dew_point": -4.8,
+          "dew_point": -4.7,
           "gust": 14
         },
         {
@@ -5920,12 +5915,12 @@
           "temp": 0.5,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 7,
+          "wind": 8,
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -2.0,
-          "humidity": 70,
-          "dew_point": -4.5,
+          "humidity": 69,
+          "dew_point": -4.6,
           "gust": 15
         },
         {
@@ -5937,10 +5932,10 @@
           "wind": 8,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -2.3,
+          "feels_like": -2.4,
           "humidity": 72,
-          "dew_point": -4.2,
-          "gust": 15
+          "dew_point": -4.3,
+          "gust": 16
         },
         {
           "time": "02:00",
@@ -5951,23 +5946,23 @@
           "wind": 8,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -2.6,
-          "humidity": 75,
-          "dew_point": -3.9,
+          "feels_like": -2.7,
+          "humidity": 74,
+          "dew_point": -4.0,
           "gust": 16
         },
         {
           "time": "03:00",
           "day": "02.01",
-          "temp": 0.0,
+          "temp": -0.0,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 8,
           "wind_dir": "GB",
           "phase": "NONE",
-          "feels_like": -2.8,
+          "feels_like": -2.9,
           "humidity": 77,
-          "dew_point": -3.6,
+          "dew_point": -3.7,
           "gust": 17
         },
         {
@@ -5980,7 +5975,7 @@
           "wind_dir": "GB",
           "phase": "NONE",
           "feels_like": -3.1,
-          "humidity": 80,
+          "humidity": 79,
           "dew_point": -3.4,
           "gust": 17
         },
@@ -5995,7 +5990,7 @@
           "phase": "NONE",
           "feels_like": -3.1,
           "humidity": 82,
-          "dew_point": -2.9,
+          "dew_point": -3.0,
           "gust": 17
         },
         {
@@ -6007,9 +6002,9 @@
           "wind": 8,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -3.0,
+          "feels_like": -3.1,
           "humidity": 83,
-          "dew_point": -2.6,
+          "dew_point": -2.7,
           "gust": 17
         },
         {
@@ -6032,10 +6027,10 @@
           "temp": 0.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 9,
+          "wind": 8,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -2.9,
+          "feels_like": -2.8,
           "humidity": 84,
           "dew_point": -2.4,
           "gust": 16
@@ -6049,7 +6044,7 @@
           "wind": 9,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": -2.4,
+          "feels_like": -2.3,
           "humidity": 83,
           "dew_point": -2.1,
           "gust": 16
@@ -6071,21 +6066,21 @@
         {
           "time": "11:00",
           "day": "02.01",
-          "temp": 3.1,
+          "temp": 3.0,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 11,
+          "wind": 10,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.2,
+          "feels_like": 0.1,
           "humidity": 74,
           "dew_point": -1.3,
-          "gust": 20
+          "gust": 19
         },
         {
           "time": "12:00",
           "day": "02.01",
-          "temp": 4.3,
+          "temp": 4.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
@@ -6094,7 +6089,7 @@
           "feels_like": 1.5,
           "humidity": 70,
           "dew_point": -0.7,
-          "gust": 22
+          "gust": 21
         },
         {
           "time": "13:00",
@@ -6113,13 +6108,13 @@
         {
           "time": "14:00",
           "day": "02.01",
-          "temp": 6.3,
+          "temp": 6.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.8,
+          "feels_like": 3.7,
           "humidity": 65,
           "dew_point": 0.1,
           "gust": 25
@@ -6130,11 +6125,11 @@
           "temp": 6.6,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 13,
+          "wind": 14,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 4.0,
-          "humidity": 64,
+          "feels_like": 3.9,
+          "humidity": 65,
           "dew_point": 0.4,
           "gust": 26
         },
@@ -6147,7 +6142,7 @@
           "wind": 14,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 3.5,
+          "feels_like": 3.4,
           "humidity": 67,
           "dew_point": 0.5,
           "gust": 26
@@ -6155,7 +6150,7 @@
         {
           "time": "17:00",
           "day": "02.01",
-          "temp": 5.2,
+          "temp": 5.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 12,
@@ -6169,13 +6164,13 @@
         {
           "time": "18:00",
           "day": "02.01",
-          "temp": 4.0,
+          "temp": 3.9,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 11,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 1.2,
+          "feels_like": 1.1,
           "humidity": 75,
           "dew_point": -0.1,
           "gust": 23
@@ -6183,14 +6178,14 @@
         {
           "time": "19:00",
           "day": "02.01",
-          "temp": 3.3,
+          "temp": 3.2,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 10,
           "wind_dir": "G",
           "phase": "NONE",
-          "feels_like": 0.6,
-          "humidity": 77,
+          "feels_like": 0.5,
+          "humidity": 78,
           "dew_point": -0.3,
           "gust": 21
         },
@@ -6204,9 +6199,9 @@
           "wind_dir": "G",
           "phase": "NONE",
           "feels_like": 0.2,
-          "humidity": 79,
+          "humidity": 80,
           "dew_point": -0.5,
-          "gust": 18
+          "gust": 19
         },
         {
           "time": "21:00",
@@ -6217,7 +6212,7 @@
           "wind": 8,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": -0.2,
+          "feels_like": -0.3,
           "humidity": 81,
           "dew_point": -0.7,
           "gust": 17
@@ -6234,7 +6229,7 @@
           "feels_like": -0.5,
           "humidity": 82,
           "dew_point": -0.9,
-          "gust": 15
+          "gust": 16
         },
         {
           "time": "23:00",
@@ -6259,23 +6254,23 @@
           "wind": 7,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": -1.1,
+          "feels_like": -1.2,
           "humidity": 84,
-          "dew_point": -1.3,
+          "dew_point": -1.4,
           "gust": 14
         },
         {
           "time": "01:00",
           "day": "03.01",
-          "temp": 0.7,
+          "temp": 0.8,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 7,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": -1.3,
-          "humidity": 85,
-          "dew_point": -1.4,
+          "feels_like": -1.4,
+          "humidity": 84,
+          "dew_point": -1.5,
           "gust": 13
         },
         {
@@ -6284,12 +6279,12 @@
           "temp": 0.6,
           "precip": 0.0,
           "snow": 0.0,
-          "wind": 6,
+          "wind": 7,
           "wind_dir": "GD",
           "phase": "NONE",
           "feels_like": -1.5,
-          "humidity": 86,
-          "dew_point": -1.5,
+          "humidity": 85,
+          "dew_point": -1.6,
           "gust": 12
         },
         {
@@ -6303,8 +6298,8 @@
           "phase": "NONE",
           "feels_like": -1.7,
           "humidity": 86,
-          "dew_point": -1.6,
-          "gust": 11
+          "dew_point": -1.7,
+          "gust": 12
         },
         {
           "time": "04:00",
@@ -6315,8 +6310,8 @@
           "wind": 6,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": -1.9,
-          "humidity": 88,
+          "feels_like": -1.8,
+          "humidity": 87,
           "dew_point": -1.7,
           "gust": 11
         },
@@ -6329,7 +6324,7 @@
           "wind": 6,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": -2.2,
+          "feels_like": -2.1,
           "humidity": 89,
           "dew_point": -1.8,
           "gust": 10
@@ -6337,30 +6332,30 @@
         {
           "time": "06:00",
           "day": "03.01",
+          "temp": -0.3,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 6,
+          "wind_dir": "GD",
+          "phase": "NONE",
+          "feels_like": -2.3,
+          "humidity": 89,
+          "dew_point": -1.9,
+          "gust": 9
+        },
+        {
+          "time": "07:00",
+          "day": "03.01",
           "temp": -0.4,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
           "wind_dir": "GD",
           "phase": "NONE",
-          "feels_like": -2.4,
-          "humidity": 89,
-          "dew_point": -1.9,
-          "gust": 10
-        },
-        {
-          "time": "07:00",
-          "day": "03.01",
-          "temp": -0.5,
-          "precip": 0.0,
-          "snow": 0.0,
-          "wind": 6,
-          "wind_dir": "GD",
-          "phase": "NONE",
           "feels_like": -2.5,
-          "humidity": 90,
-          "dew_point": -1.9,
-          "gust": 9
+          "humidity": 89,
+          "dew_point": -2.0,
+          "gust": 10
         },
         {
           "time": "08:00",
@@ -6379,7 +6374,7 @@
         {
           "time": "09:00",
           "day": "03.01",
-          "temp": 0.0,
+          "temp": 0.1,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 6,
@@ -6388,20 +6383,20 @@
           "feels_like": -2.1,
           "humidity": 88,
           "dew_point": -1.7,
-          "gust": 10
+          "gust": 11
         },
         {
           "time": "10:00",
           "day": "03.01",
-          "temp": 1.4,
+          "temp": 1.5,
           "precip": 0.0,
           "snow": 0.0,
           "wind": 7,
           "wind_dir": "GD",
           "phase": "NONE",
           "feels_like": -0.7,
-          "humidity": 85,
-          "dew_point": -1.0,
+          "humidity": 84,
+          "dew_point": -0.9,
           "gust": 12
         },
         {
@@ -6415,8 +6410,22 @@
           "phase": "NONE",
           "feels_like": 1.3,
           "humidity": 77,
-          "dew_point": -0.3,
-          "gust": 14
+          "dew_point": -0.2,
+          "gust": 15
+        },
+        {
+          "time": "12:00",
+          "day": "03.01",
+          "temp": 4.9,
+          "precip": 0.0,
+          "snow": 0.0,
+          "wind": 9,
+          "wind_dir": "G",
+          "phase": "NONE",
+          "feels_like": 2.9,
+          "humidity": 72,
+          "dew_point": 0.2,
+          "gust": 18
         }
       ],
       "precip_stats": {
@@ -6466,9 +6475,9 @@
         ],
         "source": "Radar/Grid"
       },
-      "synoptic_html": "📌 <b>Özet:</b> Avdan'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; rüzgar zaman zaman kuvvetlenecek.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde kuvvetli (<b>13–18 km/s</b>); hakim yön Güney (Kıble). Hamleler <b>05.01</b> (Sal) günü <b>45 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-1.9°C / 7.7°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>9.6°C</b> fark oluşuyor; sabahlar serin geçecek. <b>05.01</b> (Sal) gündüz <b>3.2°C</b> serinleme var.\n🧭 <b>Basınç (1350 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.4 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1350 m</b> rakımda yüzey basıncı <b>862.7 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.7 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor.\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01</b> (Cum), <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) geceleri don bekleniyor. En düşük sıcaklık <b>-1.9°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>05.01</b> (Sal) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01</b> (Pzt) günü yaklaşık <b>0.5 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>19.2 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.1–38.2 mm</b>).",
+      "synoptic_html": "📌 <b>Özet:</b> Avdan'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.\n🌬 <b>Rüzgar:</b> Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>13–20 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>04.01 (Pzt)</b> günü <b>20 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>41 km/s</b>&#x27;ye çıkabilir.\n🌡 <b>Sıcaklık & Genlik:</b> 5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01 (Cum)</b> (<b>-1.9°C</b> / <b>7.6°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>9.5°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>05.01 (Sal)</b> gündüz <b>3.0°C</b> serinleme var. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor.\n🧭 <b>Basınç (1350 m):</b> Deniz seviyesine indirgenmiş basınç ortalama <b>1017.4 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1350 m</b> rakımda yüzey basıncı <b>862.8 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.7 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş).\n💧 <b>Nem & Sis:</b> Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> için de geçerli.\n❄️ <b>Don & Buzlanma:</b> <b>01.01 (Cum)</b>, <b>02.01 (Cmt)</b> ve <b>03.01 (Paz)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-1.9°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir.\n🌧 <b>Cephe & Yağış:</b> <b>04.01 (Pzt)</b> günü yaklaşık <b>0.5 mm</b> yağış bekleniyor. <b>05.01 (Sal)</b> günü yaklaşık <b>17.6 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–38.2 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde.",
       "synoptic": {
-        "summary": "Avdan'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; rüzgar zaman zaman kuvvetlenecek.",
+        "summary": "Avdan'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. 01.01 Cuma gecesi sıcaklık sıfırın altına inerek hafif don yapabilir.",
         "badges": [
           {
             "label": "Don riski",
@@ -6477,10 +6486,6 @@
           {
             "label": "Kar/yağış",
             "severity": "alert"
-          },
-          {
-            "label": "Sert Hamle",
-            "severity": "warn"
           },
           {
             "label": "Alçak basınç",
@@ -6492,50 +6497,50 @@
             "key": "wind",
             "title": "Rüzgar",
             "icon": "🌬",
-            "severity": "warn",
-            "html": "Rüzgar önümüzdeki günlerde kuvvetli (<b>13–18 km/s</b>); hakim yön Güney (Kıble). Hamleler <b>05.01</b> (Sal) günü <b>45 km/s</b>&#x27;ye çıkabilir."
+            "severity": "info",
+            "html": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (<b>13–20 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>04.01 (Pzt)</b> günü <b>20 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>41 km/s</b>&#x27;ye çıkabilir."
           },
           {
             "key": "temp",
             "title": "Sıcaklık & Genlik",
             "icon": "🌡",
             "severity": "info",
-            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01</b> (Cum) (<b>-1.9°C / 7.7°C</b>). <b>01.01</b> (Cum) günü gece ile gündüz arasında <b>9.6°C</b> fark oluşuyor; sabahlar serin geçecek. <b>05.01</b> (Sal) gündüz <b>3.2°C</b> serinleme var."
+            "html": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>01.01 (Cum)</b> (<b>-1.9°C</b> / <b>7.6°C</b>). <b>01.01 (Cum)</b> günü gece ile gündüz arasında <b>9.5°C</b> fark oluşuyor; sabahlar serin geçecek. Modeller <b>01.01 (Cum)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>05.01 (Sal)</b> gündüz <b>3.0°C</b> serinleme var. Modeller <b>05.01 (Sal)</b> sıcaklığında birkaç derecelik fark gösteriyor."
           },
           {
             "key": "pressure",
             "title": "Basınç (1350 m)",
             "icon": "🧭",
             "severity": "warn",
-            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.4 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1350 m</b> rakımda yüzey basıncı <b>862.7 hPa</b>. Önce <b>01.01</b> (Cum) günü <b>1021.7 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01</b> (Sal) günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor."
+            "html": "Deniz seviyesine indirgenmiş basınç ortalama <b>1017.4 hPa</b>; ılımlı yüksek basınç etkisi sürüyor. <b>1350 m</b> rakımda yüzey basıncı <b>862.8 hPa</b>. Önce <b>01.01 (Cum)</b> günü <b>1021.7 hPa</b>&#x27;ya toparlanıyor; ardından <b>05.01 (Sal)</b> günü deniz seviyesi basıncı <b>1010.3 hPa</b>&#x27;ya geriliyor (belirgin bir düşüş)."
           },
           {
             "key": "humidity",
             "title": "Nem & Sis",
             "icon": "💧",
             "severity": "info",
-            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01</b> (Cmt) sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01</b> (Paz) için de geçerli."
+            "html": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> için de geçerli."
           },
           {
             "key": "frost",
             "title": "Don & Buzlanma",
             "icon": "❄️",
             "severity": "warn",
-            "html": "<b>01.01</b> (Cum), <b>02.01</b> (Cmt), <b>03.01</b> (Paz) ve <b>04.01</b> (Pzt) geceleri don bekleniyor. En düşük sıcaklık <b>-1.9°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>05.01</b> (Sal) sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
+            "html": "<b>01.01 (Cum)</b>, <b>02.01 (Cmt)</b> ve <b>03.01 (Paz)</b> geceleri don bekleniyor. En düşük sıcaklık <b>-1.9°C</b>. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat. Çiğ noktası <b>04.01 (Pzt)</b> sabahı da <b>0°C</b> civarına inerek yer yer kırağı yapabilir."
           },
           {
             "key": "precip",
             "title": "Cephe & Yağış",
             "icon": "🌧",
             "severity": "alert",
-            "html": "<b>04.01</b> (Pzt) günü yaklaşık <b>0.5 mm</b> yağış bekleniyor. <b>05.01</b> (Sal) günü yaklaşık <b>19.2 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS, ICON ve GFS yağış beklerken ARPEGE kuru kalıyor (<b>0.1–38.2 mm</b>)."
+            "html": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.5 mm</b> yağış bekleniyor. <b>05.01 (Sal)</b> günü yaklaşık <b>17.6 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (<b>0.0–38.2 mm</b>). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
           }
         ],
-        "consensus_pct": 72,
+        "consensus_pct": 70,
         "model_divergence": [
           {
             "day": "01.01 (Cum)",
-            "detail": "sıcaklık gündüz 7.3–8.4°C, gece -4.5–0.6°C",
+            "detail": "sıcaklık gündüz 6.8–8.4°C, gece -4.5–0.6°C",
             "wet": [],
             "dry": [],
             "spread": null
@@ -6549,24 +6554,31 @@
           },
           {
             "day": "03.01 (Paz)",
-            "detail": "sıcaklık gündüz 6.7–7.8°C, gece -2.3–1.8°C",
+            "detail": "sıcaklık gündüz 6.7–7.7°C, gece -2.3–1.9°C",
+            "wet": [],
+            "dry": [],
+            "spread": null
+          },
+          {
+            "day": "04.01 (Pzt)",
+            "detail": "sıcaklık gündüz 5.4–6.8°C, gece -1.0–2.0°C",
             "wet": [],
             "dry": [],
             "spread": null
           },
           {
             "day": "05.01 (Sal)",
-            "detail": "yağış 0.1–38.2 mm (yağışlı: IFS, AIFS, ICON, GFS; kuru: ARPEGE); sıcaklık gündüz 1.5–6.6°C, gece -0.8–3.8°C",
+            "detail": "yağış 0.0–38.2 mm (yağışlı: IFS, AIFS, GFS; kuru: ICON, ARPEGE); sıcaklık gündüz 1.5–8.4°C, gece -0.8–4.6°C",
             "wet": [
               "IFS",
               "AIFS",
-              "ICON",
               "GFS"
             ],
             "dry": [
+              "ICON",
               "ARPEGE"
             ],
-            "spread": "0.1–38.2"
+            "spread": "0.0–38.2"
           }
         ],
         "pressure": {
@@ -6583,13 +6595,13 @@
         "ai_assisted": true
       },
       "alerts": [],
-      "feels_like": 2.2,
+      "feels_like": 3.8,
       "agri_outdoor": {
         "frost": {
           "level": "hafif",
-          "min_temp": -0.5,
-          "time_window": "02.01 04:00–08:00",
-          "guidance": "Hafif don/kırağı riski var (-0.5°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
+          "min_temp": -0.4,
+          "time_window": "02.01 03:00–08:00",
+          "guidance": "Hafif don/kırağı riski var (-0.4°C); fide ve çiçekli ürünleri gece örtmek yeterli olabilir."
         },
         "spray": {
           "suitable": true,
@@ -6635,7 +6647,7 @@
               "name": "ICON",
               "short": "ICON",
               "t_min": -0.2,
-              "t_max": 7.4,
+              "t_max": 6.8,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -6660,7 +6672,7 @@
             "precip_min": 0.0,
             "precip_max": 0.0,
             "precip_spread": 0.0,
-            "t_max_min": 7.3,
+            "t_max_min": 6.8,
             "t_max_max": 8.4,
             "t_min_min": -4.5,
             "t_min_max": 0.6
@@ -6689,8 +6701,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.9,
-              "t_max": 6.3,
+              "t_min": 1.8,
+              "t_max": 6.1,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -6744,8 +6756,8 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.8,
-              "t_max": 7.8,
+              "t_min": 1.9,
+              "t_max": 7.7,
               "precip_mm": 0.0,
               "rainy_hours": null
             },
@@ -6771,9 +6783,9 @@
             "precip_max": 0.1,
             "precip_spread": 0.1,
             "t_max_min": 6.7,
-            "t_max_max": 7.8,
+            "t_max_max": 7.7,
             "t_min_min": -2.3,
-            "t_min_max": 1.8
+            "t_min_max": 1.9
           }
         },
         {
@@ -6799,10 +6811,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.3,
-              "t_max": 6.7,
-              "precip_mm": 0.2,
-              "rainy_hours": "22:00–23:00"
+              "t_min": 2.0,
+              "t_max": 6.3,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -6828,7 +6840,7 @@
             "t_max_min": 5.4,
             "t_max_max": 6.8,
             "t_min_min": -1.0,
-            "t_min_max": 1.3
+            "t_min_max": 2.0
           }
         },
         {
@@ -6854,10 +6866,10 @@
             "icon_seamless": {
               "name": "ICON",
               "short": "ICON",
-              "t_min": 1.5,
-              "t_max": 6.6,
-              "precip_mm": 7.8,
-              "rainy_hours": "00:00–23:00"
+              "t_min": 4.6,
+              "t_max": 8.4,
+              "precip_mm": 0.0,
+              "rainy_hours": null
             },
             "meteofrance_arpege_europe": {
               "name": "ARPEGE",
@@ -6877,13 +6889,13 @@
             }
           },
           "spread": {
-            "precip_min": 0.1,
+            "precip_min": 0.0,
             "precip_max": 38.2,
-            "precip_spread": 38.1,
+            "precip_spread": 38.2,
             "t_max_min": 1.5,
-            "t_max_max": 6.6,
+            "t_max_max": 8.4,
             "t_min_min": -0.8,
-            "t_min_max": 3.8
+            "t_min_max": 4.6
           }
         }
       ],
@@ -7056,8 +7068,8 @@
     }
   },
   "model_scorecard": {
-    "updated_at": "01.01.2027 12:19",
-    "updated_iso": "2027-01-01T12:19:02.484888+03:00",
+    "updated_at": "01.01.2027 13:14",
+    "updated_iso": "2027-01-01T13:14:38.254566+03:00",
     "window_days": 30,
     "retention_days": 90,
     "ready_for_weighting": true,
@@ -7065,7 +7077,7 @@
     "min_precip_days": 5,
     "status": "Hazır",
     "progress": {
-      "temp_n": 122,
+      "temp_n": 123,
       "temp_target": 24,
       "precip_n": 24,
       "precip_target": 5
@@ -7096,18 +7108,18 @@
       "ready_for_weighting": true,
       "models": [
         {
-          "temp_mae": 1.17,
-          "temp_bias": -0.26,
-          "temp_n": 540,
+          "temp_mae": 1.18,
+          "temp_bias": -0.27,
+          "temp_n": 544,
           "precip_mae": 0.67,
           "precip_bias": -0.18,
           "rain_hit_rate": 83.3,
           "precip_n": 24,
-          "wind_mae": 8.75,
-          "wind_n": 405,
-          "composite_score": 0.4959,
-          "accuracy_pct": 49.6,
-          "suggested_weight_pct": 21.0,
+          "wind_mae": 8.87,
+          "wind_n": 408,
+          "composite_score": 0.4943,
+          "accuracy_pct": 49.4,
+          "suggested_weight_pct": 21.1,
           "status": "Hazır",
           "ready": true,
           "id": "meteofrance_arpege_europe",
@@ -7115,18 +7127,18 @@
           "rank": 1
         },
         {
-          "temp_mae": 1.06,
-          "temp_bias": -0.46,
-          "temp_n": 540,
+          "temp_mae": 1.08,
+          "temp_bias": -0.48,
+          "temp_n": 544,
           "precip_mae": 0.78,
           "precip_bias": -0.53,
           "rain_hit_rate": 75.0,
           "precip_n": 24,
-          "wind_mae": 9.71,
-          "wind_n": 405,
-          "composite_score": 0.485,
-          "accuracy_pct": 48.5,
-          "suggested_weight_pct": 20.6,
+          "wind_mae": 9.84,
+          "wind_n": 408,
+          "composite_score": 0.4822,
+          "accuracy_pct": 48.2,
+          "suggested_weight_pct": 20.5,
           "status": "Hazır",
           "ready": true,
           "id": "icon_seamless",
@@ -7135,15 +7147,15 @@
         },
         {
           "temp_mae": 1.28,
-          "temp_bias": 0.72,
-          "temp_n": 540,
+          "temp_bias": 0.71,
+          "temp_n": 544,
           "precip_mae": 0.74,
           "precip_bias": -0.32,
           "rain_hit_rate": 79.2,
           "precip_n": 24,
-          "wind_mae": 8.79,
-          "wind_n": 405,
-          "composite_score": 0.4731,
+          "wind_mae": 8.93,
+          "wind_n": 408,
+          "composite_score": 0.4725,
           "accuracy_pct": 47.3,
           "suggested_weight_pct": 20.1,
           "status": "Hazır",
@@ -7155,16 +7167,16 @@
         {
           "temp_mae": 1.16,
           "temp_bias": -0.24,
-          "temp_n": 540,
+          "temp_n": 544,
           "precip_mae": 0.93,
           "precip_bias": 0.77,
           "rain_hit_rate": 83.3,
           "precip_n": 24,
-          "wind_mae": 9.59,
-          "wind_n": 405,
-          "composite_score": 0.4674,
+          "wind_mae": 9.71,
+          "wind_n": 408,
+          "composite_score": 0.467,
           "accuracy_pct": 46.7,
-          "suggested_weight_pct": 19.8,
+          "suggested_weight_pct": 19.9,
           "status": "Hazır",
           "ready": true,
           "id": "ecmwf_ifs025",
@@ -7172,18 +7184,18 @@
           "rank": 4
         },
         {
-          "temp_mae": 1.13,
-          "temp_bias": -0.34,
-          "temp_n": 488,
+          "temp_mae": 1.15,
+          "temp_bias": -0.36,
+          "temp_n": 492,
           "precip_mae": 1.12,
           "precip_bias": -0.52,
           "rain_hit_rate": 58.3,
           "precip_n": 24,
-          "wind_mae": 9.89,
-          "wind_n": 366,
-          "composite_score": 0.4359,
-          "accuracy_pct": 43.6,
-          "suggested_weight_pct": 18.5,
+          "wind_mae": 10.0,
+          "wind_n": 369,
+          "composite_score": 0.4333,
+          "accuracy_pct": 43.3,
+          "suggested_weight_pct": 18.4,
           "status": "Hazır",
           "ready": true,
           "id": "ecmwf_aifs025",
@@ -7198,17 +7210,17 @@
         "models": [
           {
             "temp_mae": 1.26,
-            "temp_bias": -0.24,
-            "temp_n": 135,
+            "temp_bias": -0.25,
+            "temp_n": 136,
             "precip_mae": 0.63,
             "precip_bias": 0.52,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
-            "wind_mae": 7.32,
-            "wind_n": 135,
-            "composite_score": 0.4982,
+            "wind_mae": 7.35,
+            "wind_n": 136,
+            "composite_score": 0.498,
             "accuracy_pct": 49.8,
-            "suggested_weight_pct": 21.8,
+            "suggested_weight_pct": 21.9,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7216,17 +7228,17 @@
             "rank": 1
           },
           {
-            "temp_mae": 1.13,
-            "temp_bias": -0.19,
-            "temp_n": 135,
+            "temp_mae": 1.15,
+            "temp_bias": -0.23,
+            "temp_n": 136,
             "precip_mae": 1.07,
             "precip_bias": -0.9,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
             "wind_mae": 6.65,
-            "wind_n": 135,
-            "composite_score": 0.473,
-            "accuracy_pct": 47.3,
+            "wind_n": 136,
+            "composite_score": 0.4708,
+            "accuracy_pct": 47.1,
             "suggested_weight_pct": 20.7,
             "status": "Hazır",
             "ready": true,
@@ -7235,18 +7247,18 @@
             "rank": 2
           },
           {
-            "temp_mae": 1.13,
-            "temp_bias": -0.8,
-            "temp_n": 135,
+            "temp_mae": 1.16,
+            "temp_bias": -0.84,
+            "temp_n": 136,
             "precip_mae": 1.18,
             "precip_bias": -1.05,
             "rain_hit_rate": 66.7,
             "precip_n": 6,
-            "wind_mae": 7.59,
-            "wind_n": 135,
-            "composite_score": 0.4482,
-            "accuracy_pct": 44.8,
-            "suggested_weight_pct": 19.6,
+            "wind_mae": 7.6,
+            "wind_n": 136,
+            "composite_score": 0.4449,
+            "accuracy_pct": 44.5,
+            "suggested_weight_pct": 19.5,
             "status": "Hazır",
             "ready": true,
             "id": "icon_seamless",
@@ -7254,17 +7266,17 @@
             "rank": 3
           },
           {
-            "temp_mae": 1.2,
-            "temp_bias": 0.23,
-            "temp_n": 135,
+            "temp_mae": 1.21,
+            "temp_bias": 0.22,
+            "temp_n": 136,
             "precip_mae": 1.28,
             "precip_bias": -1.28,
             "rain_hit_rate": 66.7,
             "precip_n": 6,
-            "wind_mae": 6.89,
-            "wind_n": 135,
-            "composite_score": 0.4384,
-            "accuracy_pct": 43.8,
+            "wind_mae": 6.92,
+            "wind_n": 136,
+            "composite_score": 0.4372,
+            "accuracy_pct": 43.7,
             "suggested_weight_pct": 19.2,
             "status": "Hazır",
             "ready": true,
@@ -7273,17 +7285,17 @@
             "rank": 4
           },
           {
-            "temp_mae": 1.08,
-            "temp_bias": -0.78,
-            "temp_n": 122,
+            "temp_mae": 1.1,
+            "temp_bias": -0.8,
+            "temp_n": 123,
             "precip_mae": 1.52,
             "precip_bias": -1.18,
             "rain_hit_rate": 50.0,
             "precip_n": 6,
-            "wind_mae": 6.95,
-            "wind_n": 122,
-            "composite_score": 0.4283,
-            "accuracy_pct": 42.8,
+            "wind_mae": 6.94,
+            "wind_n": 123,
+            "composite_score": 0.4261,
+            "accuracy_pct": 42.6,
             "suggested_weight_pct": 18.7,
             "status": "Hazır",
             "ready": true,
@@ -7297,17 +7309,17 @@
         "ready_for_weighting": true,
         "models": [
           {
-            "temp_mae": 1.25,
-            "temp_bias": -0.67,
-            "temp_n": 135,
+            "temp_mae": 1.28,
+            "temp_bias": -0.71,
+            "temp_n": 136,
             "precip_mae": 0.32,
             "precip_bias": 0.28,
             "rain_hit_rate": 66.7,
             "precip_n": 6,
-            "wind_mae": 8.51,
-            "wind_n": 135,
-            "composite_score": 0.5203,
-            "accuracy_pct": 52.0,
+            "wind_mae": 8.63,
+            "wind_n": 136,
+            "composite_score": 0.5169,
+            "accuracy_pct": 51.7,
             "suggested_weight_pct": 21.3,
             "status": "Hazır",
             "ready": true,
@@ -7316,17 +7328,17 @@
             "rank": 1
           },
           {
-            "temp_mae": 0.99,
-            "temp_bias": -0.24,
-            "temp_n": 122,
+            "temp_mae": 1.01,
+            "temp_bias": -0.26,
+            "temp_n": 123,
             "precip_mae": 0.5,
             "precip_bias": 0.43,
             "rain_hit_rate": 66.7,
             "precip_n": 6,
-            "wind_mae": 10.31,
-            "wind_n": 122,
-            "composite_score": 0.5152,
-            "accuracy_pct": 51.5,
+            "wind_mae": 10.37,
+            "wind_n": 123,
+            "composite_score": 0.5124,
+            "accuracy_pct": 51.2,
             "suggested_weight_pct": 21.0,
             "status": "Hazır",
             "ready": true,
@@ -7335,17 +7347,17 @@
             "rank": 2
           },
           {
-            "temp_mae": 1.44,
-            "temp_bias": -0.73,
-            "temp_n": 135,
+            "temp_mae": 1.46,
+            "temp_bias": -0.75,
+            "temp_n": 136,
             "precip_mae": 0.45,
             "precip_bias": 0.45,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
-            "wind_mae": 7.48,
-            "wind_n": 135,
-            "composite_score": 0.5057,
-            "accuracy_pct": 50.6,
+            "wind_mae": 7.61,
+            "wind_n": 136,
+            "composite_score": 0.5034,
+            "accuracy_pct": 50.3,
             "suggested_weight_pct": 20.6,
             "status": "Hazır",
             "ready": true,
@@ -7354,17 +7366,17 @@
             "rank": 3
           },
           {
-            "temp_mae": 1.5,
-            "temp_bias": 1.1,
-            "temp_n": 135,
+            "temp_mae": 1.51,
+            "temp_bias": 1.08,
+            "temp_n": 136,
             "precip_mae": 0.5,
             "precip_bias": 0.5,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
-            "wind_mae": 7.24,
-            "wind_n": 135,
-            "composite_score": 0.4945,
-            "accuracy_pct": 49.5,
+            "wind_mae": 7.33,
+            "wind_n": 136,
+            "composite_score": 0.4933,
+            "accuracy_pct": 49.3,
             "suggested_weight_pct": 20.2,
             "status": "Hazır",
             "ready": true,
@@ -7373,17 +7385,17 @@
             "rank": 4
           },
           {
-            "temp_mae": 1.32,
-            "temp_bias": -0.63,
-            "temp_n": 135,
+            "temp_mae": 1.33,
+            "temp_bias": -0.64,
+            "temp_n": 136,
             "precip_mae": 1.36,
             "precip_bias": 1.34,
             "rain_hit_rate": 66.7,
             "precip_n": 6,
-            "wind_mae": 8.48,
-            "wind_n": 135,
-            "composite_score": 0.4144,
-            "accuracy_pct": 41.4,
+            "wind_mae": 8.59,
+            "wind_n": 136,
+            "composite_score": 0.413,
+            "accuracy_pct": 41.3,
             "suggested_weight_pct": 16.9,
             "status": "Hazır",
             "ready": true,
@@ -7399,14 +7411,14 @@
           {
             "temp_mae": 1.09,
             "temp_bias": -0.66,
-            "temp_n": 135,
+            "temp_n": 136,
             "precip_mae": 0.72,
             "precip_bias": -0.52,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
-            "wind_mae": 13.04,
-            "wind_n": 135,
-            "composite_score": 0.4845,
+            "wind_mae": 13.28,
+            "wind_n": 136,
+            "composite_score": 0.4838,
             "accuracy_pct": 48.4,
             "suggested_weight_pct": 21.1,
             "status": "Hazır",
@@ -7417,15 +7429,15 @@
           },
           {
             "temp_mae": 1.04,
-            "temp_bias": -0.03,
-            "temp_n": 135,
+            "temp_bias": -0.02,
+            "temp_n": 136,
             "precip_mae": 0.81,
             "precip_bias": 0.77,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
-            "wind_mae": 12.96,
-            "wind_n": 135,
-            "composite_score": 0.4812,
+            "wind_mae": 13.18,
+            "wind_n": 136,
+            "composite_score": 0.4806,
             "accuracy_pct": 48.1,
             "suggested_weight_pct": 21.0,
             "status": "Hazır",
@@ -7437,15 +7449,15 @@
           {
             "temp_mae": 1.29,
             "temp_bias": 0.02,
-            "temp_n": 135,
+            "temp_n": 136,
             "precip_mae": 0.63,
             "precip_bias": -0.37,
             "rain_hit_rate": 66.7,
             "precip_n": 6,
-            "wind_mae": 12.12,
-            "wind_n": 135,
-            "composite_score": 0.4605,
-            "accuracy_pct": 46.1,
+            "wind_mae": 12.36,
+            "wind_n": 136,
+            "composite_score": 0.4598,
+            "accuracy_pct": 46.0,
             "suggested_weight_pct": 20.1,
             "status": "Hazır",
             "ready": true,
@@ -7455,16 +7467,16 @@
           },
           {
             "temp_mae": 1.4,
-            "temp_bias": 0.79,
-            "temp_n": 135,
+            "temp_bias": 0.78,
+            "temp_n": 136,
             "precip_mae": 0.72,
             "precip_bias": -0.18,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
-            "wind_mae": 12.25,
-            "wind_n": 135,
-            "composite_score": 0.4558,
-            "accuracy_pct": 45.6,
+            "wind_mae": 12.53,
+            "wind_n": 136,
+            "composite_score": 0.455,
+            "accuracy_pct": 45.5,
             "suggested_weight_pct": 19.9,
             "status": "Hazır",
             "ready": true,
@@ -7473,17 +7485,17 @@
             "rank": 4
           },
           {
-            "temp_mae": 1.13,
-            "temp_bias": -0.11,
-            "temp_n": 122,
+            "temp_mae": 1.14,
+            "temp_bias": -0.13,
+            "temp_n": 123,
             "precip_mae": 1.32,
             "precip_bias": -0.54,
             "rain_hit_rate": 50.0,
             "precip_n": 6,
-            "wind_mae": 12.4,
-            "wind_n": 122,
-            "composite_score": 0.4105,
-            "accuracy_pct": 41.0,
+            "wind_mae": 12.69,
+            "wind_n": 123,
+            "composite_score": 0.4086,
+            "accuracy_pct": 40.9,
             "suggested_weight_pct": 17.9,
             "status": "Hazır",
             "ready": true,
@@ -7499,7 +7511,7 @@
           {
             "temp_mae": 0.82,
             "temp_bias": -0.14,
-            "temp_n": 135,
+            "temp_n": 136,
             "precip_mae": 0.52,
             "precip_bias": 0.12,
             "rain_hit_rate": 100.0,
@@ -7518,7 +7530,7 @@
           {
             "temp_mae": 0.99,
             "temp_bias": 0.77,
-            "temp_n": 135,
+            "temp_n": 136,
             "precip_mae": 0.47,
             "precip_bias": -0.3,
             "rain_hit_rate": 83.3,
@@ -7535,18 +7547,18 @@
             "rank": 2
           },
           {
-            "temp_mae": 0.78,
+            "temp_mae": 0.77,
             "temp_bias": 0.31,
-            "temp_n": 135,
+            "temp_n": 136,
             "precip_mae": 0.9,
             "precip_bias": -0.83,
             "rain_hit_rate": 83.3,
             "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5309,
-            "accuracy_pct": 53.1,
-            "suggested_weight_pct": 20.4,
+            "composite_score": 0.5328,
+            "accuracy_pct": 53.3,
+            "suggested_weight_pct": 20.5,
             "status": "Hazır",
             "ready": true,
             "id": "icon_seamless",
@@ -7554,18 +7566,18 @@
             "rank": 3
           },
           {
-            "temp_mae": 1.02,
-            "temp_bias": -0.05,
-            "temp_n": 135,
+            "temp_mae": 1.03,
+            "temp_bias": -0.03,
+            "temp_n": 136,
             "precip_mae": 0.94,
             "precip_bias": 0.44,
             "rain_hit_rate": 100.0,
             "precip_n": 6,
             "wind_mae": null,
             "wind_n": 0,
-            "composite_score": 0.5035,
-            "accuracy_pct": 50.3,
-            "suggested_weight_pct": 19.4,
+            "composite_score": 0.502,
+            "accuracy_pct": 50.2,
+            "suggested_weight_pct": 19.3,
             "status": "Hazır",
             "ready": true,
             "id": "ecmwf_ifs025",
@@ -7574,8 +7586,8 @@
           },
           {
             "temp_mae": 1.33,
-            "temp_bias": -0.22,
-            "temp_n": 122,
+            "temp_bias": -0.23,
+            "temp_n": 123,
             "precip_mae": 1.12,
             "precip_bias": -0.79,
             "rain_hit_rate": 66.7,
@@ -7994,17 +8006,5 @@
     "source": "Open-Meteo",
     "unit_z500": "dam",
     "ai_assisted": true
-  },
-  "mgm_fetch": {
-    "attempted_at": "2027-01-01T13:09:37.863935+03:00",
-    "updated": [
-      "Emirdağ",
-      "Bolvadin",
-      "Bayat",
-      "Kemerkaya"
-    ],
-    "failed": [],
-    "unchanged": [],
-    "ok_count": 4
   }
 }
