@@ -17265,6 +17265,118 @@
           "wind": 6.2
         }
       }
+    },
+    {
+      "station": "Emirdağ",
+      "hour_key": "2027-01-02T10",
+      "obs_temp": 6.4,
+      "obs_wind": 14.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 4.5,
+          "wind": 4.7
+        },
+        "ecmwf_aifs025": {
+          "temp": 3.3,
+          "wind": 9.8
+        },
+        "icon_seamless": {
+          "temp": 4.2,
+          "wind": 4.4
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 3.9,
+          "wind": 8.4
+        },
+        "gfs_seamless": {
+          "temp": 5.3,
+          "wind": 9.0
+        }
+      }
+    },
+    {
+      "station": "Bolvadin",
+      "hour_key": "2027-01-02T10",
+      "obs_temp": 5.7,
+      "obs_wind": 17.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 2.7,
+          "wind": 4.1
+        },
+        "ecmwf_aifs025": {
+          "temp": 3.1,
+          "wind": 8.9
+        },
+        "icon_seamless": {
+          "temp": 2.0,
+          "wind": 3.6
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 2.6,
+          "wind": 6.0
+        },
+        "gfs_seamless": {
+          "temp": 4.2,
+          "wind": 4.4
+        }
+      }
+    },
+    {
+      "station": "Bayat",
+      "hour_key": "2027-01-02T10",
+      "obs_temp": 6.8,
+      "obs_wind": 41.0,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 5.2,
+          "wind": 19.5
+        },
+        "ecmwf_aifs025": {
+          "temp": 4.0,
+          "wind": 15.3
+        },
+        "icon_seamless": {
+          "temp": 5.3,
+          "wind": 9.7
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 4.1,
+          "wind": 17.6
+        },
+        "gfs_seamless": {
+          "temp": 4.4,
+          "wind": 11.8
+        }
+      }
+    },
+    {
+      "station": "Kemerkaya",
+      "hour_key": "2027-01-02T10",
+      "obs_temp": 5.9,
+      "obs_wind": null,
+      "models": {
+        "ecmwf_ifs025": {
+          "temp": 4.6,
+          "wind": 19.5
+        },
+        "ecmwf_aifs025": {
+          "temp": 3.5,
+          "wind": 15.3
+        },
+        "icon_seamless": {
+          "temp": 5.4,
+          "wind": 15.5
+        },
+        "meteofrance_arpege_europe": {
+          "temp": 4.5,
+          "wind": 21.6
+        },
+        "gfs_seamless": {
+          "temp": 3.9,
+          "wind": 6.0
+        }
+      }
     }
   ],
   "daily_forecasts": {
