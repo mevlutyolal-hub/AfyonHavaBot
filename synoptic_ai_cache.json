@@ -1,69 +1,69 @@
 {
   "forecast_date": "2027-01-02",
-  "fingerprint": "4b74efd569fe111b227d25d7957a7c0ca07cdecf4438f35a9d82ce7e9149aea3",
+  "fingerprint": "3cf8cf90e2761b585c93d90b05a1e0e999cfd7635652ad9c998172ed54644e7c",
   "model": "gemini-3.5-flash-lite",
   "payload": {
     "stations": {
       "Emirdağ": {
-        "summary": "Önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. Genel olarak sakin bir hava hakim.",
+        "summary": "Emirdağ'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. Genel olarak sakin bir hava hakim.",
         "items": {
-          "wind": "Rüzgar hafif-orta kuvvette (<b>6–21 km/s</b>) ve yön değiştiriyor. En canlı rüzgar <b>05.01 (Sal)</b> günü <b>21 km/s</b>. Hamleler <b>05.01 (Sal)</b> günü <b>39 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "En soğuk nokta ve en ılıman gün <b>03.01 (Paz)</b> (<b>1.0°C</b> / <b>10.5°C</b>). <b>03.01 (Paz)</b> günü gece ile gündüz arasında <b>9.5°C</b> fark oluşuyor; sabahlar serin geçecek.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1013.3 hPa</b>. Önce <b>02.01 (Cmt)</b> günü <b>1020.0 hPa</b>&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı <b>1004.3 hPa</b>&#x27;ya geriliyor.",
+          "wind": "Rüzgar önümüzdeki günlerde hafif-orta kuvvette (6–21 km/s) ve yön değiştiriyor. En canlı rüzgar <b>05.01 (Sal)</b> günü 21 km/s. Hamleler <b>05.01 (Sal)</b> günü 43 km/s&#x27;ye çıkabilir.",
+          "temp": "5 günlük dönemin en soğuk noktası ve en ılıman günü <b>03.01 (Paz)</b> (1.0°C / 10.5°C). <b>03.01 (Paz)</b> günü gece ile gündüz arasında 9.5°C fark oluşuyor; sabahlar serin geçecek. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>06.01 (Çar)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
+          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama 1013.4 hPa; basınç mevsim normallerine yakın. 980 m rakımda yüzey basıncı 899.5 hPa. Önce <b>02.01 (Cmt)</b> günü 1020.0 hPa&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı 1004.4 hPa&#x27;ya geriliyor (belirgin bir düşüş).",
           "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>03.01 (Paz)</b> sabahı ova tabanında pus ve kırağı görülebilir. Benzer durum <b>04.01 (Pzt)</b> ve <b>06.01 (Çar)</b> için de geçerli.",
-          "frost": "Önümüzdeki 5 gecede sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor. Yine de <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı yer yer kırağı olabilir.",
-          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık <b>0.8 mm</b>, <b>05.01 (Sal)</b> günü yaklaşık <b>4.3 mm</b>, <b>06.01 (Çar)</b> günü yaklaşık <b>7.1 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir."
+          "frost": "Önümüzdeki 5 gecede Emirdağ&#x27;da sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor. Yine de <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı yer yer kırağı olabilir.",
+          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık 0.8 mm yağış bekleniyor; AIFS yağış beklerken ICON ve GFS kuru kalıyor (0.0–1.6 mm). <b>05.01 (Sal)</b> günü yaklaşık 4.3 mm yağış bekleniyor; yağış miktarında modeller 0.3–8.9 mm aralığında ayrışıyor. <b>06.01 (Çar)</b> günü yaklaşık 7.1 mm yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve ICON yağış beklerken ARPEGE ve GFS kuru kalıyor (0.0–15.3 mm). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
         }
       },
       "Bolvadin": {
-        "summary": "Önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. Rüzgar zaman zaman kuvvetlenecek.",
+        "summary": "Bolvadin'de önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. Rüzgar zaman zaman kuvvetlenecek.",
         "items": {
-          "wind": "Rüzgar kuvvetli (<b>7–26 km/s</b>); hakim yön Güneybatı (Lodos). En canlı rüzgar <b>05.01 (Sal)</b> günü <b>26 km/s</b>. Hamleler <b>05.01 (Sal)</b> günü <b>54 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "En soğuk nokta <b>02.01 (Cmt)</b> (<b>0.8°C</b>), en ılıman günü ise <b>03.01 (Paz)</b> (<b>9.8°C</b>). <b>03.01 (Paz)</b> günü gece ile gündüz arasında <b>9.0°C</b> fark oluşuyor; sabahlar serin geçecek.",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1013.8 hPa</b>. Önce <b>02.01 (Cmt)</b> günü <b>1021.1 hPa</b>&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı <b>1004.5 hPa</b>&#x27;ya geriliyor.",
+          "wind": "Rüzgar önümüzdeki günlerde kuvvetli (7–26 km/s); hakim yön Güneybatı (Lodos). En canlı rüzgar <b>05.01 (Sal)</b> günü 26 km/s. Hamleler <b>05.01 (Sal)</b> günü 56 km/s&#x27;ye çıkabilir.",
+          "temp": "5 günlük dönemin en soğuk noktası <b>02.01 (Cmt)</b> (0.8°C), en ılıman günü ise <b>03.01 (Paz)</b> (9.8°C). Modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. <b>03.01 (Paz)</b> günü gece ile gündüz arasında 9.0°C fark oluşuyor; sabahlar serin geçecek. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>06.01 (Çar)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
+          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama 1013.8 hPa; basınç mevsim normallerine yakın. 1015 m rakımda yüzey basıncı 896.1 hPa. Önce <b>02.01 (Cmt)</b> günü 1021.1 hPa&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı 1004.6 hPa&#x27;ya geriliyor (belirgin bir düşüş).",
           "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı Akarçay sulak alanında sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> için de geçerli.",
-          "frost": "Önümüzdeki 5 gecede sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor. Yine de <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı yer yer kırağı olabilir.",
-          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık <b>1.5 mm</b>, <b>05.01 (Sal)</b> günü yaklaşık <b>6.5 mm</b>, <b>06.01 (Çar)</b> günü yaklaşık <b>9.7 mm</b> yağış bekleniyor, yer yer kar veya sulu kar görülebilir."
+          "frost": "Önümüzdeki 5 gecede Bolvadin&#x27;de sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor. Yine de <b>02.01 (Cmt)</b>, <b>03.01 (Paz)</b> ve <b>04.01 (Pzt)</b> sabahı yer yer kırağı olabilir.",
+          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık 1.5 mm yağış bekleniyor; IFS ve AIFS yağış beklerken ICON ve GFS kuru kalıyor (0.0–2.8 mm). <b>05.01 (Sal)</b> günü yaklaşık 6.5 mm yağış bekleniyor; IFS, AIFS ve GFS yağış beklerken ICON ve ARPEGE kuru kalıyor (0.0–14.5 mm). <b>06.01 (Çar)</b> günü yaklaşık 9.7 mm yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve ICON yağış beklerken ARPEGE kuru kalıyor (0.0–18.5 mm). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
         }
       },
       "Bayat": {
-        "summary": "Önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. Rüzgar zaman zaman kuvvetlenecek.",
+        "summary": "Bayat'ta önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. Rüzgar zaman zaman kuvvetlenecek.",
         "items": {
-          "wind": "Rüzgar kuvvetli (<b>7–23 km/s</b>), <b>02.01 (Cmt)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü <b>23 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>46 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "En ılıman gün <b>03.01 (Paz)</b> (<b>10.0°C</b>), en soğuk nokta ise <b>06.01 (Çar)</b> (<b>1.8°C</b>).",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1013.4 hPa</b>. Önce <b>02.01 (Cmt)</b> günü <b>1020.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı <b>1004.5 hPa</b>&#x27;ya geriliyor.",
+          "wind": "Rüzgar önümüzdeki günlerde kuvvetli (7–23 km/s) <b>02.01 (Cmt)</b> civarında Lodos etkisi belirginleşiyor. En canlı rüzgar <b>02.01 (Cmt)</b> günü 23 km/s. Hamleler <b>04.01 (Pzt)</b> günü 47 km/s&#x27;ye çıkabilir.",
+          "temp": "5 günlük dönemin en ılıman günü <b>03.01 (Paz)</b> (10.0°C), en soğuk noktası ise <b>06.01 (Çar)</b> (1.8°C). Modeller <b>06.01 (Çar)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
+          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama 1013.4 hPa; basınç mevsim normallerine yakın. 1060 m rakımda yüzey basıncı 891.2 hPa. Önce <b>02.01 (Cmt)</b> günü 1020.3 hPa&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı 1004.6 hPa&#x27;ya geriliyor (belirgin bir düşüş).",
           "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>06.01 (Çar)</b> sabahı geçit hattında pus ve gizli buzlanma görülebilir.",
-          "frost": "Önümüzdeki 5 gecede sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor.",
-          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık <b>1.4 mm</b>, <b>05.01 (Sal)</b> günü yaklaşık <b>6.3 mm</b>, <b>06.01 (Çar)</b> günü yaklaşık <b>7.3 mm</b> hafif yağmur geçişleri bekleniyor."
+          "frost": "Önümüzdeki 5 gecede Bayat&#x27;ta sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor.",
+          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık 1.4 mm yağış bekleniyor; IFS, AIFS ve ARPEGE yağış beklerken ICON ve GFS kuru kalıyor (0.0–2.5 mm). <b>05.01 (Sal)</b> günü yaklaşık 6.3 mm yağış bekleniyor; yağış miktarında modeller 1.1–11.8 mm aralığında ayrışıyor. <b>06.01 (Çar)</b> günü yaklaşık 7.3 mm yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken ARPEGE ve GFS kuru kalıyor (0.0–15.9 mm). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
         }
       },
       "Kemerkaya": {
-        "summary": "Önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. Rüzgar zaman zaman kuvvetlenecek.",
+        "summary": "Kemerkaya'da önümüzdeki 5 gün yağış geçişleri görülecek; yer yer kar veya sulu kar olabilir. Rüzgar zaman zaman kuvvetlenecek.",
         "items": {
-          "wind": "Rüzgar kuvvetli (<b>14–24 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>04.01 (Pzt)</b> günü <b>24 km/s</b>. Hamleler <b>04.01 (Pzt)</b> günü <b>50 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "En ılıman gün <b>03.01 (Paz)</b> (<b>9.1°C</b>), en soğuk nokta ise <b>06.01 (Çar)</b> (<b>1.4°C</b>).",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1013.3 hPa</b>. Önce <b>02.01 (Cmt)</b> günü <b>1020.3 hPa</b>&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı <b>1004.4 hPa</b>&#x27;ya geriliyor.",
+          "wind": "Rüzgar önümüzdeki günlerde kuvvetli (14–24 km/s); hakim yön Güney (Kıble). En canlı rüzgar <b>04.01 (Pzt)</b> günü 24 km/s. Hamleler <b>05.01 (Sal)</b> günü 53 km/s&#x27;ye çıkabilir.",
+          "temp": "5 günlük dönemin en ılıman günü <b>03.01 (Paz)</b> (9.1°C), en soğuk noktası ise <b>06.01 (Çar)</b> (1.4°C). Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>06.01 (Çar)</b> sıcaklığında birkaç derecelik fark gösteriyor.",
+          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama 1013.3 hPa; basınç mevsim normallerine yakın. 1150 m rakımda yüzey basıncı 881.4 hPa. Önce <b>02.01 (Cmt)</b> günü 1020.3 hPa&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı 1004.5 hPa&#x27;ya geriliyor (belirgin bir düşüş).",
           "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>06.01 (Çar)</b> sabahı yamaçlarda sabah kırağısı görülebilir.",
-          "frost": "Önümüzdeki 5 gecede sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor.",
-          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık <b>1.4 mm</b>, <b>05.01 (Sal)</b> günü yaklaşık <b>6.0 mm</b> yer yer kar veya sulu kar, <b>06.01 (Çar)</b> günü yaklaşık <b>7.6 mm</b> yağış bekleniyor."
+          "frost": "Önümüzdeki 5 gecede Kemerkaya&#x27;da sıcaklık sıfırın üzerinde kalıyor; don beklenmiyor.",
+          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık 1.4 mm yağış bekleniyor; IFS ve AIFS yağış beklerken GFS kuru kalıyor (0.0–2.5 mm). <b>05.01 (Sal)</b> günü yaklaşık 6.0 mm yağış bekleniyor, yer yer kar veya sulu kar görülebilir; yağış miktarında modeller 1.0–11.8 mm aralığında ayrışıyor. <b>06.01 (Çar)</b> günü yaklaşık 7.6 mm yağış bekleniyor, yer yer kar veya sulu kar görülebilir; IFS, AIFS ve ICON yağış beklerken ARPEGE kuru kalıyor (0.0–15.9 mm). Yağış geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
         }
       },
       "Avdan (Kemerkaya)": {
-        "summary": "Önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 06.01 Çarşamba gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; rüzgar zaman zaman kuvvetlenecek.",
+        "summary": "Avdan'da önümüzdeki 5 gün ara ara hafif yağış geçişleri görülecek. 06.01 Çarşamba gecesi sıcaklık sıfırın altına inerek hafif don yapabilir; rüzgar zaman zaman kuvvetlenecek.",
         "items": {
-          "wind": "Rüzgar kuvvetli (<b>13–28 km/s</b>); hakim yön Güney (Kıble). En canlı rüzgar <b>05.01 (Sal)</b> günü <b>28 km/s</b>. Hamleler <b>05.01 (Sal)</b> günü <b>63 km/s</b>&#x27;ye çıkabilir.",
-          "temp": "En ılıman gün <b>03.01 (Paz)</b> (<b>7.5°C</b>). En soğuk nokta <b>06.01 (Çar)</b> (<b>-0.2°C</b>).",
-          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama <b>1013.6 hPa</b>. Önce <b>02.01 (Cmt)</b> günü <b>1020.8 hPa</b>&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı <b>1004.4 hPa</b>&#x27;ya geriliyor.",
+          "wind": "Rüzgar önümüzdeki günlerde kuvvetli (13–28 km/s); hakim yön Güney (Kıble). En canlı rüzgar <b>05.01 (Sal)</b> günü 28 km/s. Hamleler <b>05.01 (Sal)</b> günü 65 km/s&#x27;ye çıkabilir.",
+          "temp": "5 günlük dönemde modeller <b>02.01 (Cmt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>03.01 (Paz)</b> sıcaklığında birkaç derecelik fark gösteriyor. En ılıman gün <b>03.01 (Paz)</b> (7.5°C). Modeller <b>04.01 (Pzt)</b> sıcaklığında birkaç derecelik fark gösteriyor. Modeller <b>06.01 (Çar)</b> sıcaklığında birkaç derecelik fark gösteriyor. En soğuk nokta <b>06.01 (Çar)</b> (-0.2°C).",
+          "pressure": "Deniz seviyesine indirgenmiş basınç ortalama 1013.6 hPa; basınç mevsim normallerine yakın. 1350 m rakımda yüzey basıncı 859.8 hPa. Önce <b>02.01 (Cmt)</b> günü 1020.8 hPa&#x27;ya toparlanıyor; ardından <b>06.01 (Çar)</b> günü deniz seviyesi basıncı 1004.5 hPa&#x27;ya geriliyor (belirgin bir düşüş).",
           "humidity": "Sabah saatlerinde hava nemle doygunluğa yaklaşıyor; <b>02.01 (Cmt)</b> sabahı yüksek yaylada yer yer sis ve kırağı görülebilir. Benzer durum <b>03.01 (Paz)</b> için de geçerli.",
-          "frost": "Çiğ noktası <b>02.01 (Cmt)</b> ve <b>04.01 (Pzt)</b> sabahı <b>0°C</b> civarına inerek kırağı yapabilir. <b>03.01 (Paz)</b> ve <b>06.01 (Çar)</b> geceleri don bekleniyor. En düşük sıcaklık <b>06.01 (Çar)</b> gecesi <b>-0.2°C</b>.",
-          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık <b>1.5 mm</b>, <b>05.01 (Sal)</b> günü yaklaşık <b>6.6 mm</b>, <b>06.01 (Çar)</b> günü yaklaşık <b>9.8 mm</b> hafif yağmur geçişleri bekleniyor."
+          "frost": "Çiğ noktası <b>02.01 (Cmt)</b> ve <b>04.01 (Pzt)</b> sabahı da 0°C civarına inerek yer yer kırağı yapabilir. <b>03.01 (Paz)</b> ve <b>06.01 (Çar)</b> geceleri don bekleniyor. En düşük sıcaklık <b>06.01 (Çar)</b> gecesi -0.2°C. Gece ve sabah saatlerinde yollarda gizli buzlanmaya dikkat.",
+          "precip": "<b>04.01 (Pzt)</b> günü yaklaşık 1.5 mm yağış bekleniyor; IFS ve AIFS yağış beklerken GFS kuru kalıyor (0.0–2.8 mm). <b>05.01 (Sal)</b> günü yaklaşık 6.6 mm yağış bekleniyor; yağış miktarında modeller 0.7–14.5 mm aralığında ayrışıyor. <b>06.01 (Çar)</b> günü yaklaşık 9.8 mm yağış bekleniyor; IFS, AIFS ve ICON yağış beklerken ARPEGE kuru kalıyor (0.0–18.5 mm). Hafif yağmur geçişleri bekleniyor. Yağış bu rakımda yağmur şeklinde."
         }
       }
     },
     "europe": {
-      "headline": "Avrupa alçak basıncın etkisinde, Afyon ise yüksek basınç altında. Pazar günü Afyon'a basınç nötrleşiyor; Çarşamba günü Avrupa'ya yüksek basınç yerleşiyor. Avrupa'daki alçak basıncın 06.01 Çar civarında Türkiye'ye kayması bekleniyor.",
-      "east_block_status": "Doğu/Rusya basıncı 1023 hPa; doğu sırtı orta kuvvette.",
-      "afyon_rain_signal": "06.01 Çar civarında Afyon'da 2.9 mm yağış bekleniyor; 850 hPa sıcaklığı 1.0°C. 10 günlük toplam yaklaşık 22.7 mm."
+      "headline": "Avrupa AB'nin etkisinde, Afyon ise yüksek basınç altında. 03.01 Paz günü Afyon'a basınç nötrleşiyor; 06.01 Çar günü Avrupa'ya yüksek basınç yerleşiyor. Avrupa'daki AB'nin 07.01 Per civarında Türkiye'ye kayması bekleniyor.",
+      "east_block_status": "Doğu yüksek basıncı 1023 hPa'dan 1015 hPa civarına geriliyor; duvar zayıflıyor.",
+      "afyon_rain_signal": "07.01 Per civarında Afyon'da 1.3 mm yağış bekleniyor; 850 hPa sıcaklığı -1.0°C. 10 günlük toplam yaklaşık 22.7 mm."
     }
   }
 }
